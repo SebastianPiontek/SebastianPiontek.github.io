@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Währungsrechner Pro – 150+ Währungen, Offline-Kurse &amp; Reise-Tresor | Aura Appworks</title>
+  <meta name="description" content="Über 150 Weltwährungen plus Gold, Silber, BTC &amp; ETH sekundenschnell umrechnen. Mit 100 % Offline-Roaming-Schutz, Basar-Feilsch-Modus, Reise-Bargeld-Tresor &amp; Grenz-Radar." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp" alt="Aura Währungsrechner Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Reisen &amp; Finanzen · v1.0 Pro</span>
+          <h1>Aura Währungsrechner Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein souveräner Reise- &amp; Finanzbegleiter weltweit. Rechne über 150 Weltwährungen sowie Feingold, Feinsilber, Bitcoin und Ethereum sekundenschnell um – mit echtem Offline-Roaming-Schutz, Basar-Feilsch-Modus, Reise-Bargeld-Tresor und Offline-Grenz-Radar.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ 150+ Weltwährungen, Gold, Silber &amp; Krypto</div>
+        <div>✓ 100 % Offline-Speicher gegen Roaming-Kosten</div>
+        <div>✓ Basar-Feilsch-Modus (Dual-Screen)</div>
+        <div>✓ Reise-Bargeld-Tresor &amp; Grenz-Radar</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Umrechnen ohne Gebührenfallen &amp; Roaming</h2>
+      <p>Entwickelt für Urlauber, Geschäftsreisende und Grenzgänger, die im Ausland jederzeit klare Preise sehen wollen.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🌍</div>
+        <h3>150+ Währungen, Gold &amp; Krypto</h3>
+        <p>Alle wichtigen Landeswährungen der Welt plus Edelmetalle (XAU, XAG) und führende Kryptowährungen (BTC, ETH) in einer übersichtlichen Oberfläche.</p>
+        <ul>
+          <li>Multi-Währungs-Liste für mehrere Länder gleichzeitig</li>
+          <li>Blitzschnelle Suche nach Land, Code oder Symbol</li>
+          <li>Integrierter Tasten-Rechner für Summen &amp; Rabatte</li>
+          <li>Klarer Zeitstempel der letzten Kurs-Aktualisierung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✈️</div>
+        <h3>100 % Offline-Roaming-Schutz</h3>
+        <p>Einmal im Hotel-WLAN geöffnet, bleiben sämtliche Wechselkurse lokal gespeichert – ideal für Schweiz, Türkei, USA oder Asien.</p>
+        <ul>
+          <li>Volle Umrechnung im Flugmodus ohne mobile Daten</li>
+          <li>Manueller Eigener-Kurs-Modus für Wechselstuben</li>
+          <li>Keine Roaming-Kosten durch Hintergrundabfragen</li>
+          <li>Sofortiger Start ohne Wartezeiten</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🤝</div>
+        <h3>Basar-Feilsch-Modus</h3>
+        <p>Verhandle souverän auf Märkten und Basaren: Der geteilte Bildschirm zeigt dein Angebot für den Händler lesbar auf dem Kopf stehend an.</p>
+        <ul>
+          <li>Gegenüberliegende Anzeige in Echtzeit</li>
+          <li>Verhindert Missverständnisse bei großen Nullen</li>
+          <li>Sofortige Umrechnung in deine Heimatwährung</li>
+          <li>Diskrete und faire Preisverhandlung vor Ort</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💳</div>
+        <h3>Bankgebühren- &amp; Trinkgeldrechner</h3>
+        <p>Rechne Auslandsgebühren deiner Kreditkarte sowie landesübliche Trinkgelder direkt beim Bezahlen im Restaurant mit ein.</p>
+        <ul>
+          <li>Frei wählbarer Kartenaufschlag (z. B. 0 % bis 3 %)</li>
+          <li>Schnelle Trinkgeld-Stufen (5 %, 10 %, 15 %, 20 %)</li>
+          <li>Schutz vor teurer Sofort-Euro-Abrechnung (DCC)</li>
+          <li>Klare Anzeige des echten Endpreises</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💼</div>
+        <h3>Reise-Bargeld-Tresor &amp; Sammelmappe</h3>
+        <p>Behalte dein Urlaubsbudget und übrige Fremdwährungs-Scheine nach der Reise sauber geordnet im Blick.</p>
+        <ul>
+          <li>Erfassung von Barbeständen in mehreren Währungen</li>
+          <li>Automatischer Gesamtwert in deiner Heimatwährung</li>
+          <li>Währungs-Sammelmappe für Restgeld aus Reisen</li>
+          <li>100 % lokal auf deinem Gerät gespeichert</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>Offline-Grenz-Radar &amp; 12 Sprachen</h3>
+        <p>Erkennt auf Rundreisen anhand deiner lokalen GPS-Position über 60 Länder ohne Internet und schlägt automatisch die Landeswährung vor.</p>
+        <ul>
+          <li>GPS-Ländererkennung ohne Kartendaten-Download</li>
+          <li>AMOLED-Echtschwarz &amp; 12 Sprachen</li>
+          <li>Kein Benutzerkonto, kein Cloud-Tracking</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Zuverlässigkeit unterwegs, minimalen Akkuverbrauch und vollständige Offline-Tauglichkeit.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Währungsumfang</th><td>Über 150 Weltwährungen + Feingold (XAU), Silber (XAG), BTC &amp; ETH</td></tr>
+        <tr><th>Offline-Architektur</th><td>Lokale Kurs-Cache-Engine für uneingeschränkte Nutzung im Flugmodus</td></tr>
+        <tr><th>Reise-Werkzeuge</th><td>Basar-Feilsch-Modus (Dual-View), Gebühren- &amp; Trinkgeldrechner</td></tr>
+        <tr><th>Budget &amp; Bestand</th><td>Lokaler Reise-Bargeld-Tresor &amp; Fremdwährungs-Sammelmappe</td></tr>
+        <tr><th>Grenz-Radar</th><td>Offline-Koordinaten-Abgleich für über 60 Reiseländer ohne Roaming</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Design &amp; Bedienung</th><td>AMOLED-Echtschwarz, Champagnergold &amp; jitterfreie <code>tabular-nums</code></td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Keine Server-Speicherung von Finanzdaten</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Währungsrechner Pro und den Einsatz im Ausland wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Funktioniert der Währungsrechner im Urlaub komplett ohne Internet?</h3>
+      <p>Ja. Sobald die Wechselkurse einmal im WLAN geladen wurden, speichert die App sie lokal auf deinem Gerät. Im Flugmodus oder ohne Daten-Roaming kannst du jederzeit weiter umrechnen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie funktioniert der Basar-Feilsch-Modus?</h3>
+      <p>Im Basar-Modus teilt sich der Bildschirm in zwei Hälften: Du tippst deinen Preisvorschlag normal auf deiner Seite ein, während die obere Hälfte den Betrag um 180° gedreht für den Händler gegenüber anzeigt.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich auch einen eigenen Wechselkurs von einer Wechselstube eintragen?</h3>
+      <p>Ja. Wenn du vor Ort Bargeld zu einem festen Kurs getauscht hast, kannst du diesen individuellen Kurs hinterlegen, um deine Ausgaben exakt danach zu berechnen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Verbraucht das Offline-Grenz-Radar mobile Daten?</h3>
+      <p>Nein. Das Grenz-Radar gleicht deine GPS-Satellitenposition mit einer offline hinterlegten Länder-Datenbank ab – es werden keinerlei Kartendaten heruntergeladen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Die Währungsumrechnung inklusive Offline-Speicher ist dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Reise-Werkzeuge mit einem Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden &amp; offline umrechnen</span>
+      </div>
+      <a href="../ratgeber/urlaubskasse-wechselkurse-offline.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
