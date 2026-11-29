@@ -1,1 +1,385 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alle 17 Praxis-Ratgeber &amp; Anleitungen | Aura Appworks</title>
+  <meta name="description" content="Praxis-Wissen, Checklisten und Schritt-für-Schritt-Anleitungen für Datenschutz, Hardware-Check, Akustik, Büro und Eignungstests von Aura Appworks." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 1020px; margin: 0 auto; padding: 36px 20px 68px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.25; color: #fff; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 720px; margin-bottom: 34px; font-size: 1.02rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card.live:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .card.soon {
+      border-color: rgba(255, 255, 255, 0.09);
+      opacity: 0.85;
+    }
+    .cat {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      font-size: 1.12rem;
+      line-height: 1.4;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .pill-soon {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; Praxis-Ratgeber
+    </div>
+    <span class="hero-badge">Praxis-Wissen &amp; Anleitungen</span>
+    <h1>Alle 17 Praxis-Ratgeber im Überblick</h1>
+    <p class="lead">
+      Verständliche Schritt-für-Schritt-Anleitungen, Checklisten und Alltagstipps rund um Datenschutz, Smartphone-Technik, Büro und Eignungstests – passend zu unseren 17 Android-Applikationen.
+    </p>
+
+    <div class="grid">
+      <!-- 1. LIVE -->
+      <article class="card live">
+        <div>
+          <div class="cat">Mietrecht &amp; Akustik · Aura Dezibel Pro</div>
+          <h2>Lärmbelästigung im Mietrecht: Grenzwerte, Dezibel-Tabelle &amp; Lärmprotokoll</h2>
+          <p>Zimmerlautstärke, gesetzliche Ruhezeiten und wie du Störungen mit Messwerten rechtssicher dokumentierst.</p>
+        </div>
+        <div class="card-footer">
+          <a href="laermbelaestigung-dezibel.html">Ratgeber lesen →</a>
+          <span>6 Min.</span>
+        </div>
+      </article>
+
+      <!-- 2. LIVE -->
+      <article class="card live">
+        <div>
+          <div class="cat">Hardware &amp; Kaufberatung · Aura Geräte-Info Pro</div>
+          <h2>Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste gegen Fehlkäufe</h2>
+          <p>Kontosperre (FRP), OLED-Einbrenner, Akku-Zustand, Touchscreen und Sensoren vor Ort richtig prüfen.</p>
+        </div>
+        <div class="card-footer">
+          <a href="gebrauchtes-smartphone.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
+        </div>
+      </article>
+
+      <!-- 3. LIVE -->
+      <article class="card live">
+        <div>
+          <div class="cat">Datenschutz &amp; Medien · Aura Bild-Konverter Pro</div>
+          <h2>GPS-Daten aus Fotos löschen &amp; Bilder unter 200 KB komprimieren</h2>
+          <p>Unsichtbare Standort-Metadaten entfernen und Bewerbungsfotos ohne Cloud-Upload verkleinern.</p>
+        </div>
+        <div class="card-footer">
+          <a href="gps-daten-loeschen.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
+        </div>
+      </article>
+      <!-- 4 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Sicherheit &amp; Alltag · Aura QR- &amp; Barcode-Scanner</div>
+          <h2>Quishing-Schutz: Gefährliche QR-Codes erkennen &amp; WLAN sicher teilen</h2>
+          <p>Worauf du beim Scannen öffentlicher QR-Codes achten solltest und wie WLAN-Codes ohne Passwort-Weitergabe funktionieren.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/qr-scanner.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Büro &amp; Dokumente · Aura PDF-Scanner Pro</div>
+          <h2>Verträge &amp; Zeugnisse mit dem Smartphone sauber als PDF scannen</h2>
+          <p>Tipps für optimale Beleuchtung, scharfe Kanten und digitale Unterschriften ohne Cloud-Speicher.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/pdf-scanner.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Privatsphäre · Aura Notizen Pro</div>
+          <h2>PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</h2>
+          <p>Wie du sensible Notizen auf dem Smartphone vor neugierigen Blicken und Cloud-Lecks schützt.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/note-pro.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Reisen &amp; Finanzen · Aura Währungsrechner Pro</div>
+          <h2>Urlaubskasse im Ausland: Wechselkurs-Fallen am Geldautomaten vermeiden</h2>
+          <p>Warum du im Ausland immer in Landeswährung zahlen solltest und wie Offline-Kurse beim Einkaufen helfen.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/waehrungsrechner.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Lesen &amp; Wissen · Aura E-Book Reader Pro</div>
+          <h2>Augenschonend lesen auf dem Smartphone: Sepia-Modus &amp; Vorlesefunktion</h2>
+          <p>Wie E-Books im EPUB- und PDF-Format auch abends im Bett entspannt lesbar bleiben.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/ebook-pro.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Alltag &amp; Einkauf · Aura Rechner Pro</div>
+          <h2>Rabatte, Skonto &amp; Mehrwertsteuer blitzschnell im Laden berechnen</h2>
+          <p>Praktische Rechentricks für Preisvergleiche und Haushaltsbudget direkt an der Kasse.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/rechner-pro.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Outdoor &amp; Handwerk · Aura Kompass Pro</div>
+          <h2>Orientierung ohne Internet: Magnet-Kompass &amp; Wasserwaage richtig kalibrieren</h2>
+          <p>So vermeidest du Störfelder beim Wandern und richtest Regale mit der Sensor-Wasserwaage exakt aus.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/kompass-pro.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Netzwerk &amp; WLAN · Aura NetSpeed Pro</div>
+          <h2>Download, Upload, Ping &amp; Jitter: So erkennst du, ob dein WLAN wirklich stabil ist</h2>
+          <p>Was die Messwerte beim Speedtest bedeuten und wie du Funklöcher in der Wohnung aufspürst.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/net-speed.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">System &amp; Speicher · Aura Speicher-Reiniger Pro</div>
+          <h2>Android-Speicher voll? Versteckte Platzfresser &amp; doppelte Dateien sicher finden</h2>
+          <p>Warum automatische „Turbo-Cleaner“ oft schaden und wie du selbst gezielt Speicherplatz freigibst.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/clean-space.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Dateien &amp; Sicherheit · Aura ZIP-Entpacker Pro</div>
+          <h2>ZIP, RAR &amp; 7Z auf Android öffnen und Dateien mit AES-256 verschlüsseln</h2>
+          <p>Vertrauliche Dokumente vor dem E-Mail-Versand sicher mit Passwort verpacken.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/zip-extractor.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Akustik &amp; Audio · Aura Precision Audio Pro</div>
+          <h2>Lautsprecher &amp; Kopfhörer testen: Frequenzbereiche von 20 Hz bis 20 kHz erklärt</h2>
+          <p>Wie du mit Sinus-Tönen und Frequenz-Sweeps den Klang deiner Lautsprecher objektiv prüfst.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/precision-audio.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Entwicklung &amp; Daten · Aura JSON &amp; Base64 Studio</div>
+          <h2>JSON validieren &amp; JWT-Token prüfen – warum Entwickler Offline-Tools bevorzugen</h2>
+          <p>Sensible API-Daten und Token niemals in öffentliche Web-Formatter kopieren.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/json-base64.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Kognition &amp; Logik · Aura IQ-Test &amp; Logik-Trainer</div>
+          <h2>Logisches Denken trainieren: Muster-Matrizen &amp; Zahlenreihen systematisch lösen</h2>
+          <p>Mit welchen Strategien du abstrakte Logikaufgaben im Test schneller durchschaust.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/iq-test.html">Zur App →</a>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="card soon">
+        <div>
+          <div class="cat">Karriere &amp; Prüfung · Aura Einstellungstest-Trainer</div>
+          <h2>Einstellungstest Polizei, Zoll &amp; Verwaltung: Der d2-Konzentrationstest erklärt</h2>
+          <p>Aufbau, typische Stolperfallen und wie du dich gezielt auf Eignungstests im öffentlichen Dienst vorbereitest.</p>
+        </div>
+        <div class="card-footer">
+          <span class="pill-soon">Folgt in Kürze</span>
+          <a href="../apps/einstellungstrainer.html">Zur App →</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../index.html#apps">Alle Apps</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
