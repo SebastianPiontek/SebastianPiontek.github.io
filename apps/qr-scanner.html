@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura QR- &amp; Barcode-Scanner Pro – Sicherer Scanner &amp; Generator für Android | Aura Appworks</title>
+  <meta name="description" content="Blitzschneller QR- &amp; Barcode-Scanner mit 5-Punkte-Quishing-Schutz, WLAN-QR-Codes, E-Nummern-Ampel, Coupon-Ablaufdatum und Design-Generator. 100 % lokal ohne Cloud." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp" alt="Aura QR- &amp; Barcode-Scanner Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Sicherheit &amp; Alltag · v1.0 Pro</span>
+          <h1>Aura QR- &amp; Barcode-Scanner Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein blitzschnelles Scan- &amp; Code-Studio für Android. Erkennt 17 QR- und Barcode-Formate inklusive Galerie-Scan, schützt mit lokalem 5-Punkte-Link-Guard vor Quishing-Fallen, prüft Lebensmittel-E-Nummern und erstellt individuelle WLAN- &amp; Visitenkarten-Codes. 100 % lokal ohne Cloud.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ 17 QR- &amp; Barcode-Formate + Galerie-Scan</div>
+        <div>✓ 5-Punkte-Link-Guard (Anti-Quishing)</div>
+        <div>✓ Lebensmittel E-Nummern-Ampel</div>
+        <div>✓ WLAN- &amp; Design-QR-Generator</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Scannen &amp; Erstellen mit maximaler Sicherheit</h2>
+      <p>Entwickelt für schnelles Scannen im Alltag, sicheres Teilen von WLAN-Zugängen und zuverlässigen Schutz vor manipulierten Links.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📷</div>
+        <h3>Blitzschneller 17-Formate-Scanner</h3>
+        <p>Erkennt alle gängigen 1D- und 2D-Codes in Millisekunden – wahlweise live über die Kamera oder direkt aus gespeicherten Screenshots.</p>
+        <ul>
+          <li>QR-Code, EAN-13, EAN-8, UPC-A/E &amp; Code-128</li>
+          <li>Data Matrix, Aztec, PDF417 &amp; ISBN-Buchcodes</li>
+          <li>Galerie-Scan für Bilder &amp; Screenshots</li>
+          <li>Taschenlampen- &amp; Zoom-Steuerung im Sucher</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>5-Punkte-Link-Guard (Anti-Quishing)</h3>
+        <p>Öffnet Links niemals blind, sondern prüft jede URL rein lokal auf typische Phishing- und Betrugsmerkmale.</p>
+        <ul>
+          <li>Erkennt versteckte IP-Adressen statt Domains</li>
+          <li>Warnt vor kyrillischen Doppelgänger-Zeichen (IDN)</li>
+          <li>Markiert Kurz-URLs &amp; verdächtige Domain-Endungen</li>
+          <li>100 % Offline-Prüfung ohne Link-Übertragung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📶</div>
+        <h3>WLAN- &amp; Kontakt-QR-Generator</h3>
+        <p>Erstelle eigene QR-Codes für Gäste-WLAN, vCard-Visitenkarten, Termine, Weblinks oder Freitext direkt auf dem Smartphone.</p>
+        <ul>
+          <li>WLAN-Zugang (WPA/WPA2/WPA3) mit 1 Scan teilen</li>
+          <li>vCard-Visitenkarten &amp; Kalender-Events (iCal)</li>
+          <li>Individuelle Farben &amp; eigenes Logo im Zentrum</li>
+          <li>Hochauflösender PNG- &amp; SVG-Export</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🥗</div>
+        <h3>E-Nummern-Ampel &amp; Herkunft</h3>
+        <p>Beim Einkaufen zeigt die App das Herstellerland des Barcodes an und erklärt Lebensmittel-Zusatzstoffe verständlich.</p>
+        <ul>
+          <li>Offline-Datenbank von E100 bis E1520</li>
+          <li>Klare Ampel-Bewertung &amp; Allergie-Hinweise</li>
+          <li>EAN-Ländercode-Erkennung auf einen Blick</li>
+          <li>Funktioniert im Supermarkt komplett ohne Netz</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎟️</div>
+        <h3>Verlauf &amp; Coupon-Tracker</h3>
+        <p>Alle gescannten und erstellten Codes landen übersichtlich in deinem lokalen Verlauf – inklusive Ablaufdatum für Gutscheine.</p>
+        <ul>
+          <li>Gutscheine &amp; Rabattcodes mit Gültigkeitsdatum</li>
+          <li>Such- &amp; Filterfunktion nach Code-Kategorie</li>
+          <li>Favoriten-Markierung für wichtige Tickets</li>
+          <li>CSV- &amp; JSON-Export der eigenen Scan-Liste</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>100 % Lokal &amp; Ohne Cloud-Konto</h3>
+        <p>Kein Scan-Verlauf und kein WLAN-Passwort verlässt jemals dein Smartphone. Kein Login, kein Abo, kein Tracking.</p>
+        <ul>
+          <li>Lokale Speicherung in IndexedDB (Dexie.js)</li>
+          <li>Kamera-Zugriff nur bei aktivem Scan</li>
+          <li>AMOLED-Echtschwarz &amp; 12 Sprachen</li>
+          <li>Einmaliger Lifetime Pass ohne Folgekosten</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für sofortige Code-Erkennung, verlässlichen Link-Schutz und kompromisslose Privatsphäre.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Scan-Engine</th><td>MLKit &amp; lokale Dekodier-Pipeline für 17 1D-/2D-Codeformate</td></tr>
+        <tr><th>Sicherheits-Check</th><td>5-Punkte-Quishing- &amp; IDN-Homograph-Prüfung rein im Arbeitsspeicher</td></tr>
+        <tr><th>Code-Generator</th><td>QR-Codes (Fehlerkorrektur L/M/Q/H), WLAN, vCard, Event, URL &amp; Text</td></tr>
+        <tr><th>Zusatz-Datenbank</th><td>Integrierte Offline-E-Nummern-Ampel (E100–E1520) &amp; EAN-Präfixe</td></tr>
+        <tr><th>Export-Formate</th><td>PNG, skalierbares Vektor-SVG, CSV- &amp; JSON-Verlaufsexport</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Hardware-Komfort</th><td>Taschenlampe, Pinch-to-Zoom, Haptik-Feedback &amp; Galerie-Import</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Datenverkehr zu externen Servern</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura QR- &amp; Barcode-Scanner Pro und sicheres Scannen wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Wie schützt mich der Link-Guard vor gefährlichen QR-Codes (Quishing)?</h3>
+      <p>Anstatt eine gescannte Webadresse sofort im Browser zu öffnen, zerlegt die App den Link zuerst lokal und prüft ihn auf 5 typische Betrugsmerkmale – etwa versteckte IP-Adressen, täuschend ähnliche Sonderzeichen (IDN-Tricks) oder verschleierte Kurz-Links. So siehst du vor dem Öffnen genau, wohin der Code führt.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich auch QR-Codes aus einem Foto oder Screenshot scannen?</h3>
+      <p>Ja. Über den Galerie-Scan wählst du ein gespeichertes Bild aus deiner Foto-Mediathek aus und liest den enthaltenen QR-Code oder Barcode direkt ohne zweite Kamera aus.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Werden meine WLAN-Passwörter beim Erstellen eines WLAN-QR-Codes hochgeladen?</h3>
+      <p>Nein. Der WLAN-QR-Code wird vollständig lokal auf deinem Gerät erzeugt. Dein Netzwerkname und Passwort bleiben ausschließlich auf deinem Smartphone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Funktioniert die E-Nummern-Ampel im Supermarkt auch ohne Internet?</h3>
+      <p>Ja. Die gesamte E-Nummern-Datenbank (E100 bis E1520) ist direkt in der App gespeichert und funktioniert auch in Supermärkten ohne Mobilfunkempfang sofort.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Alle Kernfunktionen inklusive Scanner, Link-Guard und E-Nummern-Ampel sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Design- &amp; Export-Funktionen mit einem Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Quishing-Schutz: Gefährliche QR-Codes erkennen &amp; WLAN sicher per Code teilen</span>
+      </div>
+      <a href="../ratgeber/quishing-schutz-qr-codes.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
