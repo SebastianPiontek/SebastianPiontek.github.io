@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Precision Audio Pro – Frequenzgenerator, Lautsprecher-Reiniger &amp; Audiometrie | Aura Appworks</title>
+  <meta name="description" content="Präzisions-Frequenzgenerator (1 Hz–22 kHz) mit Sweep, Echtzeit-Oszilloskop, WAV-Export, Stereo-Phasen-Check, 165-Hz-Wasser-Auswurf, Binaural Beats, Rauschgenerator &amp; Hörselbsttest." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura-Precision-Audio.webp" alt="Aura Precision Audio Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Akustik, Audio &amp; Klanglabor · v1.0 Pro</span>
+          <h1>Aura Precision Audio Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein hochpräzises Audio- &amp; Frequenz-Labor für Android. Erzeugt Sinus-, Rechteck-, Dreieck- und Sägezahnwellen von 1 Hz bis 22.000 Hz mit Frequenz-Sweep, Echtzeit-Oszilloskop und studio-reinem WAV-Export – ergänzt um Stereo-Phasen-Check, 165-Hz-Lautsprecher-Reiniger, Binaural Beats, Rauschgenerator und Hörselbsttest.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Frequenzgenerator 1 Hz – 22 kHz &amp; Sweep</div>
+        <div>✓ Echtzeit-Oszilloskop &amp; 16-Bit WAV-Export</div>
+        <div>✓ Stereo-Phasen-Check &amp; 165-Hz-Wasser-Auswurf</div>
+        <div>✓ Binaural Beats, Rauschen &amp; Audiometrie</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Präzise Klangsynthese &amp; Hardware-Diagnose</h2>
+      <p>Entwickelt für HiFi-Liebhaber, Tontechniker, Musiker und alle, die Kopfhörer und Lautsprecher objektiv prüfen oder akustisch entspannen möchten.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔊</div>
+        <h3>Oszillator (1 Hz – 22 kHz) &amp; Sweep</h3>
+        <p>Erzeuge exakte Testtöne in vier Wellenformen mit knackfreier Überblendung und stufenlosem Frequenzdurchlauf.</p>
+        <ul>
+          <li>Sinus, Rechteck, Dreieck &amp; Sägezahn mit 0,1-Hz-Feintuning</li>
+          <li>Frequenz-Sweep (1 s – 60 s) einmalig oder als Dauerschleife</li>
+          <li>Echtzeit-Oszilloskop auf Neon-Cyan Canvas</li>
+          <li>Presets für Kammerton 440 Hz, 432 Hz &amp; Gitarrensaiten</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💿</div>
+        <h3>Offline PCM-WAV-Export (44,1 kHz)</h3>
+        <p>Rendere deine eingestellten Testfrequenzen und Sweeps blitzschnell als verlustfreie Studio-Audiodateien direkt auf dem Gerät.</p>
+        <ul>
+          <li>44,1 kHz / 16-Bit PCM-WAV via <code>OfflineAudioContext</code></li>
+          <li>100 % lokal ohne Internetverbindung berechnet</li>
+          <li>Ideal für eigene Akustik-Messungen &amp; DAW-Projekte</li>
+          <li>Notfall-Stopp- &amp; Touch-Lock-Schutz im Header</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎧</div>
+        <h3>Stereo-Kanal- &amp; Phasen-Check</h3>
+        <p>Überprüfe bei Kopfhörern und Stereo-Anlagen sofort die Kanalzuordnung sowie die korrekte Polung beider Lautsprecher.</p>
+        <ul>
+          <li>Isolierter Test für Linken, Rechten oder Beide Kanäle</li>
+          <li>In-Phase (0°) vs. Out-of-Phase (180° Verpolungstest)</li>
+          <li>Entlarvt vertauschte Lautsprecherkabel in Sekunden</li>
+          <li>Dauerhaft kostenlos nutzbares Diagnose-Werkzeug</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💦</div>
+        <h3>165-Hz-Lautsprecher-Reiniger</h3>
+        <p>Hilft nach Spritzwasser oder Staub dabei, feine Tropfen durch gezielte Tiefton-Membranschwingungen aus dem Gitter zu lösen.</p>
+        <ul>
+          <li>165-Hz-Resonanzwelle mit physikalischer Wellenanimation</li>
+          <li>Synchrone Haptik-Unterstützung &amp; Vorher/Nachher-Check</li>
+          <li>Sicherheitsabfrage vor Start (Kopfhörer abnehmen)</li>
+          <li>Sofortiger Abbruch jederzeit mit 1 Tipp möglich</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧠</div>
+        <h3>Binaural Beats &amp; 4-7-8 Atemtrainer</h3>
+        <p>Getrennte Frequenz-Synthese für linkes und rechtes Ohr zur Unterstützung von Tiefschlaf, Meditation, Entspannung oder Fokus.</p>
+        <ul>
+          <li>Delta (1–4 Hz), Theta (4–8 Hz), Alpha (8–13 Hz), Beta &amp; Gamma</li>
+          <li>Visueller 4-7-8 Atemkreis &amp; Sleep-Timer (15–60 Min.)</li>
+          <li>Sanftes 60-Sekunden-Fade-Out beim Einschlafen</li>
+          <li>Sicherheits- &amp; Lautstärkehinweis direkt integriert</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Rauschgenerator &amp; Hörselbsttest</h3>
+        <p>Überdecke störende Umgebungsgeräusche mit Klangfarben oder erstelle eine informative Hörkurve über 8 Standardfrequenzen.</p>
+        <ul>
+          <li>Weißes, Rosa (1/f) &amp; Braunes Rauschen (1/f²) + Notch-Filter</li>
+          <li>Hörselbsttest (250 Hz – 8.000 Hz) für linkes &amp; rechtes Ohr</li>
+          <li>Lokale Audiogramm-Speicherung &amp; Weißdruck-PDF-Export</li>
+          <li>Mit ehrlichem Hinweis auf HNO-Facharzt-Diagnose</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für saubere Signalverarbeitung ohne Knacken, Gehörschutz und 100 % lokale Offline-Ausführung.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Audio-Synthese</th><td>Web Audio API Oszillatoren (1 Hz – 22 kHz) mit 25-ms Cross-Fade-Muting</td></tr>
+        <tr><th>Wellenformen</th><td>Sinus, Rechteck, Dreieck &amp; Sägezahn inkl. −6 dB Headroom-Schutz</td></tr>
+        <tr><th>Export-Engine</th><td>Offline PCM-WAV-Rendering (44,1 kHz / 16-Bit) &amp; Weißdruck-PDF (jsPDF)</td></tr>
+        <tr><th>Lautsprecher-Tools</th><td>Stereo-Kanal-Isolator, 180°-Phasen-Check &amp; 165-Hz-Wasser-Auswerfer</td></tr>
+        <tr><th>Fokus &amp; Klangfarben</th><td>Binaural Beats (Delta–Gamma), 4-7-8 Atemkreis &amp; Weiß/Rosa/Braun-Rauschen</td></tr>
+        <tr><th>Audiometrie</th><td>8-Frequenzen-Selbsttest (250 Hz – 8 kHz) inkl. Tinnitus-Kerbenfilter</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, KO, JA)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Datenverkehr zu externen Servern</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Precision Audio Pro und sichere Akustik-Tests wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Wie funktioniert der 165-Hz-Lautsprecher-Wasser-Auswerfer?</h3>
+      <p>Tiefe Resonanzfrequenzen im Bereich um 165 Hz versetzen die Lautsprechermembran des Smartphones in kräftige Schwingungen, wodurch eingeschlossene Wassertropfen oder Staubpartikel nach außen befördert werden. Bitte nimm vor dem Start unbedingt Kopfhörer ab.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Was prüft der Stereo-Phasen-Check (0° vs. 180°)?</h3>
+      <p>Er testet, ob deine Stereo-Lautsprecher gleichphasig angeschlossen sind. Bei 0° (In-Phase) klingt der Ton voll und zentriert aus der Mitte; bei 180° (Out-of-Phase) klingt er diffus und bassarm – genauso wie bei verpolten Lautsprecherkabeln.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Ersetzt der integrierte Hörselbsttest den Besuch beim HNO-Arzt?</h3>
+      <p>Nein. Der Hörselbsttest dient ausschließlich der informativen Orientierung im Alltag und ersetzt keine medizinische Diagnose durch einen HNO-Arzt oder Hörakustiker.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Benötige ich für Binaural Beats Stereo-Kopfhörer?</h3>
+      <p>Ja. Da Binaural Beats auf zwei leicht unterschiedlichen Frequenzen für das linke und rechte Ohr basieren, entfalten sie ihre Wirkung nur über Stereo-Kopfhörer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Der komplette Frequenzgenerator (1 Hz – 22 kHz), Sweep, Oszilloskop, Presets sowie Stereo-Kanal- und Phasen-Check sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Module frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Lautsprecher &amp; Kopfhörer testen: Frequenzbereiche, Phasen-Check &amp; Wasser-Auswurf</span>
+      </div>
+      <a href="../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
