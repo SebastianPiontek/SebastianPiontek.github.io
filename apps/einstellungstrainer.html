@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Einstellungstest-Trainer – Prüfungssimulator für Polizei, Zoll &amp; Verwaltung | Aura Appworks</title>
+  <meta name="description" content="Realistischer Einstellungstest-Simulator für 9 Berufsfelder (Polizei, Bundeswehr, Zoll, Feuerwehr, Justiz, Verwaltung, Finanzamt, Bahn &amp; Industrie) inkl. 60s-Timer, d2-Test &amp; Fehler-Trainer." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura%20Einstellungstest%20Pro.webp" alt="Aura Einstellungstest-Trainer App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Karriere, Behörden &amp; Eignungstest · v1.0 Pro</span>
+          <h1>Aura Einstellungstest-Trainer</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein kompletter Prüfungssimulator für Polizei, Bundeswehr, Zoll, Berufsfeuerwehr, Justizvollzug, Verwaltung, Finanzamt, Bahn und Öffentlichen Dienst. Mit 4 großen Fragenkatalogen, 60s-Einzelfragen-Timer, d2-Konzentrationstest, Lückendiktat, Smart Fehler-Trainer und Auswahlgespräch-Guide. 100 % offline.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ 9 Berufsfelder &amp; 2 Laufbahnen (mD / gD)</div>
+        <div>✓ 60s-Timer, d2-Test &amp; Lückendiktat</div>
+        <div>✓ Smart Fehler-Trainer (Spaced Repetition)</div>
+        <div>✓ Sporttest- &amp; Vorstellungsgespräch-Guide</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Gezielte Vorbereitung für deinen Traumberuf</h2>
+      <p>Entwickelt für Bewerber im öffentlichen Dienst, bei Sicherheitsbehörden und in der Industrie – komplett offline im Zug, zu Hause oder in der Pause nutzbar.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <h3>9 Berufsfelder &amp; 2 Laufbahnen</h3>
+        <p>Wähle dein genaues Ziel und trainiere passend für Ausbildung / Mittleren Dienst oder Duales Studium / Gehobenen Dienst.</p>
+        <ul>
+          <li>Polizei, Bundeswehr, Zoll, Feuerwehr &amp; Justizvollzug</li>
+          <li>Verwaltung, Finanzamt, Bahn &amp; Öffentlicher Dienst</li>
+          <li>Bis zu 3 getrennte Lernprofile mit Prüfungstermin-Countdown</li>
+          <li>Mittlerer Dienst (35 Fragen) &amp; Gehobener Dienst (45 Fragen)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>4 Große Kataloge &amp; Lückendiktat</h3>
+        <p>Meistere alle klassischen Prüfungsgebiete inklusive integriertem Rechen-Schmierblatt und zwei Diktat-Modi.</p>
+        <ul>
+          <li>Mathematik (Dreisatz, Prozent, Zins, Brüche) mit Schmierblatt</li>
+          <li>Kognition &amp; Logik (Zahlenreihen, Analogien, Syllogismen)</li>
+          <li>Sprachkompetenz &amp; Diktat (Vorlesemodus + 4s-Lesemodus)</li>
+          <li>Allgemeinwissen, Staat, Recht, Merktests &amp; Postkorb</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Prüfungs-Simulator &amp; 60s-Timer</h3>
+        <p>Trainiere unter echten Prüfungsbedingungen ohne doppelte Fragen innerhalb eines Durchlaufs.</p>
+        <ul>
+          <li>45-Minuten-Gesamttimer + 60s-Einzel-Timer im Gehobenen Dienst</li>
+          <li>Behördliches Notensystem (1–6) &amp; 0–15-Punkte-Skala</li>
+          <li>Konkrete Schwachstellenliste nach jedem Probetest</li>
+          <li>1-Tap-Sprung ins gezielte Schwachstellen-Training</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>d2-Konzentrationstest &amp; Fehler-Trainer</h3>
+        <p>Schärfe deine Aufmerksamkeit unter Zeitdruck und wiederhole falsch beantwortete Fragen systematisch bis zur Sicherheit.</p>
+        <ul>
+          <li>60-Sekunden d2-Zeichenabgleich unter Zeitdruck</li>
+          <li>Smart Fehler-Trainer (2× fehlerfrei lösen zum Meistern)</li>
+          <li>Tägliche 10-Fragen-Challenge &amp; Favoriten-Merkliste</li>
+          <li>Verständliche Lösungswege bei jeder Aufgabe</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎤</div>
+        <h3>Formel-Spickzettel, Sport &amp; Interview</h3>
+        <p>Bereite dich nicht nur auf den schriftlichen Test, sondern auch auf Sportprüfung und Auswahlgespräch vor.</p>
+        <ul>
+          <li>40 kompakte Formel- &amp; Regel-Spickzettel mit Suchfilter</li>
+          <li>Sporttest-Checkliste für Polizei, Bundeswehr, Zoll &amp; Feuerwehr</li>
+          <li>40 typische Interview- &amp; Stressfragen mit Musterantworten</li>
+          <li>Alles strukturiert in 5 Gesprächsphasen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Chancen-Radar &amp; Weißdruck-Zertifikat</h3>
+        <p>Verfolge deinen echten Lernfortschritt über 5 Achsen und exportiere deine Trainings-Übersicht als PDF.</p>
+        <ul>
+          <li>5-Achsen-Spinnennetz (Mathe, Logik, Sprache, Wissen, Konzentration)</li>
+          <li>K.-o.-Hürden-Analyse &amp; echter 7-Tage-Fortschrittstrend</li>
+          <li>9:16-Zertifikat zum Teilen &amp; tintensparendes Weißdruck-PDF</li>
+          <li>100 % offline, AMOLED-Schwarz &amp; Senioren-/Kontrastmodus</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für realistische Prüfungssimulationen, vollständige Offline-Verfügbarkeit und transparente Fortschrittsmessung.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Berufsfelder</th><td>9 Schwerpunkte (Polizei, Bundeswehr, Zoll, Feuerwehr, Justiz, Verwaltung u. a.)</td></tr>
+        <tr><th>Simulations-Engine</th><td>Ziehen ohne Zurücklegen, 45-Min.-Timer &amp; 60s-Einzelfragen-Balken (gD)</td></tr>
+        <tr><th>Konzentration &amp; Diktat</th><td>60-Sekunden d2-Test + Lückendiktat (TTS-Vorlesen &amp; 4s-Sichtmodus)</td></tr>
+        <tr><th>Lernsystem</th><td>Spaced-Repetition-Fehlertrainer, Favoriten &amp; 40 Regel-Spickzettel</td></tr>
+        <tr><th>Auswahlverfahren Plus</th><td>Dienst-Sporttest-Checklisten &amp; 40 Assessment-Center-Interviewfragen</td></tr>
+        <tr><th>Profil- &amp; Datenhaltung</th><td>Bis zu 3 getrennte Lernprofile in lokaler IndexedDB (Dexie.js)</td></tr>
+        <tr><th>Export &amp; Komfort</th><td>9:16-Zertifikat, Weißdruck-PDF, AMOLED-Schwarz &amp; Hellmodus</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Benutzerkonto, kein Lern-Tracking</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über den Aura Einstellungstest-Trainer und deine Prüfungsvorbereitung wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Worin unterscheiden sich Mittlerer und Gehobener Dienst im Simulator?</h3>
+      <p>Im <strong>Mittleren Dienst / Ausbildung</strong> bearbeitest du 35 Fragen in 45 Minuten. Im <strong>Gehobenen Dienst / Dualen Studium</strong> umfasst die Prüfung 45 Fragen in 45 Minuten – zusätzlich läuft ein 60-Sekunden-Timer pro Einzelfrage mit, der dich auf hohen Zeitdruck vorbereitet.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich das Lückendiktat auch unterwegs ohne Kopfhörer üben?</h3>
+      <p>Ja. Neben dem Vorlesemodus (Text-to-Speech) gibt es den Ausweichmodus <em>„Ohne Ton: Satz 4 Sek. anzeigen“</em> – der Satz wird kurz eingeblendet, danach verdeckt und du füllst die Lücken aus dem Gedächtnis aus.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Funktioniert die App komplett ohne Internetverbindung?</h3>
+      <p>Ja, zu 100 %. Alle Fragenkataloge, Simulationen, der d2-Konzentrationstest, das Schmierblatt, die Spickzettel und deine Lernstatistiken sind lokal auf dem Gerät gespeichert.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Garantiert ein gutes Ergebnis im Simulator das Bestehen des echten Einstellungstests?</h3>
+      <p>Nein. Alle Noten, Punkte und Chancen-Analysen dienen als realistische Trainingsorientierung zur optimalen Vorbereitung, stellen aber keine behördliche Eignungsgarantie dar.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Die ersten beiden Unterkapitel jedes Katalogs, die tägliche Challenge sowie ein kompletter Probetest sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Inhalte geräteweit für alle 3 Profile frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Einstellungstest Polizei, Zoll &amp; Verwaltung: Der d2-Konzentrationstest &amp; Prüfungstipps</span>
+      </div>
+      <a href="../ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
