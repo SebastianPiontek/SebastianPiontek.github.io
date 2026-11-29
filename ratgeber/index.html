@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alle 17 Praxis-Ratgeber &amp; Anleitungen | Aura Appworks</title>
-  <meta name="description" content="Praxis-Wissen, Checklisten und Schritt-für-Schritt-Anleitungen für Datenschutz, Hardware-Check, Akustik, Büro und Eignungstests von Aura Appworks." />
+  <meta name="description" content="Alle 17 Praxis-Ratgeber, Checklisten und Schritt-für-Schritt-Anleitungen für Datenschutz, Hardware-Check, Akustik, Büro, Finanzen und Eignungstests von Aura Appworks." />
   <style>
     :root {
       --bg: #050505;
@@ -74,13 +74,9 @@
       justify-content: space-between;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card.live:hover {
+    .card:hover {
       transform: translateY(-3px);
       border-color: var(--gold);
-    }
-    .card.soon {
-      border-color: rgba(255, 255, 255, 0.09);
-      opacity: 0.85;
     }
     .cat {
       font-size: 0.76rem;
@@ -109,12 +105,9 @@
       font-size: 0.88rem;
       font-weight: 600;
     }
-    .pill-soon {
-      font-size: 0.78rem;
+    .card-footer span {
       color: var(--muted);
-      background: var(--surface-2);
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-weight: 400;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -141,15 +134,15 @@
     <div class="breadcrumb">
       <a href="../index.html">Startseite</a> &gt; Praxis-Ratgeber
     </div>
-    <span class="hero-badge">Praxis-Wissen &amp; Anleitungen</span>
+    <span class="hero-badge">Alle 17 Ratgeber · Komplett Online</span>
     <h1>Alle 17 Praxis-Ratgeber im Überblick</h1>
     <p class="lead">
-      Verständliche Schritt-für-Schritt-Anleitungen, Checklisten und Alltagstipps rund um Datenschutz, Smartphone-Technik, Büro und Eignungstests – passend zu unseren 17 Android-Applikationen.
+      Verständliche Schritt-für-Schritt-Anleitungen, Checklisten und Alltagstipps rund um Datenschutz, Smartphone-Technik, Büro, Finanzen und Eignungstests – passend zu unseren 17 Android-Applikationen.
     </p>
 
     <div class="grid">
-      <!-- 1. LIVE -->
-      <article class="card live">
+      <!-- 1 -->
+      <article class="card">
         <div>
           <div class="cat">Mietrecht &amp; Akustik · Aura Dezibel Pro</div>
           <h2>Lärmbelästigung im Mietrecht: Grenzwerte, Dezibel-Tabelle &amp; Lärmprotokoll</h2>
@@ -161,8 +154,8 @@
         </div>
       </article>
 
-      <!-- 2. LIVE -->
-      <article class="card live">
+      <!-- 2 -->
+      <article class="card">
         <div>
           <div class="cat">Hardware &amp; Kaufberatung · Aura Geräte-Info Pro</div>
           <h2>Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste gegen Fehlkäufe</h2>
@@ -174,8 +167,8 @@
         </div>
       </article>
 
-      <!-- 3. LIVE -->
-      <article class="card live">
+      <!-- 3 -->
+      <article class="card">
         <div>
           <div class="cat">Datenschutz &amp; Medien · Aura Bild-Konverter Pro</div>
           <h2>GPS-Daten aus Fotos löschen &amp; Bilder unter 200 KB komprimieren</h2>
@@ -186,185 +179,185 @@
           <span>5 Min.</span>
         </div>
       </article>
+
       <!-- 4 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Sicherheit &amp; Alltag · Aura QR- &amp; Barcode-Scanner</div>
           <h2>Quishing-Schutz: Gefährliche QR-Codes erkennen &amp; WLAN sicher teilen</h2>
           <p>Worauf du beim Scannen öffentlicher QR-Codes achten solltest und wie WLAN-Codes ohne Passwort-Weitergabe funktionieren.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/qr-scanner.html">Zur App →</a>
+          <a href="quishing-schutz-qr-codes.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 5 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Büro &amp; Dokumente · Aura PDF-Scanner Pro</div>
-          <h2>Verträge &amp; Zeugnisse mit dem Smartphone sauber als PDF scannen</h2>
-          <p>Tipps für optimale Beleuchtung, scharfe Kanten und digitale Unterschriften ohne Cloud-Speicher.</p>
+          <h2>Verträge, Ausweise &amp; Zeugnisse als PDF scannen, unterschreiben &amp; schwärzen</h2>
+          <p>Tipps für optimale Beleuchtung, Offline-OCR-Texterkennung, digitale Unterschriften und DSGVO-Schwärzung.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/pdf-scanner.html">Zur App →</a>
+          <a href="vertraege-als-pdf-scannen.html">Ratgeber lesen →</a>
+          <span>6 Min.</span>
         </div>
       </article>
 
       <!-- 6 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Privatsphäre · Aura Notizen Pro</div>
           <h2>PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</h2>
-          <p>Wie du sensible Notizen auf dem Smartphone vor neugierigen Blicken und Cloud-Lecks schützt.</p>
+          <p>Wie du sensible Notizen auf dem Smartphone mit AES-256 vor neugierigen Blicken und Cloud-Lecks schützt.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/note-pro.html">Zur App →</a>
+          <a href="pin-tresor-offline-notizen.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 7 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Reisen &amp; Finanzen · Aura Währungsrechner Pro</div>
-          <h2>Urlaubskasse im Ausland: Wechselkurs-Fallen am Geldautomaten vermeiden</h2>
-          <p>Warum du im Ausland immer in Landeswährung zahlen solltest und wie Offline-Kurse beim Einkaufen helfen.</p>
+          <h2>Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden &amp; offline umrechnen</h2>
+          <p>Warum du im Ausland immer in Landeswährung zahlen solltest und wie Offline-Kurse sowie Basar-Modus helfen.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/waehrungsrechner.html">Zur App →</a>
+          <a href="urlaubskasse-wechselkurse-offline.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 8 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Lesen &amp; Wissen · Aura E-Book Reader Pro</div>
-          <h2>Augenschonend lesen auf dem Smartphone: Sepia-Modus &amp; Vorlesefunktion</h2>
-          <p>Wie E-Books im EPUB- und PDF-Format auch abends im Bett entspannt lesbar bleiben.</p>
+          <h2>Augenschonend lesen auf dem Smartphone: Sepia-Modus, AMOLED &amp; Vorlesefunktion</h2>
+          <p>Wie E-Books im EPUB-, PDF- und CBZ-Format auch abends im Bett entspannt lesbar bleiben.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/ebook-pro.html">Zur App →</a>
+          <a href="augenschonend-lesen-ebook-smartphone.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
-
       <!-- 9 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Alltag &amp; Einkauf · Aura Rechner Pro</div>
-          <h2>Rabatte, Skonto &amp; Mehrwertsteuer blitzschnell im Laden berechnen</h2>
-          <p>Praktische Rechentricks für Preisvergleiche und Haushaltsbudget direkt an der Kasse.</p>
+          <h2>Rabatte, Trinkgeld &amp; Mehrwertsteuer blitzschnell im Laden berechnen</h2>
+          <p>Praktische Rechentricks für Brutto/Netto, Doppel-Rabatte und Kassenrollen-Verlauf direkt an der Kasse.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/rechner-pro.html">Zur App →</a>
+          <a href="rabatte-mehrwertsteuer-berechnen.html">Ratgeber lesen →</a>
+          <span>4 Min.</span>
         </div>
       </article>
 
       <!-- 10 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Outdoor &amp; Handwerk · Aura Kompass Pro</div>
           <h2>Orientierung ohne Internet: Magnet-Kompass &amp; Wasserwaage richtig kalibrieren</h2>
-          <p>So vermeidest du Störfelder beim Wandern und richtest Regale mit der Sensor-Wasserwaage exakt aus.</p>
+          <p>So vermeidest du Störfelder per Acht-Figur beim Wandern und richtest Regale mit der Sensor-Wasserwaage aus.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/kompass-pro.html">Zur App →</a>
+          <a href="kompass-wasserwaage-kalibrieren-offline.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 11 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Netzwerk &amp; WLAN · Aura NetSpeed Pro</div>
-          <h2>Download, Upload, Ping &amp; Jitter: So erkennst du, ob dein WLAN wirklich stabil ist</h2>
-          <p>Was die Messwerte beim Speedtest bedeuten und wie du Funklöcher in der Wohnung aufspürst.</p>
+          <h2>Download, Ping, Jitter &amp; Bufferbloat: So erkennst du, ob dein WLAN stabil ist</h2>
+          <p>Was die Messwerte beim Speedtest bedeuten und wie du Funklöcher mit Wandermonitor &amp; Geigerzähler aufspürst.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/net-speed.html">Zur App →</a>
+          <a href="wlan-geschwindigkeit-ping-bufferbloat.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 12 -->
-      <article class="card soon">
+      <article class="card">
         <div>
-          <div class="cat">System &amp; Speicher · Aura Speicher-Reiniger Pro</div>
-          <h2>Android-Speicher voll? Versteckte Platzfresser &amp; doppelte Dateien sicher finden</h2>
-          <p>Warum automatische „Turbo-Cleaner“ oft schaden und wie du selbst gezielt Speicherplatz freigibst.</p>
+          <div class="cat">System &amp; Speicher · Aura Clean &amp; Space</div>
+          <h2>Android-Speicher voll? Versteckte Platzfresser &amp; doppelte Fotos sicher finden</h2>
+          <p>Warum „RAM-Booster“ oft schaden und wie du mit Treemap, Duplikat-Radar und Swipe-Galerie Platz freigibst.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/clean-space.html">Zur App →</a>
+          <a href="android-speicher-voll-freigeben.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 13 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Dateien &amp; Sicherheit · Aura ZIP-Entpacker Pro</div>
           <h2>ZIP, RAR &amp; 7Z auf Android öffnen und Dateien mit AES-256 verschlüsseln</h2>
-          <p>Vertrauliche Dokumente vor dem E-Mail-Versand sicher mit Passwort verpacken.</p>
+          <p>Vertrauliche Dokumente vor dem E-Mail-Versand sicher mit Passwort verpacken und per Quick-Peek prüfen.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/zip-extractor.html">Zur App →</a>
+          <a href="zip-rar-7z-android-oeffnen-verschluesseln.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 14 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Akustik &amp; Audio · Aura Precision Audio Pro</div>
-          <h2>Lautsprecher &amp; Kopfhörer testen: Frequenzbereiche von 20 Hz bis 20 kHz erklärt</h2>
-          <p>Wie du mit Sinus-Tönen und Frequenz-Sweeps den Klang deiner Lautsprecher objektiv prüfst.</p>
+          <h2>Lautsprecher &amp; Kopfhörer testen: Frequenzbereiche, Phasen-Check &amp; Wasser-Auswurf</h2>
+          <p>Wie du mit Sinus-Tönen (20 Hz–20 kHz), 180°-Phasen-Check und 165-Hz-Resonanzwelle deine Hardware prüfst.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/precision-audio.html">Zur App →</a>
+          <a href="lautsprecher-kopfhoerer-testen-frequenz.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 15 -->
-      <article class="card soon">
+      <article class="card">
         <div>
-          <div class="cat">Entwicklung &amp; Daten · Aura JSON &amp; Base64 Studio</div>
-          <h2>JSON validieren &amp; JWT-Token prüfen – warum Entwickler Offline-Tools bevorzugen</h2>
-          <p>Sensible API-Daten und Token niemals in öffentliche Web-Formatter kopieren.</p>
+          <div class="cat">Entwicklung &amp; Daten · Aura JSON &amp; Base64 Pro</div>
+          <h2>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen</h2>
+          <p>Warum Entwickler sensible API-Daten und Tokens niemals in öffentliche Web-Formatter kopieren sollten.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/json-base64.html">Zur App →</a>
+          <a href="json-validieren-jwt-token-offline-pruefen.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 16 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Kognition &amp; Logik · Aura IQ-Test &amp; Logik-Trainer</div>
-          <h2>Logisches Denken trainieren: Muster-Matrizen &amp; Zahlenreihen systematisch lösen</h2>
-          <p>Mit welchen Strategien du abstrakte Logikaufgaben im Test schneller durchschaust.</p>
+          <h2>Logisches Denken trainieren: Muster-Matrizen, Zahlenreihen &amp; Würfelnetze lösen</h2>
+          <p>Mit welchen Lösungsstrategien du abstrakte Logikaufgaben systematisch durchschaust und dein Tempo steigerst.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/iq-test.html">Zur App →</a>
+          <a href="logisches-denken-muster-matrizen-zahlenreihen.html">Ratgeber lesen →</a>
+          <span>5 Min.</span>
         </div>
       </article>
 
       <!-- 17 -->
-      <article class="card soon">
+      <article class="card">
         <div>
           <div class="cat">Karriere &amp; Prüfung · Aura Einstellungstest-Trainer</div>
           <h2>Einstellungstest Polizei, Zoll &amp; Verwaltung: Der d2-Konzentrationstest erklärt</h2>
-          <p>Aufbau, typische Stolperfallen und wie du dich gezielt auf Eignungstests im öffentlichen Dienst vorbereitest.</p>
+          <p>Aufbau, 60-Sekunden-Zeitdruck, Lückendiktat und wie du dich gezielt auf Eignungstests vorbereitest.</p>
         </div>
         <div class="card-footer">
-          <span class="pill-soon">Folgt in Kürze</span>
-          <a href="../apps/einstellungstrainer.html">Zur App →</a>
+          <a href="einstellungstest-polizei-zoll-verwaltung-d2-test.html">Ratgeber lesen →</a>
+          <span>6 Min.</span>
         </div>
       </article>
     </div>
@@ -382,4 +375,3 @@
   </footer>
 </body>
 </html>
-
