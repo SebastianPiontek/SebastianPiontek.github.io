@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Dezibel Pro – Präzisions-Schallpegelmesser &amp; Lärmprotokoll für Android | Aura Appworks</title>
+  <meta name="description" content="Präzises Schallpegelmessgerät (dB(A) / dB(C)), Echtzeit-Spektrum, Frequenz-Analysator, Dosimeter und rechtssicheres Lärmprotokoll als PDF-Export. 100 % lokal ohne Cloud." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura-Dezibel.webp" alt="Aura Dezibel Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Akustik &amp; Schallmessung · v1.0 Pro</span>
+          <h1>Aura Dezibel Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Präzises Schallpegelmessgerät für deine Hosentasche. Echtzeit-Dezibel-Tacho mit dB(A)- und dB(C)-Bewertung, MIN/AVG/MAX-Statistik, Mikrofon-Kalibrierung, Frequenz-Spektrum und strukturierter Lärmprotokoll-Export als PDF. 100 % lokal ohne Cloud-Aufnahme.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Echtzeit dB(A) &amp; dB(C) Messung</div>
+        <div>✓ MIN / AVG / MAX &amp; Spitzenwert</div>
+        <div>✓ Kalibrierungs-Offset (±15 dB)</div>
+        <div>✓ Lärmprotokoll als PDF-Export</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Akustik-Messung in Perfektion</h2>
+      <p>Entwickelt für Mieter, Handwerker, Tontechniker und alle, die Umgebungsgeräusche objektiv erfassen und dokumentieren möchten.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Präzisions-Dezibel-Tacho</h3>
+        <p>Große, jitterfreie Echtzeitanzeige in Champagnergold mit sofortiger Einstufung der aktuellen Geräuschkulisse (von Flüstern bis Baustellenlärm).</p>
+        <ul>
+          <li>Frequenzbewertung nach dB(A) &amp; dB(C)</li>
+          <li>Umschaltbare Zeitkonstante (Fast / Slow)</li>
+          <li>Kontinuierliche MIN-, AVG- und MAX-Werte</li>
+          <li>Alltags-Vergleichsskala für schnelle Einordnung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎚️</div>
+        <h3>Mikrofon-Kalibrierung</h3>
+        <p>Da jedes Smartphone-Mikrofon leicht abweicht, lässt sich der Pegel feinstufig an ein Referenzmessgerät angleichen.</p>
+        <ul>
+          <li>Feinjustierung von −15,0 dB bis +15,0 dB</li>
+          <li>0,5-dB-Schritte für exakte Anpassung</li>
+          <li>Dauerhafte lokale Speicherung der Kalibrierung</li>
+          <li>1-Tap-Reset auf Werkseinstellung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>Echtzeit-Verlauf &amp; Spektrum</h3>
+        <p>Beobachte Pegelschwankungen über die Zeit und erkenne tiefe Brummtöne oder hohe Pfeifgeräusche im Frequenzband.</p>
+        <ul>
+          <li>Flüssiger Echtzeit-Verlaufsgraph (60 FPS)</li>
+          <li>FFT-Frequenzspektrum von 20 Hz bis 20 kHz</li>
+          <li>Markierung von Spitzenausschlägen</li>
+          <li>AMOLED-Echtschwarz gegen Display-Einbrennen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📝</div>
+        <h3>Lärmprotokoll &amp; PDF-Bericht</h3>
+        <p>Halte wiederkehrende Ruhestörungen mit Datum, Uhrzeit, Dauer, Durchschnittswert und Spitzenpegel sauber fest.</p>
+        <ul>
+          <li>Strukturierte Ereignis-Liste mit Notizfeld</li>
+          <li>Berechnung von Durchschnitts- &amp; Maximalwert</li>
+          <li>Tintensparender Weißdruck-PDF-Export</li>
+          <li>Ideal zur Dokumentation für Vermieter</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Lärm-Dosimeter &amp; Gehörschutz</h3>
+        <p>Behalte die tägliche Lärmbelastung am Arbeitsplatz oder bei Veranstaltungen im Blick und schütze dein Gehör vor Überlastung.</p>
+        <ul>
+          <li>Akustische &amp; visuelle Schwellenwert-Warnung</li>
+          <li>Richtwert-Anzeige nach Arbeitsplatz-Normen</li>
+          <li>Display-Wachhalter während laufender Messung</li>
+          <li>Haptisches Feedback bei Grenzwert-Überschreitung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>100 % Lokal &amp; Ohne Audio-Speicherung</h3>
+        <p>Deine Privatsphäre steht an erster Stelle: Das Mikrofonsignal wird ausschließlich flüchtig im Arbeitsspeicher analysiert.</p>
+        <ul>
+          <li>Keine Tonaufnahmen oder Sprachmitschnitte</li>
+          <li>Kein Cloud-Upload, kein Benutzerkonto</li>
+          <li>100 % offline im Flugmodus nutzbar</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für unverfälschte Signalverarbeitung, sparsamen Akkuverbrauch und kompromisslose Datensicherheit.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Audio-Engine</th><td>Web Audio API AnalyserNode mit deaktivierter Sprach-Rauschunterdrückung</td></tr>
+        <tr><th>Bewertungskurven</th><td>dB(A) für menschliches Hörempfinden &amp; dB(C) für tieffrequente Schallanteile</td></tr>
+        <tr><th>Zeitbewertung</th><td>Fast (125 ms) für Impulsspitzen &amp; Slow (1.000 ms) für ruhige Mittelwerte</td></tr>
+        <tr><th>Kalibrierung</th><td>Manueller Offset-Regler (−15,0 dB bis +15,0 dB) in 0,5-dB-Schritten</td></tr>
+        <tr><th>Export-Formate</th><td>Druckfertiges DIN-A4 Lärmprotokoll (PDF) &amp; lokale Messhistorie</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Privatsphäre</th><td>Flüchtige Echtzeit-Pegelanalyse im RAM – keinerlei Audio-Aufzeichnung</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Datenverkehr zu externen Servern</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Dezibel Pro und die Schallpegelmessung auf dem Smartphone wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Werden bei der Messung Gespräche oder Geräusche aufgezeichnet?</h3>
+      <p>Nein, zu keinem Zeitpunkt. Aura Dezibel Pro wertet ausschließlich den aktuellen Schalldruckpegel flüchtig im Arbeitsspeicher aus. Es werden weder Audiodateien gespeichert noch Daten an Server übertragen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Was ist der Unterschied zwischen dB(A) und dB(C)?</h3>
+      <p>Die <strong>dB(A)-Kurve</strong> bildet die Empfindlichkeit des menschlichen Gehörs ab und ist der Standard für Alltags- und Nachbarschaftslärm. Die <strong>dB(C)-Kurve</strong> erfasst zusätzlich tiefe Bässe und Maschinenbrummen deutlich stärker.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Warum sollte ich das Mikrofon kalibrieren?</h3>
+      <p>Jedes Smartphone-Modell verbaut leicht unterschiedliche Mikrofonkapseln. Mit dem Kalibrierungs-Offset kannst du die Anzeige an ein geeichtes Referenzgerät anpassen, um noch verlässlichere Vergleichswerte zu erhalten.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Ersetzt eine Smartphone-App ein amtlich geeichtes Schallpegelmessgerät?</h3>
+      <p>Nein. Smartphone-Mikrofone sind technisch begrenzt und nicht amtlich geeicht. Die App liefert verlässliche Orientierungs- und Dokumentationswerte für den Alltag sowie als Anlage für ein Lärmprotokoll gegenüber dem Vermieter.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Alle Grundfunktionen sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Werkzeuge (inkl. PDF-Lärmprotokoll) mit einem einzigen Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Lärmbelästigung im Mietrecht: Grenzwerte, Dezibel-Tabelle &amp; Lärmprotokoll</span>
+      </div>
+      <a href="../ratgeber/laermbelaestigung-dezibel.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
