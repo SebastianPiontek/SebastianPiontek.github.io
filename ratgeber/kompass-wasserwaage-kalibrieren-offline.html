@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orientierung ohne Internet: Magnet-Kompass &amp; Wasserwaage richtig kalibrieren | Aura Appworks Ratgeber</title>
+  <meta name="description" content="So kalibrierst du den Smartphone-Kompass per Acht-Figur, vermeidest Magnet-Störfelder, richtest Regale mit der Sensor-Wasserwaage aus und speicherst Offline-GPS-Wegpunkte." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Orientierung ohne Internet: Magnet-Kompass & Wasserwaage richtig kalibrieren",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; Kompass &amp; Wasserwaage kalibrieren
+    </div>
+    <span class="badge">Outdoor &amp; Handwerk · Ratgeber</span>
+
+    <h1>Orientierung ohne Internet: Magnet-Kompass &amp; Wasserwaage richtig kalibrieren</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Funktioniert auch im Funkloch:</strong> Sowohl der Magnet-Kompass als auch die digitale Wasserwaage und das Satelliten-GPS arbeiten zu <strong>100 % ohne Mobilfunknetz</strong>.</li>
+        <li><strong>Acht-Figur gegen Störfelder:</strong> Magnet-Hüllen, Lautsprecher oder Stahlträger verfälschen das Erdmagnetfeld – eine langsame Acht-Bewegung in der Luft kalibriert den Sensor sofort neu.</li>
+        <li><strong>Waagerecht halten &amp; Tara nutzen:</strong> Ein Kompass misst nur waagerecht exakt; bei der Wasserwaage hilft die Tara-Funktion für schräge Flächen und Dachneigungen.</li>
+        <li><strong>Wegpunkte &amp; Notfall-Signale:</strong> Speichere den Standort deines Autos oder Camps im Wald und nutze im Ernstfall SOS-Blinklicht oder eine 3-kHz-Signalpfeife.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#stoerfelder">1. Warum ein Smartphone-Kompass manchmal falsch anzeigt (Störfelder &amp; Deklination)</a></li>
+        <li><a href="#kalibrieren">2. Schritt-für-Schritt: Den Sensor in 5 Sekunden kalibrieren</a></li>
+        <li><a href="#wasserwaage">3. Digitale Wasserwaage &amp; Klinometer beim Heimwerken nutzen</a></li>
+        <li><a href="#gps">4. Offline-GPS &amp; Wegpunkte beim Wandern im Funkloch</a></li>
+        <li><a href="#app">5. Die Lösung: Peilkompass, Dual-Wasserwaage &amp; GPS-Multitool in einer App</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="stoerfelder">1. Warum ein Smartphone-Kompass manchmal falsch anzeigt (Störfelder &amp; Deklination)</h2>
+    <p>Das Erdmagnetfeld hat normalerweise eine Feldstärke von etwa <strong>25 bis 65 Mikrotesla (µT)</strong>. Liegt dein Smartphone neben einer magnetischen Klapphülle, einer Powerbank, einem Autodach oder Stahlbeton, steigt die gemessene Feldstärke über 65 µT und die Nadel wird abgelenkt.</p>
+    <p>Zusätzlich unterscheidet man zwischen <strong>magnetisch Nord</strong> (wohin die Kompassnadel zeigt) und <strong>geographisch Nord</strong> (auf Landkarten). Gute Kompass-Apps rechnen diese Ortsabweichung (WGS84-Deklination) automatisch heraus.</p>
+
+    <h2 id="kalibrieren">2. Schritt-für-Schritt: Den Sensor in 5 Sekunden kalibrieren</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Schritt</th>
+          <th>Handgriff</th>
+          <th>Wirkung auf den Sensor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1. Abstand halten</strong></td><td>Magnet-Hülle abnehmen &amp; 1 Meter Abstand zu Metall/Elektronik halten</td><td>Beseitigt äußere Störfelder sofort.</td></tr>
+        <tr><td><strong>2. Acht-Figur drehen</strong></td><td>Smartphone 3-mal langsam in Form einer liegenden Acht (∞) durch die Luft schwenken</td><td>Misst alle drei Raumachsen (X, Y, Z) neu ein.</td></tr>
+        <tr><td><strong>3. Waagerecht ausrichten</strong></td><td>Gerät flach halten, bis die Kugel-Libelle in der Mitte steht</td><td>Verhindert Kippfehler bei der Grad-Ablesung.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="wasserwaage">3. Digitale Wasserwaage &amp; Klinometer beim Heimwerken nutzen</h2>
+    <p>Beim Aufhängen von Bildern, Ausrichten von Regalen oder Prüfen von Gefällen auf Terrasse und Wohnmobil ersetzt die Smartphone-Sensorik die klassische Wasserwaage. Besonders praktisch sind eine <strong>Dual-Röhrenlibelle</strong> (gleichzeitig horizontal und vertikal prüfen), eine <strong>Flächen-Dosenlibelle</strong> für Tische und Waschmaschinen sowie die <strong>Tara-Taste</strong>, mit der du jeden beliebigen Winkel auf <code>0,0°</code> nullen kannst.</p>
+
+    <h2 id="gps">4. Offline-GPS &amp; Wegpunkte beim Wandern im Funkloch</h2>
+    <p>Viele Wanderer verwechseln mobiles Internet mit GPS: Der GPS-Empfänger im Smartphone empfängt Signale direkt von Satelliten – komplett kostenlos und ohne Handyempfang. Wenn du am Waldparkplatz oder an der Berghütte einen <strong>Wegpunkt speicherst</strong>, führt dich ein Richtungspfeil inklusive Entfernungsangabe auch ohne Karte sicher wieder zurück.</p>
+
+    <h2 id="app">5. Die Lösung: Peilkompass, Dual-Wasserwaage &amp; GPS-Multitool in einer App</h2>
+    <p>Genau für Outdoor-Touren, Handwerk und Sicherheit unterwegs haben wir <strong>Aura Kompass Pro</strong> entwickelt – mit 360°-Peilkompass, Kamera-Peilung, Dual-Wasserwaage, Offline-GPS und Notfall-Suite.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/Aura%20Kompass.webp" alt="Aura Kompass Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura Kompass Pro – Kompass &amp; Wasserwaage</h3>
+        <p>Präzisions-Peilkompass mit 6400-Mils-Skala, Kamera-Peilung, Acht-Figur-Kalibrierung, Dual- &amp; Dosen-Wasserwaage mit Tara, Offline-GPS mit Wegpunkten, Qibla-Kompass, GPX/KML/PDF-Export und SOS-Notfall-Suite. 100 % offline.</p>
+        <div class="btn-row">
+          <a href="../apps/kompass-pro.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Funktioniert der Kompass und das GPS komplett ohne Internet und SIM-Karte?</h4>
+      <p>Ja. Der Magnetometer-Sensor, die Wasserwaage und der GPS-Satellitenempfänger arbeiten vollständig unabhängig vom Mobilfunknetz. Du kannst alle Funktionen auch im Flugmodus nutzen.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Warum zeigt mein Kompass in der Nähe meines Autos oder Laptops falsch an?</h4>
+      <p>Metallische Karosserien, Lautsprechermagnete und Elektromotoren erzeugen eigene Magnetfelder, die stärker als das Erdmagnetfeld sind. Entferne dich zwei bis drei Schritte vom Fahrzeug und führe kurz die Acht-Bewegung aus.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Wie genau ist eine Smartphone-Wasserwaage beim Heimwerken?</h4>
+      <p>Moderne Beschleunigungssensoren messen Neigungen auf 0,1° genau. Wichtig ist nur, dass keine hervorstehende Kameralinse das Smartphone schief auflegt – nutze im Zweifel die seitliche Kante des Gehäuses.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="urlaubskasse-wechselkurse-offline.html">→ Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden &amp; offline umrechnen</a>
+        <a href="gebrauchtes-smartphone.html">→ Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
