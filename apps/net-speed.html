@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura NetSpeed Pro – Speedtest, Bufferbloat-Analyse &amp; WLAN-Radar | Aura Appworks</title>
+  <meta name="description" content="Präziser Internet-Speedtest mit Download, Upload, Ping, Jitter, Paketverlust &amp; Bufferbloat-Bewertung (A+ bis F). Mit Live-Wandermonitor, Geigerzähler, DNS-Vergleich &amp; Tarif-Check." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura-Net-Speed.webp" alt="Aura NetSpeed Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Netzwerk &amp; WLAN-Diagnose · v1.0 Pro</span>
+          <h1>Aura NetSpeed Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Präzisions-Speedtest &amp; WLAN-Analyse ohne Daten-Tracking. Misst Download, Upload, Ping, Jitter, Paketverlust und Bufferbloat (Schulnoten A+ bis F) – inklusive Live-Wandermonitor, Audio-Geigerzähler, DNS-Vergleich, Kanal-Berater und lokalem Tarif-Mogel-Detektor.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Download, Upload, Ping, Jitter &amp; Paketverlust</div>
+        <div>✓ Bufferbloat-Bewertung (Noten A+ bis F)</div>
+        <div>✓ Live-Wandermonitor &amp; Audio-Geigerzähler</div>
+        <div>✓ Tarif-Mogel-Detektor &amp; PDF/CSV-Protokoll</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Netzwerk-Diagnose auf Studio-Niveau</h2>
+      <p>Entwickelt für Homeoffice, Gaming, Streaming und alle, die WLAN-Funklöcher finden und ihre Internetleitung objektiv überprüfen möchten.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Trias-Speedtest &amp; Bufferbloat</h3>
+        <p>Präziser Smart-Tacho mit jitterfreien Zahlen, Peak-Speicher-Nadel, Praxis-Prognose und Bewertung der Arbeitslatenz unter Last.</p>
+        <ul>
+          <li>Download, Upload, Ping, Jitter &amp; Paketverlust</li>
+          <li>Bufferbloat-Note (A+ bis F) für Gaming &amp; Video-Calls</li>
+          <li>Praxis-Einstufung (4K-Streaming, Homeoffice, Gaming)</li>
+          <li>Teilbare Ergebniskarte &amp; Datenvolumen-Sparmodus</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📡</div>
+        <h3>Live-Wandermonitor &amp; Geigerzähler</h3>
+        <p>Laufe durch deine Wohnung und erkenne sofort akustisch und visuell, wo das WLAN-Signal schwächer wird.</p>
+        <ul>
+          <li>Kontinuierlicher 1-Sekunden-Verlaufsgraph</li>
+          <li>Synthetischer Geigerzähler-Ton proportional zum Signal</li>
+          <li>Akustischer &amp; haptischer Funkloch-Alarm</li>
+          <li>Dead-Zone-Mapper zur Raumplan-Markierung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <h3>3-Stufen-Test &amp; DNS-Vergleich</h3>
+        <p>Finde heraus, ob dein eigenes WLAN oder der Internet-Anbieter bremst, und vergleiche die schnellsten DNS-Server.</p>
+        <ul>
+          <li>Getrennter Check: Gerät ➔ Router ➔ Internet</li>
+          <li>Live-Latenztest für Cloudflare, Google, Quad9 &amp; OpenDNS</li>
+          <li>Webseiten-Ladezeit-Score mit verständlicher Note</li>
+          <li>WLAN-Kanal-Berater (überlappungsfreie Kanäle 1, 6, 11)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Mogel-Detektor &amp; Messprotokoll</h3>
+        <p>Vergleiche deine gemessene Geschwindigkeit direkt mit den vertraglich gebuchten Werten deines Internet-Tarifs.</p>
+        <ul>
+          <li>Soll-/Ist-Vergleich mit übersichtlicher Ampel-Bewertung</li>
+          <li>A/B-Vergleich zweier Messungen (z. B. 2,4 vs. 5 GHz)</li>
+          <li>Stoßzeiten-Analyse (Rush-Hour-Erkennung)</li>
+          <li>Export als PDF-Bericht oder CSV-Tabelle</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Lokaler Verlauf &amp; Privatsphäre</h3>
+        <p>Alle Messungen, Raum-Markierungen und Tarif-Vergleiche bleiben ausschließlich in der lokalen Datenbank auf deinem Gerät.</p>
+        <ul>
+          <li>Filter nach WLAN- und Mobilfunk-Messungen</li>
+          <li>Kein Benutzerkonto, keine Weitergabe von Standortdaten</li>
+          <li>Rechtssicherer Hinweis auf das Verfahren nach § 57 TKG</li>
+          <li>Jederzeitiger Test-Stopp &amp; Wake-Lock-Displayschutz</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👑</div>
+        <h3>AMOLED-Design &amp; 12 Sprachen</h3>
+        <p>Gestochen scharfe Darstellung bei Nacht und voller Kontrast durch den zuschaltbaren Senioren-Modus.</p>
+        <ul>
+          <li>AMOLED-Echtschwarz (#000000) &amp; Champagnergold</li>
+          <li>Senioren- &amp; Kontrastmodus für maximale Lesbarkeit</li>
+          <li>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, JA, KO)</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für reproduzierbare Messergebnisse, minimale Systemlast und vollständige lokale Datenhaltung.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Mess-Engine</th><td>Multi-Stream HTTP/CDN-Messung mit AbortController &amp; Latenz-Trias</td></tr>
+        <tr><th>Latenz-Metriken</th><td>Unbelasteter Ping, Jitter, Paketverlust &amp; Bufferbloat (Noten A+ bis F)</td></tr>
+        <tr><th>WLAN-Diagnose</th><td>Live-Wandermonitor, Audio-Geigerzähler, 3-Stufen-Test &amp; Kanal-Berater</td></tr>
+        <tr><th>DNS-Benchmark</th><td>Echtzeit-Latenzvergleich (1.1.1.1, 8.8.8.8, 9.9.9.9, 208.67.222.222)</td></tr>
+        <tr><th>Dokumentation</th><td>Lokale IndexedDB-Historie, A/B-Vergleich, PDF- &amp; CSV-Export</td></tr>
+        <tr><th>Rechtshinweis</th><td>Transparente Einordnung zur privaten Orientierung (§ 57 TKG Hinweis)</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, JA, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Keine Server-Speicherung von Messdaten</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura NetSpeed Pro und die Analyse deiner Internetverbindung wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Was bedeutet die Bufferbloat-Note (A+ bis F)?</h3>
+      <p>Bufferbloat zeigt an, wie stark die Reaktionszeit (Ping) deiner Leitung ansteigt, während gleichzeitig ein großer Download oder Upload läuft. Eine gute Note (A oder B) bedeutet, dass Video-Calls und Online-Games auch unter Volllast flüssig bleiben.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie hilft mir der Live-Wandermonitor beim Finden von Funklöchern?</h3>
+      <p>Du startest den Monitor und gehst langsam durch deine Wohnung. Der Live-Graph und der optionale Geigerzähler-Ton reagieren im Sekundentakt auf Signalveränderungen, sodass du sofort erkennst, hinter welcher Wand das WLAN einbricht.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gilt das PDF-Messprotokoll als amtliches Gutachten für eine Preisminderung?</h3>
+      <p>Nein. Das Messprotokoll dient der privaten Orientierung und Dokumentation. Für ein amtliches Nachweisverfahren zur Durchsetzung von Rechtsansprüchen gemäß § 57 TKG wird zusätzlich die offizielle Desktop-App der Bundesnetzagentur am LAN-Kabel benötigt.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Verbraucht ein Speedtest viel mobiles Datenvolumen?</h3>
+      <p>Bei schnellen Leitungen werden für eine genaue Messung mehrere Megabyte übertragen. Unterwegs im Mobilfunknetz kannst du in den Einstellungen jederzeit den Datenvolumen-Sparmodus aktivieren.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Der komplette Speedtest, das Offline-Radar und die letzten 5 Messungen im Verlauf sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Diagnosen mit einem Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Download, Ping, Jitter &amp; Bufferbloat: So erkennst du, ob dein WLAN stabil ist</span>
+      </div>
+      <a href="../ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
