@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura E-Book Reader Pro – EPUB, PDF, CBZ &amp; Offline-Vorlese-Reader | Aura Appworks</title>
+  <meta name="description" content="Augenschonender Offline E-Book Reader für EPUB, PDF, CBZ &amp; TXT. Mit Sepia-, Dunkelgrau- &amp; AMOLED-Modus, Wisch-Nacht-Dimmer, Lesejournal (TXT/PDF), OPDS-Katalogen &amp; TTS-Vorleser." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/AURA%20EBOOK.webp" alt="Aura E-Book Reader Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Lesen &amp; Wissen · v1.0 Pro</span>
+          <h1>Aura E-Book Reader Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Deine ruhige, augenschonende Privatbibliothek für Android. Liest DRM-freie E-Books im EPUB-, PDF-, CBZ- und TXT-Format komplett offline – mit Sepia-, Dunkelgrau- &amp; AMOLED-Schwarz-Modus, Wisch-Nacht-Dimmer, Lesejournal, OPDS-Klassikern und Offline-Vorlese-Player.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ EPUB, PDF, CBZ (Comics) &amp; TXT</div>
+        <div>✓ Sepia-, Dunkelgrau- &amp; AMOLED-Modus</div>
+        <div>✓ Offline-Vorlesefunktion (TTS)</div>
+        <div>✓ Lesejournal &amp; OPDS-Bibliotheken</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Entspanntes Lesen ohne Ablenkung &amp; Abo</h2>
+      <p>Entwickelt für Vielleser, Studenten und Pendler, die ihre eigenen E-Books angenehm, akkuschonend und ohne Cloud-Zwang genießen möchten.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>4 E-Book- &amp; Comic-Formate</h3>
+        <p>Importiere deine eigenen, kopierschutzfreien Bücher und Dokumente direkt aus dem Gerätespeicher in dein persönliches Regal.</p>
+        <ul>
+          <li>EPUB mit dynamischem Textumbruch &amp; Inhaltsverzeichnis</li>
+          <li>PDF-Reader mit flüssigem Seiten- &amp; Zoom-Modus</li>
+          <li>CBZ-Comic- &amp; Manga-Viewer im Vollbild</li>
+          <li>TXT-Dateien übersichtlich als Buch formatiert</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌙</div>
+        <h3>Sepia, AMOLED &amp; Nacht-Dimmer</h3>
+        <p>Schone deine Augen zu jeder Tages- und Nachtzeit mit drei harmonischen Buchseiten-Farben und stufenloser Helligkeitssteuerung.</p>
+        <ul>
+          <li>Warmes Buch-Sepia, weiches Dunkelgrau &amp; AMOLED-Schwarz</li>
+          <li>Stufenloser Nacht-Dimmer per Wischgeste am linken Rand</li>
+          <li>Spart deutlich Akku auf OLED-Displays</li>
+          <li>100 % werbefreie Leseansicht ohne Störungen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✍️</div>
+        <h3>Typografie &amp; Komfort-Tipp-Zonen</h3>
+        <p>Passe jedes Buch an deine Lesegewohnheiten an und blättere mühelos mit einer Hand durch die Seiten.</p>
+        <ul>
+          <li>Wählbare Serif- &amp; Sans-Serif-Schriftarten</li>
+          <li>Stufenlose Schriftgröße, Ränder &amp; Zeilenabstand (1.6–1.95)</li>
+          <li>Intuitive Tipp-Zonen (Links zurück, Rechts vor, Mitte Menü)</li>
+          <li>Automatische Speicherung der exakten Leseposition</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎧</div>
+        <h3>Offline-Vorlese-Player (TTS)</h3>
+        <p>Verwandle deine EPUB- und TXT-Bücher unterwegs beim Autofahren, Spazierengehen oder Kochen in ein Offline-Hörbuch.</p>
+        <ul>
+          <li>Nutzt die lokale Android-Sprachausgabe ohne Internet</li>
+          <li>Anpassbares Vorlesetempo (0,8× bis 1,5×)</li>
+          <li>Praktischer Sleep-Timer zum Einschlafen</li>
+          <li>Funktioniert auch im Flugmodus zuverlässig</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔖</div>
+        <h3>Lesejournal, Zitate &amp; Export</h3>
+        <p>Markiere wichtige Textpassagen, setze Lesezeichen und exportiere deine gesammelten Erkenntnisse für Studium oder Beruf.</p>
+        <ul>
+          <li>Farbige Textmarkierungen &amp; eigene Notizen</li>
+          <li>Übersichtliches Lesejournal nach Buch sortiert</li>
+          <li>Export aller Zitate als TXT-Datei oder PDF</li>
+          <li>Lesestatistik mit Fortschrittsanzeige in Prozent</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌐</div>
+        <h3>Freie OPDS-Kataloge &amp; Privatsphäre</h3>
+        <p>Greife auf Wunsch direkt auf lizenzfreie Weltliteratur zu – während deine private Bibliothek zu 100 % auf deinem Gerät bleibt.</p>
+        <ul>
+          <li>Direktzugriff auf Project Gutenberg &amp; Standard Ebooks</li>
+          <li>Kein Benutzerkonto, kein Leseverhaltens-Tracking</li>
+          <li>12 Sprachen für Benutzeroberfläche &amp; Menüs</li>
+          <li>Einmaliger Lifetime Pass statt monatlichem Abo</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für geschmeidiges Umblättern, augenschonende Kontraste und vollständige Offline-Sicherheit.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Unterstützte Formate</th><td>DRM-freie EPUB, PDF, CBZ (Comic-Archive) &amp; TXT</td></tr>
+        <tr><th>Lese-Farbmodi</th><td>Warmes Sepia, weiches Dunkelgrau &amp; reines AMOLED-Schwarz (#000000)</td></tr>
+        <tr><th>Licht- &amp; Tipp-Steuerung</th><td>Linksseitiger Wisch-Dimmer &amp; konfigurierbare 3-Zonen-Tipp-Navigation</td></tr>
+        <tr><th>Audio-Engine</th><td>Lokaler Text-to-Speech-Vorleser (0,8×–1,5× Tempo) inkl. Sleep-Timer</td></tr>
+        <tr><th>Lesejournal &amp; Export</th><td>Textmarkierungen, Lesezeichen, Notizen sowie TXT- &amp; PDF-Export</td></tr>
+        <tr><th>Bibliotheks-Anbindung</th><td>OPDS-Client für gemeinfreie Klassiker (Gutenberg / Standard Ebooks)</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Upload eigener E-Books auf Server</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura E-Book Reader Pro und deine digitale Bibliothek wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Welche E-Book-Formate kann ich mit der App öffnen?</h3>
+      <p>Du kannst alle gängigen kopierschutzfreien (DRM-freien) Dateien im <strong>EPUB</strong>-, <strong>PDF</strong>-, <strong>CBZ</strong>- (Comics/Mangas) und <strong>TXT</strong>-Format direkt aus deinem Smartphone-Speicher öffnen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Werden meine Bücher auf fremde Server hochgeladen?</h3>
+      <p>Nein, niemals. Deine E-Books, Lesezeichen, Notizen und dein Lesefortschritt bleiben ausschließlich lokal in der Datenbank auf deinem eigenen Android-Gerät gespeichert.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Funktioniert die Vorlesefunktion auch ohne Internetverbindung?</h3>
+      <p>Ja. Die App greift auf die auf deinem Android-Smartphone installierte Sprachausgabe zurück und liest deine Bücher auch im Zug, Flugzeug oder Funkloch vor.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich meine markierten Zitate aus einem Buch exportieren?</h3>
+      <p>Ja. Alle markierten Textstellen und Notizen landen automatisch in deinem Lesejournal und lassen sich von dort als übersichtliche Textdatei (.txt) oder druckfertiges PDF exportieren.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Das Lesen deiner E-Books inklusive Sepia- &amp; AMOLED-Modus ist dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Werkzeuge (inkl. Lesejournal-Export &amp; Vorlese-Player) mit einem Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Augenschonend lesen auf dem Smartphone: Sepia-Modus, AMOLED-Schwarz &amp; Vorlesefunktion</span>
+      </div>
+      <a href="../ratgeber/augenschonend-lesen-ebook-smartphone.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
