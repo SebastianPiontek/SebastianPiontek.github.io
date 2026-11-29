@@ -1,1 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPS-Daten aus Fotos löschen &amp; Bilder unter 200 KB komprimieren | Aura Appworks Ratgeber</title>
+  <meta name="description" content="EXIF- & GPS-Standortdaten aus Smartphone-Fotos entfernen und Bewerbungsfotos ohne Qualitätsverlust unter 200 KB komprimieren – lokal ohne Cloud-Upload." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; GPS-Daten &amp; Bildkomprimierung
+    </div>
+    <span class="badge">Datenschutz &amp; Medien · Ratgeber</span>
+
+    <h1>GPS-Daten aus Fotos löschen &amp; Bilder unter 200 KB komprimieren – ohne Cloud-Upload</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Unsichtbare Standort-Spuren:</strong> Jedes Smartphone-Foto speichert im Hintergrund genaue GPS-Koordinaten, Uhrzeit und Kameradaten (EXIF-Metadaten).</li>
+        <li><strong>Risiko beim Verkaufen &amp; Teilen:</strong> Wer Fotos auf Kleinanzeigen-Portalen oder in Foren hochlädt, verrät oft ungewollt seine genaue Wohnadresse.</li>
+        <li><strong>Strenge Upload-Grenzen:</strong> Bewerbungsportale, Behörden und Versicherungen verlangen häufig Dateien unter <strong>200 KB</strong> oder <strong>500 KB</strong>.</li>
+        <li><strong>100 % lokal auf dem Gerät:</strong> Statt private Fotos auf fremde Online-Konverter hochzuladen, erledigst du beides direkt auf deinem Smartphone.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#exif">1. Was sind EXIF- und GPS-Daten in Fotos?</a></li>
+        <li><a href="#risiken">2. Wann das Entfernen von Metadaten besonders wichtig ist</a></li>
+        <li><a href="#groessen">3. Richtwerte: Welche Dateigröße gilt für welchen Zweck?</a></li>
+        <li><a href="#komprimieren">4. So verkleinerst du Bilder unter 200 KB ohne Pixelbrei</a></li>
+        <li><a href="#app">5. Die Lösung: Lokale Stapel-Konvertierung &amp; EXIF-Schutz</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="exif">1. Was sind EXIF- und GPS-Daten in Fotos?</h2>
+    <p>Sobald du mit deinem Android-Smartphone ein Foto aufnimmst, schreibt die Kamera-App unsichtbare Zusatzinformationen direkt in die Bilddatei. Diese sogenannten <strong>EXIF-Metadaten</strong> enthalten unter anderem das genaue Smartphone-Modell, das Aufnahmedatum auf die Sekunde genau sowie – sofern aktiviert – die exakten <strong>Längen- und Breitengrade (GPS)</strong>.</p>
+    <p>Verschickst du das Bild als Originaldatei per E-Mail, Telegram oder über ein Online-Formular, kann jeder Empfänger den Aufnahmeort mit einem Klick auf einer Karte anzeigen lassen.</p>
+
+    <h2 id="risiken">2. Wann das Entfernen von Metadaten besonders wichtig ist</h2>
+    <p>Im Alltag gibt es mehrere Situationen, in denen du deine Privatsphäre unbedingt schützen solltest:</p>
+    <div class="box">
+      <ul>
+        <li><strong>Online-Kleinanzeigen:</strong> Fotos von Fahrrädern, Elektronik oder Möbeln aus der eigenen Wohnung verraten sonst sofort deinen Standort.</li>
+        <li><strong>Bewerbungen &amp; Behörden:</strong> Personalabteilungen und Ämter benötigen nur das Bild – keine technischen Geräte- oder Standortdaten.</li>
+        <li><strong>Foren &amp; soziale Netzwerke:</strong> Auch wenn manche Plattformen Metadaten beim Hochladen entfernen, bleiben sie bei direktem Dateiversand erhalten.</li>
+      </ul>
+    </div>
+
+    <h2 id="groessen">3. Richtwerte: Welche Dateigröße gilt für welchen Zweck?</h2>
+    <p>Moderne Smartphone-Kameras erzeugen schnell Bilddateien von 4 bis 12 Megabyte (MB). Viele Web-Portale lehnen solche Dateien sofort ab. Diese Richtwerte helfen dir bei der optimalen Einstellung:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Einsatzzweck</th>
+          <th>Empfohlene Dateigröße</th>
+          <th>Optimales Format</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Online-Bewerbungsfoto</strong></td><td>100 KB – 200 KB</td><td>JPG (80–85 % Qualität)</td></tr>
+        <tr><td><strong>Behörden- &amp; Versicherungs-Upload</strong></td><td>unter 500 KB</td><td>JPG oder WebP</td></tr>
+        <tr><td><strong>E-Mail-Anhang (mehrere Belege)</strong></td><td>200 KB – 400 KB pro Bild</td><td>JPG</td></tr>
+        <tr><td><strong>Website &amp; Online-Shop</strong></td><td>unter 150 KB</td><td>WebP</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="komprimieren">4. So verkleinerst du Bilder unter 200 KB ohne Pixelbrei</h2>
+    <p>Der häufigste Fehler beim Verkleinern ist, nur die Bildqualität auf 10 % herunterzudrehen – dadurch wird das Bild extrem unscharf. Besser funktioniert eine Kombination aus zwei Schritten:</p>
+    <p><strong>Schritt 1 – Auflösung sinnvoll begrenzen:</strong> Für ein Bewerbungsfoto oder einen Dokumenten-Scan reicht eine Breite von <strong>800 bis 1.200 Pixeln</strong> völlig aus (statt 4.000 Pixeln). Allein dadurch schrumpft die Dateigröße um über 80 %.<br />
+    <strong>Schritt 2 – Zielgröße wählen &amp; EXIF löschen:</strong> Stelle eine Zielgröße wie <em>„Unter 200 KB“</em> ein und aktiviere die EXIF-/GPS-Löschung, bevor du die Datei speicherst.</p>
+
+    <h2 id="app">5. Die Lösung: Lokale Stapel-Konvertierung &amp; EXIF-Schutz</h2>
+    <p>Viele kostenlose Websites im Browser laden deine Ausweisfotos, Belege oder Bewerbungsbilder zuerst auf fremde Server hoch. Mit <strong>Aura Bild-Konverter &amp; Komprimierer Pro</strong> passiert alles zu 100 % lokal auf deinem Smartphone.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp" alt="Aura Bild-Konverter &amp; Komprimierer Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura Bild-Konverter &amp; Komprimierer Pro</h3>
+        <p>Offline Bilder konvertieren, verkleinern &amp; optimieren. Unterstützt JPG, PNG, WebP &amp; HEIC mit 12 Profilen (inkl. Bewerbungs-Profil unter 200 KB), Wasserzeichen-Schutz &amp; 1-Tap EXIF-/GPS-Löschung – komplett ohne Cloud-Upload.</p>
+        <div class="btn-row">
+          <a href="../apps/image-converter.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Wird das Bild unscharf, wenn ich die GPS-Daten lösche?</h4>
+      <p>Nein. Das Entfernen von EXIF- und GPS-Metadaten löscht ausschließlich die unsichtbaren Textinformationen im Datei-Header – die eigentlichen Bildpixel bleiben vollständig unverändert.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Welches Bildformat eignet sich am besten für Bewerbungen?</h4>
+      <p>Für Bewerbungsportale und Personalabteilungen ist klassisches <strong>JPG (.jpg)</strong> die sicherste Wahl, da wirklich jedes System weltweit dieses Format problemlos öffnen kann.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Kann ich auch mehrere Fotos gleichzeitig verkleinern?</h4>
+      <p>Ja. Mit der Stapel-Verarbeitung (Batch-Modus) wählst du mehrere Dokumente oder Fotos auf einmal aus, entfernst alle GPS-Daten und speicherst sie gesammelt unter deiner gewünschten KB-Grenze.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../index.html#apps">Alle Apps</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
