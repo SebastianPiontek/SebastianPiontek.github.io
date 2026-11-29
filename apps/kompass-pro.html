@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Kompass Pro – Präzisions-Peilkompass, Dual-Wasserwaage &amp; Offline-GPS | Aura Appworks</title>
+  <meta name="description" content="360°-Peilkompass mit 6400-Mils-Skala, Kamera-Peilung, Dual- &amp; Dosen-Wasserwaage mit Tara, Offline-GPS mit Wegpunkten, Qibla-Kompass, GPX/KML/PDF-Export &amp; SOS-Suite." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura%20Kompass.webp" alt="Aura Kompass Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Outdoor, Navigation &amp; Handwerk · v1.0 Pro</span>
+          <h1>Aura Kompass Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein hochpräzises Outdoor- &amp; Handwerks-Multitool für Android. 360°-Peilkompass mit 6400-Mils-Skala und Kamera-Peilung, Dual- &amp; Dosen-Wasserwaage mit Tara, Offline-GPS mit Wegpunkt-Speicher, Qibla-Kompass, GPX/KML/PDF-Export und integrierter SOS-Notfall-Suite.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ 360°-Peilkompass &amp; 6400-Mils-Skala</div>
+        <div>✓ Dual- &amp; Dosen-Wasserwaage mit Tara</div>
+        <div>✓ Offline-GPS, Wegpunkte &amp; GPX/KML/PDF</div>
+        <div>✓ Qibla-Kompass &amp; SOS-Notfall-Suite</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Zuverlässige Orientierung &amp; Ausrichtung im Funkloch</h2>
+      <p>Entwickelt für Wanderer, Camper, Handwerker und Reisende, die auch ohne Mobilfunknetz exakte Messwerte benötigen.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>Präzisions-Peilkompass &amp; Kamera</h3>
+        <p>Hochauflösende 360°-Kompassrose mit WGS84-Deklinationskorrektur, Kurs-Sperre und transparentem Kamera-Peilmodus.</p>
+        <ul>
+          <li>360°-Teilung, 6400-Mils-Skala &amp; Kugel-Libelle</li>
+          <li>Kurs-Sperre mit ±10°-Abweichungswarnung</li>
+          <li>Kamera-Peilung mit Fadenkreuz &amp; Auto-Standby</li>
+          <li>Acht-Figur-Kalibrierung bei Magnetstörungen (&gt;65 µT)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Dual- &amp; Dosen-Wasserwaage</h3>
+        <p>Richte Regale, Bilder, Wohnmobile oder Terrassengefälle millimetergenau mit akustischem und haptischem Nullpunkt-Signal aus.</p>
+        <ul>
+          <li>Röhrenlibelle, Dual-Libelle &amp; Flächen-Dosenlibelle</li>
+          <li>Neigungsanzeige in Grad (°) und Prozent (%)</li>
+          <li>Tara-Kalibrierung (0,0° auf jeder schrägen Fläche)</li>
+          <li>Hold-Taste zum Einfrieren schwer einsehbarer Werte</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛰️</div>
+        <h3>Offline-GPS, Tacho &amp; Höhenmesser</h3>
+        <p>Empfängt Satellitendaten komplett ohne Internet und unterstützt alle wichtigen internationalen Koordinatenformate.</p>
+        <ul>
+          <li>DEC, DMS, DDM und UTM-Koordinaten auf Knopfdruck</li>
+          <li>Digitaler Tacho (km/h / mph) &amp; barometrische Höhe</li>
+          <li>Luftdruck-Trend (hPa / mmHg) für Wetterumschwünge</li>
+          <li>1-Tap-Kopieren &amp; Teilen der eigenen Position</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📍</div>
+        <h3>Wegpunkte &amp; Expeditions-Export</h3>
+        <p>Markiere dein Auto am Waldrand, dein Zeltlager oder Aussichtspunkte und lass dich per Richtungspfeil sicher zurückführen.</p>
+        <ul>
+          <li>Unbegrenzte Wegpunkte mit Entfernung &amp; Peilpfeil</li>
+          <li>GPX- &amp; KML-Routen-Export für Outdoor-Navis</li>
+          <li>Druckfertiger Expeditions-Bericht als PDF</li>
+          <li>Dauerhafte lokale Speicherung ohne Cloud</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🕌</div>
+        <h3>Qibla-Kompass &amp; Astronomie</h3>
+        <p>Berechnet weltweit offline sowohl die exakte Großkreis-Richtung nach Mekka als auch Sonnen- und Mondzeiten.</p>
+        <ul>
+          <li>Präziser Qibla-Peilpfeil an jedem Ort der Erde</li>
+          <li>Sonnenauf- und Sonnenuntergang mit Countdown</li>
+          <li>Dämmerungsphasen &amp; aktuelle Mondphase offline</li>
+          <li>Ideal für Outdoor-Planung und Reisen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🚨</div>
+        <h3>SOS-Notfall-Suite &amp; Night-Themes</h3>
+        <p>Integrierte Rettungswerkzeuge mit 100 % Werbeschutz sowie spezielle Nachtsicht-Farbmodi für dunkle Umgebungen.</p>
+        <ul>
+          <li>LED-Dauerlicht, 10-Hz-SOS-Stroboskop &amp; 3-kHz-Pfeife</li>
+          <li>AMOLED Gold, Tactical Green &amp; Night Red Themes</li>
+          <li>Senioren- &amp; Kontrastmodus + 12 Sprachen</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Sensor-Präzision, akkuschonenden AMOLED-Betrieb und 100 % Offline-Zuverlässigkeit.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Kompass-Sensorik</th><td>3-Achsen-Magnetometer + Accelerometer mit WGS84-Deklinationskorrektur</td></tr>
+        <tr><th>Wasserwaage</th><td>Röhren-, Dual- und Flächen-Dosenlibelle mit Tara- &amp; Hold-Funktion</td></tr>
+        <tr><th>GPS-Formate</th><td>DEC (Dezimalgrad), DMS, DDM sowie UTM (Universal Transverse Mercator)</td></tr>
+        <tr><th>Zusatz-Module</th><td>Qibla-Großkreis-Peilung, Sonnen-/Mond-Astronomie &amp; Barometer-Trend</td></tr>
+        <tr><th>Export-Formate</th><td>GPX, KML (Google Earth / Navis) sowie strukturierter PDF-Bericht</td></tr>
+        <tr><th>Notfall-Werkzeuge</th><td>LED-Taschenlampe, SOS-Stroboskop &amp; synthetische 3-kHz-Signalpfeife</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Keine Standort-Übertragung an Server</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Kompass Pro und die Navigation ohne Internet wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Funktioniert der Kompass und das GPS komplett ohne Internet und SIM-Karte?</h3>
+      <p>Ja, zu 100 %. Der Magnet-Kompass, die Wasserwaage und der GPS-Satellitenempfänger nutzen ausschließlich die eingebauten Sensoren deines Smartphones und arbeiten auch im Funkloch oder Flugmodus zuverlässig.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie kalibriere ich den Kompass, wenn ein Störfeld erkannt wird?</h3>
+      <p>Halte kurz Abstand zu Magnet-Hüllen, Metall oder Elektronik und schwenke dein Smartphone dreimal langsam in Form einer liegenden Acht (∞) durch die Luft, bis alle drei Sensorachsen wieder sauber eingemessen sind.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wofür ist die Tara-Funktion bei der digitalen Wasserwaage gedacht?</h3>
+      <p>Mit der Tara-Taste setzt du jeden beliebigen Neigungswinkel auf <code>0,0°</code> zurück. Dadurch kannst du relative Winkel messen – zum Beispiel, um ein Regal exakt parallel zu einer Dachschräge auszurichten.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Werden meine gespeicherten Wegpunkte oder GPS-Koordinaten hochgeladen?</h3>
+      <p>Nein. Deine Wegpunkte, GPS-Daten und Export-Dateien (GPX, KML, PDF) verbleiben ausschließlich lokal auf deinem Gerät.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Grundkompass, Röhren-Libelle, Basis-GPS, Tacho und Notfall-Suite sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Werkzeuge mit einem Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Orientierung ohne Internet: Magnet-Kompass &amp; Wasserwaage richtig kalibrieren</span>
+      </div>
+      <a href="../ratgeber/kompass-wasserwaage-kalibrieren-offline.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
