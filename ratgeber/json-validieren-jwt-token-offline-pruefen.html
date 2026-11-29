@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen | Aura Appworks Ratgeber</title>
+  <meta name="description" content="Warum Entwickler API-Daten, JWT-Tokens und SHA-256-Hashes niemals in öffentliche Online-Tools kopieren sollten und wie Offline-Analyse auf Android funktioniert." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "JSON validieren, Base64 dekodieren & JWT-Token offline prüfen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; JSON, Base64 &amp; JWT offline prüfen
+    </div>
+    <span class="badge">Entwicklung &amp; Sicherheit · Ratgeber</span>
+
+    <h1>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Sicherheitsrisiko Online-Formatter:</strong> Wer produktive JSON-Payloads, API-Schlüssel oder JWT-Sitzungstokens in öffentliche Web-Tools kopiert, riskiert ein ungewolltes Datenleck über Server-Logs.</li>
+        <li><strong>JWT-Tokens sind nur kodiert, nicht verschlüsselt:</strong> Header und Payload eines <code>eyJ...</code>-Tokens lassen sich lokal im Arbeitsspeicher dekodieren, um Ablaufzeit (<code>exp</code>) und Berechtigungen sofort zu prüfen.</li>
+        <li><strong>JSON-Fehler &amp; Diffs sofort erkennen:</strong> Trailing Commas, fehlende Anführungszeichen oder geänderte API-Antworten lassen sich offline per Auto-Reparatur und Diff-Ansicht klären.</li>
+        <li><strong>100 % On-Device Entwickler-Werkzeug:</strong> Base64, JSON/XML, SHA-256/512-Hashes, Data-URIs, RegEx und Cron-Ausdrücke laufen vollständig lokal auf dem Smartphone.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#risiko">1. Warum Entwickler keine sensiblen Payloads in Online-Webseiten kopieren sollten</a></li>
+        <li><a href="#jwt">2. JWT-Tokens (JSON Web Tokens) lokal dekodieren &amp; Ablaufzeit prüfen</a></li>
+        <li><a href="#json">3. JSON validieren, reparieren, JSONPath kopieren &amp; Diffs vergleichen</a></li>
+        <li><a href="#tools">4. Base64, SHA-256-Hashes, Data-URIs, RegEx &amp; Cron-Jobs im Alltag</a></li>
+        <li><a href="#app">5. Die Lösung: Komplettes On-Device Entwickler-Studio für Android</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="risiko">1. Warum Entwickler keine sensiblen Payloads in Online-Webseiten kopieren sollten</h2>
+    <p>Im Entwicklungs- und Support-Alltag muss man ständig schnell einen JSON-String formatieren, einen Base64-Block dekodieren oder ein JWT-Token prüfen. Viele greifen reflexartig zu kostenlosen Webseiten im Browser – übersehen aber, dass manche Seiten Eingaben an ihre Server senden, in Zugriffsprotokollen speichern oder durch Drittanbieter-Skripte mitlesen lassen. Bei Kundendaten, API-Tokens oder internen Konfigurationen ist ein <strong>100 % lokales Offline-Tool</strong> deshalb Pflicht.</p>
+
+    <h2 id="jwt">2. JWT-Tokens (JSON Web Tokens) lokal dekodieren &amp; Ablaufzeit prüfen</h2>
+    <p>Ein JSON Web Token besteht aus drei Base64URL-kodierten Teilen (<code>Header.Payload.Signatur</code>) und beginnt meist mit <code>eyJ...</code>. Weil Header und Payload lediglich kodiert sind, lässt sich ein JWT lokal im RAM zerlegen, um den Algorithmus (<code>alg</code>), den Aussteller (<code>iss</code>) und vor allem den genauen Ablauf-Zeitstempel (<code>exp</code>) sekundengenau zu überprüfen – ganz ohne Netzwerkanfrage.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Werkzeug</th>
+          <th>Typischer Einsatz beim Debugging</th>
+          <th>Vorteil der Offline-Ausführung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>JWT-Decoder &amp; Countdown</strong></td><td><code>exp</code>-Zeitstempel und Claims von Auth-Tokens prüfen</td><td>Kein Token verlässt das Gerät – kein Session-Hijacking-Risiko.</td></tr>
+        <tr><td><strong>JSON-Explorer &amp; Diff</strong></td><td>Verschachtelte API-Antworten durchsuchen &amp; vergleichen</td><td>Kundendaten und Produktiv-Payloads bleiben strikt lokal.</td></tr>
+        <tr><td><strong>SHA-256 / SHA-512 Hasher</strong></td><td>Datei-Prüfsummen &amp; API-Signaturen verifizieren</td><td>60-Sekunden-Auto-Clear und keinerlei Speicherung im Verlauf.</td></tr>
+        <tr><td><strong>Base64 &amp; Data-URI</strong></td><td>Bilder &amp; Binärdaten kodieren oder als Vorschau prüfen</td><td>Sofortige Bildvorschau (PNG, JPEG, SVG, WebP) ohne Upload.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="json">3. JSON validieren, reparieren, JSONPath kopieren &amp; Diffs vergleichen</h2>
+    <p>Ein einziges überflüssiges Komma vor einer geschweiften Klammer oder einfache statt doppelter Anführungszeichen lässt einen JSON-Parser scheitern. Eine <strong>Auto-Reparatur-Funktion</strong> bereinigt solche Syntaxfehler sofort, während ein klappbarer Baum-Explorer samt <strong>JSONPath-Kopierer</strong> (<code>$.items[0].id</code>) und <strong>Zwei-Wege-Diff</strong> das Arbeiten mit großen API-Antworten erheblich beschleunigt.</p>
+
+    <h2 id="tools">4. Base64, SHA-256-Hashes, Data-URIs, RegEx &amp; Cron-Jobs im Alltag</h2>
+    <p>Wenn du unterwegs ohne Laptop schnell eine <strong>UUID v4</strong> erzeugen, einen <strong>UNIX-Timestamp</strong> umrechnen, einen <strong>RegEx-Ausdruck</strong> testen oder einen 5-stelligen <strong>Cron-Job</strong> in verständlichen Klartext übersetzen musst, spart eine gebündelte Offline-Toolbox wertvolle Minuten.</p>
+
+    <h2 id="app">5. Die Lösung: Komplettes On-Device Entwickler-Studio für Android</h2>
+    <p>Genau für diesen sicheren, werbefreien Entwickler-Alltag haben wir <strong>Aura JSON &amp; Base64 Pro</strong> entwickelt – zu 100 % lokal auf dem Gerät ohne Cloud-Abhängigkeit.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/Aura%20Json%20Base64.webp" alt="Aura JSON &amp; Base64 Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura JSON &amp; Base64 Pro</h3>
+        <p>Echtzeit-4-Wege-Konverter (Text, Base64, Hex, Binär), Offline-JWT-Decoder mit Live-Countdown, JSON/XML-Explorer mit Auto-Reparatur, JSONPath &amp; Diff, SHA-256/512 &amp; MD5 Hasher, Data-URI-Generator, RegEx-Tester, UUID-v4 &amp; Cron-Übersetzer. 100 % On-Device.</p>
+        <div class="btn-row">
+          <a href="../apps/json-base64.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Werden meine eingefügten JSON-Daten oder JWT-Tokens irgendwo gespeichert oder übertragen?</h4>
+      <p>Nein. Alle Konvertierungen, JWT-Dekodierungen und Hash-Berechnungen finden ausschließlich lokal im Arbeitsspeicher deines Smartphones statt. Im Hash-Werkzeug werden Eingaben zudem absichtlich nicht im Verlauf gespeichert und nach 60 Sekunden automatisch geleert.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Kann ich mit der App auch fehlerhaftes JSON automatisch reparieren?</h4>
+      <p>Ja. Die integrierte Auto-Reparatur entfernt überflüssige Kommas vor schließenden Klammern, ersetzt einfache Anführungszeichen durch doppelte und bereinigt Kommentare.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Welche Hash-Verfahren werden lokal unterstützt?</h4>
+      <p>Die App berechnet <strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-1</strong> (über die native Web Crypto API) sowie <strong>MD5</strong> direkt auf dem Gerät – inklusive Soll-/Ist-Checksummenvergleich.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="pin-tresor-offline-notizen.html">→ PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</a>
+        <a href="zip-rar-7z-android-oeffnen-verschluesseln.html">→ ZIP, RAR &amp; 7Z auf Android öffnen und Dateien mit AES-256 verschlüsseln</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
