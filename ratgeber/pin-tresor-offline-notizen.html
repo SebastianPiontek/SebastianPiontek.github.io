@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind | Aura Appworks Ratgeber</title>
+  <meta name="description" content="So schützt du sensible Notizen, PINs, WLAN-Codes und Einkaufslisten mit AES-256-Verschlüsselung direkt auf deinem Smartphone – 100 % lokal ohne Cloud-Konto." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PINs, Ideen & Checklisten lokal schützen: Warum Offline-Tresore sicherer sind",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; Offline-Tresor &amp; Notizen schützen
+    </div>
+    <span class="badge">Privatsphäre &amp; Organisation · Ratgeber</span>
+
+    <h1>PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Unverschlüsselte Notizen sind ein Risiko:</strong> Wer PINs, Ersatzcodes oder persönliche Gedanken offen in Standard-Notiz-Apps speichert, riskiert bei Verlust oder fremdem Blick sofortigen Zugriff.</li>
+        <li><strong>Kein Cloud-Konto nötig:</strong> Viele moderne Notiz-Apps erzwingen eine Registrierung und laden deine Texte auf fremde Server – ein lokaler Offline-Speicher behält alles auf deinem Smartphone.</li>
+        <li><strong>Echte AES-256-Verschlüsselung &amp; Auto-Lock:</strong> Ein separater PIN- &amp; Fingerabdruck-Tresor verriegelt sensible Einträge automatisch nach kurzer Inaktivität.</li>
+        <li><strong>Eigene Backups statt Abhängigkeit:</strong> Über verschlüsselte JSON-Backups oder Markdown-ZIP-Exporte behältst du jederzeit die volle Kontrolle über deine Daten.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#cloud">1. Cloud-Notizen vs. Local-First: Wo liegen deine Daten wirklich?</a></li>
+        <li><a href="#tresor">2. Was einen sicheren Offline-Tresor auf dem Smartphone ausmacht</a></li>
+        <li><a href="#alltag">3. Struktur im Alltag: Math-Notes, Wiki-Links &amp; Einkaufslisten</a></li>
+        <li><a href="#backup">4. Datensicherung ohne Abo: Verschlüsselte Backups &amp; Markdown-Export</a></li>
+        <li><a href="#app">5. Die Lösung: Notizbuch, Einkaufs-Planer &amp; AES-256-Tresor in einer App</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="cloud">1. Cloud-Notizen vs. Local-First: Wo liegen deine Daten wirklich?</h2>
+    <p>Viele bekannte Notiz-Apps funktionieren heute nur noch mit Benutzerkonto und ständiger Internetverbindung. Dabei werden selbst banale Einkaufszettel, Tagebucheinträge oder vertrauliche Notizen auf fremde Server synchronisiert – und bei einem Serverausfall oder einer Kontosperre kommst du nicht mehr an deine eigenen Texte.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Merkmal</th>
+          <th>Klassische Cloud-Notiz-Apps</th>
+          <th>100 % Local-First Offline-Notizen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Speicherort</strong></td><td>Externe Server des Anbieters</td><td>Ausschließlich lokal auf deinem Smartphone</td></tr>
+        <tr><td><strong>Registrierung &amp; Abo</strong></td><td>Meist Konto-Zwang &amp; monatliche Kosten</td><td>Kein Konto, kein Tracking, keine laufenden Kosten</td></tr>
+        <tr><td><strong>Verfügbarkeit im Funkloch</strong></td><td>Oft eingeschränkt oder verzögert</td><td>Sofortige 0-ms-Verfügbarkeit überall auf der Welt</td></tr>
+        <tr><td><strong>Sicherheit für PINs</strong></td><td>Oft unverschlüsselt im normalen Notiz-Ordner</td><td>Separater AES-256-Tresor mit Biometrie &amp; Auto-Lock</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="tresor">2. Was einen sicheren Offline-Tresor auf dem Smartphone ausmacht</h2>
+    <p>Wenn du wichtige Zugangscodes, WLAN-Schlüssel oder Notfall-PINs auf dem Smartphone aufbewahrst, reicht ein einfacher Sichtschutz nicht aus. Achte auf diese drei Sicherheitsstufen:</p>
+    <p><strong>1. Echte Kryptografie (AES-GCM 256-Bit):</strong> Deine PIN wird lokal mit einem kryptografischen Schlüsselverfahren (PBKDF2) verarbeitet, sodass die Daten im Speicher unlesbar verschlüsselt liegen.<br />
+    <strong>2. Biometrie &amp; automatischer Lockout:</strong> Per Fingerabdruck öffnest du den Tresor in einer Sekunde – legst du das Handy weg, sperrt sich der Tresor nach 60 Sekunden Inaktivität automatisch wieder.<br />
+    <strong>3. Null-Wissen-Prinzip (Zero-Knowledge):</strong> Niemand außer dir kennt deine PIN. Deshalb ist ein lokales verschlüsseltes Backup besonders wichtig.</p>
+
+    <h2 id="alltag">3. Struktur im Alltag: Math-Notes, Wiki-Links &amp; Einkaufslisten</h2>
+    <p>Gute Notiz-Werkzeuge sparen im Alltag Zeit, ohne kompliziert zu werden: Mit <strong>Math-Notes</strong> rechnest du Ausgaben direkt in der Zeile aus (z. B. <code>15 * 4 = 60</code>), verknüpfst zusammengehörige Projekte über <code>[[Notiz-Titel]]</code> und nutzt beim Einkaufen eine Checkliste mit aktivem Display-Schutz und Kassenbon-Scanner.</p>
+
+    <h2 id="backup">4. Datensicherung ohne Abo: Verschlüsselte Backups &amp; Markdown-Export</h2>
+    <p>Ein häufiges Problem bei reinen Offline-Apps ist der Smartphone-Wechsel. Achte darauf, dass deine App deine Notizen als offenes <strong>Markdown-ZIP-Archiv</strong> (inklusive Foto-Anhängen) sowie deinen Tresor als <strong>verschlüsselte Backup-Datei</strong> exportieren kann – so bist du niemals an einen einzelnen Anbieter gebunden.</p>
+
+    <h2 id="app">5. Die Lösung: Notizbuch, Einkaufs-Planer &amp; AES-256-Tresor in einer App</h2>
+    <p>Genau für diesen geschützten Alltag haben wir <strong>Aura Notizen Pro</strong> entwickelt – mit unbegrenzten Offline-Notizen, Einkaufslisten und einem echten 256-Bit-Sicherheits-Tresor.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/Aura%20Note%20Pro.webp" alt="Aura Notizen Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura Notizen Pro – Sicher &amp; Lokal</h3>
+        <p>Unbegrenzte Rich-Text-Notizen mit Math-Notes, Wiki-Links &amp; Sprachmemos, Einkaufslisten mit Kassenbon-Scanner sowie ein 100 % werbefreier AES-256-Tresor mit Fingerabdruck &amp; 60s-Auto-Lock. Komplett ohne Cloud-Konto.</p>
+        <div class="btn-row">
+          <a href="../apps/note-pro.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Kann der App-Entwickler meine gespeicherten Notizen oder Tresor-PINs einsehen?</h4>
+      <p>Nein. Da es keine Server und keine Cloud-Konten gibt, verlassen deine Notizen und Tresor-Daten dein Smartphone zu keinem Zeitpunkt. Alle Verschlüsselungen finden ausschließlich lokal auf deinem Gerät statt.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Was passiert mit meinen Notizen, wenn ich ein neues Smartphone kaufe?</h4>
+      <p>Du exportierst deine gesamten Notizen samt Bildern als ZIP-Archiv (Markdown) sowie deinen Tresor als verschlüsselte Backup-Datei und spielst sie auf dem neuen Gerät wieder ein.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Funktionieren Sprachmemos und Math-Notes auch im Flugmodus?</h4>
+      <p>Ja, sowohl die Berechnung direkt im Text als auch deine gesamten Notizen, Checklisten und der PIN-Tresor arbeiten zu 100 % ohne Internetverbindung.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="vertraege-als-pdf-scannen.html">→ Verträge &amp; Zeugnisse mit dem Smartphone sauber als PDF scannen</a>
+        <a href="quishing-schutz-qr-codes.html">→ Quishing-Schutz: Gefährliche QR-Codes erkennen &amp; WLAN sicher teilen</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
