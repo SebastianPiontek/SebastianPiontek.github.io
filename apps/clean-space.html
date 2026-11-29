@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Clean &amp; Space – Speicher-Reiniger, Duplikat-Radar &amp; Swipe-Galerie | Aura Appworks</title>
+  <meta name="description" content="Ehrliche Speicherpflege ohne Fake-RAM-Booster: Interaktiver Speichertacho, Tiefenreinigung per sicherem SAF-Ordnerzugriff, Treemap-Kachelkarte, Duplikat-Radar &amp; Swipe-Foto-Galerie." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura-Clean-Space.webp" alt="Aura Clean &amp; Space App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">System, Speicher &amp; Galerie · v1.0 Pro</span>
+          <h1>Aura Clean &amp; Space</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Ehrliche Speicherpflege ohne Fake-RAM-Booster und ohne Cloud-Upload. Interaktiver SVG-Speichertacho, Tiefenreinigung per sicherem Ordnerzugriff (SAF), visuelle Speicher-Kachelkarte (Treemap), Duplikat-Radar mit Original-Erkennung, Sprachnachrichten-Player und Swipe-Foto-Galerie.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Interaktiver Speichertacho (% / GB)</div>
+        <div>✓ Visuelle Speicher-Kachelkarte (Treemap)</div>
+        <div>✓ Duplikat-Radar &amp; Sprachmemo-Player</div>
+        <div>✓ Swipe-Foto-Galerie mit Prüf-Übersicht</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Transparenter Speicher-Überblick &amp; Sicheres Aufräumen</h2>
+      <p>Entwickelt für alle, die echte Speicherfresser gezielt aufspüren und selbst entscheiden möchten, welche Dateien gelöscht werden.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Interaktiver Speichertacho &amp; Score</h3>
+        <p>Behalte deinen Gerätespeicher, die Aufschlüsselung nach Dateitypen und deine Pflege-Historie auf einen Blick im Auge.</p>
+        <ul>
+          <li>Antippbarer SVG-Tacho (% / Belegt GB / Frei GB)</li>
+          <li>Segmentbalken für Fotos, Videos, Audio &amp; Dokumente</li>
+          <li>1-Tap Schnellreinigung für temporäre Web-Caches</li>
+          <li>6 Schnellzugriffs-Karten für typische Platzfresser</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔎</div>
+        <h3>Tiefenreinigung &amp; Smart Clean</h3>
+        <p>Durchsucht ausgewählte Ordner nach echten Dateikriterien – ganz ohne übergriffige System-Vollzugriffe.</p>
+        <ul>
+          <li>Veraltete <code>.apk</code>-Installationspakete &amp; Dateien &gt; 100 MB</li>
+          <li>Abgebrochene Download-Reste (<code>.part</code>, <code>.tmp</code>, Archive)</li>
+          <li>Messenger-Reste &amp; leere 0-Byte-Ordner</li>
+          <li>Smart-Clean-Zauberstab zur schnellen Vorauswahl</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🗺️</div>
+        <h3>Visuelle Speicher-Karte (Treemap)</h3>
+        <p>Schalte von der Dateiliste auf eine proportionale Kachelkarte um und erkenne riesige Dateien sofort an ihrer Fläche.</p>
+        <ul>
+          <li>Kachelgröße entspricht exakt der Dateigröße in Bytes</li>
+          <li>Direktes Antippen &amp; Markieren großer Speicherfresser</li>
+          <li>Dynamischer Live-Zähler am Lösch-Button</li>
+          <li>Doppelte Sicherheitsabfrage vor jedem Löschen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👯</div>
+        <h3>Duplikat-Radar &amp; Audio-Player</h3>
+        <p>Vergleiche identische Dateien nebeneinander und höre Sprachnachrichten vor dem Löschen direkt an.</p>
+        <ul>
+          <li>Gruppierung nach exakter Byte-Größe &amp; Namensähnlichkeit</li>
+          <li>Goldenes Krönchen markiert das beste Original</li>
+          <li>Integrierter Schnell-Player für <code>.opus</code> &amp; <code>.m4a</code></li>
+          <li>Schützt vor versehentlichem Verlust wichtiger Erinnerungen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🖼️</div>
+        <h3>Swipe-Foto-Galerie mit Prüf-Grid</h3>
+        <p>Sortiere Urlaubs- und Serienbilder spielend leicht per Wischgeste aus – mit vollem Sicherheitsnetz am Ende.</p>
+        <ul>
+          <li>Links wischen = Papierkorb · Rechts wischen = Behalten</li>
+          <li>Vollbild-Schärfeprüfung &amp; Rückgängig-Taste (Undo)</li>
+          <li>Filter für Screenshots, letzte 30 Tage &amp; älter als 6 Monate</li>
+          <li>Kontroll-Übersicht vor dem endgültigen Löschen</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>Google-Play-Konform &amp; 100 % Lokal</h3>
+        <p>Keine falschen „RAM-Booster“-Versprechen und keine Hintergrundlöschung: Deine Dateien verlassen niemals dein Gerät.</p>
+        <ul>
+          <li>Sicherer Ordnerzugriff via Storage Access Framework (SAF)</li>
+          <li>AMOLED-Echtschwarz &amp; 12 Sprachen</li>
+          <li>Kein Benutzerkonto, keine Cloud-Analyse</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Dateisicherheit, höchste Google-Play-Richtlinienkonformität und flüssige Bedienung.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Dateizugriff</th><td>Offizielles Android Storage Access Framework (SAF) ohne <code>MANAGE_EXTERNAL_STORAGE</code></td></tr>
+        <tr><th>Analyse-Engine</th><td>Echte Byte-Größen-, Dateiendungs- &amp; Duplikat-Erkennung im Arbeitsspeicher</td></tr>
+        <tr><th>Visualisierung</th><td>Interaktiver SVG-Speichertacho &amp; proportionale Treemap-Kachelkarte</td></tr>
+        <tr><th>Galerie-Engine</th><td>Touch-Swipe-Stapel mit Vollbild-Zoom, Undo &amp; abschließender Prüf-Matrix</td></tr>
+        <tr><th>Audio-Vorschau</th><td>Web Audio API Direkt-Player mit Equalizer für Sprachmemos</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, JA, PL, TR, RU, HI, KO)</td></tr>
+        <tr><th>Themes &amp; Komfort</th><td>AMOLED Gold, Ocean-Blau, Titan-Silber &amp; Bewegung-reduzieren-Modus</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Keine Übertragung von Fotos oder Dateien</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Clean &amp; Space und sicheres Aufräumen auf Android wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Löscht die App automatisch Fotos oder Dokumente ohne meine Zustimmung?</h3>
+      <p>Nein, niemals. Weder bei der Tiefenreinigung noch in der Swipe-Galerie wird etwas im Hintergrund gelöscht. Du erhältst vor jedem endgültigen Löschvorgang eine klare Übersicht und Sicherheitsabfrage.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Warum verzichtet die App bewusst auf einen „RAM-Booster“ oder „CPU-Kühler“?</h3>
+      <p>Moderne Android-Systeme verwalten den Arbeitsspeicher selbstständig. Sogenannte RAM-Booster zwingen Apps zum Neustart und verbrauchen dadurch oft mehr Akku. Aura Clean &amp; Space konzentriert sich stattdessen ehrlich auf echte Speicherfresser im Gerätespeicher.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Werden meine Fotos oder Sprachnachrichten auf einen Server hochgeladen?</h3>
+      <p>Nein. Alle Scans, Bildvorschauen, Duplikat-Vergleiche und Sprachmemo-Wiedergaben laufen zu 100 % lokal auf deinem Smartphone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich ein versehentlich nach links gewischtes Foto in der Swipe-Galerie zurückholen?</h3>
+      <p>Ja. Über den Rückgängig-Button (Undo) holst du das letzte Foto sofort zurück – und zusätzlich kannst du am Ende in der Prüf-Übersicht jedes markierte Foto einzeln wieder abwählen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Das Speicher-Dashboard, der komplette Systemscan mit Einzeldateiliste sowie bis zu 15 Fotos pro Galerie-Durchlauf sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Werkzeuge frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Android-Speicher voll? Versteckte Platzfresser &amp; doppelte Fotos sicher finden</span>
+      </div>
+      <a href="../ratgeber/android-speicher-voll-freigeben.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
