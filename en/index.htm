@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Appworks – 100% On-Device Android Apps &amp; Offline Tools</title>
+  <meta name="description" content="High-precision Android utilities, security tools, audio labs &amp; learning trainers by Aura Appworks. 100% local on-device processing – no cloud, no tracking, no subscriptions." />
+  <link rel="canonical" href="https://aura-appworks.de" />
+  <link rel="alternate" hreflang="de" href="https://aura-appworks.de" />
+  <link rel="alternate" hreflang="en" href="https://aura-appworks.de" />
+  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de" />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold); }
+    .brand-box img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
+    .nav-right { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; }
+    .lang-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--gold-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+    .hero {
+      background: linear-gradient(145deg, #131313, #080808);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: #fff; line-height: 1.18; margin-bottom: 14px; }
+    .hero p { color: #d4d4d8; max-width: 720px; margin: 0 auto 24px; font-size: 1.06rem; }
+    .btn-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 38px 0 14px;
+    }
+    .row-head h2 { font-size: 1.35rem; color: var(--gold-light); }
+    .scroll-btns { display: flex; gap: 8px; }
+    .scroll-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--gold-light);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .app-row {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .app-row::-webkit-scrollbar { display: none; }
+    .app-card {
+      flex: 0 0 250px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .app-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .app-card img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; margin-bottom: 12px; border: 1px solid rgba(212,175,55,0.35); }
+    .app-card h3 { color: #fff; font-size: 1.05rem; margin-bottom: 6px; }
+    .app-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .app-link { font-size: 0.88rem; font-weight: 600; color: var(--gold); }
+    .founder {
+      margin-top: 52px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .founder-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      background: #181818;
+    }
+    .guides-box {
+      margin-top: 48px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin: 18px 0 22px;
+    }
+    .guide-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .guide-item h3 { color: var(--gold-light); font-size: 1.02rem; margin-bottom: 6px; }
+    .guide-item p { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand-box">
+        <img src="../Bilder-Fotos/Aura-Appworks.webp" alt="Aura Appworks Logo" />
+        <span>AURA APPWORKS</span>
+      </a>
+      <div class="nav-right">
+        <a href="#apps">Apps</a>
+        <a href="ratgeber/index.html">Guides</a>
+        <a href="../index.html" class="lang-pill">🌐 DE | EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">100% On-Device · Made in Germany</span>
+      <h1>First-Class Android Apps for Your Everyday Life</h1>
+      <p>
+        Precision utilities, security vaults, acoustic labs, and learning trainers. Every Aura Appworks application runs 100% locally on your smartphone — zero cloud uploads, zero accounts, and fair one-time lifetime licenses instead of subscriptions.
+      </p>
+      <div class="btn-row">
+        <a href="#apps" class="btn btn-gold">Explore All 17 Apps</a>
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-outline">Google Play Store ↗</a>
+      </div>
+    </section>
+    <div id="apps">
+      <!-- Category 1 -->
+      <div class="row-head">
+        <h2>Office &amp; Media</h2>
+        <div class="scroll-btns">
+          <button class="scroll-btn" onclick="document.getElementById('row1').scrollBy({left:-280,behavior:'smooth'})">‹</button>
+          <button class="scroll-btn" onclick="document.getElementById('row1').scrollBy({left:280,behavior:'smooth'})">›</button>
+        </div>
+      </div>
+      <div class="app-row" id="row1">
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20PDF%20Scanner.webp" alt="Aura PDF Scanner &amp; Converter Pro" />
+            <h3>Aura PDF Scanner &amp; Converter Pro</h3>
+            <p>Offline OCR, edge detection, digital signature, GDPR redaction &amp; biometric vault.</p>
+          </div>
+          <a href="apps/pdf-scanner.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp" alt="Aura QR &amp; Barcode Scanner Pro" />
+            <h3>Aura QR &amp; Barcode Scanner Pro</h3>
+            <p>17 code formats, 5-point anti-quishing link guard, Wi-Fi QR &amp; food E-number checker.</p>
+          </div>
+          <a href="apps/qr-scanner.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Note%20Pro.webp" alt="Aura Notes Pro" />
+            <h3>Aura Notes Pro</h3>
+            <p>Unlimited offline rich-text notes, Math-Notes, shopping planner &amp; AES-256 vault.</p>
+          </div>
+          <a href="apps/note-pro.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp" alt="Aura Image Converter &amp; Compressor Pro" />
+            <h3>Aura Image Converter &amp; Compressor</h3>
+            <p>Offline JPG, PNG, WebP &amp; HEIC converter with &lt;200 KB profiles &amp; 1-tap GPS/EXIF removal.</p>
+          </div>
+          <a href="apps/image-converter.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/AURA-E-BOOK-PRO.webp" alt="Aura E-Book Reader Pro" />
+            <h3>Aura E-Book Reader Pro</h3>
+            <p>Offline EPUB, PDF, CBZ &amp; TXT reader with Sepia/AMOLED modes &amp; TTS audiobook player.</p>
+          </div>
+          <a href="apps/ebook-pro.html" class="app-link">View App Details →</a>
+        </article>
+      </div>
+
+      <!-- Category 2 -->
+      <div class="row-head">
+        <h2>Tools &amp; Measurement</h2>
+        <div class="scroll-btns">
+          <button class="scroll-btn" onclick="document.getElementById('row2').scrollBy({left:-280,behavior:'smooth'})">‹</button>
+          <button class="scroll-btn" onclick="document.getElementById('row2').scrollBy({left:280,behavior:'smooth'})">›</button>
+        </div>
+      </div>
+      <div class="app-row" id="row2">
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Dezibel.webp" alt="Aura Decibel Pro" />
+            <h3>Aura Decibel Pro</h3>
+            <p>Precision dB(A) &amp; dB(C) sound level meter, FFT spectrum &amp; printable PDF noise log.</p>
+          </div>
+          <a href="apps/dezibel-pro.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp" alt="Aura Currency Converter Pro" />
+            <h3>Aura Currency Converter Pro</h3>
+            <p>150+ currencies, gold &amp; crypto offline, bazaar bargaining screen &amp; travel cash vault.</p>
+          </div>
+          <a href="apps/waehrungsrechner.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Rechner%20Pro.webp" alt="Aura Calculator Pro" />
+            <h3>Aura Calculator Pro</h3>
+            <p>Commercial &amp; scientific calculator with receipt tape history, VAT, tip split &amp; units.</p>
+          </div>
+          <a href="apps/rechner-pro.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Kommpass.webp" alt="Aura Compass Pro" />
+            <h3>Aura Compass Pro</h3>
+            <p>360° sighting compass, dual spirit level with tare, offline GPS waypoints &amp; SOS suite.</p>
+          </div>
+          <a href="apps/kompass-pro.html" class="app-link">View App Details →</a>
+        </article>
+      </div>
+
+      <!-- Category 3 -->
+      <div class="row-head">
+        <h2>Tech &amp; System</h2>
+        <div class="scroll-btns">
+          <button class="scroll-btn" onclick="document.getElementById('row3').scrollBy({left:-280,behavior:'smooth'})">‹</button>
+          <button class="scroll-btn" onclick="document.getElementById('row3').scrollBy({left:280,behavior:'smooth'})">›</button>
+        </div>
+      </div>
+      <div class="app-row" id="row3">
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp" alt="Aura Device Info &amp; Phone Check Pro" />
+            <h3>Aura Device Info &amp; Phone Check</h3>
+            <p>Display Hz, OLED &amp; touch matrix test, sensors, Widevine DRM &amp; PDF inspection report.</p>
+          </div>
+          <a href="apps/device-info.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Netspeed%20pro.webp" alt="Aura NetSpeed Pro" />
+            <h3>Aura NetSpeed Pro</h3>
+            <p>Download, upload, ping, jitter &amp; Bufferbloat grade (A+ to F) with live Wi-Fi walk monitor.</p>
+          </div>
+          <a href="apps/net-speed.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Clean%20und%20Space.webp" alt="Aura Clean &amp; Space" />
+            <h3>Aura Clean &amp; Space</h3>
+            <p>Honest storage cleaner with treemap view, duplicate radar &amp; swipe photo gallery.</p>
+          </div>
+          <a href="apps/clean-space.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp" alt="Aura ZIP &amp; Archive Extractor Pro" />
+            <h3>Aura ZIP &amp; Archive Extractor Pro</h3>
+            <p>Offline ZIP, RAR, 7Z &amp; TAR.GZ extractor with AES-256 encryption &amp; quick-peek preview.</p>
+          </div>
+          <a href="apps/zip-extractor.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20Precision%20Audio.webp" alt="Aura Precision Audio Pro" />
+            <h3>Aura Precision Audio Pro</h3>
+            <p>1 Hz–22 kHz tone generator, WAV export, 165 Hz water eject, binaural beats &amp; audiometry.</p>
+          </div>
+          <a href="apps/precision-audio.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura%20JSON%20Base64.webp" alt="Aura JSON &amp; Base64 Pro" />
+            <h3>Aura JSON &amp; Base64 Pro</h3>
+            <p>Offline JWT decoder with live countdown, JSON/XML explorer, diff &amp; SHA-256 hasher.</p>
+          </div>
+          <a href="apps/json-base64.html" class="app-link">View App Details →</a>
+        </article>
+      </div>
+
+      <!-- Category 4 -->
+      <div class="row-head">
+        <h2>Aura Academy</h2>
+        <div class="scroll-btns">
+          <button class="scroll-btn" onclick="document.getElementById('row4').scrollBy({left:-280,behavior:'smooth'})">‹</button>
+          <button class="scroll-btn" onclick="document.getElementById('row4').scrollBy({left:280,behavior:'smooth'})">›</button>
+        </div>
+      </div>
+      <div class="app-row" id="row4">
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura-IQ-Test_.webp" alt="Aura IQ Test &amp; Logic Pro" />
+            <h3>Aura IQ Test &amp; Logic Pro</h3>
+            <p>Age-normed cognitive audits, 5-axis neuro radar, daily brain boost &amp; Gaussian certificate.</p>
+          </div>
+          <a href="apps/iq-test.html" class="app-link">View App Details →</a>
+        </article>
+        <article class="app-card">
+          <div>
+            <img src="../Bilder-Fotos/Aura-Einstellungs-Trainer.webp" alt="Aura Aptitude Test Trainer" />
+            <h3>Aura Aptitude Test Trainer</h3>
+            <p>Civil service &amp; career exam simulator with 60s timer, d2 concentration test &amp; error trainer.</p>
+          </div>
+          <a href="apps/einstellungstrainer.html" class="app-link">View App Details →</a>
+        </article>
+      </div>
+    </div>
+
+    <section class="founder">
+      <div class="founder-badge">🛡️</div>
+      <div style="flex:1; min-width:240px;">
+        <h2 style="color:var(--gold-light); margin-bottom:8px;">Privacy by Architecture – Built by Sebastian Piontek</h2>
+        <p style="color:#d4d4d8; font-size:0.95rem;">
+          At Aura Appworks, your documents, photos, passwords, and test results never leave your smartphone. Every app is engineered in Germany with local-first storage, OLED dark mode, and transparent one-time Lifetime Passes without hidden subscriptions.
+        </p>
+      </div>
+    </section>
+
+    <section class="guides-box">
+      <h2 style="color:var(--gold-light); margin-bottom:6px;">Practical Guides &amp; Checklists</h2>
+      <div class="guides-grid">
+        <article class="guide-item">
+          <h3>Noise Levels &amp; Decibel Reference Guide</h3>
+          <p>Understand dB(A) thresholds, everyday noise levels, and how to document disturbances properly.</p>
+          <a href="ratgeber/laermbelaestigung-dezibel.html" class="app-link">Read Guide →</a>
+        </article>
+        <article class="guide-item">
+          <h3>Buying a Used Smartphone: 10-Point Checklist</h3>
+          <p>Check FRP locks, OLED burn-in, touch zones, battery health, and sensors before paying.</p>
+          <a href="ratgeber/gebrauchtes-smartphone.html" class="app-link">Read Guide →</a>
+        </article>
+        <article class="guide-item">
+          <h3>Remove GPS Metadata &amp; Compress Under 200 KB</h3>
+          <p>Strip hidden EXIF location tags and resize photos locally without cloud uploads.</p>
+          <a href="ratgeber/gps-daten-loeschen.html" class="app-link">Read Guide →</a>
+        </article>
+      </div>
+      <a href="ratgeber/index.html" class="btn btn-outline">Browse All 17 Practical Guides →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Founder: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Deutsch (DE)</a>
+      <a href="../impressum.html">Legal Notice</a>
+      <a href="../datenschutz.html">Privacy Policy</a>
+      <a href="mailto:support@aura-appworks.de">support@aura-appworks.de</a>
+    </div>
+  </footer>
+</body>
+</html>
