@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Bild-Konverter &amp; Komprimierer Pro – Offline JPG, PNG, WebP &amp; EXIF-Schutz | Aura Appworks</title>
+  <meta name="description" content="Offline Bilder konvertieren &amp; verkleinern für Android: JPG, PNG, WebP &amp; HEIC mit 12 Profilen (inkl. Bewerbung unter 200 KB), Stapelverarbeitung, Wasserzeichen &amp; 1-Tap GPS/EXIF-Löschung." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp" alt="Aura Bild-Konverter &amp; Komprimierer Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Medien, Foto &amp; Datenschutz · v1.0 Pro</span>
+          <h1>Aura Bild-Konverter &amp; Komprimierer Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein privates Bild- &amp; Komprimierungs-Studio für Android. Wandelt JPG, PNG, WebP und HEIC komplett offline um, verkleinert Bewerbungsfotos und Belege mit 12 Praxis-Profilen präzise unter 200 KB oder 500 KB, schützt Bilder mit eigenem Wasserzeichen und löscht GPS- &amp; EXIF-Standortdaten mit einem Tipp.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ JPG, PNG, WebP &amp; HEIC Konverter</div>
+        <div>✓ 12 Praxis-Profile (inkl. unter 200 KB)</div>
+        <div>✓ 1-Tap GPS- &amp; EXIF-Metadaten-Löschung</div>
+        <div>✓ Stapelverarbeitung &amp; Wasserzeichen</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Gestochen scharf verkleinern &amp; Standortdaten schützen</h2>
+      <p>Entwickelt für Online-Bewerbungen, Behörden-Uploads, Kleinanzeigen-Verkäufer und Webdesigner, die ihre Fotos niemals auf fremde Server hochladen wollen.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔄</div>
+        <h3>JPG, PNG, WebP &amp; HEIC Konverter</h3>
+        <p>Wandle inkompatible Smartphone-Formate wie Apple HEIC oder riesige PNG-Screenshots blitzschnell in universelles JPG oder modernes WebP um.</p>
+        <ul>
+          <li>Unterstützt JPG, PNG, WebP &amp; HEIC als Eingabe</li>
+          <li>Verlustarme Qualitätssteuerung von 10 % bis 100 %</li>
+          <li>Live-Vorher/Nachher-Vergleich mit KB-/MB-Ersparnis</li>
+          <li>100 % lokale Verarbeitung direkt im Arbeitsspeicher</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>12 Praxis-Profile (unter 200 KB)</h3>
+        <p>Schluss mit abgelehnten Uploads: Wähle direkt fertige Zielprofile für Bewerbungsportale, Behörden, E-Mail oder Websites.</p>
+        <ul>
+          <li>Bewerbungsfoto-Profil (garantiert unter 200 KB)</li>
+          <li>Behörden- &amp; Versicherungs-Upload (unter 500 KB)</li>
+          <li>Social-Media-, WebP-Shop- &amp; E-Mail-Profile</li>
+          <li>Individuelle Pixel-Breite/-Höhe mit Seitenverhältnis-Schutz</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>1-Tap GPS- &amp; EXIF-Metadaten-Schutz</h3>
+        <p>Entferne unsichtbare GPS-Koordinaten, Kameradaten und Aufnahmezeiten zuverlässig, bevor du Fotos auf Kleinanzeigen oder in Foren teilst.</p>
+        <ul>
+          <li>Bereinigt GPS-Standort, Gerätemodell &amp; Zeitstempel</li>
+          <li>Volle Bildschärfe bleibt vollständig erhalten</li>
+          <li>Schützt deine private Wohnadresse beim Online-Verkauf</li>
+          <li>Keine Server-Übertragung deiner Originalfotos</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>Stapelverarbeitung (Batch-Modus)</h3>
+        <p>Bearbeite Dutzende Fotos, Dokumente oder Produktbilder in einem einzigen Durchgang statt jedes Bild einzeln anzupassen.</p>
+        <ul>
+          <li>Mehrere Bilder gleichzeitig konvertieren &amp; verkleinern</li>
+          <li>Einheitliche EXIF-Löschung für den gesamten Stapel</li>
+          <li>Gesammeltes Speichern oder Teilen als ZIP-Paket</li>
+          <li>RAM-schonende Einzelbild-Pipeline gegen Abstürze</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💧</div>
+        <h3>Eigenes Text- &amp; Bild-Wasserzeichen</h3>
+        <p>Kennzeichne Ausweiskopien, Entwürfe oder Produktfotos vor dem Versenden mit einem individuellen Vermerk.</p>
+        <ul>
+          <li>Freier Wunschtext (z. B. <em>„Kopie nur für Vermieter“</em>)</li>
+          <li>Einstellbare Position, Schriftgröße &amp; Transparenz</li>
+          <li>Schützt vor unbefugter Weiterverwendung deiner Fotos</li>
+          <li>Komplett offline ohne Vorlagen-Download</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✨</div>
+        <h3>AMOLED-Design &amp; 12 Sprachen</h3>
+        <p>Übersichtliche Bedienung auf Smartphones und Tablets – ganz ohne Cloud-Konto, Tracking oder laufende Abos.</p>
+        <ul>
+          <li>AMOLED-Echtschwarz (#000000) &amp; Champagnergold</li>
+          <li>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</li>
+          <li>Funktioniert auch im Flugmodus zu 100 %</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Bildschärfe bei kleinster Dateigröße, zuverlässige EXIF-Bereinigung und 100 % Privatsphäre.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Bild-Engine</th><td>Lokale Canvas- &amp; Codec-Pipeline (JPG, PNG, WebP, HEIC-Dekodierung)</td></tr>
+        <tr><th>Zielgrößen-Logik</th><td>Iterative Qualitäts- &amp; Auflösungsanpassung für exakte KB-Limits</td></tr>
+        <tr><th>12 Praxis-Profile</th><td>Online-Bewerbung (&lt;200 KB), Behörde (&lt;500 KB), E-Mail, WebP &amp; Custom</td></tr>
+        <tr><th>Metadaten-Schutz</th><td>Vollständiges Entfernen von EXIF-, GPS- &amp; Kameradaten im Header</td></tr>
+        <tr><th>Stapel-Verarbeitung</th><td>Sequenzielle Batch-Pipeline mit optionalem ZIP-Export</td></tr>
+        <tr><th>Wasserzeichen</th><td>Konfigurierbares Text-Overlay für Ausweiskopien &amp; Urheberschutz</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Upload privater Fotos auf Server</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Bild-Konverter &amp; Komprimierer Pro und sichere Bildoptimierung wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Werden meine Fotos oder Ausweiskopien auf einen Server hochgeladen?</h3>
+      <p>Nein, niemals. Im Gegensatz zu vielen Online-Konvertern im Browser verarbeitet Aura Bild-Konverter &amp; Komprimierer Pro sämtliche Bilder zu 100 % lokal im Arbeitsspeicher deines Smartphones.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie bekomme ich ein Bewerbungsfoto scharf unter 200 KB?</h3>
+      <p>Wähle einfach das fertige Profil <em>„Bewerbung (&lt; 200 KB)“</em>. Die App passt Auflösung und JPG-Komprimierung automatisch so an, dass dein Porträt gestochen scharf bleibt und sicher unter der 200-KB-Grenze liegt.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Leidet die Bildqualität, wenn ich GPS- und EXIF-Daten lösche?</h3>
+      <p>Nein. Das Entfernen von EXIF- und Standortdaten löscht ausschließlich die unsichtbaren Textinformationen in der Datei – die Bildpixel selbst bleiben unverändert.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich auch mehrere Bilder gleichzeitig verkleinern?</h3>
+      <p>Ja. Im Stapel-Modus wählst du mehrere Fotos auf einmal aus, komprimierst sie mit deinen gewählten Einstellungen und speicherst sie gesammelt auf deinem Gerät.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Einzelbild-Konvertierung, Komprimierung und EXIF-Löschung sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und die Stapelverarbeitung mit einem Einmalkauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">GPS-Daten aus Fotos löschen &amp; Bilder unter 200 KB komprimieren – ohne Cloud-Upload</span>
+      </div>
+      <a href="../ratgeber/gps-daten-loeschen.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
