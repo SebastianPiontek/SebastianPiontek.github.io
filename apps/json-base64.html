@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura JSON &amp; Base64 Pro – Offline JWT-Decoder, JSON-Explorer &amp; Hasher | Aura Appworks</title>
+  <meta name="description" content="100 % lokales Entwickler-Studio für Android: 4-Wege Base64/Hex/Binär-Konverter, Offline JWT-Decoder mit Live-Countdown, JSON/XML-Explorer mit Auto-Reparatur &amp; Diff, SHA-256 Hasher, RegEx &amp; Cron." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura%20Json%20Base64.webp" alt="Aura JSON &amp; Base64 Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Entwicklung, Daten &amp; Sicherheit · v1.0 Pro</span>
+          <h1>Aura JSON &amp; Base64 Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein kompromissloses On-Device Entwickler-Studio für Android. 4-Wege-Konverter (Text, Base64, Hex, Binär), Offline-JWT-Decoder mit Live-Countdown, klappbarer JSON/XML-Explorer mit Auto-Reparatur, JSONPath &amp; Diff, lokaler SHA-256/512 &amp; MD5 Hasher, Data-URI-Generator, RegEx-Tester und Cron-Übersetzer.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Echtzeit Base64, Hex, Binär &amp; Bildvorschau</div>
+        <div>✓ Offline-JWT-Decoder mit Live-Countdown</div>
+        <div>✓ JSON/XML-Explorer, Auto-Reparatur &amp; Diff</div>
+        <div>✓ SHA-256/512 Hasher, RegEx &amp; Cron-Tools</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Sicheres Debugging ohne Datenabfluss</h2>
+      <p>Entwickelt für Softwareentwickler, DevOps-Engineers, IT-Admins und Studenten, die sensible Payloads und Tokens niemals in öffentliche Online-Tools kopieren möchten.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔤</div>
+        <h3>4-Wege-Konverter &amp; JWT-Decoder</h3>
+        <p>Wandle Daten in Echtzeit um und zerlege eingefügte JSON Web Tokens direkt im Arbeitsspeicher ohne Serveranfrage.</p>
+        <ul>
+          <li>UTF-8 Text, Base64 (URL-safe), Hex &amp; Binär/Dezimal</li>
+          <li>Automatische JWT-Erkennung (<code>eyJ...</code>) mit Ablauf-Badge</li>
+          <li>Sekundengenauer Countdown bis zum Ablauf (<code>exp</code>)</li>
+          <li>Live-Bildvorschau bei Base64-PNG, JPEG, SVG &amp; WebP</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌿</div>
+        <h3>JSON/XML-Explorer, Auto-Fix &amp; Diff</h3>
+        <p>Untersuche verschachtelte API-Antworten im klappbaren Syntax-Baum, repariere Syntaxfehler oder vergleiche zwei Versionen.</p>
+        <ul>
+          <li>Klappbarer Baum mit Volltextsuche &amp; XML ⇄ JSON</li>
+          <li>1-Klick-Kopieren des exakten JSONPath (<code>$.items[0]</code>)</li>
+          <li>Auto-Reparatur für Trailing Commas &amp; einfache Quotes</li>
+          <li>Zwei-Wege-Diff (Grün = Neu, Rot = Geändert/Entfernt)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>Crypto- &amp; Datei-Hasher (SHA / MD5)</h3>
+        <p>Berechne kryptografische Prüfsummen für Texte und Dateien lokal – mit automatischem Schutz sensibler Eingaben.</p>
+        <ul>
+          <li>SHA-256, SHA-512, SHA-1 (Web Crypto) &amp; MD5</li>
+          <li>Soll-/Ist-Checksummenvergleich mit Grün/Rot-Status</li>
+          <li>60-Sekunden-Auto-Clear &amp; keinerlei Verlaufs-Speicherung</li>
+          <li>Chunk-basierte Verarbeitung für zuverlässige Ergebnisse</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🖼️</div>
+        <h3>Data-URI &amp; Image-Snippet-Studio</h3>
+        <p>Wandle Grafiken direkt auf dem Smartphone in einbettungsfertige Data-URIs, HTML-Tags oder CSS-Hintergründe um.</p>
+        <ul>
+          <li>Unterstützt PNG, SVG, JPG &amp; WebP mit Vorschau</li>
+          <li>Fertige Snippets für HTML <code>&lt;img&gt;</code> &amp; CSS</li>
+          <li>Automatischer Datei-Export ab 500 KB (Clipboard-Schutz)</li>
+          <li>Direktes Teilen über das native Android-Share-Sheet</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛠️</div>
+        <h3>Code-Snippets, UUID, RegEx &amp; Cron</h3>
+        <p>Gebündelte Alltagswerkzeuge für Backend, Frontend und Systemadministration in vier übersichtlichen Kategorien.</p>
+        <ul>
+          <li>Code-Generator (JS, TS, Python, C#, Rust &amp; cURL)</li>
+          <li>UUID-v4-Generator, UNIX-Timestamp &amp; URL-Encoder</li>
+          <li>RegEx-Tester mit Vorlagen &amp; String Case Converter</li>
+          <li>Cron-Job-Übersetzer (5 Felder ➔ Klartext in 12 Sprachen)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>100 % On-Device &amp; Null Tracking</h3>
+        <p>Kein Text, kein Token und keine Datei verlässt jemals dein Smartphone. Tabs 1 &amp; 2 sind dauerhaft kostenlos nutzbar.</p>
+        <ul>
+          <li>100 % offline im Flugmodus lauffähig</li>
+          <li>AMOLED-Echtschwarz &amp; 3 Themes (Gold, Ocean, Titanium)</li>
+          <li>12 Sprachen (Markenname &amp; Fachbegriffe unverändert)</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Datensicherheit, sofortige Offline-Reaktion und höchste Code-Qualität.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Konverter-Engine</th><td>Echtzeit UTF-8, Base64 (Standard/URL-safe), Hex, Binär &amp; Dezimal</td></tr>
+        <tr><th>JWT-Analyse</th><td>Lokale Header-/Payload-Dekodierung mit <code>exp</code>-Live-Countdown</td></tr>
+        <tr><th>JSON / XML Studio</th><td>Baum-Explorer, JSONPath-Generator, Auto-Reparatur, Minify &amp; Diff</td></tr>
+        <tr><th>Kryptografie</th><td>Native Web Crypto API (SHA-256/512/1) &amp; Chunk-MD5 + 60s-Auto-Clear</td></tr>
+        <tr><th>Entwickler-Tools</th><td>Code-Export (6 Sprachen), UUID v4, UNIX-Zeit, RegEx, HEX/RGB/HSL &amp; Cron</td></tr>
+        <tr><th>Clipboard-Schutz</th><td>Automatischer <code>.txt</code>-Datei-Export bei Data-URIs über 500 KB</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, JA, PL, TR, RU, HI, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Keine Server-Logs von Tokens oder Code</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura JSON &amp; Base64 Pro und sichere Offline-Entwickler-Tools wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Werden meine eingefügten JWT-Tokens oder JSON-Payloads an einen Server gesendet?</h3>
+      <p>Nein, zu keinem Zeitpunkt. Alle Konvertierungen, JWT-Dekodierungen und Hash-Berechnungen finden ausschließlich lokal im Arbeitsspeicher deines Smartphones statt.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie funktioniert der Offline-JWT-Decoder?</h3>
+      <p>Sobald du ein Token (<code>eyJ...</code>) in das Eingabefeld einfügst, zerlegt die App Header und Payload lokal, zeigt alle Claims übersichtlich an und berechnet aus dem <code>exp</code>-Feld einen sekundengenauen Ablauf-Countdown.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Welche Funktionen sind dauerhaft kostenlos nutzbar?</h3>
+      <p>Der komplette 4-Wege-Konverter (Text, Base64, Hex, Binär), der Offline-JWT-Decoder inklusive Live-Countdown sowie der vollständige JSON/XML-Explorer mit Auto-Reparatur, JSONPath und Diff (Tabs 1 &amp; 2) sind dauerhaft kostenlos und offline nutzbar.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Warum werden im Hash-Werkzeug keine Eingaben im Verlauf gespeichert?</h3>
+      <p>Weil im Hasher häufig Passwörter, API-Keys oder geheime Prüfsummen geprüft werden. Zu deiner Sicherheit werden Eingaben dort absichtlich nicht protokolliert und nach 60 Sekunden automatisch geleert.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Mit dem einmaligen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle erweiterten Profi-Tabs (Hasher, Data-URI &amp; Tools &amp; Code) ohne Abo frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen</span>
+      </div>
+      <a href="../ratgeber/json-validieren-jwt-token-offline-pruefen.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
