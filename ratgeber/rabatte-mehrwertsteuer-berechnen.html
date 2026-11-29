@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rabatte, Trinkgeld &amp; Mehrwertsteuer blitzschnell im Laden berechnen | Aura Appworks Ratgeber</title>
+  <meta name="description" content="So berechnest du Preisnachlässe, Brutto-Netto-Mehrwertsteuer (19 % &amp; 7 %), Trinkgeld-Aufteilung und Zinseszins blitzschnell und fehlerfrei direkt auf dem Smartphone." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Rabatte, Trinkgeld & Mehrwertsteuer blitzschnell im Laden berechnen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; Rabatte &amp; Mehrwertsteuer berechnen
+    </div>
+    <span class="badge">Alltag &amp; Finanzen · Ratgeber</span>
+
+    <h1>Rabatte, Trinkgeld &amp; Mehrwertsteuer blitzschnell im Laden berechnen</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 4 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Der häufigste Prozent-Fehler:</strong> Wer aus einem Bruttopreis (inkl. 19 % MwSt.) den Nettopreis berechnen will, darf <strong>nicht einfach 19 % abziehen</strong> – sonst entsteht ein Rechenfehler.</li>
+        <li><strong>Doppel-Rabatte richtig rechnen:</strong> „20 % + 10 % Extra-Rabatt“ ergeben nicht 30 %, sondern 28 % Gesamtersparnis, weil der zweite Rabatt vom bereits reduzierten Preis abgezogen wird.</li>
+        <li><strong>Kassenrollen-Verlauf statt Zettelwirtschaft:</strong> Mit einem gespeicherten Rechenverlauf behältst du beim Einkaufen oder bei der Haushaltsabrechnung jeden Zwischenschritt im Blick.</li>
+        <li><strong>Alles in einem Werkzeug:</strong> Vom Rabatt- und Trinkgeldrechner bis hin zu Einheiten-Umrechner, Bruchrechner und Sparplan-Rechner.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#mwst">1. Brutto &amp; Netto: Warum man 19 % MwSt. nicht einfach abziehen darf</a></li>
+        <li><a href="#rabatt">2. Rabatte &amp; Doppel-Aktionen im Schlussverkauf sofort durchschauen</a></li>
+        <li><a href="#trinkgeld">3. Trinkgeld &amp; Gruppenrechnungen im Restaurant fair aufteilen</a></li>
+        <li><a href="#kassenrolle">4. Warum ein Kassenrollen-Verlauf im Alltag so praktisch ist</a></li>
+        <li><a href="#app">5. Die Lösung: Kaufmännischer Taschenrechner mit Finanz- &amp; Einheiten-Suite</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="mwst">1. Brutto &amp; Netto: Warum man 19 % MwSt. nicht einfach abziehen darf</h2>
+    <p>Einer der häufigsten Rechenfehler im Alltag passiert bei der Mehrwertsteuer: Kostet ein Gerät <strong>119,00 € brutto</strong> (inklusive 19 % MwSt.), beträgt der Nettopreis exakt <strong>100,00 €</strong>. Zieht man fälschlicherweise 19 % von 119,00 € ab, erhält man falsche 96,39 €.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Rechenziel</th>
+          <th>Formel (19 % Regelsatz)</th>
+          <th>Formel (7 % ermäßigt)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Von Netto zu Brutto</strong></td><td><code>Netto × 1,19</code></td><td><code>Netto × 1,07</code></td></tr>
+        <tr><td><strong>Von Brutto zu Netto</strong></td><td><code>Brutto ÷ 1,19</code></td><td><code>Brutto ÷ 1,07</code></td></tr>
+        <tr><td><strong>Enthaltene MwSt. berechnen</strong></td><td><code>Brutto − (Brutto ÷ 1,19)</code></td><td><code>Brutto − (Brutto ÷ 1,07)</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="rabatt">2. Rabatte &amp; Doppel-Aktionen im Schlussverkauf sofort durchschauen</h2>
+    <p>Steht an einem Artikel <em>„79,90 € minus 25 %“</em>, hilft ein kaufmännischer Taschenrechner, bei dem du direkt <code>79,90 - 25%</code> eintippen kannst und sofort den Endpreis von <strong>59,93 €</strong> sowie deine Ersparnis siehst. Bei gestaffelten Rabatten (z. B. erst 20 % und an der Kasse noch einmal 10 %) wird der zweite Nachlass immer auf den bereits reduzierten Betrag gerechnet.</p>
+
+    <h2 id="trinkgeld">3. Trinkgeld &amp; Gruppenrechnungen im Restaurant fair aufteilen</h2>
+    <p>Wenn eine Gruppe gemeinsam im Restaurant sitzt, lässt sich die Gesamtrechnung mit einem integrierten <strong>Trinkgeld- &amp; Personen-Split-Rechner</strong> in Sekunden aufteilen: Einfach Rechnungsbetrag, gewünschten Trinkgeld-Prozentsatz (z. B. 10 %) und Personenzahl eingeben – schon steht der genaue Anteil pro Person fest.</p>
+
+    <h2 id="kassenrolle">4. Warum ein Kassenrollen-Verlauf im Alltag so praktisch ist</h2>
+    <p>Beim Zusammenrechnen von Kassenbons, Nebenkosten oder Urlaubsausgaben vertippt man sich leicht. Ein digitaler <strong>Kassenrollen-Verlauf</strong> protokolliert jede einzelne Rechenzeile lokal auf deinem Gerät, sodass du frühere Zwischenergebnisse mit einem Tipp wieder in deine aktuelle Rechnung übernehmen oder als PDF/CSV exportieren kannst.</p>
+
+    <h2 id="app">5. Die Lösung: Kaufmännischer Taschenrechner mit Finanz- &amp; Einheiten-Suite</h2>
+    <p>Genau für diese täglichen Rechenaufgaben haben wir <strong>Aura Rechner Pro</strong> entwickelt – mit kaufmännischer Prozentlogik, Kassenrollen-Verlauf, Finanz-Werkzeugen und großem Seniorentasten-Modus.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/AURA%20RECHNER%20PRO.webp" alt="Aura Rechner Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura Rechner Pro – Taschenrechner &amp; Finanzen</h3>
+        <p>Kaufmännischer Alltags- &amp; Wissenschaftsrechner (SCI) mit Kassenrollen-Verlauf, Trinkgeld- &amp; Rabattrechner, Zinseszins- &amp; Sparplanrechner, Einheiten- &amp; Bruchrechner sowie Programmierer-Modus (HEX/BIN/OCT). 100 % offline.</p>
+        <div class="btn-row">
+          <a href="../apps/rechner-pro.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Wie berechne ich am schnellsten den Nettopreis aus einem Bruttopreis?</h4>
+      <p>Teile den Bruttopreis bei 19 % Mehrwertsteuer einfach durch <strong>1,19</strong> (und bei 7 % Mehrwertsteuer durch <strong>1,07</strong>). So erhältst du sofort den exakten Nettobetrag ohne Rundungsfehler.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Was bedeutet kaufmännische Prozentrechnung im Taschenrechner?</h4>
+      <p>Wenn du <code>100 + 19%</code> eintippst, rechnet der Taschenrechner automatisch 19 % von 100 hinzu und zeigt direkt <strong>119</strong> an – statt wie bei einfachen Standardrechnern nur `100,19` auszugeben.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Kann ich den Rechenverlauf für die Steuer oder Buchhaltung speichern?</h4>
+      <p>Ja. Der Kassenrollen-Verlauf speichert deine Berechnungen lokal und lässt sich bei Bedarf als übersichtliche CSV-Tabelle oder druckfertiges PDF exportieren.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="urlaubskasse-wechselkurse-offline.html">→ Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden &amp; offline umrechnen</a>
+        <a href="pin-tresor-offline-notizen.html">→ PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
