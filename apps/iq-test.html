@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura IQ-Test &amp; Logik-Trainer – Kognitions-Audit, Neuro-Radar &amp; Brain Boost | Aura Appworks</title>
+  <meta name="description" content="Altersnormierte Kognitions-Tests über 5 Disziplinen (Matrizen, Würfelnetze, Zahlenreihen, Punkte-Gedächtnis &amp; Analogien), 40-Hz-Gamma-Fokuswelle, Daily Brain Boost, Neuro-Radar &amp; Zertifikat." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura-IQ-Test.webp" alt="Aura IQ-Test &amp; Logik-Trainer App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Kognition, Logik &amp; Gehirntraining · v1.0 Pro</span>
+          <h1>Aura IQ-Test &amp; Logik-Trainer</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein persönliches Kognitions- &amp; Logik-Labor für Android. Altersnormierte Tests über 5 Disziplinen (Muster-Matrizen, Würfelnetze, Zahlenreihen, Punkte-Gedächtnis &amp; Analogien), 40-Hz-Gamma-Fokuswelle, Daily Brain Boost mit 3-Schritt-Lösungswegen, 5-Achsen-Neuro-Radar und Gauß-Zertifikat. 100 % offline.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ 5 Kognitions-Disziplinen &amp; Altersnorm</div>
+        <div>✓ Daily Brain Boost &amp; 3-Schritt-Lösungen</div>
+        <div>✓ 5-Achsen-Neuro-Radar &amp; Archetypen</div>
+        <div>✓ Gauß-Zertifikat (PNG &amp; PDF) + Multi-Profil</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Strukturiertes Denktraining &amp; Kognitions-Analyse</h2>
+      <p>Entwickelt für Schüler, Studenten, Berufstätige und alle, die Mustererkennung, räumliches Vorstellungsvermögen und Konzentration gezielt trainieren möchten.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧠</div>
+        <h3>5 Kognitions-Disziplinen &amp; Audit</h3>
+        <p>Prüfe dein logisches Denken im kostenlosen 5-Minuten-Express-Check (12 Aufgaben) oder im großen 20-Minuten-Audit (36 Aufgaben).</p>
+        <ul>
+          <li>Muster-Matrizen, Würfelnetze &amp; Zahlenreihen</li>
+          <li>Punkte-Gedächtnis &amp; Begriffs-Analogien</li>
+          <li>Altersnormierte Berechnung (Mittelwert 100, SD 15)</li>
+          <li>Doppelter-Fragen-Schutz &amp; 40-Hz-Gamma-Fokuswelle</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Daily Brain Boost &amp; Lösungswege</h3>
+        <p>Trainiere jeden Tag mit 3 rotierenden Denkaufgaben und verstehe jede Regel dank verständlicher Schritt-für-Schritt-Erklärungen.</p>
+        <ul>
+          <li>Tägliche 3er-Challenge mit Streak-Flamme (🔥) &amp; Wochenring</li>
+          <li>5 gezielte Trainingsmodule (Logik, Raum, Zahlen, Gedächtnis, Tempo)</li>
+          <li>Detaillierte 3-Schritt-Lösungswege nach jeder Aufgabe</li>
+          <li>Lernfortschritt dauerhaft lokal gespeichert</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🕸️</div>
+        <h3>5-Achsen-Neuro-Radar &amp; Archetypen</h3>
+        <p>Erkenne auf einen Blick deine stärkste kognitive Disziplin, deine Reaktionszeit pro Aufgabe und dein größtes Entwicklungspotenzial.</p>
+        <ul>
+          <li>Spinnennetz-Diagramm für Logik, Raum, Zahlen, Gedächtnis &amp; Sprache</li>
+          <li>5 Kognitive Archetypen (Stratege, Architekt, Analyst, Navigator, Sprinter)</li>
+          <li>Tempo-Index, Exzellenz-Barometer &amp; Berufs-Transfer</li>
+          <li>Langzeit-Verlaufskurve über alle absolvierten Tests</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📜</div>
+        <h3>Gauß-Zertifikat (PNG &amp; PDF)</h3>
+        <p>Erstelle eine hochauflösende Auswertungskarte mit Gaußscher Glockenkurve, Prozentrang, Datum und persönlichem Goldsiegel.</p>
+        <ul>
+          <li>Individuelle Namenseingabe direkt über dem Zertifikat</li>
+          <li>Gaußsche Normalverteilung mit persönlichem Positionsmarker</li>
+          <li>Export als 9:16-Bild (PNG) oder Vektor-PDF</li>
+          <li>Direktes Teilen über das native Android-Share-Sheet</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👨‍👩‍👧‍👦</div>
+        <h3>Multi-Profile für Familie &amp; Freunde</h3>
+        <p>Lege auf einem einzigen Gerät getrennte Profile mit eigenem Namen und Alter an, damit jedes Familienmitglied seinen eigenen Verlauf behält.</p>
+        <ul>
+          <li>Altersgerechte Normierung pro Profil</li>
+          <li>Getrennte Neuro-Radare, Streaks &amp; Testergebnisse</li>
+          <li>Lokales Export- &amp; Import-Backup aller Daten</li>
+          <li>100 % offline ohne Cloud-Registrierung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Transparente Orientierung &amp; 12 Sprachen</h3>
+        <p>Ehrliche Einordnung aller Ergebnisse als unverbindliche Modellschätzung – komplett lokal und augenschonend gestaltet.</p>
+        <ul>
+          <li>AMOLED-Echtschwarz &amp; augenschonender Pearl-Hellmodus</li>
+          <li>Senioren- &amp; Kontrastmodus für größere Schriften</li>
+          <li>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für abwechslungsreiche Logikaufgaben, altersnormierte Statistik und vollständige Offline-Sicherheit.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Test-Disziplinen</th><td>Muster-Matrizen, Würfelnetze, Zahlenreihen, Punkte-Gedächtnis &amp; Analogien</td></tr>
+        <tr><th>Normierungs-Modell</th><td>Altersnormierte Schätzung nach Gaußscher Normalverteilung (MW 100, SD 15)</td></tr>
+        <tr><th>Fokus-Audio</th><td>Synthetische 40-Hz-Gamma-Fokuswelle (Web Audio API, lokal im RAM)</td></tr>
+        <tr><th>Training &amp; Didaktik</th><td>Daily Brain Boost + 5 Spezialmodule inkl. 3-Schritt-Lösungswegen</td></tr>
+        <tr><th>Zertifikat &amp; Export</th><td>9:16-Zertifikat mit Glockenkurve (PNG &amp; PDF) + JSON-Backup</td></tr>
+        <tr><th>Datenhaltung</th><td>Lokale IndexedDB (Dexie.js) mit Multi-Profil-Unterstützung</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Upload von Testergebnissen</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura IQ-Test &amp; Logik-Trainer und die Auswertung wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Ersetzt der Test eine klinisch-psychologische Untersuchung?</h3>
+      <p>Nein. Aura IQ-Test &amp; Logik-Trainer ist ein unabhängiges Kognitions-Trainings- und Orientierungsprogramm. Alle Ergebnisse stellen unverbindliche, altersnormierte Modellschätzungen dar und sind keine medizinischen oder klinisch-psychologischen Diagnosen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Warum wird vor dem Test nach dem genauen Alter gefragt?</h3>
+      <p>Weil sich Verarbeitungsgeschwindigkeit und Kurzzeitgedächtnis im Laufe des Lebens natürlich verändern. Durch die Altersnormierung wird deine Leistung fair mit der Vergleichsgruppe deines eigenen Alters abgeglichen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich die App auch ohne Internetverbindung nutzen?</h3>
+      <p>Ja, zu 100 %. Alle Aufgaben, die 40-Hz-Gamma-Fokuswelle, das Neuro-Radar, die Lösungswege und die Zertifikatserstellung funktionieren vollständig offline.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Können mehrere Familienmitglieder eigene Tests durchführen?</h3>
+      <p>Ja. Über die Multi-Profil-Verwaltung legst du separate Profile mit eigenem Namen und Alter an, sodass die Ergebnisse sauber getrennt bleiben.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Der 5-Minuten-Express-Check, der Daily Brain Boost und das Grund-Neuro-Profil sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Module frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Logisches Denken trainieren: Muster-Matrizen, Zahlenreihen &amp; Würfelnetze lösen</span>
+      </div>
+      <a href="../ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
