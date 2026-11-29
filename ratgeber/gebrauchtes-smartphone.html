@@ -1,1 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste | Aura Appworks Ratgeber</title>
+  <meta name="description" content="Gebrauchtes Android-Smartphone sicher prüfen: Akku-Zustand, Display-Hz, Touchscreen, Sensoren, Kameras & Sperren testen – die komplette 10-Punkte-Checkliste." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; Gebrauchtes Smartphone kaufen
+    </div>
+    <span class="badge">Hardware &amp; Kaufberatung · Ratgeber</span>
+
+    <h1>Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste gegen teure Fehlkäufe</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Nicht nur auf das Gehäuse schauen:</strong> Ein glänzendes Display sagt nichts über einen verschlissenen Akku oder defekte Sensoren aus.</li>
+        <li><strong>Display &amp; Touchscreen prüfen:</strong> Kontrolliere OLED-Einbrenner auf weißen/grauen Flächen und ziehe mit dem Finger jede Ecke des Touchscreens ab.</li>
+        <li><strong>Sperren sofort ausschließen:</strong> Prüfe vor der Bezahlung, ob Google-Kontosperre (FRP), SIM-Lock oder gestohlene IMEI vorliegen.</li>
+        <li><strong>Objektiver Hardware-Test vor Ort:</strong> Mit einer lokalen Diagnose-App prüfst du alle Sensoren, Lautsprecher und Kameras in unter zwei Minuten.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#sperren">1. Kontosperre (FRP), IMEI &amp; Eigentumsnachweis</a></li>
+        <li><a href="#display">2. Display-Qualität, Hertz-Zahl &amp; Touchscreen-Test</a></li>
+        <li><a href="#akku">3. Akku-Gesundheit &amp; Ladebuchse prüfen</a></li>
+        <li><a href="#checkliste">4. Die komplette 10-Punkte-Checkliste für die Übergabe</a></li>
+        <li><a href="#app">5. Die Lösung: Hardware-Diagnose &amp; PDF-Prüfbericht vor Ort</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="sperren">1. Kontosperre (FRP), IMEI &amp; Eigentumsnachweis</h2>
+    <p>Der teuerste Fehler beim Gebrauchtkauf ist ein Smartphone, das noch mit dem Google-Konto des Vorbesitzers verknüpft ist. Wird das Gerät später zurückgesetzt, greift der <strong>Factory Reset Protection (FRP)</strong> – ohne das alte Passwort lässt sich das Smartphone nicht mehr einrichten.</p>
+    <p><strong>Wichtig:</strong> Lass das Gerät direkt bei der Übergabe im Beisein des Verkäufers einmal komplett auf Werkseinstellungen zurücksetzen und prüfe im Startassistenten, ob sich dein eigenes WLAN ohne Konto-Abfrage verbinden lässt. Tippe außerdem <code>*#06#</code> in die Telefon-App ein und vergleiche die angezeigte <strong>IMEI-Nummer</strong> mit der Verpackung oder Rechnung.</p>
+
+    <h2 id="display">2. Display-Qualität, Hertz-Zahl &amp; Touchscreen-Test</h2>
+    <p>OLED-Bildschirme sind extrem kontrastreich, können bei älteren Geräten aber sogenannte <em>Einbrenner (Burn-In)</em> im Bereich der Statusleiste oder Tastatur aufweisen. Öffne ein rein weißes und ein dunkelgraues Testbild bei voller Helligkeit, um Schattenbilder sofort zu erkennen.</p>
+    <p>Zudem werden nach unprofessionellen Display-Reparaturen oft günstige Nachbau-Panels verbaut, die statt 120 Hz nur noch 60 Hz schaffen oder am Rand nicht sauber auf Berührungen reagieren.</p>
+
+    <h2 id="akku">3. Akku-Gesundheit &amp; Ladebuchse prüfen</h2>
+    <p>Ein Smartphone-Akku verliert nach 500 bis 800 Ladezyklen spürbar an Kapazität. Stecke vor Ort kurz ein eigenes Ladekabel oder eine Powerbank an: Wackelt der USB-C-Stecker oder bricht der Ladevorgang bei leichter Bewegung ab, ist die Ladebuchse verschmutzt oder verschlissen.</p>
+
+    <h2 id="checkliste">4. Die komplette 10-Punkte-Checkliste für die Übergabe</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nr.</th>
+          <th>Prüfpunkt</th>
+          <th>Worauf du achten musst</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td>IMEI &amp; Rechnung</td><td>Stimmt <code>*#06#</code> mit dem Kaufbeleg überein?</td></tr>
+        <tr><td><strong>2</strong></td><td>Kontosperre (FRP)</td><td>Alle Google-/Hersteller-Konten vor Ort abgemeldet?</td></tr>
+        <tr><td><strong>3</strong></td><td>OLED-Display</td><td>Keine Pixelfehler, Verfärbungen oder Einbrenner sichtbar?</td></tr>
+        <tr><td><strong>4</strong></td><td>Touchscreen-Gitter</td><td>Reagiert das Display lückenlos bis in alle vier Ecken?</td></tr>
+        <tr><td><strong>5</strong></td><td>Akku &amp; Temperatur</td><td>Lädt das Gerät stabil ohne übermäßige Hitzeentwicklung?</td></tr>
+        <tr><td><strong>6</strong></td><td>Haupt- &amp; Frontkamera</td><td>Stellt der Autofokus scharf? Sind Linsen kratzerfrei?</td></tr>
+        <tr><td><strong>7</strong></td><td>Lautsprecher &amp; Mikrofon</td><td>Klingen Musik und Sprachaufnahme klar ohne Kratzen?</td></tr>
+        <tr><td><strong>8</strong></td><td>Sensoren &amp; Fingerabdruck</td><td>Funktionieren Gyroskop, Näherungssensor &amp; Biometrie?</td></tr>
+        <tr><td><strong>9</strong></td><td>WLAN, Bluetooth &amp; GPS</td><td>Findet das Gerät sofort Satelliten und WLAN-Netze?</td></tr>
+        <tr><td><strong>10</strong></td><td>Physische Tasten</td><td>Haben Ein/Aus- und Lautstärketasten einen klaren Druckpunkt?</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="app">5. Die Lösung: Hardware-Diagnose &amp; PDF-Prüfbericht vor Ort</h2>
+    <p>Statt vor dem Verkäufer umständlich zehn verschiedene Menüs zu suchen, kannst du alle Sensoren, den Touchscreen, die Display-Frequenz und den Akku-Status in einer einzigen lokalen App durchgehen – ganz ohne Internetverbindung.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp" alt="Aura Geräte-Info &amp; Hardware-Check Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura Geräte-Info &amp; Hardware-Check Pro</h3>
+        <p>Umfassende Hardware-Diagnose für dein Android-Smartphone. Prüfe Display-Hz, Akku-Zustand, alle Sensoren, Touchscreen-Zonen &amp; Widevine-Level – inklusive Gebrauchtkauf-Prüfbericht als PDF-Export. 100 % lokal ohne Cloud.</p>
+        <div class="btn-row">
+          <a href="../apps/device-info.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Wie viel Akku-Kapazität sollte ein gebrauchtes Smartphone noch haben?</h4>
+      <p>Bei einem ein bis zwei Jahre alten Smartphone sind 85 % bis 92 % Restkapazität ein guter Wert. Liegt die Kapazität deutlich unter 80 %, solltest du die Kosten für einen Akkutausch vom Kaufpreis abziehen.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Wie erkenne ich einen Wasserschaden beim Gebrauchtkauf?</h4>
+      <p>Ziehe den SIM-Karten-Schlitten heraus und leuchte mit einer Taschenlampe hinein. Viele Hersteller verbauen dort einen kleinen weißen Feuchtigkeitsindikator – hat er sich rot oder rosa verfärbt, hatte das Gerät Kontakt mit Flüssigkeit.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Warum ist das Widevine-Level wichtig?</h4>
+      <p>Streaming-Dienste zeigen Filme nur dann in Full-HD oder 4K an, wenn das Smartphone <strong>Widevine L1</strong> unterstützt. Bei manchen Import-Geräten oder fehlerhaften System-Updates steht nur Widevine L3 zur Verfügung.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../index.html#apps">Alle Apps</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
