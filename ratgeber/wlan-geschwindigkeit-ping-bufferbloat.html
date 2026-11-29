@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download, Ping, Jitter &amp; Bufferbloat: So erkennst du, ob dein WLAN wirklich stabil ist | Aura Appworks Ratgeber</title>
+  <meta name="description" content="Was Ping, Jitter, Paketverlust und Bufferbloat beim WLAN-Speedtest bedeuten, wie du Funklöcher in der Wohnung aufspürst und deinen Internet-Tarif objektiv prüfst." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Download, Ping, Jitter & Bufferbloat: So erkennst du, ob dein WLAN wirklich stabil ist",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; WLAN-Speedtest, Ping &amp; Bufferbloat
+    </div>
+    <span class="badge">Netzwerk &amp; WLAN · Ratgeber</span>
+
+    <h1>Download, Ping, Jitter &amp; Bufferbloat: So erkennst du, ob dein WLAN wirklich stabil ist</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Bandbreite allein reicht nicht:</strong> Selbst eine 250-Mbit-Leitung ruckelt bei Video-Calls oder Online-Games, wenn <strong>Jitter</strong> oder <strong>Bufferbloat</strong> unter Last in die Höhe schießen.</li>
+        <li><strong>Heimnetz vs. Internet-Anbieter trennen:</strong> Prüfe zuerst, ob das WLAN zwischen Smartphone und Router bremst (z. B. durch Stahlbeton oder volle Funkkanäle), bevor du deinen Provider kontaktierst.</li>
+        <li><strong>Funklöcher gezielt aufspüren:</strong> Mit einem Live-Wandermonitor und akustischem Signal-Geigerzähler erkennst du beim Durchgehen der Wohnung sofort, wo ein Repeater sinnvoll ist.</li>
+        <li><strong>Tarif-Vergleich &amp; Dokumentation:</strong> Vergleiche deine Messwerte mit deinem gebuchten Tarif und halte Abweichungen sauber im lokalen Messprotokoll fest.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#werte">1. Download, Upload, Ping, Jitter &amp; Bufferbloat verständlich erklärt</a></li>
+        <li><a href="#richtwerte">2. Richtwerte: Welche Geschwindigkeiten brauchst du im Alltag?</a></li>
+        <li><a href="#engpass">3. WLAN-Engpass finden: 2,4 GHz vs. 5 GHz, DNS &amp; Funkkanäle</a></li>
+        <li><a href="#tarif">4. Internet-Tarif prüfen &amp; Abweichungen richtig dokumentieren</a></li>
+        <li><a href="#app">5. Die Lösung: Speedtest, Wandermonitor, DNS-Test &amp; Mogel-Detektor</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="werte">1. Download, Upload, Ping, Jitter &amp; Bufferbloat verständlich erklärt</h2>
+    <p>Viele Speedtests zeigen nur zwei große Zahlen an – dabei entscheiden vor allem die Reaktionszeiten darüber, wie flüssig sich das Internet anfühlt:</p>
+    <p><strong>Download &amp; Upload (Mbit/s):</strong> Bestimmen, wie schnell Filme, Updates und Cloud-Backups geladen werden.<br />
+    <strong>Ping (Latenz in ms):</strong> Die Reaktionszeit einer Anfrage (unter 25 ms ist sehr gut für Gaming und Video-Konferenzen).<br />
+    <strong>Jitter (ms):</strong> Schwankungen der Ping-Zeit. Ein hoher Jitter führt zu abgehackten Stimmen in Video-Calls.<br />
+    <strong>Bufferbloat (Arbeitslatenz):</strong> Steigt der Ping stark an, sobald gleichzeitig jemand im Haushalt einen großen Download startet, überlastet der Router-Puffer.</p>
+
+    <h2 id="richtwerte">2. Richtwerte: Welche Geschwindigkeiten brauchst du im Alltag?</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Anwendung</th>
+          <th>Empfohlener Download</th>
+          <th>Empfohlener Upload</th>
+          <th>Maximaler Ping</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>4K-Ultra-HD-Streaming</strong></td><td>ab 25–50 Mbit/s</td><td>ab 5 Mbit/s</td><td>unter 60 ms</td></tr>
+        <tr><td><strong>Homeoffice &amp; HD-Video-Calls</strong></td><td>ab 25 Mbit/s</td><td>ab 10 Mbit/s</td><td>unter 35 ms (Jitter &lt; 10 ms)</td></tr>
+        <tr><td><strong>Online-Gaming (Shooter / Racing)</strong></td><td>ab 16 Mbit/s</td><td>ab 5 Mbit/s</td><td>unter 25 ms (kein Paketverlust)</td></tr>
+        <tr><td><strong>Mehrpersonen-Haushalt (parallel)</strong></td><td>ab 100–250 Mbit/s</td><td>ab 20–40 Mbit/s</td><td>unter 30 ms</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="engpass">3. WLAN-Engpass finden: 2,4 GHz vs. 5 GHz, DNS &amp; Funkkanäle</h2>
+    <p>Ist das Internet im Wohnzimmer langsam, liegt es oft am Heimnetz: Das <strong>5-GHz-WLAN</strong> ist deutlich schneller, verliert aber hinter dicken Wänden schneller an Reichweite als das <strong>2,4-GHz-Band</strong> (wo die überlappungsfreien Kanäle 1, 6 und 11 ideal sind). Außerdem lohnt sich ein direkter Latenz-Vergleich der DNS-Server (z. B. Cloudflare <code>1.1.1.1</code>, Google <code>8.8.8.8</code> oder Quad9 <code>9.9.9.9</code>).</p>
+
+    <h2 id="tarif">4. Internet-Tarif prüfen &amp; Abweichungen richtig dokumentieren</h2>
+    <p>Kommt selbst direkt neben dem Router dauerhaft deutlich weniger Geschwindigkeit an als vertraglich vereinbart, hilft ein <strong>Tarif-Vergleich (Mogel-Detektor)</strong> mit protokollierter Messhistorie. <em>Wichtiger Hinweis:</em> Smartphone-Messungen dienen der privaten Orientierung und Dokumentation – für ein amtliches Nachweisverfahren nach § 57 TKG wird zusätzlich die offizielle Desktop-Messung der Bundesnetzagentur am LAN-Kabel benötigt.</p>
+
+    <h2 id="app">5. Die Lösung: Speedtest, Wandermonitor, DNS-Test &amp; Mogel-Detektor</h2>
+    <p>Für präzise Netzwerkanalysen ohne Cloud-Tracking haben wir <strong>Aura NetSpeed Pro</strong> entwickelt – mit Trias-Speedtest, Bufferbloat-Note, Live-Wandermonitor, Geigerzähler und Tarif-Vergleich.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/Aura-Net-Speed.webp" alt="Aura NetSpeed Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura NetSpeed Pro – Speedtest &amp; WLAN-Analyse</h3>
+        <p>Smart-Tacho mit Download, Upload, Ping, Jitter, Paketverlust &amp; Bufferbloat-Bewertung (A+ bis F). Inklusive Live-Wandermonitor, Audio-Geigerzähler, DNS-Speed-Vergleich, Kanal-Berater, Tarif-Mogel-Detektor &amp; PDF/CSV-Protokoll.</p>
+        <div class="btn-row">
+          <a href="../apps/net-speed.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Warum ist mein Speedtest am Smartphone langsamer als am PC mit LAN-Kabel?</h4>
+      <p>WLAN wird durch Wände, Entfernung, Nachbar-Router und ältere 2,4-GHz-Frequenzen gebremst. Ein 3-Stufen-Test (Gerät ➔ Router ➔ Internet) zeigt dir sofort, ob der Engpass im eigenen WLAN oder beim Internet-Anbieter liegt.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Was bedeutet Bufferbloat (Arbeitslatenz) beim Speedtest?</h4>
+      <p>Bufferbloat misst, wie stark deine Ping-Zeit unter voller Download- oder Upload-Last ansteigt. Eine gute Bewertung (A oder B) bedeutet, dass Video-Calls auch dann stabil bleiben, wenn jemand gleichzeitig große Dateien herunterlädt.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Welcher WLAN-Kanal ist im 2,4-GHz-Band am besten?</h4>
+      <p>Im 2,4-GHz-Band überschneiden sich benachbarte Kanäle gegenseitig. Wähle nach Möglichkeit einen der drei überlappungsfreien Kanäle <strong>1, 6 oder 11</strong>, der in deiner Nachbarschaft am wenigsten belegt ist.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="quishing-schutz-qr-codes.html">→ Quishing-Schutz: Gefährliche QR-Codes erkennen &amp; WLAN sicher teilen</a>
+        <a href="gebrauchtes-smartphone.html">→ Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
