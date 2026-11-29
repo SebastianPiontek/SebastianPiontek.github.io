@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Android-Speicher voll? Versteckte Platzfresser &amp; doppelte Fotos sicher finden | Aura Appworks Ratgeber</title>
+  <meta name="description" content="Warum sogenannte RAM-Booster oft schaden und wie du auf Android echte Speicherfresser (Messenger-Videos, alte APKs, Downloads &amp; Foto-Duplikate) sicher und offline freigibst." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Android-Speicher voll? Versteckte Platzfresser & doppelte Fotos sicher finden",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; Android-Speicher freigeben
+    </div>
+    <span class="badge">System &amp; Speicher · Ratgeber</span>
+
+    <h1>Android-Speicher voll? Versteckte Platzfresser &amp; doppelte Fotos sicher finden</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Finger weg von „RAM-Boostern“:</strong> Apps, die angeblich Arbeitsspeicher leeren oder den Prozessor kühlen, verbrauchen selbst Akku und stören die Android-Speicherverwaltung.</li>
+        <li><strong>Die wahren Speicherfresser:</strong> Meistens blockieren weitergeleitete Messenger-Videos, alte <code>.apk</code>-Installationsdateien, vergessene Downloads und Serienbild-Fotos dutzende Gigabyte.</li>
+        <li><strong>Visuell statt blind löschen:</strong> Eine Speicher-Kachelkarte (Treemap) und ein Duplikat-Vergleich zeigen dir sofort, welche Dateien wirklich Platz kosten.</li>
+        <li><strong>100 % lokal ohne Cloud-Upload:</strong> Deine Fotos, Sprachnachrichten und Dokumente bleiben beim Aufräumen vollständig privat auf deinem Smartphone.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#mythos">1. Warum „Turbo-Cleaner“ &amp; RAM-Booster auf Android schaden</a></li>
+        <li><a href="#platzfresser">2. Die 5 größten Speicherfresser auf Android-Smartphones</a></li>
+        <li><a href="#duplikate">3. Doppelte Fotos &amp; Serienbilder per Wischgeste aussortieren</a></li>
+        <li><a href="#sicherheit">4. Sicher aufräumen: Was du bedenkenlos löschen kannst</a></li>
+        <li><a href="#app">5. Die Lösung: Speicher-Tacho, Treemap, Duplikat-Radar &amp; Swipe-Galerie</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="mythos">1. Warum „Turbo-Cleaner“ &amp; RAM-Booster auf Android schaden</h2>
+    <p>Viele ältere Reinigungs-Apps versprechen per Knopfdruck „mehr RAM“ oder „CPU-Kühlung“. Technisch ist das auf modernen Android-Geräten kontraproduktiv: Android verwaltet den Arbeitsspeicher selbstständig und hält häufig genutzte Apps bereit, damit sie blitzschnell starten. Werden sie gewaltsam beendet, müssen sie beim nächsten Öffnen neu geladen werden – das kostet <strong>mehr Akku und Zeit</strong>.</p>
+    <p>Echten Speicherplatz gewinnst du nur, indem du <strong>physische Platzfresser im Gerätespeicher</strong> (<code>Download/</code>, <code>Pictures/</code>, <code>DCIM/</code>, <code>Documents/</code>) gezielt aufspürst und selbst entscheidest, was weg darf.</p>
+
+    <h2 id="platzfresser">2. Die 5 größten Speicherfresser auf Android-Smartphones</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Dateityp</th>
+          <th>Typischer Speicherort</th>
+          <th>Warum er sich unbemerkt ansammelt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Messenger-Videos &amp; Sprachmemos</strong></td><td>Medien- &amp; Audio-Ordner</td><td>Gruppen-Videos und Sprachnachrichten (<code>.opus</code> / <code>.m4a</code>) werden oft mehrfach gespeichert.</td></tr>
+        <tr><td><strong>Serienbilder &amp; Screenshots</strong></td><td><code>DCIM/</code> &amp; <code>Pictures/</code></td><td>Vom selben Motiv entstehen oft 5 bis 10 fast identische Aufnahmen.</td></tr>
+        <tr><td><strong>Große Dateien (&gt; 100 MB)</strong></td><td><code>Download/</code> &amp; <code>Movies/</code></td><td>Alte Offline-Karten, Bildschirmaufnahmen oder ZIP-Archive geraten in Vergessenheit.</td></tr>
+        <tr><td><strong>Veraltete APK-Dateien</strong></td><td><code>Download/</code></td><td>Installationspakete bleiben nach der App-Installation nutzlos liegen.</td></tr>
+        <tr><td><strong>Download-Fragmente</strong></td><td><code>Download/</code></td><td>Abgebrochene Downloads (<code>.part</code>, <code>.crdownload</code>, <code>.tmp</code>) belegen unnötig Platz.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="duplikate">3. Doppelte Fotos &amp; Serienbilder per Wischgeste aussortieren</h2>
+    <p>Wenn du in der Galerie tausende Bilder einzeln antippen und löschen musst, verlierst du schnell die Lust. Deutlich entspannter funktioniert das Aussortieren über eine <strong>Swipe-Galerie</strong>: Nach links wischen legt verwackelte Schnappschüsse in den Papierkorb, nach rechts wischen behält das beste Bild – und am Ende kontrollierst du alle markierten Fotos noch einmal in einer Übersicht, bevor sie endgültig gelöscht werden.</p>
+
+    <h2 id="sicherheit">4. Sicher aufräumen: Was du bedenkenlos löschen kannst</h2>
+    <p><strong>Sicher entfernbar:</strong> Abgebrochene Download-Reste (<code>.tmp</code>, <code>.part</code>), veraltete <code>.apk</code>-Installationsdateien, leere Ordner sowie eindeutige Foto-Kopien.<br />
+    <strong>Vorher kurz prüfen:</strong> Alte Sprachnachrichten (hier hilft ein schneller Direkt-Player zum Vorhören) sowie große PDF-Dokumente und Archive.</p>
+
+    <h2 id="app">5. Die Lösung: Speicher-Tacho, Treemap, Duplikat-Radar &amp; Swipe-Galerie</h2>
+    <p>Für eine ehrliche, transparente Speicherpflege ohne Cloud-Übertragung und ohne automatisches Löschen im Hintergrund haben wir <strong>Aura Clean &amp; Space (Aura Speicher-Reiniger Pro)</strong> entwickelt.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/Aura-Clean-Space.webp" alt="Aura Clean &amp; Space Icon" />
+      <div class="app-card-body">
+        <h3>Aura Clean &amp; Space – Speicher-Reiniger Pro</h3>
+        <p>Interaktiver Speichertacho, Tiefenreinigung per sicherem Ordnerzugriff (SAF), visuelle Speicher-Kachelkarte (Treemap), Duplikat-Radar mit Original-Erkennung, Sprachnachrichten-Player und Swipe-Foto-Galerie. 100 % lokal ohne Cloud.</p>
+        <div class="btn-row">
+          <a href="../apps/clean-space.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Werden bei der Tiefenreinigung automatisch meine Fotos oder Dokumente gelöscht?</h4>
+      <p>Nein. Nichts wird ohne deine ausdrückliche Bestätigung entfernt. Alle gefundenen Dateien sowie die Swipe-Galerie zeigen dir vor dem endgültigen Löschen eine genaue Übersicht an.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Warum sollte ich keine Apps mit „Vollzugriff auf alle Systemdateien“ verwenden?</h4>
+      <p>Apps, die uneingeschränkten Systemzugriff verlangen, bergen das Risiko, versehentlich wichtige App-Daten zu beschädigen. Über das offizielle Android Storage Access Framework (SAF) wählst du gezielt nur die Ordner aus, die du aufräumen möchtest.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Was zeigt die visuelle Speicher-Karte (Treemap) an?</h4>
+      <p>Die Treemap stellt deine Dateien als unterschiedlich große Kacheln dar: Je größer die Kachel, desto mehr Speicherplatz belegt die Datei. So erkennst du riesige Platzfresser auf einen einzigen Blick.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="gps-daten-loeschen.html">→ GPS-Daten aus Fotos löschen &amp; Bilder unter 200 KB komprimieren</a>
+        <a href="gebrauchtes-smartphone.html">→ Gebrauchtes Smartphone kaufen: Die 10-Punkte-Checkliste</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
