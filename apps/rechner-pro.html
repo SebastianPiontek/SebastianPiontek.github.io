@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Rechner Pro – Kaufmännischer &amp; Wissenschaftlicher Taschenrechner | Aura Appworks</title>
+  <meta name="description" content="Präziser Alltags-, Finanz- &amp; Wissenschaftsrechner für Android. Mit Kassenrollen-Verlauf (PDF/CSV), MwSt.- &amp; Rabattrechner, Trinkgeld-Split, Zinseszins, Einheiten- &amp; Bruchrechner." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/AURA%20RECHNER%20PRO.webp" alt="Aura Rechner Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Alltag, Finanzen &amp; Wissenschaft · v1.0 Pro</span>
+          <h1>Aura Rechner Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein edler All-in-One-Taschenrechner für Android. Kombiniert kaufmännische Prozentrechnung, einen speicherbaren Kassenrollen-Verlauf (PDF/CSV) und einen großen Seniorentasten-Modus mit Wissenschaftsrechner, MwSt.-, Trinkgeld-, Zinseszins-, Einheiten- und Programmierer-Werkzeugen. 100 % offline.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Kaufmännische Prozentlogik &amp; Großtasten</div>
+        <div>✓ Kassenrollen-Verlauf (PDF &amp; CSV Export)</div>
+        <div>✓ MwSt.-, Rabatt-, Trinkgeld- &amp; Sparrechner</div>
+        <div>✓ Wissenschaft (SCI), Einheiten &amp; HEX/BIN</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Präzises Rechnen für Alltag, Büro &amp; Studium</h2>
+      <p>Entwickelt für blitzschnelle Berechnungen an der Kasse, im Büro, beim Handwerken oder im technischen Studium – ganz ohne Werbung beim Tippen.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧮</div>
+        <h3>Alltags- &amp; Großtasten-Rechner</h3>
+        <p>Große, kontraststarke Tasten mit spürbarem Haptik-Feedback, Live-Vorschau des Ergebnisses und kaufmännischer Prozentlogik.</p>
+        <ul>
+          <li>Direkte Prozentrechnung (<code>100 + 19% = 119</code>)</li>
+          <li>Großtasten- &amp; Kontrastmodus für beste Lesbarkeit</li>
+          <li>Speichertasten (MC, MR, M+, M−) &amp; Korrektur-Taste</li>
+          <li>Komma- und Punkt-Darstellung umschaltbar</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧾</div>
+        <h3>Kassenrollen-Verlauf &amp; Export</h3>
+        <p>Jede Rechnung wird sauber protokolliert – ideal beim Zusammenrechnen von Belegen, Rechnungen oder Haushaltsausgaben.</p>
+        <ul>
+          <li>Ergebnisse per Tipp in neue Rechnung übernehmen</li>
+          <li>Persönliche Notizen an einzelne Rechenzeilen heften</li>
+          <li>Export der Kassenrolle als PDF oder CSV-Tabelle</li>
+          <li>100 % lokale Speicherung ohne Cloud-Konto</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💶</div>
+        <h3>MwSt.-, Rabatt- &amp; Trinkgeldrechner</h3>
+        <p>Spezialisierte Finanzrechner für Einkauf, Restaurant und Buchhaltung lösen typische Alltagsaufgaben in Sekunden.</p>
+        <ul>
+          <li>Brutto ⇄ Netto mit 19 %, 7 % oder eigenem Steuersatz</li>
+          <li>Rabatt- &amp; Doppel-Rabatt-Rechner mit Ersparnis-Anzeige</li>
+          <li>Trinkgeld- &amp; Personen-Split-Rechner im Restaurant</li>
+          <li>Skonto- und Preisvergleichs-Rechner</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>Zinseszins-, Kredit- &amp; Sparrechner</h3>
+        <p>Plane Sparziele, Monatsraten und Vermögensaufbau mit übersichtlicher Jahres-Aufschlüsselung direkt auf dem Smartphone.</p>
+        <ul>
+          <li>Zinseszins- &amp; ETF-Sparplan-Rechner</li>
+          <li>Kredit- &amp; Ratenrechner mit Zinsanteil-Übersicht</li>
+          <li>Dreisatz- &amp; Prozent-Modul für schnelle Verhältnisse</li>
+          <li>Alle Berechnungen laufen komplett offline</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔬</div>
+        <h3>Wissenschaft (SCI) &amp; Bruchrechner</h3>
+        <p>Schalte per Fingertipp auf erweiterte mathematische Funktionen für Schule, Technik und Ingenieurwesen um.</p>
+        <ul>
+          <li>Trigonometrie (sin, cos, tan) in DEG &amp; RAD</li>
+          <li>Logarithmen (ln, log), Potenzen, Wurzeln &amp; Fakultät</li>
+          <li>Echter Bruchrechner mit automatischem Kürzen</li>
+          <li>Konstanten wie π (Pi) und e auf Knopfdruck</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📐</div>
+        <h3>Einheiten- &amp; Programmierer-Modus</h3>
+        <p>Rechne über 120 Alltags-Einheiten um oder wechsle in den IT-Modus für Binär- und Hexadezimal-Berechnungen.</p>
+        <ul>
+          <li>Länge, Fläche, Volumen, Gewicht, Temperatur &amp; Tempo</li>
+          <li>Datenmengen (KB, MB, GB, TB) &amp; Energie</li>
+          <li>Programmierer-Rechner (DEC, HEX, OCT, BIN)</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Rechengenauigkeit, verzögerungsfreie Eingabe und übersichtliche AMOLED-Darstellung.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Rechen-Engine</th><td>Präzisions-Gleitkomma-Arithmetik gegen Rundungsfehler bei Cent-Beträgen</td></tr>
+        <tr><th>Rechner-Modi</th><td>Standard (Kaufmännisch), Wissenschaft (SCI), Programmierer (HEX/BIN)</td></tr>
+        <tr><th>Finanz-Werkzeuge</th><td>MwSt. (19%/7%), Rabatt, Trinkgeld-Split, Zinseszins, Kredit &amp; Dreisatz</td></tr>
+        <tr><th>Konverter-Suite</th><td>Bruchrechner + über 120 Einheiten in 10 Kategorien</td></tr>
+        <tr><th>Verlauf &amp; Export</th><td>Persistenter Kassenrollen-Verlauf mit PDF- &amp; CSV-Export</td></tr>
+        <tr><th>Barrierefreiheit</th><td>Großtasten- &amp; Kontrastmodus + Haptik- &amp; Klick-Feedback</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Datenverkehr zu externen Servern</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Rechner Pro und die integrierten Finanz- &amp; Einheiten-Werkzeuge wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Wie funktioniert die kaufmännische Prozentrechnung im Hauptrechner?</h3>
+      <p>Wenn du beispielsweise <code>100 + 19%</code> oder <code>80 - 25%</code> eintippst, berechnet die App automatisch den Prozentwert auf Basis der Ausgangszahl und zeigt dir direkt das Endergebnis (<code>119</code> bzw. <code>60</code>) an.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kann ich meinen Rechenverlauf als PDF oder Tabelle speichern?</h3>
+      <p>Ja. Alle Berechnungen landen im Kassenrollen-Verlauf und lassen sich dort mit einem Tipp als übersichtliches PDF-Dokument oder als CSV-Datei für Excel exportieren.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Funktioniert die App komplett ohne Internetverbindung?</h3>
+      <p>Ja, zu 100 %. Sämtliche Rechner, Einheiten-Umrechner, Finanz-Module und der Kassenrollen-Verlauf arbeiten vollständig lokal auf deinem Android-Gerät.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es einen Modus mit besonders großen Tasten?</h3>
+      <p>Ja. In den Einstellungen kannst du den Großtasten- &amp; Kontrastmodus aktivieren, der die Lesbarkeit von Ziffern und Operatoren deutlich erhöht.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Der Hauptrechner inklusive Kassenrollen-Verlauf, MwSt.- und Trinkgeldrechner ist dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Werkzeuge mit einem einmaligen Kauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Rabatte, Trinkgeld &amp; Mehrwertsteuer blitzschnell im Laden berechnen</span>
+      </div>
+      <a href="../ratgeber/rabatte-mehrwertsteuer-berechnen.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
