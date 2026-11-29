@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Augenschonend lesen auf dem Smartphone: Sepia-Modus, AMOLED-Schwarz &amp; Vorlesefunktion | Aura Appworks Ratgeber</title>
+  <meta name="description" content="So liest du E-Books im EPUB-, PDF-, CBZ- und TXT-Format entspannt auf dem Smartphone: Sepia-Hintergrund, Nacht-Dimmer, Schriftwahl, Lesejournal und Offline-Vorlesefunktion." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Augenschonend lesen auf dem Smartphone: Sepia-Modus, AMOLED-Schwarz & Vorlesefunktion",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+      <div class="nav-links">
+        <a href="../index.html#apps">Apps</a>
+        <a href="../index.html">← Zur Startseite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="breadcrumb">
+      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; Augenschonend lesen auf dem Smartphone
+    </div>
+    <span class="badge">Lesen &amp; Wissen · Ratgeber</span>
+
+    <h1>Augenschonend lesen auf dem Smartphone: Sepia-Modus, AMOLED-Schwarz &amp; Vorlesefunktion</h1>
+    <div class="meta">
+      Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
+    </div>
+
+    <div class="box">
+      <h3>Das Wichtigste auf einen Blick:</h3>
+      <ul>
+        <li><strong>Kein grelles Weiß am Abend:</strong> Ein reines weißes Display blendet die Augen – warme <strong>Sepia-Töne</strong> tagsüber und <strong>echtes AMOLED-Schwarz</strong> abends entlasten die Augen spürbar.</li>
+        <li><strong>Schriftbild individuell anpassen:</strong> Mit der richtigen Mischung aus Serifenschrift, großzügigem Zeilenabstand (1.6 bis 1.95) und komfortablen Tipp-Zonen liest sich das Smartphone fast wie echtes Buchpapier.</li>
+        <li><strong>Hörbuch-Komfort für unterwegs:</strong> Über die integrierte Offline-Vorlesefunktion (TTS) hörst du deine eigenen EPUB- und TXT-Bücher beim Autofahren, Spazierengehen oder Kochen weiter.</li>
+        <li><strong>Eigene Bibliothek ohne Cloud-Zwang:</strong> Deine DRM-freien E-Books, Lesezeichen und Zitate bleiben lokal auf deinem Gerät gespeichert – inklusive kostenlosem Zugriff auf freie Klassiker-Kataloge.</li>
+      </ul>
+    </div>
+    <div class="toc">
+      <h4>Inhaltsverzeichnis</h4>
+      <ol>
+        <li><a href="#hintergrund">1. Sepia, Dunkelgrau oder AMOLED-Schwarz: Welcher Hintergrund passt wann?</a></li>
+        <li><a href="#typografie">2. Schriftart, Zeilenabstand &amp; Tipp-Zonen optimal einstellen</a></li>
+        <li><a href="#formate">3. EPUB, PDF, CBZ &amp; TXT: Die wichtigsten E-Book-Formate erklärt</a></li>
+        <li><a href="#vorlesen">4. Offline-Vorlesefunktion &amp; Lesejournal für Zitate nutzen</a></li>
+        <li><a href="#app">5. Die Lösung: Lokaler E-Book-Reader mit Nacht-Dimmer &amp; Vorlese-Player</a></li>
+        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+      </ol>
+    </div>
+
+    <h2 id="hintergrund">1. Sepia, Dunkelgrau oder AMOLED-Schwarz: Welcher Hintergrund passt wann?</h2>
+    <p>Viele Menschen bekommen beim Lesen auf dem Smartphone müde Augen, weil Standard-Apps grellweiße Hintergründe verwenden. Dabei lässt sich das Display mit drei bewährten Farbmodi perfekt an jede Tageszeit anpassen:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Lesemodus</th>
+          <th>Beste Tageszeit</th>
+          <th>Vorteil für Augen &amp; Akku</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Warmes Sepia</strong></td><td>Tagsüber &amp; bei Tageslicht</td><td>Imitiert natürliches Buchpapier und reduziert harte Kontraste.</td></tr>
+        <tr><td><strong>Weiches Dunkelgrau</strong></td><td>Am Abend im beleuchteten Raum</td><td>Angenehmer Kontrast ohne blendendes Weiß.</td></tr>
+        <tr><td><strong>Echtschwarz (AMOLED)</strong></td><td>Nachts im dunklen Schlafzimmer</td><td>Schaltet einzelne Pixel komplett ab – blendet nicht und spart deutlich Akku.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="typografie">2. Schriftart, Zeilenabstand &amp; Tipp-Zonen optimal einstellen</h2>
+    <p>Für längere Romane und Sachbücher eignet sich eine klassische <strong>Serifenschrift</strong> mit einem Zeilenabstand zwischen <strong>1.6 und 1.95</strong>, damit das Auge beim Zeilenwechsel nicht verrutscht. Praktische <strong>Tipp-Zonen</strong> (rechts vorblättern, links zurückblättern, Mitte für das Menü) sowie ein stufenloser <strong>Nacht-Dimmer</strong> am linken Bildschirmrand machen das Lesen mit einer Hand besonders entspannt.</p>
+
+    <h2 id="formate">3. EPUB, PDF, CBZ &amp; TXT: Die wichtigsten E-Book-Formate erklärt</h2>
+    <p><strong>EPUB</strong> ist das ideale Format für E-Books, weil sich Schriftgröße und Zeilenumbruch automatisch an jedes Smartphone oder Tablet anpassen. <strong>PDF</strong> eignet sich für Fachbücher mit festem Layout, <strong>CBZ</strong> für digitale Comics und Mangas und <strong>TXT</strong> für schlanke Textdokumente. Über offene <strong>OPDS-Kataloge</strong> wie <em>Project Gutenberg</em> oder <em>Standard Ebooks</em> lassen sich zudem tausende lizenzfreie Weltklassiker kostenlos laden.</p>
+
+    <h2 id="vorlesen">4. Offline-Vorlesefunktion &amp; Lesejournal für Zitate nutzen</h2>
+    <p>Wenn die Augen eine Pause brauchen oder du unterwegs bist, verwandelt ein integrierter <strong>Text-to-Speech-Player (TTS)</strong> deine Bücher in ein Offline-Hörbuch mit anpassbarer Vorlesegeschwindigkeit (0.8× bis 1.5×). Besonders wertvolle Textstellen speicherst du mit einem Tipp in deinem <strong>Lesejournal</strong> und exportierst deine Zitatesammlung später als übersichtliches Textdokument oder PDF.</p>
+
+    <h2 id="app">5. Die Lösung: Lokaler E-Book-Reader mit Nacht-Dimmer &amp; Vorlese-Player</h2>
+    <p>Genau für entspanntes, ablenkungsfreies Lesen ohne Abo-Bindung haben wir <strong>Aura E-Book Reader Pro</strong> entwickelt – für eigene, DRM-freie Bücher im EPUB-, PDF-, CBZ- und TXT-Format.</p>
+
+    <div class="app-card">
+      <img src="../Bilder-Fotos/AURA%20EBOOK.webp" alt="Aura E-Book Reader Pro Icon" />
+      <div class="app-card-body">
+        <h3>Aura E-Book Reader Pro</h3>
+        <p>Liest EPUB, PDF, CBZ &amp; TXT 100 % offline. Mit Sepia-, Dunkelgrau- &amp; AMOLED-Modus, Wisch-Nacht-Dimmer, Kindle-Tipp-Zonen, Lesejournal (TXT/PDF-Export), OPDS-Katalogen und Offline-Vorlese-Player (TTS).</p>
+        <div class="btn-row">
+          <a href="../apps/ebook-pro.html" class="btn btn-gold">App-Details ansehen →</a>
+          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+    <div class="faq-item">
+      <h4>Welche E-Book-Formate kann ich auf dem Smartphone lesen?</h4>
+      <p>Mit einem vielseitigen Offline-Reader liest du gängige DRM-freie Formate wie <strong>EPUB</strong>, <strong>PDF</strong>, <strong>CBZ</strong> (Comics) und <strong>TXT</strong> direkt aus deinem Gerätespeicher – ganz ohne Internetverbindung.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Funktioniert die Vorlesefunktion auch komplett ohne Internet?</h4>
+      <p>Ja. Die App nutzt die systemeigene Sprachausgabe deines Android-Smartphones direkt auf dem Gerät und liest deine Bücher auch im Flugmodus mit einstellbarer Geschwindigkeit vor.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Woher bekomme ich kostenlose und legale E-Books?</h4>
+      <p>Über freie Bibliotheken und OPDS-Kataloge wie <em>Project Gutenberg</em> oder <em>Standard Ebooks</em> stehen dir zehntausende klassische Romane, Sachbücher und Gedichtbände kostenlos und legal zur Verfügung.</p>
+    </div>
+
+    <div class="related">
+      <h3>Weitere passende Praxis-Ratgeber</h3>
+      <div class="related-links">
+        <a href="pin-tresor-offline-notizen.html">→ PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</a>
+        <a href="vertraege-als-pdf-scannen.html">→ Verträge, Ausweise &amp; Zeugnisse als PDF scannen, unterschreiben &amp; schwärzen</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="index.html">Alle Ratgeber</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
