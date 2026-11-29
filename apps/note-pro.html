@@ -1,1 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Notizen Pro – Sichere Offline-Notizen, Einkaufslisten &amp; AES-256 Tresor | Aura Appworks</title>
+  <meta name="description" content="Unbegrenzte Offline-Notizen mit Math-Notes, Wiki-Links, Sprachmemos, Einkaufsliste mit Kassenbon-Scanner und AES-256-Tresor mit Fingerabdruck. 100 % lokal ohne Cloud." />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="../index.html#apps">← Zurück zur Übersicht</a>
+      <a href="../index.html" class="brand">AURA APPWORKS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <img src="../Bilder-Fotos/Aura%20Note%20Pro.webp" alt="Aura Notizen Pro App Icon" class="hero-icon" />
+        <div>
+          <span class="badge">Privatsphäre &amp; Produktivität · v1.0 Pro</span>
+          <h1>Aura Notizen Pro</h1>
+        </div>
+      </div>
+      <p class="lead">
+        Dein privates Notiz- &amp; Tresor-Studio ohne Cloud-Zwang. Unbegrenzte Rich-Text-Notizen mit Math-Notes, Wiki-Verlinkung, Sprachmemos, Einkaufslisten mit Kassenbon-Scanner sowie einem 100 % werbefreien AES-256-Tresor mit Fingerabdruck-Sperre.
+      </p>
+      <div class="btn-row">
+        <a href="https://google.com" target="_blank" rel="noopener" class="btn btn-gold">Im Google Play Store laden</a>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Auf Hauptseite ansehen</a>
+        <a href="#funktionen" class="btn btn-outline">Funktionen entdecken</a>
+      </div>
+      <div class="checks">
+        <div>✓ Unbegrenzte Offline-Notizen &amp; Ordner</div>
+        <div>✓ AES-256 Tresor mit Fingerabdruck</div>
+        <div>✓ Math-Notes &amp; Wiki-Verlinkung</div>
+        <div>✓ Einkaufs-Planer &amp; Markdown-ZIP</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Ideen, Aufgaben &amp; Geheimnisse sicher verwahrt</h2>
+      <p>Entwickelt für alle, die ihre Gedanken, Checklisten und sensiblen Notizen lieber im eigenen Gerätespeicher statt auf fremden Cloud-Servern aufbewahren.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📝</div>
+        <h3>Rich-Text-Notizen &amp; Wiki-Links</h3>
+        <p>Schreibe übersichtliche Notizen mit Überschriften, Aufzählungen, Farb-Tags, Anpinnen und direkten Querverweisen zwischen Projekten.</p>
+        <ul>
+          <li>Verknüpfe verwandte Einträge via <code>[[Notiz-Titel]]</code></li>
+          <li>Farbige Kategorien &amp; Anpinnen wichtiger Notizen</li>
+          <li>Blitzschnelle Echtzeit-Volltextsuche offline</li>
+          <li>Papierkorb mit sicherer Wiederherstellung</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>AES-256 Tresor &amp; Auto-Lock</h3>
+        <p>Schütze vertrauliche PINs, WLAN-Schlüssel, Ersatzcodes und persönliche Gedanken mit echter Kryptografie direkt auf dem Gerät.</p>
+        <ul>
+          <li>AES-GCM 256-Bit Verschlüsselung (PBKDF2)</li>
+          <li>Schnelles Entsperren per Fingerabdruck</li>
+          <li>Automatischer 60-Sekunden-Auto-Lock</li>
+          <li>100 % werbefrei auch in der Basisversion</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧮</div>
+        <h3>Math-Notes (Rechnen im Text)</h3>
+        <p>Berechne Budgets, Einkaufssummen oder Flächen direkt während des Schreibens, ohne zwischen Apps wechseln zu müssen.</p>
+        <ul>
+          <li>Erkennt Ausdrücke wie <code>15 * 4 = 60</code> sofort</li>
+          <li>Ideal für Reisekosten, Projekte &amp; Haushalt</li>
+          <li>Komma- und Punkt-Schreibweise unterstützt</li>
+          <li>Funktioniert komplett ohne Internet</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛒</div>
+        <h3>Einkaufs-Planer &amp; Kassenbon-Scan</h3>
+        <p>Erstelle übersichtliche Einkaufslisten mit Mengen, Preisen, aktivem Display-Schutz im Supermarkt und Beleg-Anhang.</p>
+        <ul>
+          <li>Abhaken mit automatischer Sortierung</li>
+          <li>Display-Wachhalter beim Einkaufen</li>
+          <li>Kassenbon-Scanner direkt an die Liste heften</li>
+          <li>Gesamtsumme automatisch im Blick</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎙️</div>
+        <h3>Sprachmemos &amp; Foto-Anhänge</h3>
+        <p>Halte spontane Ideen unterwegs per Sprachaufnahme fest oder füge Fotos von Whiteboards und Skizzen direkt in deine Notiz ein.</p>
+        <ul>
+          <li>Lokale Audio-Aufnahme &amp; Wiedergabe</li>
+          <li>Komprimierte Bildanhänge für geringen Speicher</li>
+          <li>Alles bleibt geschützt im lokalen App-Speicher</li>
+          <li>Ideal für Meetings, Vorlesungen &amp; Alltag</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>Markdown-ZIP &amp; Verschlüsseltes Backup</h3>
+        <p>Keine Abhängigkeit von geschlossenen Formaten: Exportiere deine gesamten Notizen als offenes Markdown-Archiv für den Handywechsel.</p>
+        <ul>
+          <li>1-Tap-Export als Markdown-ZIP samt Bildern</li>
+          <li>Separates verschlüsseltes Tresor-Backup</li>
+          <li>AMOLED-Echtschwarz &amp; 12 Sprachen</li>
+          <li>Einmaliger Lifetime Pass statt Abo-Falle</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Technische Exzellenz</h2>
+      <p>Entwickelt für maximale Datensicherheit, blitzschnelle Offline-Suche und volle Kontrolle über eigene Inhalte.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Speicher-Engine</th><td>Lokale IndexedDB (Dexie.js) mit <code>navigator.storage.persist()</code></td></tr>
+        <tr><th>Tresor-Kryptografie</th><td>Web Crypto API (AES-GCM 256-Bit &amp; PBKDF2 Schlüsselableitung)</td></tr>
+        <tr><th>Biometrie &amp; Schutz</th><td>Native Fingerabdruck-Authentifizierung &amp; 60s-Inaktivitäts-Sperre</td></tr>
+        <tr><th>Editor-Werkzeuge</th><td>Rich-Text, Checklisten, Math-Notes, Wiki-Links &amp; Sprachmemos</td></tr>
+        <tr><th>Backup &amp; Export</th><td>Offenes Markdown-ZIP-Archiv, PDF-Druck &amp; verschlüsseltes JSON-Backup</td></tr>
+        <tr><th>Sprachen</th><td>12 Sprachen (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Konto-Zwang</th><td>Keiner – sofort nutzbar ohne Registrierung oder E-Mail-Adresse</td></tr>
+        <tr><th>Datenschutz &amp; Cloud</th><td>100 % lokal auf dem Smartphone · Kein Datenverkehr zu externen Servern</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Häufig gestellte Fragen</h2>
+      <p>Alles, was du über Aura Notizen Pro und den AES-256-Tresor wissen musst.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Werden meine Notizen oder Tresor-Einträge auf einen Server hochgeladen?</h3>
+      <p>Nein. Aura Notizen Pro arbeitet zu 100 % lokal auf deinem Smartphone. Es gibt keine Cloud, kein Benutzerkonto und keinerlei Übertragung deiner Notizen, Sprachmemos oder Tresor-Daten an Dritte.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie sicher ist der integrierte PIN- &amp; Fingerabdruck-Tresor?</h3>
+      <p>Deine geschützten Einträge werden mit dem anerkannten Standard <strong>AES-GCM 256-Bit</strong> lokal verschlüsselt und zusätzlich durch Fingerabdruck-Abfrage sowie eine automatische Sperre nach 60 Sekunden abgesichert.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Wie übertrage ich meine Notizen auf ein neues Smartphone?</h3>
+      <p>In den Einstellungen exportierst du deine Notizen samt Foto-Anhängen als universelles <strong>Markdown-ZIP-Archiv</strong> sowie deinen Tresor als verschlüsselte Sicherungsdatei – und spielst sie auf dem neuen Gerät wieder ein.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Was sind Math-Notes im Editor?</h3>
+      <p>Wenn du in einer Notiz eine Rechenaufgabe mit Gleichheitszeichen schreibst (z. B. <code>24,50 + 18,90 =</code>), berechnet die App das Ergebnis direkt an Ort und Stelle.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Gibt es in der App ein wiederkehrendes Abonnement?</h3>
+      <p>Nein. Unbegrenzte Notizen, Einkaufslisten und der Basistresor sind dauerhaft kostenlos nutzbar. Mit dem optionalen Lifetime-Pass schaltest du die App dauerhaft werbefrei und alle Profi-Features mit einem einmaligen Kauf frei.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Passender Praxis-Ratgeber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</span>
+      </div>
+      <a href="../ratgeber/pin-tresor-offline-notizen.html" class="btn btn-gold">Ratgeber lesen →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Startseite</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>
 
