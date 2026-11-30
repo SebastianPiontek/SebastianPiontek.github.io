@@ -1403,24 +1403,24 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 <div class="header-brand-box">
 <a class="brand-text" href="#">Aura Appworks</a>
 <label class="language-control"><span aria-hidden="true">🌐</span><select aria-label="Sprache wählen" class="lang-select" data-i18n-aria="language" onchange="changeLanguage(this.value,true)">
-<option selected="" value="de">DE</option>
-<option value="en">EN</option>
-<option value="fr">FR</option>
-<option value="es">ES</option>
-<option value="it">IT</option>
-<option value="pt">PT</option>
-<option value="ja">JA</option>
-<option value="pl">PL</option>
-<option value="tr">TR</option>
-<option value="ru">RU</option>
-<option value="hi">HI</option>
-<option value="ko">KO</option>
+<option selected="" value="de">🇩🇪 DE</option>
+<option value="en">🇬🇧 EN</option>
+<option value="fr">🇫🇷 FR</option>
+<option value="es">🇪🇸 ES</option>
+<option value="it">🇮🇹 IT</option>
+<option value="pt">🇵🇹 PT</option>
+<option value="ja">🇯🇵 JA</option>
+<option value="pl">🇵🇱 PL</option>
+<option value="tr">🇹🇷 TR</option>
+<option value="ru">🇷🇺 RU</option>
+<option value="hi">🇮🇳 HI</option>
+<option value="ko">🇰🇷 KO</option>
 </select></label>
 </div>
 <nav class="nav-links">
 <div class="nav-text-group">
 <a data-i18n="nav_impressum" href="impressum.html">Impressum</a>
-<a data-i18n="nav_datenschutz" href="datenschutz.html">Datenschutz</a>
+<a data-i18n="nav_datenschutz" href="datenschutz.html">Datenschutz</a><a data-i18n="nav_guides" href="#ratgeber-vorschau">Ratgeber</a>
 <a data-i18n="nav_dev" href="#entwickler">Über den Entwickler</a>
 <a data-i18n="nav_faq" href="#faq">FAQ</a>
 </div>
@@ -1510,7 +1510,9 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 <button class="cat-btn" data-filter="office" data-i18n="cat_office" type="button">Büro &amp; Medien</button>
 <button class="cat-btn" data-filter="tech" data-i18n="cat_tech" type="button">Technik &amp; System</button>
 <button class="cat-btn" data-filter="academy" data-i18n="cat_academy" type="button">Aura Akademie</button>
-</div>
+<!-- GAMING & RETRO FILTER (für später aktivieren):
+<button class="cat-btn" data-filter="gaming" data-i18n="cat_gaming" type="button">Gaming &amp; Retro</button>
+--></div>
 <div class="app-catalog" id="appCatalog"><section aria-labelledby="category-office" class="app-category" data-category="office"><div class="category-heading"><h3 data-i18n="cat_office" id="category-office">Büro &amp; Medien</h3><div class="category-controls"><button aria-label="Zurück" class="rail-arrow" data-i18n-aria="previous" data-step="-1" type="button">‹</button><button aria-label="Weiter" class="rail-arrow" data-i18n-aria="next" data-step="1" type="button">›</button></div></div><div aria-labelledby="category-office" class="category-track" tabindex="0"><div class="app-card" data-cat="office" data-search="pdf scanner converter dokument">
 <div class="app-header">
 <img alt="Aura PDF-Scanner &amp; Konverter Pro" height="65" loading="lazy" src="Bilder-Fotos/Aura PDF Scanner.webp" width="65"/>
@@ -1887,84 +1889,206 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 <a class="btn-store" data-i18n="btn_store" href="https://play.google.com/store/apps/details?id=de.auraappworks.einstellungstrainer" rel="noopener noreferrer" target="_blank">Play Store</a>
 </div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/einstellungstrainer.html">App-Details ➔</a>
-</div></div></section><!-- MÄRZ 2027 APP 1: Aura Ausbilderschein AEVO Pro
+</div></div></section><!-- GAMING & RETRO KATEGORIE (für später aktivieren):
+<section class="app-category" data-category="gaming" aria-labelledby="category-gaming"><div class="category-heading"><h3 id="category-gaming" data-i18n="cat_gaming">Gaming &amp; Retro</h3><div class="category-controls"><button type="button" class="rail-arrow" data-step="-1" data-i18n-aria="previous" aria-label="Vorherige">‹</button><button type="button" class="rail-arrow" data-step="1" data-i18n-aria="next" aria-label="Nächste">›</button></div></div><div class="category-track" tabindex="0" aria-labelledby="category-gaming"></div></section>
+--><!-- GEPLANTE APP 1: Aura Handheld & Pocket Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="gaming" data-search="handheld pocket pro">
+<div class="app-header"><img alt="Aura Handheld &amp; Pocket Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/handheld-pocket-pro.webp" width="65"/><div><h3 data-i18n="card_18_title">Aura Handheld &amp; Pocket Pro</h3><span class="badge-cat-pill" data-i18n="cat_gaming">Gaming &amp; Retro</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('handheld-pocket-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/handheld-pocket-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 2: Aura Retro Emulator
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="gaming" data-search="retro emulator">
+<div class="app-header"><img alt="Aura Retro Emulator" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/retro-emulator.webp" width="65"/><div><h3 data-i18n="card_19_title">Aura Retro Emulator</h3><span class="badge-cat-pill" data-i18n="cat_gaming">Gaming &amp; Retro</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('retro-emulator',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/retro-emulator.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 3: Aura CD Emulator Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="gaming" data-search="cd emulator pro">
+<div class="app-header"><img alt="Aura CD Emulator Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/cd-emulator-pro.webp" width="65"/><div><h3 data-i18n="card_20_title">Aura CD Emulator Pro</h3><span class="badge-cat-pill" data-i18n="cat_gaming">Gaming &amp; Retro</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('cd-emulator-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/cd-emulator-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 4: Aura DOS & Adventure Box Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="gaming" data-search="dos adventure box">
+<div class="app-header"><img alt="Aura DOS &amp; Adventure Box Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/dos-adventure-box.webp" width="65"/><div><h3 data-i18n="card_21_title">Aura DOS &amp; Adventure Box Pro</h3><span class="badge-cat-pill" data-i18n="cat_gaming">Gaming &amp; Retro</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('dos-adventure-box',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/dos-adventure-box.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 5: Aura Ausbilderschein AEVO Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
 <article class="app-card" data-cat="academy" data-search="ausbilderschein aevo">
-<div class="app-header"><img alt="Aura Ausbilderschein AEVO Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/ausbilderschein-aevo.webp" width="65"/><div><h3 data-i18n="card_18_title">Aura Ausbilderschein AEVO Pro</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="app-header"><img alt="Aura Ausbilderschein AEVO Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/ausbilderschein-aevo.webp" width="65"/><div><h3 data-i18n="card_22_title">Aura Ausbilderschein AEVO Pro</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
 <div class="card-actions-row"><button class="btn-shots" onclick="openShots('ausbilderschein-aevo',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/ausbilderschein-aevo.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 2: Aura Sachkunde § 7 WaffG Trainer
+--><!-- GEPLANTE APP 6: Aura Sachkunde § 7 WaffG Trainer
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
 <article class="app-card" data-cat="academy" data-search="sachkunde waffg">
-<div class="app-header"><img alt="Aura Sachkunde § 7 WaffG Trainer" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/sachkunde-waffg.webp" width="65"/><div><h3 data-i18n="card_19_title">Aura Sachkunde § 7 WaffG Trainer</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="app-header"><img alt="Aura Sachkunde § 7 WaffG Trainer" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/sachkunde-waffg.webp" width="65"/><div><h3 data-i18n="card_23_title">Aura Sachkunde § 7 WaffG Trainer</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
 <div class="card-actions-row"><button class="btn-shots" onclick="openShots('sachkunde-waffg',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/sachkunde-waffg.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 3: Aura Period & Cycle
+--><!-- GEPLANTE APP 7: Aura Führerschein Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="tools" data-search="period cycle">
-<div class="app-header"><img alt="Aura Period &amp; Cycle" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/period-cycle.webp" width="65"/><div><h3 data-i18n="card_20_title">Aura Period &amp; Cycle</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('period-cycle',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/period-cycle.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 4: Aura Astro & Tarot Pro
+<article class="app-card" data-cat="academy" data-search="fuehrerschein pro">
+<div class="app-header"><img alt="Aura Führerschein Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/fuehrerschein-pro.webp" width="65"/><div><h3 data-i18n="card_24_title">Aura Führerschein Pro</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('fuehrerschein-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/fuehrerschein-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 8: Aura Einbürgerungstest Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="tools" data-search="astro tarot">
-<div class="app-header"><img alt="Aura Astro &amp; Tarot Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/astro-tarot.webp" width="65"/><div><h3 data-i18n="card_21_title">Aura Astro &amp; Tarot Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('astro-tarot',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/astro-tarot.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 5: Aura Authenticator Pro
+<article class="app-card" data-cat="academy" data-search="einbuergerungstest pro">
+<div class="app-header"><img alt="Aura Einbürgerungstest Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/einbuergerungstest-pro.webp" width="65"/><div><h3 data-i18n="card_25_title">Aura Einbürgerungstest Pro</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('einbuergerungstest-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/einbuergerungstest-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 9: Aura Mathe Mentor
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="tech" data-search="authenticator pro">
-<div class="app-header"><img alt="Aura Authenticator Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/authenticator-pro.webp" width="65"/><div><h3 data-i18n="card_22_title">Aura Authenticator Pro</h3><span class="badge-cat-pill" data-i18n="cat_tech">Technik &amp; System</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('authenticator-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/authenticator-pro.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 6: Aura Diktiergerät
+<article class="app-card" data-cat="academy" data-search="mathe mentor">
+<div class="app-header"><img alt="Aura Mathe Mentor" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/mathe-mentor.webp" width="65"/><div><h3 data-i18n="card_26_title">Aura Mathe Mentor</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('mathe-mentor',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/mathe-mentor.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 10: Aura Wissensquiz Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="academy" data-search="wissensquiz pro">
+<div class="app-header"><img alt="Aura Wissensquiz Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/wissensquiz-pro.webp" width="65"/><div><h3 data-i18n="card_27_title">Aura Wissensquiz Pro</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('wissensquiz-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/wissensquiz-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 11: Aura Mind Training Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="academy" data-search="mind training pro">
+<div class="app-header"><img alt="Aura Mind Training Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/mind-training-pro.webp" width="65"/><div><h3 data-i18n="card_28_title">Aura Mind Training Pro</h3><span class="badge-cat-pill" data-i18n="cat_academy">Aura Akademie</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('mind-training-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/mind-training-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 12: Aura Diktiergerät
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
 <article class="app-card" data-cat="office" data-search="diktiergeraet">
-<div class="app-header"><img alt="Aura Diktiergerät" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/diktiergeraet.webp" width="65"/><div><h3 data-i18n="card_23_title">Aura Diktiergerät</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="app-header"><img alt="Aura Diktiergerät" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/diktiergeraet.webp" width="65"/><div><h3 data-i18n="card_29_title">Aura Diktiergerät</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
 <div class="card-actions-row"><button class="btn-shots" onclick="openShots('diktiergeraet',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/diktiergeraet.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 7: Aura Video & Audio Pro
+--><!-- GEPLANTE APP 13: Aura Text Vorleser & TTS Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="office" data-search="video audio pro">
-<div class="app-header"><img alt="Aura Video &amp; Audio Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/video-audio-pro.webp" width="65"/><div><h3 data-i18n="card_24_title">Aura Video &amp; Audio Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('video-audio-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/video-audio-pro.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 8: Aura Screen Pro
+<article class="app-card" data-cat="office" data-search="text vorleser tts">
+<div class="app-header"><img alt="Aura Text Vorleser &amp; TTS Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/text-vorleser-tts.webp" width="65"/><div><h3 data-i18n="card_30_title">Aura Text Vorleser &amp; TTS Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('text-vorleser-tts',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/text-vorleser-tts.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 14: Aura Video & Musik Player Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="office" data-search="screen pro">
-<div class="app-header"><img alt="Aura Screen Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/screen-pro.webp" width="65"/><div><h3 data-i18n="card_25_title">Aura Screen Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('screen-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/screen-pro.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 9: Aura Speech Pro
+<article class="app-card" data-cat="office" data-search="video musik player">
+<div class="app-header"><img alt="Aura Video &amp; Musik Player Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/video-musik-player.webp" width="65"/><div><h3 data-i18n="card_31_title">Aura Video &amp; Musik Player Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('video-musik-player',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/video-musik-player.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 15: Aura Screen Mirroring
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="office" data-search="speech pro">
-<div class="app-header"><img alt="Aura Speech Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/speech-pro.webp" width="65"/><div><h3 data-i18n="card_26_title">Aura Speech Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('speech-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/speech-pro.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 10: Aura Gehaltsrechner
+<article class="app-card" data-cat="office" data-search="screen mirroring">
+<div class="app-header"><img alt="Aura Screen Mirroring" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/screen-mirroring.webp" width="65"/><div><h3 data-i18n="card_32_title">Aura Screen Mirroring</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('screen-mirroring',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/screen-mirroring.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 16: Aura Screen & Video Recorder
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="office" data-search="screen video recorder">
+<div class="app-header"><img alt="Aura Screen &amp; Video Recorder" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/screen-video-recorder.webp" width="65"/><div><h3 data-i18n="card_33_title">Aura Screen &amp; Video Recorder</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('screen-video-recorder',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/screen-video-recorder.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 17: Aura Radio Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="office" data-search="radio pro">
+<div class="app-header"><img alt="Aura Radio Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/radio-pro.webp" width="65"/><div><h3 data-i18n="card_34_title">Aura Radio Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('radio-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/radio-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 18: Aura RSS Reader Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="office" data-search="rss reader pro">
+<div class="app-header"><img alt="Aura RSS Reader Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/rss-reader-pro.webp" width="65"/><div><h3 data-i18n="card_35_title">Aura RSS Reader Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('rss-reader-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/rss-reader-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 19: Aura Guitar Labs
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="office" data-search="guitar labs">
+<div class="app-header"><img alt="Aura Guitar Labs" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/guitar-labs.webp" width="65"/><div><h3 data-i18n="card_36_title">Aura Guitar Labs</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('guitar-labs',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/guitar-labs.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 20: Aura Piano Studio
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="office" data-search="piano studio">
+<div class="app-header"><img alt="Aura Piano Studio" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/piano-studio.webp" width="65"/><div><h3 data-i18n="card_37_title">Aura Piano Studio</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('piano-studio',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/piano-studio.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 21: Aura Beauty Studio
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="office" data-search="beauty studio">
+<div class="app-header"><img alt="Aura Beauty Studio" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/beauty-studio.webp" width="65"/><div><h3 data-i18n="card_38_title">Aura Beauty Studio</h3><span class="badge-cat-pill" data-i18n="cat_office">Büro &amp; Medien</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('beauty-studio',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/beauty-studio.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 22: Aura Authenticator Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tech" data-search="authenticator pro">
+<div class="app-header"><img alt="Aura Authenticator Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/authenticator-pro.webp" width="65"/><div><h3 data-i18n="card_39_title">Aura Authenticator Pro</h3><span class="badge-cat-pill" data-i18n="cat_tech">Technik &amp; System</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('authenticator-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/authenticator-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 23: Aura Fluid Simulator
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tech" data-search="fluid simulator">
+<div class="app-header"><img alt="Aura Fluid Simulator" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/fluid-simulator.webp" width="65"/><div><h3 data-i18n="card_40_title">Aura Fluid Simulator</h3><span class="badge-cat-pill" data-i18n="cat_tech">Technik &amp; System</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('fluid-simulator',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/fluid-simulator.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 24: Aura Period & Cycle
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tools" data-search="period cycle">
+<div class="app-header"><img alt="Aura Period &amp; Cycle" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/period-cycle.webp" width="65"/><div><h3 data-i18n="card_41_title">Aura Period &amp; Cycle</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('period-cycle',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/period-cycle.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 25: Aura Astro & Tarot Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tools" data-search="astro tarot">
+<div class="app-header"><img alt="Aura Astro &amp; Tarot Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/astro-tarot.webp" width="65"/><div><h3 data-i18n="card_42_title">Aura Astro &amp; Tarot Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('astro-tarot',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/astro-tarot.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 26: Aura Gehaltsrechner
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
 <article class="app-card" data-cat="tools" data-search="gehaltsrechner">
-<div class="app-header"><img alt="Aura Gehaltsrechner" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/gehaltsrechner.webp" width="65"/><div><h3 data-i18n="card_27_title">Aura Gehaltsrechner</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="app-header"><img alt="Aura Gehaltsrechner" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/gehaltsrechner.webp" width="65"/><div><h3 data-i18n="card_43_title">Aura Gehaltsrechner</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
 <div class="card-actions-row"><button class="btn-shots" onclick="openShots('gehaltsrechner',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/gehaltsrechner.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 11: Aura Nebenkosten Rechner
+--><!-- GEPLANTE APP 27: Aura Nebenkosten AI
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
-<article class="app-card" data-cat="tools" data-search="nebenkosten rechner">
-<div class="app-header"><img alt="Aura Nebenkosten Rechner" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/nebenkosten-rechner.webp" width="65"/><div><h3 data-i18n="card_28_title">Aura Nebenkosten Rechner</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
-<div class="card-actions-row"><button class="btn-shots" onclick="openShots('nebenkosten-rechner',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
-<a class="btn-details-gold" data-i18n="btn_details" href="apps/nebenkosten-rechner.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 12: Aura Fitness Pro
+<article class="app-card" data-cat="tools" data-search="nebenkosten ai">
+<div class="app-header"><img alt="Aura Nebenkosten AI" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/nebenkosten-ai.webp" width="65"/><div><h3 data-i18n="card_44_title">Aura Nebenkosten AI</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('nebenkosten-ai',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/nebenkosten-ai.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 28: Aura Fitness Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
 <article class="app-card" data-cat="tools" data-search="fitness pro">
-<div class="app-header"><img alt="Aura Fitness Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/fitness-pro.webp" width="65"/><div><h3 data-i18n="card_29_title">Aura Fitness Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="app-header"><img alt="Aura Fitness Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/fitness-pro.webp" width="65"/><div><h3 data-i18n="card_45_title">Aura Fitness Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
 <div class="card-actions-row"><button class="btn-shots" onclick="openShots('fitness-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/fitness-pro.html">App-Details ➔</a></article>
---><!-- MÄRZ 2027 APP 13: Aura Botanica Pro
+--><!-- GEPLANTE APP 29: Aura Botanica Pro
 Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
 <article class="app-card" data-cat="tools" data-search="botanica pro">
-<div class="app-header"><img alt="Aura Botanica Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/botanica-pro.webp" width="65"/><div><h3 data-i18n="card_30_title">Aura Botanica Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="app-header"><img alt="Aura Botanica Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/botanica-pro.webp" width="65"/><div><h3 data-i18n="card_46_title">Aura Botanica Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
 <div class="card-actions-row"><button class="btn-shots" onclick="openShots('botanica-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/botanica-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 30: Aura Kitchen & Recipes Pro
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tools" data-search="kitchen recipes pro">
+<div class="app-header"><img alt="Aura Kitchen &amp; Recipes Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/kitchen-recipes-pro.webp" width="65"/><div><h3 data-i18n="card_47_title">Aura Kitchen &amp; Recipes Pro</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('kitchen-recipes-pro',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/kitchen-recipes-pro.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 31: Aura Meeqat Athan & Qibla
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tools" data-search="meeqat athan qibla">
+<div class="app-header"><img alt="Aura Meeqat Athan &amp; Qibla" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/meeqat-athan-qibla.webp" width="65"/><div><h3 data-i18n="card_48_title">Aura Meeqat Athan &amp; Qibla</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('meeqat-athan-qibla',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/meeqat-athan-qibla.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 32: Quran Kareem – Muslim Edition
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tools" data-search="quran kareem">
+<div class="app-header"><img alt="Quran Kareem – Muslim Edition" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/quran-kareem.webp" width="65"/><div><h3 data-i18n="card_49_title">Quran Kareem – Muslim Edition</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('quran-kareem',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/quran-kareem.html">App-Details ➔</a></article>
+--><!-- GEPLANTE APP 33: Aura Biblia
+Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bilder und echten Store-Link bereitstellen.
+<article class="app-card" data-cat="tools" data-search="aura biblia">
+<div class="app-header"><img alt="Aura Biblia" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/aura-biblia.webp" width="65"/><div><h3 data-i18n="card_50_title">Aura Biblia</h3><span class="badge-cat-pill" data-i18n="cat_tools">Werkzeuge &amp; Messen</span></div></div>
+<div class="card-actions-row"><button class="btn-shots" onclick="openShots('aura-biblia',this.closest('.app-card').querySelector('h3').textContent)" type="button"><span data-i18n="shots_btn">Screenshots ansehen</span></button><span class="btn-store btn-store-soon" data-i18n="btn_soon">Demnächst</span></div>
+<a class="btn-details-gold" data-i18n="btn_details" href="apps/aura-biblia.html">App-Details ➔</a></article>
 --></div><div class="search-empty" hidden="" id="appSearchEmpty" role="status"><p data-i18n="search_empty">Keine passende App gefunden.</p><div class="feedback-actions"><button class="feedback-share" data-i18n="search_reset" onclick="resetAppFilters()" type="button">Filter zurücksetzen</button><a class="feedback-share" data-i18n="search_wish" href="#feedback">App-Wunsch senden</a></div></div>
 </section><section class="feedback-box" id="feedback"><h2 data-i18n="feedback_title">Deine Meinung zählt</h2><p data-i18n="feedback_desc">Hast du Fragen, Verbesserungsvorschläge oder Feedback zu meinen Apps? Schreib mir direkt – ich freue mich über jede Nachricht.</p><a class="btn-store" href="mailto:aura-appworks@web.de?subject=Feedback%20zu%20Aura%20Appworks"><span data-i18n="feedback_btn">Feedback per E-Mail senden</span></a><p class="share-label" data-i18n="share_label">Seite teilen &amp; weiterempfehlen:</p><div class="feedback-actions"><a class="feedback-share" href="https://wa.me/" id="whatsappLink" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zM8.8 7.3c-.5-.3-1.2.2-1.2 1.2 0 2.3 3.5 5.8 5.8 6.6 1.6.5 2.6-.4 2.6-1.2 0-.4-1.7-1.1-2-1.1-.4 0-.8.7-1 .7-.7 0-2.9-1.9-3.1-2.7-.1-.2.7-.8.7-1.1 0-.4-1.4-2.3-1.8-2.4z"></path></svg><span data-i18n="share_whatsapp">Per WhatsApp teilen</span></a><button class="feedback-share" id="copyLinkBtn" onclick="copyWebsiteLink()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 8V4H4v11h4"></path></svg><span data-i18n="share_copy">Link kopieren</span></button></div></section>
 <!-- FAQ SECTION (H2) -->
@@ -2241,19 +2365,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Einstellungstest-Trainer Pro",
     "card_16_title": "Aura Audio- & Frequenzgenerator Pro",
     "card_17_title": "Aura JSON- & Base64-Studio",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Ratgeber",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "en": {
     "nav_impressum": "Legal Notice",
@@ -2455,19 +2601,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Guides",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "fr": {
     "nav_impressum": "Mentions Légales",
@@ -2669,19 +2837,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Guides",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "es": {
     "nav_impressum": "Aviso Legal",
@@ -2883,19 +3073,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Guías",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "it": {
     "nav_impressum": "Note Legali",
@@ -3097,19 +3309,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Guide",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "pt": {
     "nav_impressum": "Aviso Legal",
@@ -3311,19 +3545,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Guias",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "ja": {
     "nav_impressum": "運営者情報",
@@ -3525,19 +3781,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "ガイド",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "pl": {
     "nav_impressum": "Nota Prawna",
@@ -3739,19 +4017,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Poradniki",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "tr": {
     "nav_impressum": "Künye",
@@ -3953,19 +4253,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Rehberler",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "ru": {
     "nav_impressum": "Выходные данные",
@@ -4167,19 +4489,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "Гиды",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "hi": {
     "nav_impressum": "कानूनी जानकारी",
@@ -4381,19 +4725,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "गाइड",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   },
   "ko": {
     "nav_impressum": "법적 고지",
@@ -4595,19 +4961,41 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_15_title": "Aura Aptitude Test Trainer Pro",
     "card_16_title": "Aura Precision Audio Pro",
     "card_17_title": "Aura JSON & Base64 Pro",
-    "card_18_title": "Aura Ausbilderschein AEVO Pro",
-    "card_19_title": "Aura Sachkunde § 7 WaffG Trainer",
-    "card_20_title": "Aura Period & Cycle",
-    "card_21_title": "Aura Astro & Tarot Pro",
-    "card_22_title": "Aura Authenticator Pro",
-    "card_23_title": "Aura Diktiergerät",
-    "card_24_title": "Aura Video & Audio Pro",
-    "card_25_title": "Aura Screen Pro",
-    "card_26_title": "Aura Speech Pro",
-    "card_27_title": "Aura Gehaltsrechner",
-    "card_28_title": "Aura Nebenkosten Rechner",
-    "card_29_title": "Aura Fitness Pro",
-    "card_30_title": "Aura Botanica Pro"
+    "nav_guides": "가이드",
+    "cat_gaming": "Gaming & Retro",
+    "card_18_title": "Aura Handheld & Pocket Pro",
+    "card_19_title": "Aura Retro Emulator",
+    "card_20_title": "Aura CD Emulator Pro",
+    "card_21_title": "Aura DOS & Adventure Box Pro",
+    "card_22_title": "Aura Ausbilderschein AEVO Pro",
+    "card_23_title": "Aura Sachkunde § 7 WaffG Trainer",
+    "card_24_title": "Aura Führerschein Pro",
+    "card_25_title": "Aura Einbürgerungstest Pro",
+    "card_26_title": "Aura Mathe Mentor",
+    "card_27_title": "Aura Wissensquiz Pro",
+    "card_28_title": "Aura Mind Training Pro",
+    "card_29_title": "Aura Diktiergerät",
+    "card_30_title": "Aura Text Vorleser & TTS Pro",
+    "card_31_title": "Aura Video & Musik Player Pro",
+    "card_32_title": "Aura Screen Mirroring",
+    "card_33_title": "Aura Screen & Video Recorder",
+    "card_34_title": "Aura Radio Pro",
+    "card_35_title": "Aura RSS Reader Pro",
+    "card_36_title": "Aura Guitar Labs",
+    "card_37_title": "Aura Piano Studio",
+    "card_38_title": "Aura Beauty Studio",
+    "card_39_title": "Aura Authenticator Pro",
+    "card_40_title": "Aura Fluid Simulator",
+    "card_41_title": "Aura Period & Cycle",
+    "card_42_title": "Aura Astro & Tarot Pro",
+    "card_43_title": "Aura Gehaltsrechner",
+    "card_44_title": "Aura Nebenkosten AI",
+    "card_45_title": "Aura Fitness Pro",
+    "card_46_title": "Aura Botanica Pro",
+    "card_47_title": "Aura Kitchen & Recipes Pro",
+    "card_48_title": "Aura Meeqat Athan & Qibla",
+    "card_49_title": "Quran Kareem – Muslim Edition",
+    "card_50_title": "Aura Biblia"
   }
 };
 // Embedded verbatim in the standalone GitHub website, not the scanner app.
@@ -4629,6 +5017,7 @@ const AuraGallery = {
 // Embedded into the standalone website; does not run in the scanner app.
 const AuraWebsiteRules = {
   languages: ['de', 'en', 'fr', 'es', 'it', 'pt', 'ja', 'pl', 'tr', 'ru', 'hi', 'ko'],
+  liveFolders: ['en'],
   normalizeLanguage(value) {
     const base = String(value || '').trim().toLowerCase().split(/[-_]/)[0];
     const code = base === 'at' || base === 'ch' ? 'de' : base;
@@ -4636,6 +5025,12 @@ const AuraWebsiteRules = {
   },
   resolveLanguage(urlValue, savedValue, browserValue) {
     return this.normalizeLanguage(urlValue) || this.normalizeLanguage(savedValue) || this.normalizeLanguage(browserValue) || 'en';
+  },
+  folderUrl(lang, currentHref) {
+    const code = this.normalizeLanguage(lang);
+    if (!code || code === 'de') return null;
+    try { return new URL(code + '/index.html', currentHref).href; }
+    catch { return null; }
   },
   replaceUrl(history, url) {
     try { history.replaceState(null, '', url); return true; }
@@ -4658,6 +5053,11 @@ function changeLanguage(lang, manual = false) {
   if (!translations[lang]) return;
   if (manual) {
     try { localStorage.setItem('aura_lang', lang); } catch {}
+    const targetFolder = location.protocol.startsWith('http') ? AuraWebsiteRules.folderUrl(lang, location.href) : null;
+    if (targetFolder) {
+      if (AuraWebsiteRules.liveFolders.includes(lang)) { location.assign(targetFolder); return; }
+      fetch(targetFolder, { method: 'HEAD' }).then(res => { if (res.ok) location.assign(targetFolder); }).catch(() => {});
+    }
     const url = new URL(location.href); url.searchParams.set('lang', lang);
     AuraWebsiteRules.replaceUrl(history, url.pathname + url.search + url.hash);
   }
