@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "pdf-scanner",
+    "icon": "Aura%20PDF%20Scanner.webp",
+    "badge": "Office & Documents · v1.0 Pro",
+    "name": "Aura PDF Scanner & Converter Pro",
+    "lead": "Your mobile office for Android. Automatic edge detection, digital spirit level, local OCR text recognition, 2-in-1 ID card mode, permanent GDPR redaction, finger signature, stamps, PDF compression, and biometric vault — 100% on-device with zero cloud uploads.",
+    "checks": ["✓ Offline OCR Text Recognition", "✓ 2-in-1 ID Mode & GDPR Redaction", "✓ Digital Signature & Stamps", "✓ Biometric Document Vault"],
+    "guideSlug": "vertraege-als-pdf-scannen",
+    "guideTitle": "Scan Contracts, IDs & Certificates as Searchable PDFs Offline"
+  },
+  {
+    "slug": "qr-scanner",
+    "icon": "Aura%20Qr%20und%20Barcode%20Scanner.webp",
+    "badge": "Security & Everyday Tools · v1.0 Pro",
+    "name": "Aura QR & Barcode Scanner Pro",
+    "lead": "High-speed QR & barcode scanner and design generator for Android. Reads 17 code formats including gallery images, protects against phishing QR stickers with a local 5-point Link Guard, checks food E-numbers, and generates Wi-Fi & vCard codes 100% offline.",
+    "checks": ["✓ 17 Code Formats + Gallery Scan", "✓ 5-Point Anti-Quishing Link Guard", "✓ Offline Food E-Number Checker", "✓ Wi-Fi & Custom Logo QR Studio"],
+    "guideSlug": "quishing-schutz-qr-codes",
+    "guideTitle": "Anti-Quishing Guide: Spot Fake QR Codes & Share Wi-Fi Safely"
+  },
+  {
+    "slug": "note-pro",
+    "icon": "Aura%20Note%20Pro.webp",
+    "badge": "Privacy & Productivity · v1.0 Pro",
+    "name": "Aura Notes Pro",
+    "lead": "Private offline notes, Math-Notes, wiki links, voice memos, shopping planner with receipt scanner, and a 100% ad-free AES-256 vault with fingerprint lock — stored exclusively on your smartphone.",
+    "checks": ["✓ Unlimited Offline Notes", "✓ AES-256 Vault + Biometrics", "✓ Math-Notes & Wiki Links", "✓ Shopping Planner & ZIP Export"],
+    "guideSlug": "pin-tresor-offline-notizen",
+    "guideTitle": "Protect PINs & Notes Locally: Why Offline Vaults Are Safer"
+  },
+  {
+    "slug": "waehrungsrechner",
+    "icon": "Aura-W%C3%A4hrungsrechner.webp",
+    "badge": "Travel & Finance · v1.0 Pro",
+    "name": "Aura Currency Converter Pro",
+    "lead": "Convert 150+ world currencies plus gold, silver, BTC & ETH offline. Features automatic roaming protection, split-screen Bazaar bargaining mode, travel cash vault, and offline border radar.",
+    "checks": ["✓ 150+ Currencies, Gold & Crypto", "✓ 100% Offline Roaming Protection", "✓ Bazaar Bargaining Split-Screen", "✓ Travel Cash Vault & Border Radar"],
+    "guideSlug": "urlaubskasse-wechselkurse-offline",
+    "guideTitle": "Avoid Foreign Exchange Traps & Convert Currencies Offline"
+  },
+  {
+    "slug": "image-converter",
+    "icon": "AURA-IMAGE-CONVERTER.webp",
+    "badge": "Media, Photo & Privacy · v1.0 Pro",
+    "name": "Aura Image Converter & Compressor Pro",
+    "lead": "Convert JPG, PNG, WebP & HEIC offline, shrink photos under 200 KB with 12 smart presets, apply custom watermarks, and strip GPS & EXIF metadata in one tap without cloud uploads.",
+    "checks": ["✓ JPG, PNG, WebP & HEIC Converter", "✓ 12 Presets (Under 200 KB)", "✓ 1-Tap GPS & EXIF Metadata Removal", "✓ Batch Processing & Watermarks"],
+    "guideSlug": "gps-daten-loeschen",
+    "guideTitle": "Remove GPS Data from Photos & Compress Under 200 KB"
+  },
+  {
+    "slug": "ebook-pro",
+    "icon": "AURA-E-BOOK-PRO.webp",
+    "badge": "Reading & Knowledge · v1.0 Pro",
+    "name": "Aura E-Book Reader Pro",
+    "lead": "Distraction-free offline reader for DRM-free EPUB, PDF, CBZ & TXT books with Sepia, Dark Gray & AMOLED black themes, swipe night dimmer, reading journal, OPDS catalogs, and offline TTS audiobook player.",
+    "checks": ["✓ EPUB, PDF, CBZ & TXT Support", "✓ Sepia, Dark Gray & AMOLED Modes", "✓ Offline TTS Audiobook Player", "✓ Reading Journal & OPDS Catalogs"],
+    "guideSlug": "augenschonend-lesen-ebook-smartphone",
+    "guideTitle": "Eye-Friendly Smartphone Reading: Sepia, AMOLED & TTS"
+  },
+  {
+    "slug": "rechner-pro",
+    "icon": "Aura%20Rechner%20Pro.webp",
+    "badge": "Everyday, Finance & Science · v1.0 Pro",
+    "name": "Aura Calculator Pro",
+    "lead": "Commercial & scientific calculator with receipt tape history (PDF/CSV), VAT & discount calculator, restaurant tip splitter, compound interest planner, fraction & 120+ unit converter.",
+    "checks": ["✓ Commercial % & Large-Key Mode", "✓ Receipt Tape History (PDF/CSV)", "✓ VAT, Discount, Tip & Savings Tools", "✓ Scientific, Fractions & HEX/BIN"],
+    "guideSlug": "rabatte-mehrwertsteuer-berechnen",
+    "guideTitle": "Calculate Discounts, Tips & VAT Quickly While Shopping"
+  },
+  {
+    "slug": "dezibel-pro",
+    "icon": "Aura%20Dezibel.webp",
+    "badge": "Acoustics & Sound Meter · v1.0 Pro",
+    "name": "Aura Decibel Pro",
+    "lead": "Precision dB(A) & dB(C) sound level meter with MIN/AVG/MAX stats, ±15 dB microphone calibration, real-time FFT frequency spectrum, noise dosimeter, and printable PDF noise log.",
+    "checks": ["✓ Real-Time dB(A) & dB(C) Meter", "✓ MIN / AVG / MAX & Peak Hold", "✓ Microphone Calibration (±15 dB)", "✓ Printable PDF Noise Report"],
+    "guideSlug": "laermbelaestigung-dezibel",
+    "guideTitle": "Noise Limits, Decibel Chart & Noise Log Guide"
+  },
+  {
+    "slug": "kompass-pro",
+    "icon": "Aura%20Kommpass.webp",
+    "badge": "Outdoor, Navigation & Craft · v1.0 Pro",
+    "name": "Aura Compass Pro",
+    "lead": "360° sighting compass with 6400 mils scale, camera bearing, dual & bullseye spirit level with tare, offline GPS waypoints, Qibla compass, GPX/KML/PDF export, and SOS emergency suite.",
+    "checks": ["✓ 360° Sighting Compass & 6400 Mils", "✓ Dual & Bullseye Spirit Level", "✓ Offline GPS & GPX/KML/PDF Export", "✓ Qibla Compass & SOS Suite"],
+    "guideSlug": "kompass-wasserwaage-kalibrieren-offline",
+    "guideTitle": "Offline Navigation: Calibrate Compass & Spirit Level Properly"
+  },
+  {
+    "slug": "net-speed",
+    "icon": "Aura%20Netspeed%20pro.webp",
+    "badge": "Network & Wi-Fi Diagnostics · v1.0 Pro",
+    "name": "Aura NetSpeed Pro",
+    "lead": "Precision speed test measuring download, upload, ping, jitter, packet loss & Bufferbloat grade (A+ to F) with live Wi-Fi walk monitor, audio Geiger counter, DNS benchmark, and PDF/CSV logs.",
+    "checks": ["✓ Download, Upload, Ping & Jitter", "✓ Bufferbloat Grade (A+ to F)", "✓ Live Wi-Fi Walk & Geiger Counter", "✓ DNS Benchmark & PDF/CSV Logs"],
+    "guideSlug": "wlan-geschwindigkeit-ping-bufferbloat",
+    "guideTitle": "Download, Ping, Jitter & Bufferbloat Explained"
+  },
+  {
+    "slug": "device-info",
+    "icon": "AURA-DEVICE-INFO-PHONECHECK.webp",
+    "badge": "System & Hardware Diagnostics · v1.0 Pro",
+    "name": "Aura Device Info & Phone Check Pro",
+    "lead": "Complete Android hardware lab: display Hz & OLED burn-in check, touch grid, battery health, live sensors, audio/camera checks, Widevine DRM level, and PDF inspection report.",
+    "checks": ["✓ Display Hz, OLED & Touch Grid", "✓ Battery Health & Thermal Monitor", "✓ Live Sensors, Audio & Widevine DRM", "✓ Used-Phone PDF Inspection Report"],
+    "guideSlug": "gebrauchtes-smartphone",
+    "guideTitle": "Buying a Used Smartphone: 10-Point Inspection Checklist"
+  },
+  {
+    "slug": "clean-space",
+    "icon": "Aura%20Clean%20und%20Space.webp",
+    "badge": "System, Storage & Gallery · v1.0 Pro",
+    "name": "Aura Clean & Space",
+    "lead": "Honest storage cleaner without fake RAM boosters: interactive storage gauge, safe SAF deep scan, visual treemap, duplicate radar, voice memo player, and swipe photo gallery.",
+    "checks": ["✓ Interactive Storage Gauge (% / GB)", "✓ Visual Storage Treemap", "✓ Duplicate Radar & Audio Player", "✓ Swipe Photo Gallery with Review"],
+    "guideSlug": "android-speicher-voll-freigeben",
+    "guideTitle": "Android Storage Full? Safely Find Space Hogs & Duplicates"
+  },
+  {
+    "slug": "zip-extractor",
+    "icon": "AURA-ZIP-ARCHIVE-EXTRACTOR.webp",
+    "badge": "Files, Archives & Security · v1.0 Pro",
+    "name": "Aura ZIP & Archive Extractor Pro",
+    "lead": "Extract ZIP, RAR, 7Z, TAR & TAR.GZ 100% offline via bundled WebAssembly. Create encrypted AES-256 archives with password generator, split volumes, CRC32 check, and quick-peek preview.",
+    "checks": ["✓ Extracts ZIP, RAR, 7Z, TAR & GZ", "✓ 100% Offline WebAssembly Engines", "✓ AES-256 Encryption & Key Generator", "✓ Quick-Peek Preview & Split Archives"],
+    "guideSlug": "zip-rar-7z-android-oeffnen-verschluesseln",
+    "guideTitle": "Open ZIP, RAR & 7Z on Android & Encrypt with AES-256"
+  },
+  {
+    "slug": "precision-audio",
+    "icon": "Aura%20Precision%20Audio.webp",
+    "badge": "Acoustics & Audio Lab · v1.0 Pro",
+    "name": "Aura Precision Audio Pro",
+    "lead": "1 Hz–22 kHz tone & sweep generator with live oscilloscope, 16-bit WAV export, stereo phase check, 165 Hz speaker water eject, binaural beats, noise generator, and hearing self-test.",
+    "checks": ["✓ 1 Hz – 22 kHz Generator & Sweep", "✓ Live Oscilloscope & WAV Export", "✓ Stereo Phase & 165 Hz Water Eject", "✓ Binaural Beats & Hearing Check"],
+    "guideSlug": "lautsprecher-kopfhoerer-testen-frequenz",
+    "guideTitle": "Test Speakers & Headphones: Frequencies, Phase & Water Eject"
+  },
+  {
+    "slug": "json-base64",
+    "icon": "Aura%20JSON%20Base64.webp",
+    "badge": "Developer & Security Studio · v1.0 Pro",
+    "name": "Aura JSON & Base64 Pro",
+    "lead": "100% on-device developer studio: 4-way Base64/Hex/Binary converter, offline JWT decoder with live countdown, JSON/XML explorer with auto-fix & diff, SHA-256 hasher, RegEx, UUID & Cron tools.",
+    "checks": ["✓ Real-Time Base64, Hex & Binary", "✓ Offline JWT Decoder + Countdown", "✓ JSON/XML Explorer, Auto-Fix & Diff", "✓ SHA-256 Hasher, RegEx & Cron"],
+    "guideSlug": "json-validieren-jwt-token-offline-pruefen",
+    "guideTitle": "Validate JSON, Decode Base64 & Inspect JWT Tokens Offline"
+  },
+  {
+    "slug": "iq-test",
+    "icon": "Aura-IQ-Test_.webp",
+    "badge": "Cognition & Logic Training · v1.0 Pro",
+    "name": "Aura IQ Test & Logic Pro",
+    "lead": "Age-normed cognitive audits across 5 disciplines (matrices, cube nets, number sequences, dot memory & analogies), 40 Hz gamma focus wave, daily brain boost, 5-axis neuro radar & Gaussian certificate.",
+    "checks": ["✓ 5 Cognitive Disciplines & Age Norm", "✓ Daily Brain Boost + 3-Step Guides", "✓ 5-Axis Neuro Radar & Archetypes", "✓ Gaussian Certificate (PNG & PDF)"],
+    "guideSlug": "logisches-denken-muster-matrizen-zahlenreihen",
+    "guideTitle": "Train Logical Thinking: Matrices, Sequences & Cube Nets"
+  },
+  {
+    "slug": "einstellungstrainer",
+    "icon": "Aura-Einstellungs-Trainer.webp",
+    "badge": "Career & Civil Service Prep · v1.0 Pro",
+    "name": "Aura Aptitude Test Trainer",
+    "lead": "Realistic career exam simulator for police, military, customs, fire service & civil administration with 60s timer, 60s d2 concentration test, dictation, smart error trainer & interview guide.",
+    "checks": ["✓ 9 Career Fields & 2 Service Tracks", "✓ 60s Timer, d2 Test & Dictation", "✓ Smart Spaced-Repetition Error Trainer", "✓ Fitness & Interview Prep Guide"],
+    "guideSlug": "einstellungstest-polizei-zoll-verwaltung-d2-test",
+    "guideTitle": "Civil Service & Police Aptitude Test: d2 Test & Exam Tips"
+  }
+]
