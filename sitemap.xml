@@ -1,46 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <!-- Hauptseiten -->
-  <url><loc>https://aura-appworks.de</loc><priority>1.0</priority></url>
-  <url><loc>https://aura-appworks.de/impressum.html</loc><priority>0.4</priority></url>
-  <url><loc>https://aura-appworks.de/datenschutz.html</loc><priority>0.4</priority></url>
-  <url><loc>https://aura-appworks.de/ratgeber/index.html</loc><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Alle 17 App-Detailseiten -->
-  <url><loc>https://aura-appworks.deapps/pdf-scanner.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/qr-scanner.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/note-pro.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/waehrungsrechner.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/image-converter.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/ebook-pro.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/rechner-pro.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/dezibel-pro.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/kompass-pro.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/net-speed.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/device-info.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/clean-space.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/zip-extractor.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/precision-audio.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/json-base64.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/iq-test.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deapps/einstellungstrainer.html</loc><priority>0.8</priority></url>
+  <!-- =================================================== -->
+  <!-- 1. DEUTSCHE HAUPTSEITEN                             -->
+  <!-- =================================================== -->
+  <url>
+    <loc>https://aura-appworks.de/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://aura-appworks.de/impressum.html</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://aura-appworks.de/datenschutz.html</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://aura-appworks.de/ratgeber/index.html</loc>
+    <priority>0.9</priority>
+  </url>
 
-  <!-- Alle 17 Praxis-Ratgeber -->
-  <url><loc>https://aura-appworks.deratgeber/laermbelaestigung-dezibel.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/gebrauchtes-smartphone.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/gps-daten-loeschen.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/quishing-schutz-qr-codes.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/vertraege-als-pdf-scannen.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/pin-tresor-offline-notizen.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/urlaubskasse-wechselkurse-offline.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/augenschonend-lesen-ebook-smartphone.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/rabatte-mehrwertsteuer-berechnen.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/kompass-wasserwaage-kalibrieren-offline.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/wlan-geschwindigkeit-ping-bufferbloat.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/android-speicher-voll-freigeben.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/lautsprecher-kopfhoerer-testen-frequenz.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/json-validieren-jwt-token-offline-pruefen.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/logisches-denken-muster-matrizen-zahlenreihen.html</loc><priority>0.8</priority></url>
-  <url><loc>https://aura-appworks.deratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html</loc><priority>0.8</priority></url>
+  <!-- =================================================== -->
+  <!-- 2. ENGLISCHE HAUPTSEITE                             -->
+  <!-- =================================================== -->
+  <url>
+    <loc>https://aura-appworks.de/en/index.html</loc>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- =================================================== -->
+  <!-- 3. DEUTSCHE APP-DETAILSEITEN (17 APPS)              -->
+  <!-- =================================================== -->
+  <url><loc>https://aura-appworks.de/apps/pdf-scanner.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/qr-scanner.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/note-pro.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/waehrungsrechner.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/image-converter.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/ebook-pro.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/rechner-pro.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/dezibel-pro.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/kompass-pro.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/net-speed.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/device-info.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/clean-space.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/zip-extractor.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/precision-audio.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/json-base64.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/iq-test.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/apps/einstellungstrainer.html</loc><priority>0.8</priority></url>
+
+  <!-- =================================================== -->
+  <!-- 4. ENGLISCHE APP-DETAILSEITEN (17 APPS)             -->
+  <!-- =================================================== -->
+  <url><loc>https://aura-appworks.de/en/apps/pdf-scanner.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/qr-scanner.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/note-pro.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/waehrungsrechner.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/image-converter.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/ebook-pro.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/rechner-pro.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/dezibel-pro.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/kompass-pro.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/net-speed.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/device-info.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/clean-space.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/zip-extractor.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/precision-audio.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/json-base64.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/iq-test.html</loc><priority>0.7</priority></url>
+  <url><loc>https://aura-appworks.de/en/apps/einstellungstrainer.html</loc><priority>0.7</priority></url>
+
+  <!-- =================================================== -->
+  <!-- 5. DEUTSCHE PRAXIS-RATGEBER (17 ARTIKEL)            -->
+  <!-- =================================================== -->
+  <url><loc>https://aura-appworks.de/ratgeber/laermbelaestigung-dezibel.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/gebrauchtes-smartphone.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/gps-daten-loeschen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/quishing-schutz-qr-codes.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/vertraege-als-pdf-scannen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/pin-tresor-offline-notizen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/urlaubskasse-wechselkurse-offline.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/augenschonend-lesen-ebook-smartphone.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/rabatte-mehrwertsteuer-berechnen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/kompass-wasserwaage-kalibrieren-offline.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/android-speicher-voll-freigeben.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/json-validieren-jwt-token-offline-pruefen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html</loc><priority>0.8</priority></url>
+  <url><loc>https://aura-appworks.de/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html</loc><priority>0.8</priority></url>
+
 </urlset>
