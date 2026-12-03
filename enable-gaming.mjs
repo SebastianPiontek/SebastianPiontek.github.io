@@ -1,3 +1,4 @@
+
 import fs from 'fs';
 
 let html = fs.readFileSync('index.html', 'utf8');
@@ -28,11 +29,17 @@ const cardsHtml = games.map(([id, title, search]) => `
   </div>
 </div>`).join('\n');
 
-if (!html.includes('handheld-pocket-pro')) {
-  html = html.replace(
-    /(<section[^>]*data-category="gaming"[^>]*>[\s\S]*?<div[^>]*class="[^"]*grid[^"]*"[^>]*>)/,
-    `$1\n${cardsHtml}`
-  );
-  fs.writeFileSync('index.html', html, 'utf8');
-  console.log('Alle 5 Gaming-Karten erfolgreich in die Gaming-Sektion eingefügt!');
+const gamingMatch = html.match(/<section[^>]*data-category="gaming"[^>]*>[\s\S]*?<\/section>/);
+
+if (!gamingMatch) {
+  console.log('FEHLER: Gaming-Sektion nicht gefunden!');
+} else if (!gamingMatch[0].includes('handheld-pocket-pro')) {
+  const updatedSection = gamingMatch[0].replace(/(<div class="(?:apps-grid|cards-grid|app-grid|carousel-track|apps-container)"[^>]*>)/, `$1\n${cardsHtml}`);
+  if (updatedSection !== gamingMatch[0]) {
+    html = html.replace(gamingMatch[0], updatedSection);
+    fs.writeFileSync('index.html', html, 'utf8');
+    console.log('ERFOLG: Alle 5 Gaming-Karten eingefuegt!');
+  } else {
+    console.log('Struktur der Gaming-Sektion:', gamingMatch[0].slice(0, 350));
+  }
 }
