@@ -2,16 +2,6 @@ import fs from 'fs';
 
 let html = fs.readFileSync('index.html', 'utf8');
 
-html = html.replace(
-  /<!-- GAMING & RETRO FILTER \(für später aktivieren\):\s*(<button class="cat-btn" data-filter="gaming"[\s\S]*?<\/button>)\s*-->/,
-  '$1'
-);
-
-html = html.replace(
-  /<!-- GAMING & RETRO KATEGORIE \(für später aktivieren\):\s*(<section class="app-category" data-category="gaming"[\s\S]*?<\/section>)\s*-->/,
-  '$1'
-);
-
 const games = [
   ['handheld-pocket-pro', 'Aura Handheld &amp; Pocket Pro', 'handheld pocket retro emulator'],
   ['retro-emulator', 'Aura Retro Emulator', 'retro emulator konsole'],
@@ -38,9 +28,11 @@ const cardsHtml = games.map(([id, title, search]) => `
   </div>
 </div>`).join('\n');
 
-if (!html.includes('data-cat="gaming"')) {
-  html = html.replace('<!-- GEPLANTE APP 1:', `${cardsHtml}\n<!-- GEPLANTE APP 1:`);
+if (!html.includes('handheld-pocket-pro')) {
+  html = html.replace(
+    /(<section[^>]*data-category="gaming"[^>]*>[\s\S]*?<div[^>]*class="[^"]*grid[^"]*"[^>]*>)/,
+    `$1\n${cardsHtml}`
+  );
+  fs.writeFileSync('index.html', html, 'utf8');
+  console.log('Alle 5 Gaming-Karten erfolgreich in die Gaming-Sektion eingefügt!');
 }
-
-fs.writeFileSync('index.html', html, 'utf8');
-console.log('5. Kategorie Gaming & Retro mit allen 5 Titeln aktiviert!');
