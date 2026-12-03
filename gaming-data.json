@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "handheld-pocket-pro",
+    "icon": "handheld-pocket-pro.webp",
+    "badge": "Gaming & Retro · v3.0 Pro",
+    "name": "Aura Handheld & Pocket Pro",
+    "lead": "Dein tragbares Retro-Handheld-Studio für Android. 10 lizenzsichere System-Cores (8-Bit, 16-Bit & 32-Bit Advance), vertikales Pocket-Gehäuse & Querformat, virtuelle Solar-/RTC-Sensoren, Save-States, Live-Rewind und 8x Turbo – 100 % offline mit eigenen Backups.",
+    "checks": ["✓ 10 Tragbare Handheld-Cores", "✓ Hoch- & Querformat Pocket-UI", "✓ Multi-Save-States, Rewind & 8x Turbo", "✓ 100 % Lokal & Werbefreies Gameplay"],
+    "features": [
+      ["🕹️", "10 Tragbare Core-Profile", "Unterstützt 8-Bit Monochrome/Color, 16-Bit Portable sowie 32-Bit Advance Cores inkl. virtuellem Solar-Sensor & Echtzeituhr."],
+      ["📱", "Dual-Orientation Pocket-UI", "Spiele im vertikalen Einhand-Handheld-Modus oder im Querformat mit ergonomischem Steuerkreuz & Bluetooth-Controllern."],
+      ["💾", "Multi-Save-States & Rewind", "Sichere deinen Fortschritt jederzeit in unbegrenzten Slots, spule schwierige Sprünge live zurück oder nutze 8x Fast-Forward."],
+      ["🎨", "Dot-Matrix-LCD & Skins", "Authentische LCD-Farbkorrektur, Pixel-Grid-Shader, xBRZ-Glättung und edle AMOLED-Gold- oder Titan-Gehäuse-Skins."],
+      ["📦", "ZIP-Backup & Cheat-Manager", "Exportiere deine .sav-Batteriespeicher mit Zeitstempel als ZIP-Archiv und verwalte klassische HEX/Raw-Codes lokal."],
+      ["🛡️", "100 % Offline & Rechtskonform", "Keine vorinstallierten ROMs oder BIOS-Dateien – lädt ausschließlich deine eigenen legalen Backups per Android SAF."]
+    ],
+    "specs": [
+      ["System-Profile", "10 GPLv2-konforme Handheld-Cores (Gambatte, SameBoy, mGBA, Gearsystem, Handy, Beetle u. a.)"],
+      ["Emulations-Engine", "Lokal gebündelte WebAssembly Core Bridge (60 FPS WebGL2 + WebAudio, 100 % offline)"],
+      ["Steuerung", "Adaptives Touch-Gamepad (30–100 % Opazität, Haptik) & native Gamepad-API für Bluetooth/USB"],
+      ["Speicher & Datenschutz", "Lokale IndexedDB + SAF-Ordnerzugriff · Keine Cloud, kein Konto, 0 % Werbung im Spiel"]
+    ],
+    "faqs": [
+      ["Sind in Aura Handheld & Pocket Pro Spiele oder BIOS-Dateien enthalten?", "Nein. Die App wird als reiner Abspiel-Player ohne vorinstallierte ROMs oder BIOS-Dateien ausgeliefert. Du lädst ausschließlich deine eigenen, legal erstellten Backups über den Android-Dateiauswahldialog."],
+      ["Kann ich die App im Hochformat wie einen echten Handheld halten?", "Ja. Im Hochformat erscheint oben der scharfe Spielbildschirm im Handheld-Rahmen und darunter das Steuerkreuz mit A/B/L/R-Tasten. Drehst du dein Smartphone, wechselt die Oberfläche automatisch ins Querformat."],
+      ["Gibt es Werbung während des Spielens?", "Nein, das laufende Gameplay ist zu 100 % werbefrei. Im kostenlosen Modus erscheint lediglich im Hauptmenü ein dezenter Banner – mit dem einmaligen Lifetime-Pass wird die gesamte App dauerhaft werbefrei."]
+    ],
+    "guideSlug": "retro-handheld-spielstaende-sichern",
+    "guideTitle": "Retro-Handheld-Backups & Spielstände sicher auf Android verwalten",
+    "guideDesc": "So organisierst du eigene ROM-Backups per Android SAF, schützt .sav-Batteriespeicher vor Verlust und nutzt Save-States optimal."
+  },
+  {
+    "slug": "retro-emulator",
+    "icon": "retro-emulator.webp",
+    "badge": "Gaming & Retro · v2.0 Pro",
+    "name": "Aura Retro Emulator",
+    "lead": "24 klassische Heimkonsolen-, Arcade- und Heimcomputer-Profile in einer schlanken AMOLED-App. Mit ausklappbarer Computer-Mini-Tastatur, 60-FPS-WebAssembly-Multi-Cores, Bluetooth-Controller-Support, CRT-Scanlines und 100 % werbefreiem Gameplay.",
+    "checks": ["✓ 24 Konsolen-, Arcade- & Computer-Profile", "✓ Ausklappbare Heimcomputer-Tastatur", "✓ Multi-Save-States, Rewind & 8x Turbo", "✓ Bluetooth-Controller & CRT-Shader"],
+    "features": [
+      ["🎮", "24 Klassische System-Profile", "Deckt 8-Bit & 16-Bit Heimkonsolen, Arcade-Boards sowie klassische 8/16-Bit Heimcomputer in einem schlanken App-Paket ab."],
+      ["⌨️", "Computer-Mini-Tastatur", "Blende bei Heimcomputer-Profilen jederzeit eine kompakte gold-schwarze Mini-Tastatur (RETURN, F1–F8, RUN/STOP) ein."],
+      ["⚡", "Schlanke Multi-Core-Engine", "Kompakte WebAssembly-Cores (< 25 MB) liefern flüssige 60 FPS mit automatischem Querformat-Autopilot und RAM-Schutz."],
+      ["📺", "CRT-Scanlines & Upscaling", "Erlebe klassische Pixelgrafik wahlweise gestochen scharf (xBRZ Smoothing) oder mit authentischem OLED-CRT-Scanline-Shader."],
+      ["💾", "Save-States & ZIP-Export", "Speichere Spielstände blitzschnell lokal, spule Fehler per Live-Rewind zurück und sichere alles als ZIP-Archiv."],
+      ["🛡️", "Reines On-Device-Gaming", "Kein Benutzerkonto, keine Cloud-Pflicht und 0 % Werbung im laufenden Spiel – komplett offline nutzbar."]
+    ],
+    "specs": [
+      ["System-Profile", "24 GPLv2-konforme Profile (Snes9x, FCEUmm, PicoDrive, FBNeo, Stella, VICE, PUAE u. a.)"],
+      ["Performance", "WebGL2-Canvas & WebAudio mit 60 FPS Ziel und automatischer Speicherfreigabe beim Beenden"],
+      ["Eingabegeräte", "Touch-Gamepad (30–100 % Opazität), Computer-Mini-Tastatur & Bluetooth/USB-Controller"],
+      ["Datenschutz", "100 % lokale Datenhaltung auf dem Smartphone · Keine vorinstallierten Spiele/ROMs"]
+    ],
+    "faqs": [
+      ["Welche Systeme unterstützt Aura Retro Emulator?", "Die App bietet 24 Profile für Modul-Heimkonsolen, klassische Arcade-Boards und 8/16-Bit Heimcomputer. Tragbare Handhelds, CD-Systeme und PC-DOS-Spiele sind in unseren spezialisierten Schwester-Apps gebündelt."],
+      ["Wie bediene ich klassische Heimcomputer ohne echte Tastatur?", "Für alle Heimcomputer-Profile (wie 8-Bit Breadbox oder 16/32-Bit Home Computer) kannst du im Spiel per Knopfdruck eine kompakte Mini-Tastatur mit RETURN, SPACE, F1–F8 und Ziffern einblenden."],
+      ["Funktioniert der Emulator mit meinem Bluetooth-Controller?", "Ja. Über die native Gamepad-API erkennt die App externe Bluetooth- und USB-Controller sofort automatisch."]
+    ],
+    "guideSlug": "retro-konsolen-controller-crt-guide",
+    "guideTitle": "Retro-Konsolen auf Android: Controller, CRT-Shader & Speicherstände einrichten",
+    "guideDesc": "Tipps für verzögerungsfreie Bluetooth-Controller, optimale Bildschärfe und saubere Ordnerstrukturen auf dem Smartphone."
+  },
+  {
+    "slug": "cd-emulator-pro",
+    "icon": "cd-emulator-pro.webp",
+    "badge": "Gaming & Retro · v2.0 Pro",
+    "name": "Aura CD Emulator Pro",
+    "lead": "Spezialisiert auf 90er-CD-Konsolen-Klassiker: 5 leistungsstarke 16-Bit & 32-Bit CD-Core-Profile, verlustfreies .chd-Block-Streaming ohne RAM-Überlastung, integrierter MD5-BIOS-Prüfer, Multi-Disc-Wechsler (.m3u) und 2x/4x HD-Auflösungs-Upscaling.",
+    "checks": ["✓ 5 CD-Konsolen-Profile (16 & 32 Bit)", "✓ .chd-Block-Streaming & .m3u Disc-Swap", "✓ Lokaler MD5-BIOS-Hash-Prüfer", "✓ 2x/4x HD-Upscaling & 16:9 Widescreen"],
+    "features": [
+      ["💿", "5 Spezialisierte CD-Cores", "Optimiert für 32-Bit CD-Heimkonsolen (Fast & High-Precision) sowie 16-Bit CD-Add-Ons und Arcade-CD-Systeme."],
+      ["🚀", ".chd-Streaming ohne RAM-Crash", "Große 700-MB-CD-Images werden blockweise über Android SAF gestreamt, statt den Arbeitsspeicher zu überlasten."],
+      ["🔍", "Lokaler MD5-BIOS-Prüfer", "Überprüft deine eigenen eingebundenen System-BIOS-Dateien direkt im RAM auf Gültigkeit und Kompatibilität."],
+      ["🔄", "Multi-Disc-Wechsler (.m3u)", "Wechsle bei umfangreichen Rollenspielen auf mehreren CDs nahtlos per Hot-Swap zwischen Disc 1, 2, 3 und 4."],
+      ["✨", "2x / 4x HD-Upscaling & 16:9", "Schärfe klassische 3D-Polygone auf die 2- bis 4-fache Auflösung hoch und nutze optional den 16:9-Widescreen-Modus."],
+      ["💾", "Virtuelle Memory-Cards", "Automatische Memory-Cards (.mcr / .srm) pro Spiel plus unbegrenzte Save-States und ZIP-Backup-Export."]
+    ],
+    "specs": [
+      ["CD-System-Profile", "5 GPLv2-konforme CD-Cores (PCSX ReARMed, Beetle PSX, PicoDrive CD, Beetle PCE, NeoCD)"],
+      ["Unterstützte Formate", ".chd (Compressed Hunks of Data), .cue / .bin sowie .m3u Multi-Disc-Playlists"],
+      ["Steuerung", "Dual-Analog-Touch-Overlay (A/B/X/Y, L1/L2/R1/R2), Controller-Schnelltest & Bluetooth-Gamepads"],
+      ["Datenschutz", "100 % lokal · Keine Spiele-Images oder BIOS-Dateien enthalten"]
+    ],
+    "faqs": [
+      ["Warum empfiehlt Aura CD Emulator Pro das .chd-Format?", "Im .chd-Format (Compressed Hunks of Data) sind mehrspurige CD-Images verlustfrei komprimiert, sparen bis zu 50 % Speicherplatz und lassen sich blockweise direkt von der Speicherkarte streamen."],
+      ["Wie funktioniert der MD5-BIOS-Prüfer?", "Du wählst deine eigene, rechtmäßig ausgelesene BIOS-Datei aus. Die App berechnet lokal im RAM die MD5-Prüfsumme und zeigt dir sofort an, ob die Datei vollständig und kompatibel ist."],
+      ["Wie wechsle ich bei Mehr-CD-Spielen die Disc?", "Erstelle für zusammengehörige CDs eine kleine .m3u-Playlist-Datei. Im In-Game-Schnellmenü kannst du dann jederzeit mit einem Tipp zur nächsten Disc wechseln."]
+    ],
+    "guideSlug": "chd-cd-images-multi-disc-guide",
+    "guideTitle": "CD-Klassiker platzsparend archivieren: .chd-Format, .m3u-Playlists & BIOS-Check",
+    "guideDesc": "So verwaltest du große CD-Backups sauber auf Android, sparst Speicherplatz mit .chd und richtest Multi-Disc-Spiele ein."
+  },
+  {
+    "slug": "dos-adventure-box",
+    "icon": "dos-adventure-box.webp",
+    "badge": "Gaming & Retro · v2.0 Pro",
+    "name": "Aura DOS & Adventure Box Pro",
+    "lead": "Klassische PC-DOS-Spiele und 2D-Point-and-Click-Adventures mobil erleben: Zwei WebAssembly-Engines (Classic DOS x86 & Point & Click Adventure VM), Laptop-Touchpad-Maus, ausklappbare DOS-Tastatur, CPU-Zyklen-Tuner und 100 % Offline-Speicher.",
+    "checks": ["✓ Classic DOS x86 & Adventure VM", "✓ Laptop-Touchpad-Maus & DOS-Tastatur", "✓ CPU-Zyklen-Regler (3.000–60.000)", "✓ FM/MIDI-Audio & 4:3-Aspect-Lock"],
+    "features": [
+["🖥️", "2 PC- & Adventure-Engines", "Vereint eine Classic DOS x86 Engine (.exe, .com, .bat, .zip, .dosz) mit einer spezialisierten 2D-Point-&-Click-Adventure-VM."],
+["🖱️", "Laptop-Touchpad-Maus", "Steuere den Mauszeiger per relativem Finger-Wischen präzise wie auf einem Laptop-Trackpad – ideal für Adventures & Strategie."],
+["⌨️", "Ausklappbare DOS-Tastatur", "Komplette Schnelltastatur mit ESC, ENTER, SPACE, F1–F12, Ziffern 0–9 und Pfeiltasten sowie Bluetooth-Maus/Tastatur-Support."],
+["⚙️", "CPU-Zyklen-Tuner & Fast-Forward", "Regle die Emulationsgeschwindigkeit exakt von 3.000 bis 60.000 Cycles, damit alte wie spätere DOS-Klassiker im richtigen Tempo laufen."],
+["🎵", "FM- & MIDI-Soundkarte", "Authentische Retro-PC-Soundeffekte und Musik direkt lokal im WebView ohne Internetverbindung."],
+["📦", "dosbox.conf & ZIP-Backups", "Passe Konfigurationen direkt in der App an und sichere alle Spielstände mit Zeitstempel als ZIP-Archiv."]
+],
+"specs": [
+["PC-Engines", "Single-Threaded WebAssembly Cores (js-dos / DOSBox WASM & ScummVM WASM)"],
+["Dateiformate", ".zip, .dosz, .exe, .com, .bat sowie entpackte Spiele-Ordner über Android SAF"],
+["Steuerung", "Laptop-Touchpad-Modus, Action-Gamepad-Modus, DOS-Schnelltastatur & Bluetooth-Maus/Tastatur"],
+["Datenschutz", "100 % lokal auf dem Gerät · Keine vorinstallierten kommerziellen Spiele"]
+],
+"faqs": [
+["Lassen sich Point-and-Click-Adventures gut auf dem Touchscreen spielen?", "Ja. Im Laptop-Touchpad-Modus bewegst du den Mauszeiger durch relatives Wischen extrem zielgenau, ohne dass dein Finger den Bildschirm verdeckt – inklusive Links-, Rechts- und Doppelklick."],
+["Warum läuft mein DOS-Spiel zu schnell oder zu langsam?", "Ältere DOS-Spiele richteten sich nach dem CPU-Takt des damaligen PCs. Mit dem integrierten CPU-Zyklen-Regler (3.000 bis 60.000 Cycles) stellst du die Geschwindigkeit für jedes Spiel optimal ein."],
+["Kann ich eine echte Bluetooth-Maus und Tastatur anschließen?", "Ja. Sobald du eine Bluetooth- oder USB-Maus bzw. Tastatur mit deinem Android-Gerät verbindest, kannst du klassische PC-Spiele wie am Schreibtisch steuern."]
+],
+"guideSlug": "dos-klassiker-adventures-android-guide",
+"guideTitle": "Klassische PC-DOS-Spiele & Point-and-Click-Adventures auf Android spielen",
+"guideDesc": "So richtest du Touchpad-Maus, CPU-Zyklen, FM/MIDI-Audio und eigene Shareware- oder Spiele-Archive optimal ein."
+},
+{
+"slug": "wissensquiz-pro",
+"icon": "wissensquiz-pro.webp",
+"badge": "Gaming & Retro · v1.0 Pro",
+"name": "Aura Wissensquiz Pro",
+"lead": "Das edle Offline-Quiz-Studio mit 12 zeitlosen Wissensgebieten, 6 abwechslungsreichen Spielmodi inklusive 21-Felder-Quiz-Labyrinth, 12-Stufen-Leiter mit TV-Show-Spannung, Couch-Duell, lokalem Elo-Rating und über 500 Vektor-Bildfragen.",
+"checks": ["✓ 12 Themengebiete & 6 Spielmodi", "✓ 21-Felder-Labyrinth & 12-Stufen-Leiter", "✓ 500+ Vektor-Grafik- & Flaggenfragen", "✓ 100 % Offline, Elo-Rang & Fakten-Archiv"],
+"features": [
+["🧠", "12 Zeitlose Themengebiete", "Von Wissenschaft, Natur, Geografie und Geschichte bis zu Kunst, Weltraum, Mythologie und Logik-Denksport."],
+["🗺️", "21-Felder-Quiz-Labyrinth", "Entdecke eine 7×3-Karte mit Schwierigkeitssternen, versteckten Schatztruhen, Kopfrechnen-Bonusfeldern und der Goldenen Ausgangstür."],
+["🏆", "12-Stufen-Leiter & Couch-Duell", "Spiele dich mit Sicherheitsstufen (Stufe 5 & 10) und Einlogg-Spannung nach oben oder tritt im 2-Spieler-Couch-Duell gegeneinander an."],
+["🎨", "500+ Vektor-Bildfragen", "Gestochen scharfe Weltflaggen, Periodensystem-Kacheln, Sternbilder, Bauwerk-Silhouetten und Logik-Matrizen – ganz ohne Bilder-Ballast."],
+["📖", "Fakten-Archiv mit Vorleser", "Nach jeder Frage erfährst du das „Warum stimmt das?“ – speichere Lieblingsfakten lokal und lasse sie dir per Sprachausgabe vorlesen."],
+["📈", "Lokales Elo-System & Radar", "Steige vom Neugierigen Entdecker (1000) bis zum Universalgelehrten (1800+) auf und trainiere Schwachstellen gezielt."]
+],
+"specs": [
+["Spielmodi", "Standardrunde (Combo-Fever), Tägliches Duell, 21-Felder-Labyrinth, 12-Stufen-Leiter, Endlos & 2-Spieler-Couch"],
+["Joker-System", "50/50, Frage wechseln, Kurzer Tipp, Zweite Chance (Double Chance), Statistik-Joker & Labyrinth-Joker"],
+["Design & Komfort", "Dual-Theme (Heller Tages-Modus & AMOLED-Gold-Abendmodus), Musik-freundlicher WebAudio-Sound"],
+["Datenschutz", "100 % lokal auf dem Gerät · Kein Benutzerkonto, kein Abo, komplett offline spielbar"]
+],
+"faqs": [
+["Funktioniert Aura Wissensquiz Pro komplett ohne Internet?", "Ja. Alle Fragenkataloge, Vektor-Grafiken, das 21-Felder-Labyrinth, die 12-Stufen-Leiter, das 2-Spieler-Couch-Duell und dein Elo-Fortschritt laufen zu 100 % lokal auf deinem Smartphone."],
+["Läuft meine eigene Musik (z. B. Spotify) im Hintergrund weiter?", "Ja. Die kurzen Web-Audio-Effekte und Vorlese-Ansagen blockieren den Android-Audiofokus nicht dauerhaft, sodass deine Hintergrundmusik ungestört weiterläuft."],
+["Gibt es nervige Herz-Sperren oder Wartezeiten wie in anderen Quiz-Apps?", "Nein. Du kannst jederzeit ohne künstliche Energie- oder Herz-Sperren weiterspielen."]
+],
+"guideSlug": "allgemeinwissen-gedaechtnis-quiz-tipps",
+"guideTitle": "Allgemeinwissen & Gedächtnis spielerisch trainieren: So merkst du dir Fakten dauerhaft",
+"guideDesc": "Warum kurze „Warum stimmt das?“-Erklärungen, Eselsbrücken und regelmäßige Quiz-Runden das Langzeitgedächtnis stärken."
+}
+]
