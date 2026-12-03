@@ -1,26 +1,44 @@
 import fs from 'fs';
 
 const games = JSON.parse(fs.readFileSync('gaming-data.json', 'utf8'));
-
-// 1. Goldenen "App-Details →"-Button exakt nach der card-actions-row der 5 Gaming-Karten einsetzen
-let indexHtml = fs.readFileSync('index.html', 'utf8');
-
-for (const g of games) {
-  if (!indexHtml.includes(`href="apps/${g.slug}.html"`)) {
-    const marker = `openShots('${g.slug}'`;
-    const pos = indexHtml.indexOf(marker);
-    if (pos !== -1) {
-      const endRow = indexHtml.indexOf('</div>', pos);
-      const btn = `\n<a class="btn-detail-link" href="apps/${g.slug}.html"><span data-i18n="details_btn">App-Details</span> →</a>`;
-      indexHtml = indexHtml.slice(0, endRow + 6) + btn + indexHtml.slice(endRow + 6);
-    }
-  }
-}
-fs.writeFileSync('index.html', indexHtml, 'utf8');
-
-// 2. Badge "Alle 17 Ratgeber" in ratgeber/index.html auf "Alle 22 Ratgeber" ändern
 let deGuides = fs.readFileSync('ratgeber/index.html', 'utf8');
-deGuides = deGuides.replace(/Alle 17 Ratgeber/g, 'Alle 22 Ratgeber');
-fs.writeFileSync('ratgeber/index.html', deGuides, 'utf8');
 
-console.log('FERTIG! Alle 5 App-Details-Buttons und Badge 22 gesetzt!');
+const anchor = 'einstellungstest-polizei-zoll-verwaltung-d2-test.html';
+const idx = deGuides.indexOf(anchor);
+
+if (idx !== -1 && !deGuides.includes(games[0].guideSlug)) {
+  const afterAnchor = deGuides.slice(idx);
+  const closeArticle = afterAnchor.indexOf('</article>');
+  const closeA = afterAnchor.indexOf('</a>');
+  const isArticle = closeArticle !== -1 && (closeA === -1 || closeArticle < closeA + 80);
+
+  const insertPos = idx + (isArticle ? closeArticle + 10 : closeA + 4);
+
+  const cards = games.map((g) => isArticle ? `
+      <article class="card">
+        <div>
+          <div class="cat">Gaming &amp; Retro · ${g.name}</div>
+          <h2>${g.guideTitle}</h2>
+          <p>${g.guideDesc}</p>
+        </div>
+        <div class="card-foot">
+          <a href="${g.guideSlug}.html" class="read-more">Ratgeber lesen →</a>
+          <span class="read-time">5 Min.</span>
+        </div>
+      </article>` : `
+      <a class="card" href="${g.guideSlug}.html">
+        <div>
+          <div class="cat">Gaming &amp; Retro · ${g.name}</div>
+          <h2>${g.guideTitle}</h2>
+          <p>${g.guideDesc}</p>
+        </div>
+        <div class="card-foot">
+          <span class="read-more">Ratgeber lesen →</span>
+          <span class="read-time">5 Min.</span>
+        </div>
+      </a>`).join('\n');
+
+  deGuides = deGuides.slice(0, insertPos) + '\n' + cards + deGuides.slice(insertPos);
+  fs.writeFileSync('ratgeber/index.html', deGuides, 'utf8');
+  console.log('TREFFER! Alle 5 Gaming-Ratgeber im exakten Karten-Design eingefuegt!');
+}
