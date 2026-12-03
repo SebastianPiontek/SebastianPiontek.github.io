@@ -1350,6 +1350,23 @@ footer {
 .feedback-box,.feedback-box:hover{border:0;border-top:1px solid var(--border-gold);border-radius:0;background:none;box-shadow:none;transform:none;overflow:visible}
 .feedback-box::after{display:none}
 @media(max-width:480px){.feedback-box{padding:24px 12px}.feedback-box p{overflow-wrap:anywhere}.feedback-actions{flex-wrap:wrap}}
+/* Mobile Header: Links unter dem CTA-Button sauber anzeigen */
+@media (max-width: 900px) {
+  .header-nav .nav-links { flex-direction: column; width: 100%; gap: 10px; }
+  .header-nav .nav-btn-group { width: 100%; }
+  .header-nav .nav-text-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px 14px !important;
+    width: 100% !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.22) !important;
+  }
+  .header-nav .nav-text-group a, .header-nav .nav-text-group span {
+    font-size: 0.80rem !important;
+  }
+}
 </style>
 <style>/* Start-page upgrades reuse the existing Aura semantic palette. */
 :root { --floating-shadow: 0 4px 18px var(--border-gold); }
@@ -1442,7 +1459,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 <a data-i18n="nav_datenschutz" href="../datenschutz.html">Privacidade</a><a data-i18n="nav_guides" href="#ratgeber-vorschau">Guias</a>
 <a data-i18n="nav_dev" href="#entwickler">Sobre o criador</a>
 <a data-i18n="nav_faq" href="#faq">Perguntas</a>
-<a href="https://lovable.app" rel="noopener noreferrer" target="_blank">NoCloud PDF</a>
+<span style="color: var(--text-muted, #94a3b8); font-size: 0.84rem; opacity: 0.85;" title="Demnächst unter eigener Domain">NoCloud PDF (Demnächst)</span>
 </div>
 <div class="nav-btn-group">
 <a class="btn-header-cta" data-i18n="nav_apps" href="#apps">Explorar apps</a>
@@ -2227,7 +2244,7 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     <p data-i18n="nc_desc">Du suchst eine starke, kostenlose Website für deine Dokumente? Mit <strong>NoCloud PDF</strong> kannst du PDFs zusammenfügen, teilen, verkleinern, schwärzen und unterschreiben – 100 % lokal im Arbeitsspeicher ohne Cloud-Upload.</p>
   </div>
   <div style="flex-shrink: 0; align-self: center;">
-    <a class="btn-store" data-i18n="nc_btn" href="https://lovable.app" rel="noopener noreferrer" target="_blank" style="padding: 14px 26px; font-size: 0.95rem;">NoCloud PDF öffnen ➔</a>
+    <span class="btn-store" style="padding: 14px 26px; font-size: 0.95rem; opacity: 0.85; cursor: default; border-color: rgba(212,175,55,0.4);">NoCloud PDF · Demnächst verfügbar</span>
   </div>
 </section>
 
