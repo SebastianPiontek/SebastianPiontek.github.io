@@ -10,8 +10,8 @@ const games = [
   ['wissensquiz-pro', 'Aura Wissensquiz Pro', 'wissensquiz quiz spiel allgemeinwissen']
 ];
 
-const cardsHtml = games.map(([id, title, search]) => `
-<div class="app-card" data-cat="gaming" data-search="${search}">
+const cardsHtml = games.map(([id, title, search], idx) => `
+<div ${idx === 0 ? 'id="gaming-cards-inserted" ' : ''}class="app-card" data-cat="gaming" data-search="${search}">
   <div class="app-header">
     <img alt="${title}" height="65" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/${id}.webp" width="65"/>
     <div>
@@ -30,10 +30,10 @@ const cardsHtml = games.map(([id, title, search]) => `
 
 const gamingRegex = /(<section[^>]*data-category="gaming"[^>]*>[\s\S]*?)(<\/div>\s*<\/section>)/;
 
-if (!html.includes('data-cat="gaming"') && gamingRegex.test(html)) {
+if (!html.includes('id="gaming-cards-inserted"') && gamingRegex.test(html)) {
   html = html.replace(gamingRegex, `$1\n${cardsHtml}\n$2`);
   fs.writeFileSync('index.html', html, 'utf8');
-  console.log('TREFFER! Alle 5 Gaming-Karten wurden jetzt in index.html eingefuegt!');
+  console.log('JETZT DRIN! Alle 5 Gaming-Karten wurden in index.html geschrieben!');
 } else {
-  console.log('Status:', html.includes('data-cat="gaming"') ? 'Karten schon eingefuegt' : 'Sektion nicht gefunden');
+  console.log('Fehler: Konnte Sektion nicht zuordnen.');
 }
