@@ -30,10 +30,10 @@ const cardsHtml = games.map(([id, title, search]) => `
 
 const gamingRegex = /(<section[^>]*data-category="gaming"[^>]*>[\s\S]*?)(<\/div>\s*<\/section>)/;
 
-if (!html.includes('handheld-pocket-pro') && gamingRegex.test(html)) {
+if (!html.includes('data-cat="gaming"') && gamingRegex.test(html)) {
   html = html.replace(gamingRegex, `$1\n${cardsHtml}\n$2`);
   fs.writeFileSync('index.html', html, 'utf8');
-  console.log('TREFFER! Alle 5 Gaming-Karten wurden in index.html eingefuegt!');
+  console.log('TREFFER! Alle 5 Gaming-Karten wurden jetzt in index.html eingefuegt!');
 } else {
-  console.log('Hinweis:', html.includes('handheld-pocket-pro') ? 'Bereits drin!' : 'Sektion nicht gefunden!');
+  console.log('Status:', html.includes('data-cat="gaming"') ? 'Karten schon eingefuegt' : 'Sektion nicht gefunden');
 }
