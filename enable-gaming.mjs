@@ -1,4 +1,3 @@
-
 import fs from 'fs';
 
 let html = fs.readFileSync('index.html', 'utf8');
@@ -29,17 +28,12 @@ const cardsHtml = games.map(([id, title, search]) => `
   </div>
 </div>`).join('\n');
 
-const gamingMatch = html.match(/<section[^>]*data-category="gaming"[^>]*>[\s\S]*?<\/section>/);
+const gamingRegex = /(<section[^>]*data-category="gaming"[^>]*>[\s\S]*?)(<\/div>\s*<\/section>)/;
 
-if (!gamingMatch) {
-  console.log('FEHLER: Gaming-Sektion nicht gefunden!');
-} else if (!gamingMatch[0].includes('handheld-pocket-pro')) {
-  const updatedSection = gamingMatch[0].replace(/(<div class="(?:apps-grid|cards-grid|app-grid|carousel-track|apps-container)"[^>]*>)/, `$1\n${cardsHtml}`);
-  if (updatedSection !== gamingMatch[0]) {
-    html = html.replace(gamingMatch[0], updatedSection);
-    fs.writeFileSync('index.html', html, 'utf8');
-    console.log('ERFOLG: Alle 5 Gaming-Karten eingefuegt!');
-  } else {
-    console.log('Struktur der Gaming-Sektion:', gamingMatch[0].slice(0, 350));
-  }
+if (!html.includes('handheld-pocket-pro') && gamingRegex.test(html)) {
+  html = html.replace(gamingRegex, `$1\n${cardsHtml}\n$2`);
+  fs.writeFileSync('index.html', html, 'utf8');
+  console.log('TREFFER! Alle 5 Gaming-Karten wurden in index.html eingefuegt!');
+} else {
+  console.log('Hinweis:', html.includes('handheld-pocket-pro') ? 'Bereits drin!' : 'Sektion nicht gefunden!');
 }
