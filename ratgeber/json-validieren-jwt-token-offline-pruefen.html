@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen | Aura Appworks Ratgeber</title>
-  <meta name="description" content="Warum Entwickler API-Daten, JWT-Tokens und SHA-256-Hashes niemals in öffentliche Online-Tools kopieren sollten und wie Offline-Analyse auf Android funktioniert." />
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen | Aura Appworks Ratgeber</title>
+<meta content="Warum Entwickler API-Daten, JWT-Tokens und SHA-256-Hashes niemals in öffentliche Online-Tools kopieren sollten und wie Offline-Analyse auf Android funktioniert." name="description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -15,7 +16,7 @@
     "datePublished": "2026-11-29"
   }
   </script>
-  <style>
+<style>
     :root {
       --bg: #050505;
       --surface: #111111;
@@ -155,139 +156,117 @@
     }
     .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   </style>
-  <link rel="canonical" href="https://aura-appworks.de/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="x-default" rel="alternate"/>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a href="../index.html" class="brand">AURA APPWORKS</a>
-      <div class="nav-links">
-        <a href="../index.html#apps">Apps</a>
-        <a href="../index.html">← Zur Startseite</a>
-      </div>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Apps</a>
+<a href="../index.html">← Zur Startseite</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; JSON, Base64 &amp; JWT offline prüfen
     </div>
-  </header>
-
-  <main>
-    <div class="breadcrumb">
-      <a href="../index.html">Startseite</a> &gt; <a href="index.html">Ratgeber</a> &gt; JSON, Base64 &amp; JWT offline prüfen
-    </div>
-    <span class="badge">Entwicklung &amp; Sicherheit · Ratgeber</span>
-
-    <h1>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen</h1>
-    <div class="meta">
+<span class="badge">Entwicklung &amp; Sicherheit · Ratgeber</span>
+<h1>JSON validieren, Base64 dekodieren &amp; JWT-Token offline prüfen</h1>
+<div class="meta">
       Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 29. November 2026 • Lesezeit: ca. 5 Minuten
     </div>
-
-    <div class="box">
-      <h3>Das Wichtigste auf einen Blick:</h3>
-      <ul>
-        <li><strong>Sicherheitsrisiko Online-Formatter:</strong> Wer produktive JSON-Payloads, API-Schlüssel oder JWT-Sitzungstokens in öffentliche Web-Tools kopiert, riskiert ein ungewolltes Datenleck über Server-Logs.</li>
-        <li><strong>JWT-Tokens sind nur kodiert, nicht verschlüsselt:</strong> Header und Payload eines <code>eyJ...</code>-Tokens lassen sich lokal im Arbeitsspeicher dekodieren, um Ablaufzeit (<code>exp</code>) und Berechtigungen sofort zu prüfen.</li>
-        <li><strong>JSON-Fehler &amp; Diffs sofort erkennen:</strong> Trailing Commas, fehlende Anführungszeichen oder geänderte API-Antworten lassen sich offline per Auto-Reparatur und Diff-Ansicht klären.</li>
-        <li><strong>100 % On-Device Entwickler-Werkzeug:</strong> Base64, JSON/XML, SHA-256/512-Hashes, Data-URIs, RegEx und Cron-Ausdrücke laufen vollständig lokal auf dem Smartphone.</li>
-      </ul>
-    </div>
-    <div class="toc">
-      <h4>Inhaltsverzeichnis</h4>
-      <ol>
-        <li><a href="#risiko">1. Warum Entwickler keine sensiblen Payloads in Online-Webseiten kopieren sollten</a></li>
-        <li><a href="#jwt">2. JWT-Tokens (JSON Web Tokens) lokal dekodieren &amp; Ablaufzeit prüfen</a></li>
-        <li><a href="#json">3. JSON validieren, reparieren, JSONPath kopieren &amp; Diffs vergleichen</a></li>
-        <li><a href="#tools">4. Base64, SHA-256-Hashes, Data-URIs, RegEx &amp; Cron-Jobs im Alltag</a></li>
-        <li><a href="#app">5. Die Lösung: Komplettes On-Device Entwickler-Studio für Android</a></li>
-        <li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
-      </ol>
-    </div>
-
-    <h2 id="risiko">1. Warum Entwickler keine sensiblen Payloads in Online-Webseiten kopieren sollten</h2>
-    <p>Im Entwicklungs- und Support-Alltag muss man ständig schnell einen JSON-String formatieren, einen Base64-Block dekodieren oder ein JWT-Token prüfen. Viele greifen reflexartig zu kostenlosen Webseiten im Browser – übersehen aber, dass manche Seiten Eingaben an ihre Server senden, in Zugriffsprotokollen speichern oder durch Drittanbieter-Skripte mitlesen lassen. Bei Kundendaten, API-Tokens oder internen Konfigurationen ist ein <strong>100 % lokales Offline-Tool</strong> deshalb Pflicht.</p>
-
-    <h2 id="jwt">2. JWT-Tokens (JSON Web Tokens) lokal dekodieren &amp; Ablaufzeit prüfen</h2>
-    <p>Ein JSON Web Token besteht aus drei Base64URL-kodierten Teilen (<code>Header.Payload.Signatur</code>) und beginnt meist mit <code>eyJ...</code>. Weil Header und Payload lediglich kodiert sind, lässt sich ein JWT lokal im RAM zerlegen, um den Algorithmus (<code>alg</code>), den Aussteller (<code>iss</code>) und vor allem den genauen Ablauf-Zeitstempel (<code>exp</code>) sekundengenau zu überprüfen – ganz ohne Netzwerkanfrage.</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Werkzeug</th>
-          <th>Typischer Einsatz beim Debugging</th>
-          <th>Vorteil der Offline-Ausführung</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>JWT-Decoder &amp; Countdown</strong></td><td><code>exp</code>-Zeitstempel und Claims von Auth-Tokens prüfen</td><td>Kein Token verlässt das Gerät – kein Session-Hijacking-Risiko.</td></tr>
-        <tr><td><strong>JSON-Explorer &amp; Diff</strong></td><td>Verschachtelte API-Antworten durchsuchen &amp; vergleichen</td><td>Kundendaten und Produktiv-Payloads bleiben strikt lokal.</td></tr>
-        <tr><td><strong>SHA-256 / SHA-512 Hasher</strong></td><td>Datei-Prüfsummen &amp; API-Signaturen verifizieren</td><td>60-Sekunden-Auto-Clear und keinerlei Speicherung im Verlauf.</td></tr>
-        <tr><td><strong>Base64 &amp; Data-URI</strong></td><td>Bilder &amp; Binärdaten kodieren oder als Vorschau prüfen</td><td>Sofortige Bildvorschau (PNG, JPEG, SVG, WebP) ohne Upload.</td></tr>
-      </tbody>
-    </table>
-
-    <h2 id="json">3. JSON validieren, reparieren, JSONPath kopieren &amp; Diffs vergleichen</h2>
-    <p>Ein einziges überflüssiges Komma vor einer geschweiften Klammer oder einfache statt doppelter Anführungszeichen lässt einen JSON-Parser scheitern. Eine <strong>Auto-Reparatur-Funktion</strong> bereinigt solche Syntaxfehler sofort, während ein klappbarer Baum-Explorer samt <strong>JSONPath-Kopierer</strong> (<code>$.items[0].id</code>) und <strong>Zwei-Wege-Diff</strong> das Arbeiten mit großen API-Antworten erheblich beschleunigt.</p>
-
-    <h2 id="tools">4. Base64, SHA-256-Hashes, Data-URIs, RegEx &amp; Cron-Jobs im Alltag</h2>
-    <p>Wenn du unterwegs ohne Laptop schnell eine <strong>UUID v4</strong> erzeugen, einen <strong>UNIX-Timestamp</strong> umrechnen, einen <strong>RegEx-Ausdruck</strong> testen oder einen 5-stelligen <strong>Cron-Job</strong> in verständlichen Klartext übersetzen musst, spart eine gebündelte Offline-Toolbox wertvolle Minuten.</p>
-
-    <h2 id="app">5. Die Lösung: Komplettes On-Device Entwickler-Studio für Android</h2>
-    <p>Genau für diesen sicheren, werbefreien Entwickler-Alltag haben wir <strong>Aura JSON &amp; Base64 Pro</strong> entwickelt – zu 100 % lokal auf dem Gerät ohne Cloud-Abhängigkeit.</p>
-
-    <div class="app-card">
-      <img src="../Bilder-Fotos/Aura%20JSON%20Base64.webp" alt="Aura JSON &amp; Base64 Pro Icon" />
-      <div class="app-card-body">
-        <h3>Aura JSON &amp; Base64 Pro</h3>
-        <p>Echtzeit-4-Wege-Konverter (Text, Base64, Hex, Binär), Offline-JWT-Decoder mit Live-Countdown, JSON/XML-Explorer mit Auto-Reparatur, JSONPath &amp; Diff, SHA-256/512 &amp; MD5 Hasher, Data-URI-Generator, RegEx-Tester, UUID-v4 &amp; Cron-Übersetzer. 100 % On-Device.</p>
-        <div class="btn-row">
-          <a href="../apps/json-base64.html" class="btn btn-gold">App-Details ansehen →</a>
-          <a href="../index.html#apps" class="btn btn-outline">Alle Apps ansehen</a>
-        </div>
-      </div>
-    </div>
-
-    <h2 id="faq">6. Häufige Fragen (FAQ)</h2>
-    <div class="faq-item">
-      <h4>Werden meine eingefügten JSON-Daten oder JWT-Tokens irgendwo gespeichert oder übertragen?</h4>
-      <p>Nein. Alle Konvertierungen, JWT-Dekodierungen und Hash-Berechnungen finden ausschließlich lokal im Arbeitsspeicher deines Smartphones statt. Im Hash-Werkzeug werden Eingaben zudem absichtlich nicht im Verlauf gespeichert und nach 60 Sekunden automatisch geleert.</p>
-    </div>
-    <div class="faq-item">
-      <h4>Kann ich mit der App auch fehlerhaftes JSON automatisch reparieren?</h4>
-      <p>Ja. Die integrierte Auto-Reparatur entfernt überflüssige Kommas vor schließenden Klammern, ersetzt einfache Anführungszeichen durch doppelte und bereinigt Kommentare.</p>
-    </div>
-    <div class="faq-item">
-      <h4>Welche Hash-Verfahren werden lokal unterstützt?</h4>
-      <p>Die App berechnet <strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-1</strong> (über die native Web Crypto API) sowie <strong>MD5</strong> direkt auf dem Gerät – inklusive Soll-/Ist-Checksummenvergleich.</p>
-    </div>
-
-    <div class="related">
-      <h3>Weitere passende Praxis-Ratgeber</h3>
-      <div class="related-links">
-        <a href="pin-tresor-offline-notizen.html">→ PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</a>
-        <a href="zip-rar-7z-android-oeffnen-verschluesseln.html">→ ZIP, RAR &amp; 7Z auf Android öffnen und Dateien mit AES-256 verschlüsseln</a>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div>© 2027 Aura Appworks · Inhaber: Sebastian Piontek</div>
-    <div class="footer-links">
-      <a href="../index.html">Startseite</a>
-      <a href="index.html">Alle Ratgeber</a>
-      <a href="../impressum.html">Impressum</a>
-      <a href="../datenschutz.html">Datenschutz</a>
-      <a href="mailto:support@aura-appworks.de">Kontakt</a>
-    </div>
-  </footer>
+<div class="box">
+<h3>Das Wichtigste auf einen Blick:</h3>
+<ul>
+<li><strong>Sicherheitsrisiko Online-Formatter:</strong> Wer produktive JSON-Payloads, API-Schlüssel oder JWT-Sitzungstokens in öffentliche Web-Tools kopiert, riskiert ein ungewolltes Datenleck über Server-Logs.</li>
+<li><strong>JWT-Tokens sind nur kodiert, nicht verschlüsselt:</strong> Header und Payload eines <code>eyJ...</code>-Tokens lassen sich lokal im Arbeitsspeicher dekodieren, um Ablaufzeit (<code>exp</code>) und Berechtigungen sofort zu prüfen.</li>
+<li><strong>JSON-Fehler &amp; Diffs sofort erkennen:</strong> Trailing Commas, fehlende Anführungszeichen oder geänderte API-Antworten lassen sich offline per Auto-Reparatur und Diff-Ansicht klären.</li>
+<li><strong>100 % On-Device Entwickler-Werkzeug:</strong> Base64, JSON/XML, SHA-256/512-Hashes, Data-URIs, RegEx und Cron-Ausdrücke laufen vollständig lokal auf dem Smartphone.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Inhaltsverzeichnis</h4>
+<ol>
+<li><a href="#risiko">1. Warum Entwickler keine sensiblen Payloads in Online-Webseiten kopieren sollten</a></li>
+<li><a href="#jwt">2. JWT-Tokens (JSON Web Tokens) lokal dekodieren &amp; Ablaufzeit prüfen</a></li>
+<li><a href="#json">3. JSON validieren, reparieren, JSONPath kopieren &amp; Diffs vergleichen</a></li>
+<li><a href="#tools">4. Base64, SHA-256-Hashes, Data-URIs, RegEx &amp; Cron-Jobs im Alltag</a></li>
+<li><a href="#app">5. Die Lösung: Komplettes On-Device Entwickler-Studio für Android</a></li>
+<li><a href="#faq">6. Häufige Fragen (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="risiko">1. Warum Entwickler keine sensiblen Payloads in Online-Webseiten kopieren sollten</h2>
+<p>Im Entwicklungs- und Support-Alltag muss man ständig schnell einen JSON-String formatieren, einen Base64-Block dekodieren oder ein JWT-Token prüfen. Viele greifen reflexartig zu kostenlosen Webseiten im Browser – übersehen aber, dass manche Seiten Eingaben an ihre Server senden, in Zugriffsprotokollen speichern oder durch Drittanbieter-Skripte mitlesen lassen. Bei Kundendaten, API-Tokens oder internen Konfigurationen ist ein <strong>100 % lokales Offline-Tool</strong> deshalb Pflicht.</p>
+<h2 id="jwt">2. JWT-Tokens (JSON Web Tokens) lokal dekodieren &amp; Ablaufzeit prüfen</h2>
+<p>Ein JSON Web Token besteht aus drei Base64URL-kodierten Teilen (<code>Header.Payload.Signatur</code>) und beginnt meist mit <code>eyJ...</code>. Weil Header und Payload lediglich kodiert sind, lässt sich ein JWT lokal im RAM zerlegen, um den Algorithmus (<code>alg</code>), den Aussteller (<code>iss</code>) und vor allem den genauen Ablauf-Zeitstempel (<code>exp</code>) sekundengenau zu überprüfen – ganz ohne Netzwerkanfrage.</p>
+<table>
+<thead>
+<tr>
+<th>Werkzeug</th>
+<th>Typischer Einsatz beim Debugging</th>
+<th>Vorteil der Offline-Ausführung</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>JWT-Decoder &amp; Countdown</strong></td><td><code>exp</code>-Zeitstempel und Claims von Auth-Tokens prüfen</td><td>Kein Token verlässt das Gerät – kein Session-Hijacking-Risiko.</td></tr>
+<tr><td><strong>JSON-Explorer &amp; Diff</strong></td><td>Verschachtelte API-Antworten durchsuchen &amp; vergleichen</td><td>Kundendaten und Produktiv-Payloads bleiben strikt lokal.</td></tr>
+<tr><td><strong>SHA-256 / SHA-512 Hasher</strong></td><td>Datei-Prüfsummen &amp; API-Signaturen verifizieren</td><td>60-Sekunden-Auto-Clear und keinerlei Speicherung im Verlauf.</td></tr>
+<tr><td><strong>Base64 &amp; Data-URI</strong></td><td>Bilder &amp; Binärdaten kodieren oder als Vorschau prüfen</td><td>Sofortige Bildvorschau (PNG, JPEG, SVG, WebP) ohne Upload.</td></tr>
+</tbody>
+</table>
+<h2 id="json">3. JSON validieren, reparieren, JSONPath kopieren &amp; Diffs vergleichen</h2>
+<p>Ein einziges überflüssiges Komma vor einer geschweiften Klammer oder einfache statt doppelter Anführungszeichen lässt einen JSON-Parser scheitern. Eine <strong>Auto-Reparatur-Funktion</strong> bereinigt solche Syntaxfehler sofort, während ein klappbarer Baum-Explorer samt <strong>JSONPath-Kopierer</strong> (<code>$.items[0].id</code>) und <strong>Zwei-Wege-Diff</strong> das Arbeiten mit großen API-Antworten erheblich beschleunigt.</p>
+<h2 id="tools">4. Base64, SHA-256-Hashes, Data-URIs, RegEx &amp; Cron-Jobs im Alltag</h2>
+<p>Wenn du unterwegs ohne Laptop schnell eine <strong>UUID v4</strong> erzeugen, einen <strong>UNIX-Timestamp</strong> umrechnen, einen <strong>RegEx-Ausdruck</strong> testen oder einen 5-stelligen <strong>Cron-Job</strong> in verständlichen Klartext übersetzen musst, spart eine gebündelte Offline-Toolbox wertvolle Minuten.</p>
+<h2 id="app">5. Die Lösung: Komplettes On-Device Entwickler-Studio für Android</h2>
+<p>Genau für diesen sicheren, werbefreien Entwickler-Alltag haben wir <strong>Aura JSON &amp; Base64 Pro</strong> entwickelt – zu 100 % lokal auf dem Gerät ohne Cloud-Abhängigkeit.</p>
+<div class="app-card">
+<img alt="Aura JSON &amp; Base64 Pro Icon" src="../Bilder-Fotos/Aura%20JSON%20Base64.webp"/>
+<div class="app-card-body">
+<h3>Aura JSON &amp; Base64 Pro</h3>
+<p>Echtzeit-4-Wege-Konverter (Text, Base64, Hex, Binär), Offline-JWT-Decoder mit Live-Countdown, JSON/XML-Explorer mit Auto-Reparatur, JSONPath &amp; Diff, SHA-256/512 &amp; MD5 Hasher, Data-URI-Generator, RegEx-Tester, UUID-v4 &amp; Cron-Übersetzer. 100 % On-Device.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/json-base64.html">App-Details ansehen →</a>
+<a class="btn btn-outline" href="../index.html#apps">Alle Apps ansehen</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Häufige Fragen (FAQ)</h2>
+<div class="faq-item">
+<h4>Werden meine eingefügten JSON-Daten oder JWT-Tokens irgendwo gespeichert oder übertragen?</h4>
+<p>Nein. Alle Konvertierungen, JWT-Dekodierungen und Hash-Berechnungen finden ausschließlich lokal im Arbeitsspeicher deines Smartphones statt. Im Hash-Werkzeug werden Eingaben zudem absichtlich nicht im Verlauf gespeichert und nach 60 Sekunden automatisch geleert.</p>
+</div>
+<div class="faq-item">
+<h4>Kann ich mit der App auch fehlerhaftes JSON automatisch reparieren?</h4>
+<p>Ja. Die integrierte Auto-Reparatur entfernt überflüssige Kommas vor schließenden Klammern, ersetzt einfache Anführungszeichen durch doppelte und bereinigt Kommentare.</p>
+</div>
+<div class="faq-item">
+<h4>Welche Hash-Verfahren werden lokal unterstützt?</h4>
+<p>Die App berechnet <strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-1</strong> (über die native Web Crypto API) sowie <strong>MD5</strong> direkt auf dem Gerät – inklusive Soll-/Ist-Checksummenvergleich.</p>
+</div>
+<div class="related">
+<h3>Weitere passende Praxis-Ratgeber</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ PINs, Ideen &amp; Checklisten lokal schützen: Warum Offline-Tresore sicherer sind</a>
+<a href="zip-rar-7z-android-oeffnen-verschluesseln.html">→ ZIP, RAR &amp; 7Z auf Android öffnen und Dateien mit AES-256 verschlüsseln</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Alle Rechte vorbehalten.</p><p class="footer-links"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../ads.txt">ads.txt</a><a href="../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks ist die Dachmarke für sämtliche Plattformen, einschließlich NoCloud PDF und NoCloud Studio. Ratgeber sowie Android-Anwendungen sind urheberrechtlich geschützte Angebote von Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
 </body>
 </html>

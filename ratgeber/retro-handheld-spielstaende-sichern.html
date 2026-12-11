@@ -1,7 +1,8 @@
-<!DOCTYPE html><html lang="de"><head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Retro-Handheld-Backups & Spielstände sicher auf Android verwalten | Aura Appworks Ratgeber</title>
-<meta name="description" content="So organisierst du eigene ROM-Backups per Android SAF, schützt .sav-Batteriespeicher vor Verlust und nutzt Save-States optimal."/>
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Retro-Handheld-Backups &amp; Spielstände sicher auf Android verwalten | Aura Appworks Ratgeber</title>
+<meta content="So organisierst du eigene ROM-Backups per Android SAF, schützt .sav-Batteriespeicher vor Verlust und nutzt Save-States optimal." name="description"/>
 <style>:root{--bg:#050505;--surface:#111;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.72}
@@ -28,44 +29,44 @@ th{color:var(--gold-light);background:rgba(212,175,55,.08)}
 .btn-o{display:inline-block;padding:11px 18px;border-radius:11px;border:1px solid var(--border);color:#fff;margin-top:8px}
 .faq{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
 .faq h4{color:var(--gold-light);margin-bottom:6px;font-size:1.02rem}
-footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.88rem}</style>  <link rel="canonical" href="https://aura-appworks.de/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/ratgeber/retro-handheld-spielstaende-sichern.html" />
-  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/ratgeber/retro-handheld-spielstaende-sichern.html" />
+footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.88rem}</style> <link href="https://sebastianpiontek.github.io/ratgeber/retro-handheld-spielstaende-sichern.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/retro-handheld-spielstaende-sichern.html" hreflang="x-default" rel="alternate"/>
 </head><body>
-<header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><div><a href="../index.html#apps" style="margin-right:16px">Apps</a><a href="index.html">← Alle 22 Ratgeber</a></div></div></header>
+<header><div class="nav-wrap"><a class="brand" href="../index.html">AURA APPWORKS</a><div><a href="../index.html#apps" style="margin-right:16px">Apps</a><a href="index.html">← Alle 22 Ratgeber</a></div></div></header>
 <main>
-  <div class="crumb">Startseite &gt; Ratgeber &gt; Retro-Handheld-Backups & Spielstände sicher auf Android verwalten</div>
-  <span class="badge">Gaming &amp; Retro · Praxis-Ratgeber</span>
-  <h1>Retro-Handheld-Backups & Spielstände sicher auf Android verwalten</h1>
-  <div class="meta">Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 3. Dezember 2026 • Lesezeit: ca. 5 Minuten</div>
-  <div class="box"><h3>Das Wichtigste auf einen Blick:</h3><ul><li><strong>10 Tragbare Handheld-Cores</strong></li><li><strong>Hoch- & Querformat Pocket-UI</strong></li><li><strong>Multi-Save-States, Rewind & 8x Turbo</strong></li><li><strong>100 % Lokal & Werbefreies Gameplay</strong></li></ul></div>
-  <div class="box"><h3>Inhaltsverzeichnis</h3><ol>
-    <li><a href="#sec1">1. Eigene ROM-Backups sauber über Android SAF organisieren</a></li>
-    <li><a href="#sec2">2. Batteriespeicher (.sav) vs. Save-States richtig kombinieren</a></li>
-    <li><a href="#sec3">3. Hochformat-Pocket-Bedienung & Display-Darstellung optimieren</a></li>
-    <li><a href="#sec4">4. Die Lösung: Aura Handheld & Pocket Pro im Überblick</a></li>
-    <li><a href="#faq">5. Häufige Fragen (FAQ)</a></li>
-  </ol></div>
-  <h2 id="sec1">1. Eigene ROM-Backups sauber über Android SAF organisieren</h2><p>Moderne Android-Versionen schützen den internen Speicher durch Scoped Storage. Statt Dateien unübersichtlich in Systemordner zu kopieren, empfiehlt sich ein eigener Hauptordner mit klaren Unterordnern pro System-Generation. Über den Android SAF Ordner-Picker behält die App dauerhaften Lesezugriff, ohne unnötige Berechtigungen anzufordern.</p>
-  <table><thead><tr><th>Speicherart</th><th>Dateiformat</th><th>Besonderheit & Sicherung</th></tr></thead><tbody><tr><td><strong>Batteriespeicher (In-Game)</strong></td><td>.sav / .srm</td><td>Wird vom Spiel selbst angelegt – regelmäßig per ZIP sichern.</td></tr><tr><td><strong>Schnellspeicher (Save-State)</strong></td><td>.state</td><td>Friert den exakten Bildmoment ein – ideal vor Bosskämpfen.</td></tr><tr><td><strong>ZIP-Komplett-Backup</strong></td><td>.zip (Zeitstempel)</td><td>Bündelt alle Spielstände ohne Überschreiben für Gerätewechsel.</td></tr></tbody></table>
-  <h2 id="sec2">2. Batteriespeicher (.sav) vs. Save-States richtig kombinieren</h2><p>Viele Klassiker nutzen einen internen Modul-Batteriespeicher (.sav), während Emulatoren zusätzlich Schnellspeicher (Save-States) anbieten. Verlasse dich niemals ausschließlich auf einen einzigen Save-State, sondern speichere regelmäßig zusätzlich im Spiel selbst ab und exportiere deine Spielstände als ZIP-Archiv.</p>
-  <h2 id="sec3">3. Hochformat-Pocket-Bedienung & Display-Darstellung optimieren</h2><p>Tragbare Klassiker wurden ursprünglich für kleine LCD-Bildschirme im Hochformat entwickelt. Im vertikalen Pocket-Modus liegt dein Smartphone ergonomisch in der Hand – inklusive Vibrations-Feedback, anpassbarer Tasten-Transparenz und zuschaltbarem Dot-Matrix-LCD-Shader.</p>
-  <h2 id="sec4">4. Die Lösung: Aura Handheld & Pocket Pro im Überblick</h2><p>Dein tragbares Retro-Handheld-Studio für Android. 10 lizenzsichere System-Cores (8-Bit, 16-Bit & 32-Bit Advance), vertikales Pocket-Gehäuse & Querformat, virtuelle Solar-/RTC-Sensoren, Save-States, Live-Rewind und 8x Turbo – 100 % offline mit eigenen Backups.</p>
-  <div class="app-card"><img src="../Bilder-Fotos/handheld-pocket-pro.webp" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" alt="Aura Handheld & Pocket Pro"/><div style="flex:1;min-width:230px"><h3 style="color:var(--gold-light);margin-bottom:6px">Aura Handheld & Pocket Pro</h3><p style="margin-bottom:10px;font-size:.93rem">Unterstützt 8-Bit Monochrome/Color, 16-Bit Portable sowie 32-Bit Advance Cores inkl. virtuellem Solar-Sensor & Echtzeituhr. Spiele im vertikalen Einhand-Handheld-Modus oder im Querformat mit ergonomischem Steuerkreuz & Bluetooth-Controllern.</p><a href="../apps/handheld-pocket-pro.html" class="btn">App-Details ansehen →</a><a href="../index.html#apps" class="btn-o">Alle Apps ansehen</a></div></div>
-  <h2 id="faq">5. Häufige Fragen (FAQ)</h2>
-  <div class="faq"><h4>Sind in Aura Handheld & Pocket Pro Spiele oder BIOS-Dateien enthalten?</h4><p style="margin:0">Nein. Die App wird als reiner Abspiel-Player ohne vorinstallierte ROMs oder BIOS-Dateien ausgeliefert. Du lädst ausschließlich deine eigenen, legal erstellten Backups über den Android-Dateiauswahldialog.</p></div><div class="faq"><h4>Kann ich die App im Hochformat wie einen echten Handheld halten?</h4><p style="margin:0">Ja. Im Hochformat erscheint oben der scharfe Spielbildschirm im Handheld-Rahmen und darunter das Steuerkreuz mit A/B/L/R-Tasten. Drehst du dein Smartphone, wechselt die Oberfläche automatisch ins Querformat.</p></div><div class="faq"><h4>Gibt es Werbung während des Spielens?</h4><p style="margin:0">Nein, das laufende Gameplay ist zu 100 % werbefrei. Im kostenlosen Modus erscheint lediglich im Hauptmenü ein dezenter Banner – mit dem einmaligen Lifetime-Pass wird die gesamte App dauerhaft werbefrei.</p></div>
-  <div class="box"><h3>Weitere passende Praxis-Ratgeber</h3><p style="margin-bottom:6px"><a href="retro-konsolen-controller-crt-guide.html">→ Retro-Konsolen auf Android: Controller, CRT-Shader & Speicherstände einrichten</a></p><p style="margin:0"><a href="chd-cd-images-multi-disc-guide.html">→ CD-Klassiker platzsparend archivieren: .chd-Format, .m3u-Playlists & BIOS-Check</a></p></div>
+<div class="crumb">Startseite &gt; Ratgeber &gt; Retro-Handheld-Backups &amp; Spielstände sicher auf Android verwalten</div>
+<span class="badge">Gaming &amp; Retro · Praxis-Ratgeber</span>
+<h1>Retro-Handheld-Backups &amp; Spielstände sicher auf Android verwalten</h1>
+<div class="meta">Von <strong>Sebastian Piontek</strong> (Aura Appworks) • Stand: 3. Dezember 2026 • Lesezeit: ca. 5 Minuten</div>
+<div class="box"><h3>Das Wichtigste auf einen Blick:</h3><ul><li><strong>10 Tragbare Handheld-Cores</strong></li><li><strong>Hoch- &amp; Querformat Pocket-UI</strong></li><li><strong>Multi-Save-States, Rewind &amp; 8x Turbo</strong></li><li><strong>100 % Lokal &amp; Werbefreies Gameplay</strong></li></ul></div>
+<div class="box"><h3>Inhaltsverzeichnis</h3><ol>
+<li><a href="#sec1">1. Eigene ROM-Backups sauber über Android SAF organisieren</a></li>
+<li><a href="#sec2">2. Batteriespeicher (.sav) vs. Save-States richtig kombinieren</a></li>
+<li><a href="#sec3">3. Hochformat-Pocket-Bedienung &amp; Display-Darstellung optimieren</a></li>
+<li><a href="#sec4">4. Die Lösung: Aura Handheld &amp; Pocket Pro im Überblick</a></li>
+<li><a href="#faq">5. Häufige Fragen (FAQ)</a></li>
+</ol></div>
+<h2 id="sec1">1. Eigene ROM-Backups sauber über Android SAF organisieren</h2><p>Moderne Android-Versionen schützen den internen Speicher durch Scoped Storage. Statt Dateien unübersichtlich in Systemordner zu kopieren, empfiehlt sich ein eigener Hauptordner mit klaren Unterordnern pro System-Generation. Über den Android SAF Ordner-Picker behält die App dauerhaften Lesezugriff, ohne unnötige Berechtigungen anzufordern.</p>
+<table><thead><tr><th>Speicherart</th><th>Dateiformat</th><th>Besonderheit &amp; Sicherung</th></tr></thead><tbody><tr><td><strong>Batteriespeicher (In-Game)</strong></td><td>.sav / .srm</td><td>Wird vom Spiel selbst angelegt – regelmäßig per ZIP sichern.</td></tr><tr><td><strong>Schnellspeicher (Save-State)</strong></td><td>.state</td><td>Friert den exakten Bildmoment ein – ideal vor Bosskämpfen.</td></tr><tr><td><strong>ZIP-Komplett-Backup</strong></td><td>.zip (Zeitstempel)</td><td>Bündelt alle Spielstände ohne Überschreiben für Gerätewechsel.</td></tr></tbody></table>
+<h2 id="sec2">2. Batteriespeicher (.sav) vs. Save-States richtig kombinieren</h2><p>Viele Klassiker nutzen einen internen Modul-Batteriespeicher (.sav), während Emulatoren zusätzlich Schnellspeicher (Save-States) anbieten. Verlasse dich niemals ausschließlich auf einen einzigen Save-State, sondern speichere regelmäßig zusätzlich im Spiel selbst ab und exportiere deine Spielstände als ZIP-Archiv.</p>
+<h2 id="sec3">3. Hochformat-Pocket-Bedienung &amp; Display-Darstellung optimieren</h2><p>Tragbare Klassiker wurden ursprünglich für kleine LCD-Bildschirme im Hochformat entwickelt. Im vertikalen Pocket-Modus liegt dein Smartphone ergonomisch in der Hand – inklusive Vibrations-Feedback, anpassbarer Tasten-Transparenz und zuschaltbarem Dot-Matrix-LCD-Shader.</p>
+<h2 id="sec4">4. Die Lösung: Aura Handheld &amp; Pocket Pro im Überblick</h2><p>Dein tragbares Retro-Handheld-Studio für Android. 10 lizenzsichere System-Cores (8-Bit, 16-Bit &amp; 32-Bit Advance), vertikales Pocket-Gehäuse &amp; Querformat, virtuelle Solar-/RTC-Sensoren, Save-States, Live-Rewind und 8x Turbo – 100 % offline mit eigenen Backups.</p>
+<div class="app-card"><img alt="Aura Handheld &amp; Pocket Pro" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/handheld-pocket-pro.webp"/><div style="flex:1;min-width:230px"><h3 style="color:var(--gold-light);margin-bottom:6px">Aura Handheld &amp; Pocket Pro</h3><p style="margin-bottom:10px;font-size:.93rem">Unterstützt 8-Bit Monochrome/Color, 16-Bit Portable sowie 32-Bit Advance Cores inkl. virtuellem Solar-Sensor &amp; Echtzeituhr. Spiele im vertikalen Einhand-Handheld-Modus oder im Querformat mit ergonomischem Steuerkreuz &amp; Bluetooth-Controllern.</p><a class="btn" href="../apps/handheld-pocket-pro.html">App-Details ansehen →</a><a class="btn-o" href="../index.html#apps">Alle Apps ansehen</a></div></div>
+<h2 id="faq">5. Häufige Fragen (FAQ)</h2>
+<div class="faq"><h4>Sind in Aura Handheld &amp; Pocket Pro Spiele oder BIOS-Dateien enthalten?</h4><p style="margin:0">Nein. Die App wird als reiner Abspiel-Player ohne vorinstallierte ROMs oder BIOS-Dateien ausgeliefert. Du lädst ausschließlich deine eigenen, legal erstellten Backups über den Android-Dateiauswahldialog.</p></div><div class="faq"><h4>Kann ich die App im Hochformat wie einen echten Handheld halten?</h4><p style="margin:0">Ja. Im Hochformat erscheint oben der scharfe Spielbildschirm im Handheld-Rahmen und darunter das Steuerkreuz mit A/B/L/R-Tasten. Drehst du dein Smartphone, wechselt die Oberfläche automatisch ins Querformat.</p></div><div class="faq"><h4>Gibt es Werbung während des Spielens?</h4><p style="margin:0">Nein, das laufende Gameplay ist zu 100 % werbefrei. Im kostenlosen Modus erscheint lediglich im Hauptmenü ein dezenter Banner – mit dem einmaligen Lifetime-Pass wird die gesamte App dauerhaft werbefrei.</p></div>
+<div class="box"><h3>Weitere passende Praxis-Ratgeber</h3><p style="margin-bottom:6px"><a href="retro-konsolen-controller-crt-guide.html">→ Retro-Konsolen auf Android: Controller, CRT-Shader &amp; Speicherstände einrichten</a></p><p style="margin:0"><a href="chd-cd-images-multi-disc-guide.html">→ CD-Klassiker platzsparend archivieren: .chd-Format, .m3u-Playlists &amp; BIOS-Check</a></p></div>
 </main>
-<footer>© 2026 Aura Appworks · Inhaber: Sebastian Piontek · <a href="../index.html">Startseite</a> · <a href="index.html">Alle Ratgeber</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></footer>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Alle Rechte vorbehalten.</p><p class="footer-links"><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a><a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../ads.txt">ads.txt</a><a href="../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks ist die Dachmarke für sämtliche Plattformen, einschließlich NoCloud PDF und NoCloud Studio. Ratgeber sowie Android-Anwendungen sind urheberrechtlich geschützte Angebote von Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
 </body></html>
