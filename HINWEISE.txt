@@ -1,0 +1,9 @@
+Aura Website – Dezember-Aktualisierung
+
+1. Die HTML-Dateien mit ihrer Ordnerstruktur in dein vorhandenes GitHub-Repository hochladen. Bestehende Bilder und Anzeigen-Dateien unverändert behalten.
+2. Die 24 Pfade aus DOS-SEITEN-LOESCHEN.txt im Repository löschen. Ein ZIP-Upload entfernt vorhandene Dateien nicht automatisch!
+3. NoCloud-Adressen und neue App-Screenshots erst bei Veröffentlichung ergänzen. Beide Originalbanner sind im Paket unter Bilder-Fotos enthalten. NoCloud Studio.webp ist der vereinbarte Dateiname.
+4. sitemap.xml und robots.txt sind auf die derzeit aktive GitHub-Adresse abgestimmt. Beim Domain-Wechsel Canonicals, hreflang, Sitemap, robots.txt und Social-Metadaten gemeinsam umstellen.
+5. Texte der zwei neuen Apps sind ausdrücklich geplante Funktionen aus den Master-Prompts. Offline-Stimmen und OCR-Pakete müssen vorhanden sein. Keine absolute Sicherheitsgarantie.
+6. Die neuen Nutzungsbedingungen sind ein sachlicher Entwurf, keine anwaltlich geprüfte Rechtsberatung.
+7. 23 Apps, 27 Ratgeber je Sprache; 638 Sitemap-URLs plus separate 404-Seite. Die bestehenden Artikeltexte wurden außerhalb der vereinbarten DOS-Entfernung und neuen Inhalte nicht neu übersetzt.
