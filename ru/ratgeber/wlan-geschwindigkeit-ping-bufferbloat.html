@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+
 <html lang="ru">
 <head>
-  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>Download, Ping, Jitter & Bufferbloat: How to Tell If Your Wi-Fi Is Truly Stable | Aura Appworks</title>
-  <style>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Download, Ping, Jitter &amp; Bufferbloat: How to Tell If Your Wi-Fi Is Truly Stable | Aura Appworks</title>
+<style>
   :root{--bg:#050505;--surface:#111;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}
@@ -26,30 +27,30 @@
   .card p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
   footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.88rem}
 </style>
-  <link rel="canonical" href="https://aura-appworks.de/ru/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" />
-</head>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="x-default" rel="alternate"/>
+<meta content="Bufferbloat occurs when your router queues packets during heavy downloads, causing ping times to jump from 15 ms to over 200 ms. Checking loaded latency reveals true connection stability." name="description"/></head>
 <body>
-  <header><div class="nav-wrap"><a href="../index.html" style="font-weight:700">AURA APPWORKS</a><a href="index.html">Смотреть все 17 руководств →</a></div></header>
-  <main>
-    <h1>Download, Ping, Jitter & Bufferbloat: How to Tell If Your Wi-Fi Is Truly Stable</h1><p>Bufferbloat occurs when your router queues packets during heavy downloads, causing ping times to jump from 15 ms to over 200 ms. Checking loaded latency reveals true connection stability.</p><p>Walk through your home with a live signal monitor to spot dead zones before buying repeaters.</p>
-    <div style="background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:22px;margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-      <img src="../../Bilder-Fotos/Aura%20Netspeed%20pro.webp" alt="Aura NetSpeed Pro" style="width:72px;height:72px;border-radius:16px"/>
-      <div style="flex:1;min-width:220px"><h3 style="color:var(--gold-light)">Aura NetSpeed Pro</h3><p style="margin:6px 0">Тест скорости (загрузка, отдача, пинг, джиттер, Bufferbloat) и живой радар Wi-Fi.</p><a href="../apps/net-speed.html" class="btn">Подробнее →</a></div>
-    </div>
-  </main>
-  <footer>© 2027 Aura Appworks · Sebastian Piontek</footer>
+<header><div class="nav-wrap"><a href="../index.html" style="font-weight:700">AURA APPWORKS</a><a href="index.html">Смотреть все 17 руководств →</a></div></header>
+<main>
+<h1>Download, Ping, Jitter &amp; Bufferbloat: How to Tell If Your Wi-Fi Is Truly Stable</h1><p>Bufferbloat occurs when your router queues packets during heavy downloads, causing ping times to jump from 15 ms to over 200 ms. Checking loaded latency reveals true connection stability.</p><p>Walk through your home with a live signal monitor to spot dead zones before buying repeaters.</p>
+<div style="background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:22px;margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+<img alt="Aura NetSpeed Pro" src="../../Bilder-Fotos/Aura%20Netspeed%20pro.webp" style="width:72px;height:72px;border-radius:16px"/>
+<div style="flex:1;min-width:220px"><h3 style="color:var(--gold-light)">Aura NetSpeed Pro</h3><p style="margin:6px 0">Тест скорости (загрузка, отдача, пинг, джиттер, Bufferbloat) и живой радар Wi-Fi.</p><a class="btn" href="../apps/net-speed.html">Подробнее →</a></div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Все права защищены.</p><p class="footer-links"><a href="../../impressum.html">Правовая информация</a><a href="../../datenschutz.html">Конфиденциальность</a><a href="../../ru/nutzungsbedingungen.html">Условия использования</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks — зонтичный бренд всех платформ, включая NoCloud PDF и NoCloud Studio. Руководства и приложения для Android являются предложениями Aura Appworks, защищёнными авторским правом.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
 </body>
 </html>
