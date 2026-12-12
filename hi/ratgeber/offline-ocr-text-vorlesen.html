@@ -1,392 +1,144 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura टेक्स्ट रीडर और OCR Pro — गाइड | Aura Appworks</title><meta name="description" content="Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।" /><link href="https://sebastianpiontek.github.io/hi/ratgeber/offline-ocr-text-vorlesen.html" rel="canonical"/>
-  <link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="de" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/en/ratgeber/offline-ocr-text-vorlesen.html" hreflang="en" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/es/ratgeber/offline-ocr-text-vorlesen.html" hreflang="es" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/fr/ratgeber/offline-ocr-text-vorlesen.html" hreflang="fr" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/hi/ratgeber/offline-ocr-text-vorlesen.html" hreflang="hi" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/it/ratgeber/offline-ocr-text-vorlesen.html" hreflang="it" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/ja/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ja" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/ko/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ko" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/pl/ratgeber/offline-ocr-text-vorlesen.html" hreflang="pl" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/pt/ratgeber/offline-ocr-text-vorlesen.html" hreflang="pt" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/ru/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ru" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/tr/ratgeber/offline-ocr-text-vorlesen.html" hreflang="tr" rel="alternate"/>
-  <link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="x-default" rel="alternate"/><style>
-        :root {
-            --bg-black: #000000;
-            --surface-black: #070707;
-            --card-black: rgba(18, 18, 18, 0.75);
-            --gold-primary: #D4AF37;
-            --gold-light: #F4E4A6;
-            --gold-dark: #997A15;
-            --gold-gradient: linear-gradient(135deg, #F4E4A6 0%, #D4AF37 50%, #997A15 100%);
-            --text-main: #FFFFFF;
-            --text-muted: #A3A3A3;
-            --border-gold: rgba(212, 175, 55, 0.25);
-            --border-gold-hover: rgba(212, 175, 55, 0.6);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: var(--bg-black);
-            color: var(--text-main);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            min-height: 100vh;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .ambient-glow {
-            position: fixed;
-            top: -120px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 700px;
-            height: 450px;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 24px 20px 80px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--border-gold);
-            margin-bottom: 40px;
-        }
-
-        .back-link {
-            color: var(--gold-light);
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.2s ease, color 0.2s ease;
-        }
-
-        .back-link:hover {
-            color: #FFFFFF;
-            transform: translateX(-4px);
-        }
-
-        .brand-badge {
-            font-family: 'Cinzel', serif;
-            color: var(--gold-primary);
-            letter-spacing: 2px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 30px 0 60px;
-        }
-
-        .app-icon {
-            width: 128px;
-            height: 128px;
-            border-radius: 28px;
-            border: 2px solid var(--gold-primary);
-            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
-            margin: 0 auto 24px;
-            display: block;
-            object-fit: cover;
-            background-color: #0d0d0d;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--gold-light);
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            border: 1px solid var(--border-gold);
-            margin-bottom: 16px;
-        }
-
-        h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 2.6rem;
-            font-weight: 700;
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 16px;
-            line-height: 1.2;
-        }
-
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 680px;
-            margin: 0 auto 32px;
-            font-weight: 300;
-        }
-
-        /* Buttons */
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 36px;
-        }
-
-        .btn-primary {
-            background: var(--gold-gradient);
-            color: #000000;
-            font-weight: 700;
-            padding: 14px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--gold-light);
-            font-weight: 600;
-            padding: 14px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            border: 1px solid var(--border-gold);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--gold-primary);
-            color: #FFFFFF;
-        }
-
-        /* Trust Row */
-        .trust-row {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            flex-wrap: wrap;
-            padding: 16px;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 12px;
-            max-width: 860px;
-            margin: 0 auto;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .trust-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .trust-item span {
-            color: var(--gold-primary);
-            font-weight: bold;
-        }
-
-        /* Sections */
-        section {
-            margin-top: 70px;
-        }
-
-        .section-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.8rem;
-            color: var(--gold-light);
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
-        .section-desc {
-            text-align: center;
-            color: var(--text-muted);
-            max-width: 620px;
-            margin: 0 auto 40px;
-            font-size: 0.95rem;
-        }
-
-        /* Feature Cards */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--card-black);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 28px;
-            backdrop-filter: blur(10px);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-gold-hover);
-            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
-        }
-
-        .card-icon {
-            font-size: 2rem;
-            margin-bottom: 16px;
-            display: inline-block;
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            color: var(--gold-light);
-            margin-bottom: 10px;
-            font-family: 'Cinzel', serif;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.55;
-        }
-
-        .card ul {
-            list-style: none;
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .card li {
-            font-size: 0.85rem;
-            color: #d1d1d1;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .card li::before {
-            content: "•";
-            color: var(--gold-primary);
-            font-size: 1.1rem;
-        }
-
-        /* Tech Spec Table */
-        .specs-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--card-black);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            overflow: hidden;
-            margin-top: 24px;
-        }
-
-        .specs-table th, .specs-table td {
-            padding: 14px 20px;
-            text-align: left;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
-            font-size: 0.92rem;
-        }
-
-        .specs-table th {
-            background: rgba(212, 175, 55, 0.08);
-            color: var(--gold-light);
-            font-family: 'Cinzel', serif;
-            font-size: 0.95rem;
-        }
-
-        .specs-table td:first-child {
-            color: var(--gold-light);
-            font-weight: 600;
-            width: 38%;
-        }
-
-        .specs-table td:last-child {
-            color: var(--text-muted);
-        }
-
-        /* FAQ */
-        .faq-item {
-            background: var(--card-black);
-            border: 1px solid var(--border-gold);
-            border-radius: 12px;
-            padding: 20px 24px;
-            margin-bottom: 16px;
-        }
-
-        .faq-q {
-            color: var(--gold-light);
-            font-weight: 600;
-            font-size: 1.05rem;
-            margin-bottom: 8px;
-        }
-
-        .faq-a {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.55;
-        }
-
-        /* Footer */
-        footer {
-            margin-top: 90px;
-            padding-top: 30px;
-            border-top: 1px solid var(--border-gold);
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        footer a {
-            color: var(--gold-light);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        footer a:hover {
-            color: #FFFFFF;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.1rem; }
-            .hero-subtitle { font-size: 1rem; }
-            .btn-group { flex-direction: column; }
-            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-            .trust-row { flex-direction: column; gap: 8px; }
-            .specs-table td:first-child { width: 50%; }
-        }
-    </style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">सभी 27 गाइड →</a></div></header><main><div style="font-size:.86rem;color:var(--muted);margin-bottom:14px"><a href="../index.html">होम</a> &gt; <a href="index.html">गाइड</a> &gt; Aura टेक्स्ट रीडर और OCR Pro</div><section class="hero"><span class="badge">गाइड · 100% Offline</span><h1>Aura टेक्स्ट रीडर और OCR Pro</h1><p class="lead">Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।</p><div class="checks"><div>✓ मुख्य बातें</div><div>✓ 100% On-Device</div><div>✓ Zero Cloud</div><div>✓ No Abo</div></div></section><div class="feat-card" style="margin-bottom:24px"><h3>सूची</h3><p>1. मुख्य बातें · 2. मुख्य फ़ीचर · 3. FAQ</p></div><div class="sec-head"><h2>1. मुख्य बातें</h2><p>Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।</p></div><div class="sec-head"><h2>2. मुख्य फ़ीचर</h2><p>डिवाइस पर 100% स्थानीय प्रोसेसिंग।</p></div><div class="guide-banner"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" alt="Aura टेक्स्ट रीडर और OCR Pro" class="hero-icon" style="width:68px;height:68px" /><div><strong style="color:var(--gold-light);display:block">Aura टेक्स्ट रीडर और OCR Pro</strong><span style="color:var(--muted);font-size:.9rem">Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।</span></div></div><div class="btn-row" style="margin:0"><a href="../apps/textvorleser-ocr.html" class="btn btn-gold">विवरण देखें →</a><a href="../index.html#apps" class="btn btn-outline">सभी 23 ऐप्स</a></div></div><div class="sec-head"><h2>3. FAQ</h2></div><details class="faq-item"><summary>1. Aura टेक्स्ट रीडर और OCR Pro</summary><p>Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।</p></details><details class="faq-item"><summary>2. Aura टेक्स्ट रीडर और OCR Pro</summary><p>Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।</p></details><details class="faq-item"><summary>3. Aura टेक्स्ट रीडर और OCR Pro</summary><p>Android के लिए आपका निजी पाठ वाचक। अपने टेक्स्ट, क्लिपबोर्ड और TXT फ़ाइलों को सुनें और साथ-साथ पढ़ें – वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रस्तुति के साथ। Lifetime Pass से कैमरा टेक्स्ट पहचान तथा PDF और EPUB इंपोर्ट भी मिलते हैं।</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../index.html">होम</a><a href="index.html">सभी 27 गाइड →</a><a href="../../impressum.html">कानूनी सूचना</a><a href="../../datenschutz.html">गोपनीयता</a><a href="../../nutzungsbedingungen.html">शर्तें</a></div><div class="footer-links" style="margin-top:14px"><a href="../../ratgeber/offline-ocr-text-vorlesen.html">DE</a> <a href="../../en/ratgeber/offline-ocr-text-vorlesen.html">EN</a> <a href="../../es/ratgeber/offline-ocr-text-vorlesen.html">ES</a> <a href="../../fr/ratgeber/offline-ocr-text-vorlesen.html">FR</a> <a href="../../hi/ratgeber/offline-ocr-text-vorlesen.html">HI</a> <a href="../../it/ratgeber/offline-ocr-text-vorlesen.html">IT</a> <a href="../../ja/ratgeber/offline-ocr-text-vorlesen.html">JA</a> <a href="../../ko/ratgeber/offline-ocr-text-vorlesen.html">KO</a> <a href="../../pl/ratgeber/offline-ocr-text-vorlesen.html">PL</a> <a href="../../pt/ratgeber/offline-ocr-text-vorlesen.html">PT</a> <a href="../../ru/ratgeber/offline-ocr-text-vorlesen.html">RU</a> <a href="../../tr/ratgeber/offline-ocr-text-vorlesen.html">TR</a></div><div style="margin-top:10px;font-size:.82rem">NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>टेक्स्ट की फ़ोटो लेकर ऑफ़लाइन सुनें: OCR और सिस्टम आवाज़ों को समझें | Aura Appworks</title><meta content="अच्छी टेक्स्ट पहचान, उपयुक्त ऑफ़लाइन आवाज़ों और सहज पढ़ने के लिए व्यावहारिक कदम।" name="description"/><meta content="टेक्स्ट की फ़ोटो लेकर ऑफ़लाइन सुनें: OCR और सिस्टम आवाज़ों को समझें | Aura Appworks" name="twitter:title"/><meta content="अच्छी टेक्स्ट पहचान, उपयुक्त ऑफ़लाइन आवाज़ों और सहज पढ़ने के लिए व्यावहारिक कदम।" name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="टेक्स्ट की फ़ोटो लेकर ऑफ़लाइन सुनें: OCR और सिस्टम आवाज़ों को समझें | Aura Appworks" property="og:title"/><meta content="अच्छी टेक्स्ट पहचान, उपयुक्त ऑफ़लाइन आवाज़ों और सहज पढ़ने के लिए व्यावहारिक कदम।" property="og:description"/><meta content="https://sebastianpiontek.github.io/hi/ratgeber/offline-ocr-text-vorlesen.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/hi/ratgeber/offline-ocr-text-vorlesen.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/ratgeber/offline-ocr-text-vorlesen.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/ratgeber/offline-ocr-text-vorlesen.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/ratgeber/offline-ocr-text-vorlesen.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/ratgeber/offline-ocr-text-vorlesen.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/ratgeber/offline-ocr-text-vorlesen.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/ratgeber/offline-ocr-text-vorlesen.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/ratgeber/offline-ocr-text-vorlesen.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/ratgeber/offline-ocr-text-vorlesen.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="x-default" rel="alternate"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+h1,h2,p,li{overflow-wrap:anywhere}.app-card img{object-fit:contain}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.network{max-width:880px;margin:18px auto 0}
+</style></head><body><header><div class="nav-wrap"><a class="brand" href="../../hi/index.html">AURA APPWORKS</a><div class="nav-links"><a href="../../hi/index.html#apps">ऐप्स</a><a href="../../hi/index.html">← होम पर जाएँ</a></div></div></header><main><div class="breadcrumb"><a href="../../hi/index.html">होम</a> &gt; <a href="index.html">गाइड</a> &gt; टेक्स्ट की फ़ोटो लेकर ऑफ़लाइन सुनें</div><span class="badge">ऑफ़िस और OCR · Aura टेक्स्ट रीडर और OCR Pro</span><h1>टेक्स्ट की फ़ोटो लेकर ऑफ़लाइन सुनें: OCR और सिस्टम आवाज़ों को समझें</h1><div class="meta">लेखक: <strong>Sebastian Piontek</strong> (Aura Appworks) • अंतिम अपडेट: 11 दिसंबर 2026 • पढ़ने का समय: लगभग 5 मिनट</div><p class="lead">अच्छी टेक्स्ट पहचान, उपयुक्त ऑफ़लाइन आवाज़ों और सहज पढ़ने के लिए व्यावहारिक कदम।</p><div class="box"><h3>ज़रूरी बातें एक नज़र में:</h3><ul><li><strong>अच्छी फ़ोटो, अच्छा टेक्स्ट:</strong> साफ़, सीधे और समान रोशनी वाले पन्ने सबसे अच्छे परिणाम देते हैं।</li><li><strong>भाषाएँ पहले तैयार रखें:</strong> बिना इंटरनेट उपयोग से पहले OCR पैक और ऑफ़लाइन आवाज़ डिवाइस पर होने चाहिए।</li><li><strong>हर PDF एक जैसा नहीं होता:</strong> टेक्स्ट लेयर वाले दस्तावेज़ सीधे पढ़े जा सकते हैं, स्कैन के लिए टेक्स्ट पहचान चाहिए।</li><li><strong>हमेशा मिलाकर पढ़ें:</strong> संख्याओं, नामों और महत्वपूर्ण कथनों की मूल से तुलना करें।</li></ul></div><div class="toc"><h4>विषय-सूची</h4><ol style="list-style:none;padding-left:0"><li><a href="#abschnitt-1">1. OCR वास्तव में क्या करता है</a></li><li><a href="#abschnitt-2">2. भाषाओं की सही तैयारी</a></li><li><a href="#abschnitt-3">3. PDF, EPUB और फ़ोटो का अंतर</a></li><li><a href="#abschnitt-4">4. आराम से सुनें और साथ पढ़ें</a></li><li><a href="#abschnitt-5">5. जाँचें, सहेजें और सुरक्षित रखें</a></li><li><a href="#app">6. Aura Appworks का संबंधित ऐप</a></li><li><a href="#faq">7. अक्सर पूछे जाने वाले सवाल (FAQ)</a></li></ol></div><h2 id="abschnitt-1">1. OCR वास्तव में क्या करता है</h2><p>OCR चित्र में अक्षर पहचानकर उन्हें संपादन योग्य टेक्स्ट में बदलता है। यह हर सामग्री को अपने आप सही नहीं समझता। समान रोशनी में सीधे और स्पष्ट खींचे गए पृष्ठ आमतौर पर टेढ़ी या धुँधली तस्वीरों से बेहतर परिणाम देते हैं। चमक के प्रतिबिंब और कटे किनारों से बचें। हस्तलिपि, तालिकाएँ, कॉलम और असामान्य फ़ॉन्ट, साफ़ छपे साधारण पाठ से अधिक चुनौतीपूर्ण हैं।</p><h2 id="abschnitt-2">2. भाषाओं की सही तैयारी</h2><p>ऑफ़लाइन OCR के लिए उपयुक्त पहचान डेटा डिवाइस पर मौजूद होना चाहिए। Aura Text Vorleser &amp; OCR Pro में शुरुआत में जर्मन और अंग्रेज़ी की योजना है। मेनू की बारह भाषाएँ इससे अलग हैं। टेक्स्ट-टू-स्पीच को भी उपयुक्त Android आवाज़ चाहिए। यात्रा से पहले स्पष्ट रूप से ऑफ़लाइन उपयोग योग्य आवाज़ डाउनलोड और इंस्टॉल करें और महत्वपूर्ण फ़ाइलें हटाए बिना एयरप्लेन मोड में प्लेबैक जाँचें।</p><h2 id="abschnitt-3">3. PDF, EPUB और फ़ोटो का अंतर</h2><p>टेक्स्ट लेयर वाले PDF से अक्सर सीधे टेक्स्ट निकाला जा सकता है; स्कैन किए PDF को टेक्स्ट पहचान चाहिए। EPUB में आमतौर पर टेक्स्ट होता है, लेकिन जटिल फ़ॉर्मैटिंग भी हो सकती है। आयात के बाद शीर्षक, क्रम और विशेष अक्षर जाँचें। नियोजित Pro आयात में किताबें खंडों में संसाधित होंगी, ताकि बड़ी फ़ाइलें RAM पर कम बोझ डालें। कैमरा और गैलरी OCR, Pro सुविधाएँ हैं; अपना टेक्स्ट और TXT आयात मूल संस्करण में हैं।</p><h2 id="abschnitt-4">4. आराम से सुनें और साथ पढ़ें</h2><p>सामान्य गति से शुरू करें और तभी बढ़ाएँ जब सामग्री समझ में आती रहे। वाक्य हाइलाइटिंग, रीडिंग रूलर और बायोनिक प्रदर्शन निःशुल्क पठन-सहायक के रूप में नियोजित हैं। ये व्यक्तिगत पसंद में मदद कर सकते हैं, लेकिन सीखने में सफलता की गारंटी नहीं देते। तकनीकी शब्द और व्यक्तिवाचक नाम गलत बोले जा सकते हैं। नियोजित Pro क्षेत्र का उच्चारण शब्दकोश अपने प्रतिस्थापन सहेज सकेगा।</p><h2 id="abschnitt-5">5. जाँचें, सहेजें और सुरक्षित रखें</h2><p>पहचानी गई संख्याएँ, नाम और महत्वपूर्ण कथन मूल से मिलाएँ। चिकित्सा, कानूनी या वित्तीय जानकारी के लिए बिना जाँचा OCR पर्याप्त नहीं है। मूल और सुधारा गया टेक्स्ट अलग-अलग सुरक्षित रखें। स्थानीय प्रसंस्करण स्वचालित सामग्री अपलोड से बचाता है, डिवाइस खोने से नहीं। विज्ञापन और खरीद सेवाएँ फिर भी ऑनलाइन काम कर सकती हैं। सुविधाओं की अंतिम उपलब्धता रिलीज़ किए गए उत्पाद में जाँची जानी चाहिए।</p><h2 id="app">6. Aura Appworks का संबंधित ऐप</h2><div class="app-card"><img alt="Aura टेक्स्ट रीडर और OCR Pro" height="76" loading="lazy" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" width="76"/><div class="app-card-body"><h3>Aura टेक्स्ट रीडर और OCR Pro</h3><p>नियोजित: Android की सिस्टम आवाज़ों से पाठ वाचन, वाक्य हाइलाइटिंग और रीडिंग रूलर; Lifetime Pass के साथ कैमरा OCR तथा PDF और EPUB इंपोर्ट – स्थानीय प्रोसेसिंग के साथ।</p><div class="btn-row"><a class="btn btn-gold" href="../apps/textvorleser-ocr.html">ऐप का विवरण देखें →</a><a class="btn btn-outline" href="../../hi/index.html#apps">सभी ऐप्स देखें</a></div></div></div><h2 id="faq">7. अक्सर पूछे जाने वाले सवाल (FAQ)</h2><div class="faq-item"><h4>OCR कुछ पन्नों को ठीक से क्यों नहीं पहचानता?</h4><p>धुँधली या तिरछी फ़ोटो, चमक के प्रतिबिंब, हस्तलिपि, तालिकाएँ और कई कॉलम वाले लेआउट पहचान को कठिन बनाते हैं। पन्ने की सीधी फ़ोटो समान रोशनी में लें और किनारे न कटने दें।</p></div><div class="faq-item"><h4>क्या पाठ वाचन के लिए इंटरनेट कनेक्शन चाहिए?</h4><p>अगर ऑफ़लाइन इस्तेमाल की जा सकने वाली Android आवाज़ इंस्टॉल है, तो नहीं। सफ़र में इस पर निर्भर होने से पहले हवाई जहाज़ मोड में इसकी जाँच कर लेना बेहतर है।</p></div><div class="faq-item"><h4>क्या महत्वपूर्ण दस्तावेज़ों के लिए OCR पर भरोसा कर सकता हूँ?</h4><p>बिना जाँच के नहीं। चिकित्सा, कानूनी या वित्तीय जानकारी के मामले में आपको पहचाने गए टेक्स्ट की मूल से सावधानीपूर्वक तुलना करनी चाहिए।</p></div><div class="related"><h3>अन्य संबंधित व्यावहारिक गाइड</h3><div class="related-links"><a href="sprachmemos-audioaufnahmen-offline.html">→ क्लाउड के बिना वॉइस मेमो: रोज़मर्रा में रिकॉर्डिंग, सुरक्षा और संपादन</a><a href="on-device-datenschutz.html">→ 100 % On-Device: स्थानीय सामग्री प्रसंस्करण और उसकी सीमाएँ</a></div></div><p class="notice">यह मार्गदर्शिका सामान्य दिशा-निर्देश देती है, कानूनी सलाह या हर डिवाइस के लिए गारंटी नहीं। नियोजित ऐप सुविधाएँ रिलीज़ होने तक बदल सकती हैं।</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. सर्वाधिकार सुरक्षित।</p><p class="footer-links"><a href="../../imprint.html">प्रदाता की कानूनी जानकारी</a><a href="../../privacy.html">गोपनीयता</a><a href="../../hi/nutzungsbedingungen.html">उपयोग की शर्तें</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks सभी प्लेटफ़ॉर्म का मुख्य ब्रांड है, जिनमें NoCloud PDF और NoCloud Studio भी शामिल हैं। मार्गदर्शिकाएँ और Android ऐप्स Aura Appworks की कॉपीराइट-संरक्षित पेशकशें हैं।</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer></body></html>
