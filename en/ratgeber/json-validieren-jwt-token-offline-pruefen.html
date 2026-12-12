@@ -1,15 +1,269 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Validate JSON, Decode Base64 & Inspect JWT Tokens Offline | Aura Appworks Guide</title><meta name="description" content="Why developers should never paste production API payloads or JWT session tokens into public web formatters and how to debug locally."/><style>:root{--bg:#050505;--surface:#111;--surface-2:#181818;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}.nav-wrap{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:700;letter-spacing:.08em;color:var(--gold);font-size:.95rem}.nav-links{display:flex;gap:18px;font-size:.9rem}main{max-width:820px;margin:0 auto;padding:32px 20px 64px}.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}.badge{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);border:1px solid var(--border);background:rgba(212,175,55,.08);padding:4px 10px;border-radius:999px;margin-bottom:14px}h1{font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.25;color:#fff;margin-bottom:14px}.meta{font-size:.88rem;color:var(--muted);margin-bottom:28px}.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:28px}.box h3{color:var(--gold-light);margin-bottom:12px;font-size:1.08rem}.box ul{padding-left:20px}.box li{margin-bottom:8px}h2{font-size:1.45rem;color:var(--gold-light);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}p{margin-bottom:16px;color:#e4e4e7}.app-card{background:linear-gradient(145deg,#141414,#0c0c0c);border:1px solid var(--gold);border-radius:18px;padding:24px;margin:32px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.app-card img{width:76px;height:76px;border-radius:18px;object-fit:cover}.app-card-body{flex:1;min-width:240px}.app-card h3{color:var(--gold-light);margin-bottom:8px}.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem}.btn-gold{background:var(--gold);color:#111}.btn-outline{border:1px solid var(--border);color:var(--gold-light)}footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.88rem}.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}</style>  <link rel="canonical" href="https://aura-appworks.de/en/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/ratgeber/json-validieren-jwt-token-offline-pruefen.html" />
-</head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><div class="nav-links"><a href="../index.html#apps">Apps</a><a href="../../ratgeber/json-validieren-jwt-token-offline-pruefen.html">🌐 DE</a></div></div></header><main><div class="breadcrumb"><a href="../index.html">Home</a> &gt; <a href="index.html">Guides</a> &gt; JSON, Base64 & JWT Offline</div><span class="badge">Developer Tools · Practical Guide</span><h1>Validate JSON, Decode Base64 & Inspect JWT Tokens Offline</h1><div class="meta">By <strong>Sebastian Piontek</strong> (Aura Appworks) • Updated: November 2026 • Read time: ~5 min</div><div class="box"><h3>Key Takeaways:</h3><ul><li>Never paste live JWT tokens or customer JSON payloads into server-logged web tools.</li><li>Decode JWT headers and payloads locally in RAM to check expiration timestamps (exp).</li><li>Use offline auto-repair, JSONPath copy, two-way diff, and auto-clearing SHA-256 hashers.</li></ul></div><h2>1. Practical Overview &amp; Best Practices</h2><p>JWT tokens are Base64URL-encoded rather than encrypted—anyone with the string can read its claims, and pasting live tokens into public websites risks session leaks.</p><h2>2. Step-by-Step Recommendations</h2><p>Keep an offline developer studio on your phone to format JSON, inspect JWT expirations, verify SHA-256 checksums, and test RegEx safely.</p><div class="app-card"><img src="../../Bilder-Fotos/Aura%20JSON%20Base64.webp" alt="Aura JSON & Base64 Pro"/><div class="app-card-body"><h3>Aura JSON & Base64 Pro</h3><p>Offline 4-way Base64/Hex converter, JWT decoder with live countdown, JSON explorer & SHA-256 hasher.</p><div class="btn-row"><a href="../apps/json-base64.html" class="btn btn-gold">View App Details →</a><a href="../index.html#apps" class="btn btn-outline">All 22 Apps</a></div></div></div></main><footer><div>© 2027 Aura Appworks · Founder: Sebastian Piontek</div><div class="footer-links"><a href="../index.html">Home</a><a href="index.html">All Guides</a><a href="../../impressum.html">Legal Notice</a><a href="../../datenschutz.html">Privacy Policy</a><a href="mailto:support@aura-appworks.de">Contact</a></div></footer></body></html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Validate JSON, Decode Base64 & Check JWT Tokens Offline | Aura Appworks Guide</title>
+<meta content="Warum Entwickler API-Daten, JWT-Tokens und SHA-256-Hashes niemals in öffentliche Online-Tools kopieren sollten und wie Offline-Analyse auf Android funktioniert." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "JSON validieren, Base64 dekodieren & JWT-Token offline prüfen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Apps</a>
+<a href="../index.html">← To the homepage</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Home page</a>><a href="index.html">Guide</a>> Check JSON, Base64 & JWT offline</div>
+<span class="badge">Development & Security · Guide</span>
+<h1>Validate JSON, decode Base64 & check JWT tokens offline</h1>
+<div class="meta">From<strong>Sebastian Piontek</strong>(Aura Appworks) • As of: November 29, 2026 • Reading time: approx. 5 minutes</div>
+<div class="box">
+<h3>The most important things at a glance:</h3>
+<ul>
+<li><strong>Security risk online formatter:</strong>Anyone who copies productive JSON payloads, API keys or JWT session tokens into public web tools risks an unwanted data leak through server logs.</li>
+<li><strong>JWT tokens are only encoded, not encrypted:</strong>Header and payload one<code>hey...</code>-Tokens can be decoded locally in memory to reduce expiration time (<code>exp</code>) and check permissions immediately.</li>
+<li><strong>Detect JSON errors & diffs immediately:</strong>Trailing commas, missing quotation marks or changed API answers can be resolved offline using auto-repair and diff view.</li>
+<li><strong>100% on-device developer tool:</strong>Base64, JSON/XML, SHA-256/512 hashes, data URIs, RegEx and cron expressions run completely locally on the smartphone.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Table of Contents</h4>
+<ol>
+<li><a href="#risiko">1. Why developers should not copy sensitive payloads into online websites</a></li>
+<li><a href="#jwt">2. Decode JWT tokens (JSON Web Tokens) locally & check expiration time</a></li>
+<li><a href="#json">3. Validate, repair JSON, copy JSONPath & compare diffs</a></li>
+<li><a href="#tools">4. Base64, SHA-256 hashes, data URIs, RegEx & Cron jobs in everyday life</a></li>
+<li><a href="#app">5. The solution: Complete on-device developer studio for Android</a></li>
+<li><a href="#faq">6. Frequently asked questions (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="risiko">1. Why developers should not copy sensitive payloads into online websites</h2>
+<p>In everyday development and support, you constantly have to quickly format a JSON string, decode a Base64 block or check a JWT token. Many people reflexively turn to free websites in their browser - but overlook the fact that some sites send input to their servers, store it in access logs or allow third-party scripts to read it. For customer data, API tokens or internal configurations, a<strong>100% local offline tool</strong>therefore mandatory.</p>
+<h2 id="jwt">2. Decode JWT tokens (JSON Web Tokens) locally & check expiration time</h2>
+<p>A JSON Web Token consists of three Base64URL encoded parts (<code>Header.Payload.Signature</code>) and usually begins with<code>hey...</code>. Because the header and payload are only encoded, a JWT can be disassembled locally in RAM to create the algorithm (<code>alg</code>), the exhibitor (<code>eat</code>) and above all the exact expiration timestamp (<code>exp</code>) to be checked to the second - without any network request.</p>
+<table>
+<thead>
+<tr>
+<th>tool</th>
+<th>Typical use in debugging</th>
+<th>Advantage of offline execution</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>JWT decoder & countdown</strong></td><td><code>exp</code>-Check timestamps and claims of auth tokens</td><td>No token leaves the device – no risk of session hijacking.</td></tr>
+<tr><td><strong>JSON Explorer & Diff</strong></td><td>Search & compare nested API responses</td><td>Customer data and production payloads remain strictly local.</td></tr>
+<tr><td><strong>SHA-256 / SHA-512 hashers</strong></td><td>Verify file checksums & API signatures</td><td>60-second auto-clear and no history retention whatsoever.</td></tr>
+<tr><td><strong>Base64 & Data URI</strong></td><td>Encode or preview images & binary data</td><td>Instant image preview (PNG, JPEG, SVG, WebP) without uploading.</td></tr>
+</tbody>
+</table>
+<h2 id="json">3. Validate, repair JSON, copy JSONPath & compare diffs</h2>
+<p>A single unnecessary comma before a curly brace or single quotes instead of double will cause a JSON parser to fail. One<strong>Auto repair function</strong>cleans up such syntax errors immediately, while a foldable tree explorer<strong>JSONPath copier</strong> (<code>$.items[0].id</code>) and<strong>Two-way diff</strong>significantly speeds up working with large API responses.</p>
+<h2 id="tools">4. Base64, SHA-256 hashes, data URIs, RegEx & Cron jobs in everyday life</h2>
+<p>If you're on the go without a laptop, you can quickly get one<strong>UUID v4</strong>create, one<strong>UNIX timestamp</strong>convert, one<strong>RegEx expression</strong>test or a 5-digit<strong>Cron job</strong>If you need to translate your text into understandable plain text, a bundled offline toolbox saves valuable minutes.</p>
+<h2 id="app">5. The solution: Complete on-device developer studio for Android</h2>
+<p>This is exactly what we have for this safe, ad-free developer's everyday life<strong>Aura JSON & Base64 Pro</strong>developed – 100% locally on the device with no cloud dependency.</p>
+<div class="app-card">
+<img alt="Aura JSON &amp; Base64 Pro Icon" src="../../Bilder-Fotos/Aura%20JSON%20Base64.webp"/>
+<div class="app-card-body">
+<h3>Aura JSON & Base64 Pro</h3>
+<p>Real-time 4-way converter (Text, Base64, Hex, Binary), Offline JWT decoder with live countdown, JSON/XML explorer with auto-repair, JSONPath & Diff, SHA-256/512 & MD5 hasher, Data URI generator, RegEx tester, UUID v4 & Cron translator. 100% on device.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/json-base64.html">View app details →</a>
+<a class="btn btn-outline" href="../index.html#apps">View all apps</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Frequently asked questions (FAQ)</h2>
+<div class="faq-item">
+<h4>Will my inserted JSON data or JWT tokens be stored or transferred somewhere?</h4>
+<p>No. All conversions, JWT decoding and hash calculations take place exclusively locally in your smartphone's RAM. In the hash tool, entries are intentionally not saved in the history and are automatically emptied after 60 seconds.</p>
+</div>
+<div class="faq-item">
+<h4>Can I use the app to automatically repair corrupt JSON?</h4>
+<p>Yes. The integrated auto-repair removes unnecessary commas before closing brackets, replaces single quotes with double ones and cleans up comments.</p>
+</div>
+<div class="faq-item">
+<h4>Which hashing methods are supported locally?</h4>
+<p>The app calculates<strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-1</strong>(via the native Web Crypto API) as well<strong>MD5</strong>directly on the device – including target/actual checksum comparison.</p>
+</div>
+<div class="related">
+<h3>Further suitable practical guides</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ Protect PINs, ideas & checklists locally: Why offline safes are safer</a>
+<a href="zip-rar-7z-android-oeffnen-verschluesseln.html">→ Open ZIP, RAR & 7Z on Android and encrypt files with AES-256</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. All rights reserved.</p><p class="footer-links"><a href="../../impressum.html">Imprint</a><a href="../../datenschutz.html">Data protection</a><a href="../../nutzungsbedingungen.html">Terms of Use</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks is the umbrella brand for all platforms, including NoCloud PDF and NoCloud Studio. Guides and Android applications are copyrighted offerings from Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

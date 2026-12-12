@@ -1,15 +1,255 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Remove GPS Data from Photos & Compress Images Under 200 KB Offline | Aura Appworks Guide</title><meta name="description" content="Strip hidden EXIF location coordinates before sharing photos online and shrink application portraits under 200 KB without cloud uploads."/><style>:root{--bg:#050505;--surface:#111;--surface-2:#181818;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}.nav-wrap{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:700;letter-spacing:.08em;color:var(--gold);font-size:.95rem}.nav-links{display:flex;gap:18px;font-size:.9rem}main{max-width:820px;margin:0 auto;padding:32px 20px 64px}.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}.badge{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);border:1px solid var(--border);background:rgba(212,175,55,.08);padding:4px 10px;border-radius:999px;margin-bottom:14px}h1{font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.25;color:#fff;margin-bottom:14px}.meta{font-size:.88rem;color:var(--muted);margin-bottom:28px}.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:28px}.box h3{color:var(--gold-light);margin-bottom:12px;font-size:1.08rem}.box ul{padding-left:20px}.box li{margin-bottom:8px}h2{font-size:1.45rem;color:var(--gold-light);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}p{margin-bottom:16px;color:#e4e4e7}.app-card{background:linear-gradient(145deg,#141414,#0c0c0c);border:1px solid var(--gold);border-radius:18px;padding:24px;margin:32px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.app-card img{width:76px;height:76px;border-radius:18px;object-fit:cover}.app-card-body{flex:1;min-width:240px}.app-card h3{color:var(--gold-light);margin-bottom:8px}.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem}.btn-gold{background:var(--gold);color:#111}.btn-outline{border:1px solid var(--border);color:var(--gold-light)}footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.88rem}.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}</style>  <link rel="canonical" href="https://aura-appworks.de/en/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/ratgeber/gps-daten-loeschen.html" />
-  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/ratgeber/gps-daten-loeschen.html" />
-</head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><div class="nav-links"><a href="../index.html#apps">Apps</a><a href="../../ratgeber/gps-daten-loeschen.html">🌐 DE</a></div></div></header><main><div class="breadcrumb"><a href="../index.html">Home</a> &gt; <a href="index.html">Guides</a> &gt; EXIF & Photo Compression</div><span class="badge">Photo Privacy · Practical Guide</span><h1>Remove GPS Data from Photos & Compress Images Under 200 KB Offline</h1><div class="meta">By <strong>Sebastian Piontek</strong> (Aura Appworks) • Updated: November 2026 • Read time: ~5 min</div><div class="box"><h3>Key Takeaways:</h3><ul><li>Every smartphone photo embeds invisible GPS coordinates, device model, and timestamps by default.</li><li>Never upload IDs or private portraits to random online image compressors.</li><li>Use smart target profiles to compress portraits sharply below strict 200 KB portal limits.</li></ul></div><h2>1. Practical Overview &amp; Best Practices</h2><p>When you post photos on classifieds or forums, hidden EXIF metadata can reveal your exact home address. Meanwhile, job and government portals frequently reject photos larger than 200 KB.</p><h2>2. Step-by-Step Recommendations</h2><p>Process your images 100% locally in your phone's memory to strip EXIF tags cleanly and resize photos to exact kilobyte limits in seconds.</p><div class="app-card"><img src="../../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp" alt="Aura Image Converter & Compressor Pro"/><div class="app-card-body"><h3>Aura Image Converter & Compressor Pro</h3><p>Offline JPG, PNG, WebP & HEIC converter with <200 KB presets, batch mode, watermarks & 1-tap EXIF removal.</p><div class="btn-row"><a href="../apps/image-converter.html" class="btn btn-gold">View App Details →</a><a href="../index.html#apps" class="btn btn-outline">All 22 Apps</a></div></div></div></main><footer><div>© 2027 Aura Appworks · Founder: Sebastian Piontek</div><div class="footer-links"><a href="../index.html">Home</a><a href="index.html">All Guides</a><a href="../../impressum.html">Legal Notice</a><a href="../../datenschutz.html">Privacy Policy</a><a href="mailto:support@aura-appworks.de">Contact</a></div></footer></body></html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Delete GPS data from photos & compress images under 200 KB | Aura Appworks Guide</title>
+<meta content="EXIF- &amp; GPS-Standortdaten aus Smartphone-Fotos entfernen und Bewerbungsfotos ohne Qualitätsverlust unter 200 KB komprimieren – lokal ohne Cloud-Upload." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+<link href="https://sebastianpiontek.github.io/ratgeber/gps-daten-loeschen.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/gps-daten-loeschen.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/ratgeber/gps-daten-loeschen.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/gps-daten-loeschen.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/ratgeber/gps-daten-loeschen.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/ratgeber/gps-daten-loeschen.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/gps-daten-loeschen.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/gps-daten-loeschen.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/ratgeber/gps-daten-loeschen.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/gps-daten-loeschen.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/gps-daten-loeschen.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/gps-daten-loeschen.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/gps-daten-loeschen.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/gps-daten-loeschen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Apps</a>
+<a href="../index.html">← To the homepage</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Home page</a>><a href="index.html">Guide</a>> GPS data & image compression</div>
+<span class="badge">Data protection & media · Guide</span>
+<h1>Delete GPS data from photos & compress images under 200 KB - without cloud upload</h1>
+<div class="meta">From<strong>Sebastian Piontek</strong>(Aura Appworks) • As of: November 29, 2026 • Reading time: approx. 5 minutes</div>
+<div class="box">
+<h3>The most important things at a glance:</h3>
+<ul>
+<li><strong>Invisible location traces:</strong>Every smartphone photo stores precise GPS coordinates, time and camera data (EXIF metadata) in the background.</li>
+<li><strong>Risk when selling & sharing:</strong>Anyone who uploads photos to classifieds portals or forums often unintentionally reveals their exact home address.</li>
+<li><strong>Strict upload limits:</strong>Application portals, authorities and insurance companies often request files under<strong>200KB</strong>or<strong>500KB</strong>.</li>
+<li><strong>100% local on device:</strong>Instead of uploading private photos to third-party online converters, you do both directly on your smartphone.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Table of Contents</h4>
+<ol>
+<li><a href="#exif">1. What is EXIF and GPS data in photos?</a></li>
+<li><a href="#risiken">2. When removing metadata is particularly important</a></li>
+<li><a href="#groessen">3. Guidelines: Which file size applies for which purpose?</a></li>
+<li><a href="#komprimieren">4. How to resize images under 200 KB without adding pixels</a></li>
+<li><a href="#app">5. The Solution: Local Batch Conversion & EXIF Protection</a></li>
+<li><a href="#faq">6. Frequently asked questions (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="exif">1. What is EXIF and GPS data in photos?</h2>
+<p>As soon as you take a photo with your Android smartphone, the camera app writes invisible additional information directly into the image file. These so-called<strong>EXIF metadata</strong>contain, among other things, the exact smartphone model, the recording date down to the second and - if activated - the exact ones<strong>Longitude and latitude (GPS)</strong>.</p>
+<p>If you send the image as an original file via email, Telegram or via an online form, each recipient can have the location shown on a map with one click.</p>
+<h2 id="risiken">2. When removing metadata is particularly important</h2>
+<p>In everyday life, there are several situations in which you should definitely protect your privacy:</p>
+<div class="box">
+<ul>
+<li><strong>Online classifieds:</strong>Otherwise, photos of bicycles, electronics or furniture from your own apartment will immediately reveal your location.</li>
+<li><strong>Applications & Authorities:</strong>Human resources departments and offices only need the image - no technical device or location data.</li>
+<li><strong>Forums & social networks:</strong>Although some platforms remove metadata when uploading, it remains intact when sending files directly.</li>
+</ul>
+</div>
+<h2 id="groessen">3. Guidelines: Which file size applies for which purpose?</h2>
+<p>Modern smartphone cameras quickly generate image files of 4 to 12 megabytes (MB). Many web portals immediately reject such files. These guidelines will help you find the optimal setting:</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Recommended file size</th>
+<th>Optimal format</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Online application photo</strong></td><td>100KB – 200KB</td><td>JPG (80-85% quality)</td></tr>
+<tr><td><strong>Authorities & insurance upload</strong></td><td>under 500 KB</td><td>JPG or WebP</td></tr>
+<tr><td><strong>Email attachment (multiple receipts)</strong></td><td>200 KB – 400 KB per image</td><td>JPG</td></tr>
+<tr><td><strong>Website & online shop</strong></td><td>under 150 KB</td><td>WebP</td></tr>
+</tbody>
+</table>
+<h2 id="komprimieren">4. How to resize images under 200 KB without adding pixels</h2>
+<p>The most common mistake when zooming out is just turning the image quality down to 10% - this makes the image extremely blurry. A combination of two steps works better:</p>
+<p><strong>Step 1 – Limit the resolution sensibly:</strong>A width of is sufficient for an application photo or a document scan<strong>800 to 1,200 pixels</strong>completely (instead of 4,000 pixels). This alone shrinks the file size by over 80%.<br/>
+<strong>Step 2 – Select target size & delete EXIF:</strong>Set a target size like<em>“Under 200KB”</em>and enable EXIF/GPS deletion before saving the file.</p>
+<h2 id="app">5. The Solution: Local Batch Conversion & EXIF Protection</h2>
+<p>Many free websites in the browser first upload your ID photos, receipts or application images to third-party servers. With<strong>Aura Image Converter & Compressor Pro</strong>Everything happens 100% locally on your smartphone.</p>
+<div class="app-card">
+<img alt="Aura Bild-Konverter &amp; Komprimierer Pro Icon" src="../../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp"/>
+<div class="app-card-body">
+<h3>Aura Image Converter & Compressor Pro</h3>
+<p>Convert, resize & optimize images offline. Supports JPG, PNG, WebP & HEIC with 12 profiles (including application profile under 200 KB), watermark protection & 1-tap EXIF/GPS deletion - completely without cloud upload.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/image-converter.html">View app details →</a>
+<a class="btn btn-outline" href="../index.html#apps">View all apps</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Frequently asked questions (FAQ)</h2>
+<div class="faq-item">
+<h4>Will the image be blurry if I delete the GPS data?</h4>
+<p>No. Removing EXIF ​​and GPS metadata only deletes the invisible text information in the file header - the actual image pixels remain completely unchanged.</p>
+</div>
+<div class="faq-item">
+<h4>Which image format is best for applications?</h4>
+<p>It's classic for application portals and human resources departments<strong>JPG (.jpg)</strong>the safest choice, as every system in the world can open this format without any problems.</p>
+</div>
+<div class="faq-item">
+<h4>Can I also reduce the size of several photos at the same time?</h4>
+<p>Yes. With batch processing (batch mode), you select multiple documents or photos at once, remove all GPS data and save them collectively under your desired KB limit.</p>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. All rights reserved.</p><p class="footer-links"><a href="../../impressum.html">Imprint</a><a href="../../datenschutz.html">Data protection</a><a href="../../nutzungsbedingungen.html">Terms of Use</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks is the umbrella brand for all platforms, including NoCloud PDF and NoCloud Studio. Guides and Android applications are copyrighted offerings from Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

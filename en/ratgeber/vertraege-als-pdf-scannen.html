@@ -1,15 +1,272 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Scan Contracts, IDs & Certificates as Searchable PDFs Offline | Aura Appworks Guide</title><meta name="description" content="Best practices for lighting, perspective alignment, offline OCR text recognition, digital signatures, and irreversible GDPR redaction."/><style>:root{--bg:#050505;--surface:#111;--surface-2:#181818;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}.nav-wrap{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:700;letter-spacing:.08em;color:var(--gold);font-size:.95rem}.nav-links{display:flex;gap:18px;font-size:.9rem}main{max-width:820px;margin:0 auto;padding:32px 20px 64px}.breadcrumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}.badge{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);border:1px solid var(--border);background:rgba(212,175,55,.08);padding:4px 10px;border-radius:999px;margin-bottom:14px}h1{font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.25;color:#fff;margin-bottom:14px}.meta{font-size:.88rem;color:var(--muted);margin-bottom:28px}.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:28px}.box h3{color:var(--gold-light);margin-bottom:12px;font-size:1.08rem}.box ul{padding-left:20px}.box li{margin-bottom:8px}h2{font-size:1.45rem;color:var(--gold-light);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}p{margin-bottom:16px;color:#e4e4e7}.app-card{background:linear-gradient(145deg,#141414,#0c0c0c);border:1px solid var(--gold);border-radius:18px;padding:24px;margin:32px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.app-card img{width:76px;height:76px;border-radius:18px;object-fit:cover}.app-card-body{flex:1;min-width:240px}.app-card h3{color:var(--gold-light);margin-bottom:8px}.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;font-size:.9rem}.btn-gold{background:var(--gold);color:#111}.btn-outline{border:1px solid var(--border);color:var(--gold-light)}footer{border-top:1px solid var(--border);padding:28px 20px;text-align:center;color:var(--muted);font-size:.88rem}.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}</style>  <link rel="canonical" href="https://aura-appworks.de/en/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/ratgeber/vertraege-als-pdf-scannen.html" />
-  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/ratgeber/vertraege-als-pdf-scannen.html" />
-</head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><div class="nav-links"><a href="../index.html#apps">Apps</a><a href="../../ratgeber/vertraege-als-pdf-scannen.html">🌐 DE</a></div></div></header><main><div class="breadcrumb"><a href="../index.html">Home</a> &gt; <a href="index.html">Guides</a> &gt; PDF Scan & Redaction</div><span class="badge">Office & Documents · Practical Guide</span><h1>Scan Contracts, IDs & Certificates as Searchable PDFs Offline</h1><div class="meta">By <strong>Sebastian Piontek</strong> (Aura Appworks) • Updated: November 2026 • Read time: ~5 min</div><div class="box"><h3>Key Takeaways:</h3><ul><li>Place documents on a dark, contrasting surface with even daylight to avoid shadows.</li><li>Embed an offline OCR text layer so you can find any invoice by keyword later.</li><li>Use pixel-level redaction—never semi-transparent highlighter pens—to hide sensitive data.</li></ul></div><h2>1. Practical Overview &amp; Best Practices</h2><p>Crooked smartphone snapshots look unprofessional and are hard to search. With automatic 4-point edge detection and a digital bubble level, your phone produces flat, razor-sharp DIN-A4 scans.</p><h2>2. Step-by-Step Recommendations</h2><p>When sharing ID copies or bank statements, permanently black out unneeded fields on the image layer before exporting your PDF.</p><div class="app-card"><img src="../../Bilder-Fotos/Aura%20PDF%20Scanner.webp" alt="Aura PDF Scanner & Converter Pro"/><div class="app-card-body"><h3>Aura PDF Scanner & Converter Pro</h3><p>Offline OCR, 2-in-1 ID mode, permanent GDPR redaction, finger signature & biometric document vault.</p><div class="btn-row"><a href="../apps/pdf-scanner.html" class="btn btn-gold">View App Details →</a><a href="../index.html#apps" class="btn btn-outline">All 22 Apps</a></div></div></div></main><footer><div>© 2027 Aura Appworks · Founder: Sebastian Piontek</div><div class="footer-links"><a href="../index.html">Home</a><a href="index.html">All Guides</a><a href="../../impressum.html">Legal Notice</a><a href="../../datenschutz.html">Privacy Policy</a><a href="mailto:support@aura-appworks.de">Contact</a></div></footer></body></html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scan, sign & black out contracts, ID cards & certificates as PDF | Aura Appworks Guide</title>
+<meta content="So scannst du Verträge, Ausweise und Zeugnisse mit dem Smartphone als durchsuchbares PDF, unterschreibst digital und schwärzt sensible Daten DSGVO-konform – 100 % offline." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Verträge, Ausweise & Zeugnisse als PDF scannen, unterschreiben & schwärzen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+<link href="https://sebastianpiontek.github.io/ratgeber/vertraege-als-pdf-scannen.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/vertraege-als-pdf-scannen.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/ratgeber/vertraege-als-pdf-scannen.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/vertraege-als-pdf-scannen.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/ratgeber/vertraege-als-pdf-scannen.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/ratgeber/vertraege-als-pdf-scannen.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/vertraege-als-pdf-scannen.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/vertraege-als-pdf-scannen.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/ratgeber/vertraege-als-pdf-scannen.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/vertraege-als-pdf-scannen.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/vertraege-als-pdf-scannen.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/vertraege-als-pdf-scannen.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/vertraege-als-pdf-scannen.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ratgeber/vertraege-als-pdf-scannen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Apps</a>
+<a href="../index.html">← To the homepage</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Home page</a>><a href="index.html">Guide</a>> Contracts, ID cards & certificates as PDF</div>
+<span class="badge">Office & Documents · Guide</span>
+<h1>Scan, sign and black out contracts, ID cards and certificates as PDFs</h1>
+<div class="meta">From<strong>Sebastian Piontek</strong>(Aura Appworks) • As of: November 29, 2026 • Reading time: approx. 6 minutes</div>
+<div class="box">
+<h3>The most important things at a glance:</h3>
+<ul>
+<li><strong>Razor sharp without a scanner device:</strong>With a digital spirit level, automatic edge detection and perspective correction, every document becomes a straight DIN A4 PDF.</li>
+<li><strong>Searchable PDFs via offline OCR:</strong>Local text recognition places an invisible text layer over your scan - so you can find invoices and contracts later using keyword searches.</li>
+<li><strong>Blacken ID cards securely:</strong>Before sending copies of ID cards, access numbers and unnecessary information should be irreversibly blacked out.</li>
+<li><strong>100% local in the biometric vault:</strong>Contracts, certificates and payslips never belong in free cloud scanners, but remain protected on your smartphone.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Table of Contents</h4>
+<ol>
+<li><a href="#licht">1. The 4 golden rules for perfect smartphone scans</a></li>
+<li><a href="#filter">2. Scan filter & offline OCR: Which mode suits what?</a></li>
+<li><a href="#ausweis">3. Black out copies of ID cards and bank statements in accordance with the GDPR</a></li>
+<li><a href="#unterschrift">4. Sign, stamp & compress documents digitally</a></li>
+<li><a href="#app">5. The solution: Complete PDF studio & biometric safe without cloud</a></li>
+<li><a href="#faq">6. Frequently asked questions (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="licht">1. The 4 golden rules for perfect smartphone scans</h2>
+<p>To make a smartphone scan look just as professional as from a flatbed scanner, all you need to do is four simple steps:</p>
+<p><strong>1. Dark background:</strong>Place white paper on a dark tabletop so that the automatic edge detection immediately grabs all four corners.<br/>
+<strong>2. Hold the camera exactly parallel:</strong>A digital spirit level in the camera viewfinder helps you hold the smartphone horizontally over the page until the auto shutter releases sharply when stationary.<br/>
+<strong>3. Side daylight instead of flash:</strong>Diffused daylight prevents bright spots of light on shiny paper.<br/>
+<strong>4. Bundle multi-page batch scans:</strong>Combine related pages directly into a multi-page PDF and sort them using the page manager if necessary.</p>
+<h2 id="filter">2. Scan filter & offline OCR: Which mode suits what?</h2>
+<table>
+<thead>
+<tr>
+<th>Document type</th>
+<th>Recommended mode</th>
+<th>Advantage in everyday life</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Contracts, letters & terminations</strong></td><td>Black & White / Magically Sharp + OCR</td><td>Removes gray shadows, makes the text searchable and keeps the file tiny.</td></tr>
+<tr><td><strong>Certificates & certificates</strong></td><td>Original color (optimized)</td><td>Stamps, seals and colored signatures remain true to the original.</td></tr>
+<tr><td><strong>ID card / driving license</strong></td><td>2-in-1 ID card mode + blackening</td><td>Front and back clean on an A4 page with private information blacked out.</td></tr>
+<tr><td><strong>Receipts & Guarantees</strong></td><td>Grayscale / High contrast</td><td>Fading thermal paper receipts remain permanently legible for tax and warranty purposes.</td></tr>
+</tbody>
+</table>
+<h2 id="ausweis">3. Black out copies of ID cards and bank statements in accordance with the GDPR</h2>
+<p>If a bank, landlord or online service requests a copy of your ID or bank statement, you may not provide any unnecessary information (such as access number, eye color, height or private transfers).<strong>blacken</strong>. What is important is real, irreversible blackening directly in the image layer of the PDF - so that no one can subsequently remove the black bar on the computer.</p>
+<h2 id="unterschrift">4. Sign, stamp & compress documents digitally</h2>
+<p>Instead of first printing out contracts, signing them and scanning them again, you draw your signature directly on the display and add stamps if necessary (e.g.<em>Paid</em>, <em>Approved</em>, <em>Confidential</em>) or page numbers and compress the finished PDF to the desired file size.</p>
+<h2 id="app">5. The solution: Complete PDF studio & biometric safe without cloud</h2>
+<p>We have exactly this for this protected everyday office life<strong>Aura PDF Scanner & Converter Pro</strong>developed - with local OCR text recognition, GDPR redaction, finger signature and biometric document vault.</p>
+<div class="app-card">
+<img alt="Aura PDF-Scanner &amp; Konverter Pro Icon" src="../../Bilder-Fotos/Aura%20PDF%20Scanner.webp"/>
+<div class="app-card-body">
+<h3>Aura PDF Scanner & Converter Pro</h3>
+<p>Digital spirit level & auto-trigger, local OCR text recognition, 2-in-1 ID card mode, GDPR redaction, finger signature, stamp, PDF compression & fingerprint vault - 100% local without cloud upload.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/pdf-scanner.html">View app details →</a>
+<a class="btn btn-outline" href="../index.html#apps">View all apps</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Frequently asked questions (FAQ)</h2>
+<div class="faq-item">
+<h4>What is the use of a searchable PDF (OCR) in everyday life?</h4>
+<p>With a normal photo PDF, the smartphone only sees one image. Local OCR text recognition recognizes the text in the background - so you can later search the archive for a company name, an invoice number or a date and find the right document immediately.</p>
+</div>
+<div class="faq-item">
+<h4>Are scanned PDF documents recognized by authorities and employers?</h4>
+<p>Yes. As long as all four page edges are trimmed cleanly, the text is clearly legible and the document is in the standard A4 PDF format, employers, insurance companies and authorities accept smartphone scans without any problems.</p>
+</div>
+<div class="faq-item">
+<h4>Why should I secure sensitive documents in a biometric vault?</h4>
+<p>Once you hand over your smartphone unlocked, an additional fingerprint or PIN lock in the document archive protects your contracts, payslips and copies of ID from prying eyes.</p>
+</div>
+<div class="related">
+<h3>Further suitable practical guides</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ Protect PINs, ideas & checklists locally: Why offline safes are safer</a>
+<a href="gps-daten-loeschen.html">→ Delete GPS data from photos & compress images under 200 KB</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. All rights reserved.</p><p class="footer-links"><a href="../../impressum.html">Imprint</a><a href="../../datenschutz.html">Data protection</a><a href="../../nutzungsbedingungen.html">Terms of Use</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks is the umbrella brand for all platforms, including NoCloud PDF and NoCloud Studio. Guides and Android applications are copyrighted offerings from Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>
