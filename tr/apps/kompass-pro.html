@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Pusula Pro | Aura Appworks</title><meta name="description" content="360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti." /><link href="https://sebastianpiontek.github.io/tr/apps/kompass-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Compass Pro – Hassas Yön Pusulası, Çift Su Terazisi ve Çevrimdışı GPS | Aura Uygulamaları</title>
+<meta content="360°-Peilkompass mit 6400-Mils-Skala, Kamera-Peilung, Dual- &amp; Dosen-Wasserwaage mit Tara, Offline-GPS mit Wegpunkten, Qibla-Kompass, GPX/KML/PDF-Export &amp; SOS-Suite." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/tr/apps/kompass-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/kompass-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/kompass-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/kompass-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/kompass-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/kompass-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/kompass-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/kompass-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Genel bakışa dön</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Kommpass.webp" alt="Aura Pusula Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Pusula Pro</h1></div><p class="lead">360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında kullanıma sunulacak</span><a href="../../apps/kompass-pro.html" class="btn btn-outline">🌐 Ana sayfada gör</a><a href="#vorteile" class="btn btn-outline">Özellikleri keşfet</a></div><div class="checks"><div>✓ %100 cihaz içi işleme</div><div>✓ Bulut ve hesap gerektirmez</div><div>✓ AMOLED siyah ve altın tasarım</div><div>✓ Aylık abonelik yok</div></div></section><div class="sec-head" id="vorteile"><h2>Temel özellikler ve avantajlar</h2><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Çevrimdışı çalışma</h3><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Yerel gizlilik koruması</h3><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Temiz dosya dışa aktarma</h3><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 yerleşik dil desteği</h3><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Tek seferlik adil ödeme</h3><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article></div><div class="sec-head"><h2>Teknik mükemmellik</h2></div><table><tbody><tr><th>Mimari</th><td>%100 cihaz üzerinde</td></tr><tr><th>Platform</th><td>Android telefon ve tabletler</td></tr><tr><th>Ekran</th><td>AMOLED (#000000) ve altın (#D4AF37)</td></tr><tr><th>Diller</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Lisans</th><td>Ücretsiz temel + Lifetime Pass</td></tr><tr><th>Gizlilik</th><td>Buluta yükleme yok · Almanya</td></tr></tbody></table><div class="sec-head"><h2>Sıkça sorulan sorular</h2></div><details class="faq-item"><summary>Çevrimdışı çalışma — Aura Pusula Pro</summary><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p></details><details class="faq-item"><summary>Yerel gizlilik koruması — Aura Pusula Pro</summary><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p></details><details class="faq-item"><summary>Temiz dosya dışa aktarma — Aura Pusula Pro</summary><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p></details><details class="faq-item"><summary>12 yerleşik dil desteği — Aura Pusula Pro</summary><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p></details><details class="faq-item"><summary>Tek seferlik adil ödeme — Aura Pusula Pro</summary><p>360° kerteriz pusulası, çift su terazisi, çevrimdışı GPS, Kıble pusulası ve SOS acil durum kiti.</p></details><div class="guide-banner"><strong>📖 Aura Pusula Pro</strong><a href="../ratgeber/kompass-wasserwaage-kalibrieren-offline.html" class="btn btn-gold">Rehberi oku →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/kompass-pro.html">DE</a> <a href="../../en/apps/kompass-pro.html">EN</a> <a href="../../es/apps/kompass-pro.html">ES</a> <a href="../../fr/apps/kompass-pro.html">FR</a> <a href="../../hi/apps/kompass-pro.html">HI</a> <a href="../../it/apps/kompass-pro.html">IT</a> <a href="../../ja/apps/kompass-pro.html">JA</a> <a href="../../ko/apps/kompass-pro.html">KO</a> <a href="../../pl/apps/kompass-pro.html">PL</a> <a href="../../pt/apps/kompass-pro.html">PT</a> <a href="../../ru/apps/kompass-pro.html">RU</a> <a href="../../tr/apps/kompass-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/kompass-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Genel bakışa geri dön</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Kompass Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Kommpass.webp"/>
+<div>
+<span class="badge">Dış Mekan, Navigasyon ve El Sanatları · v1.0 Pro</span>
+<h1>Aura Pusula Pro</h1>
+</div>
+</div>
+<p class="lead">Android için yüksek hassasiyetli dış mekan ve el işi çok amaçlı aletiniz. 6400 mil ölçekli ve kamera yönüne sahip 360° yön pusulası, daralı çift ve kutu su terazisi, ara nokta depolamalı çevrimdışı GPS, Kıble pusulası, GPX/KML/PDF dışa aktarma ve entegre SOS acil durum paketi.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ana sayfada görüntüle</a>
+        <a href="#funktionen" class="btn btn-outline">İşlevleri keşfedin</a>
+      </div>
+      <div class="checks">
+        <div>✓ 360° yön pusulası ve 6400 mil ölçeği</div>
+        <div>✓ Çift ve daralı su terazisi</div>
+        <div>✓ Çevrimdışı GPS, Yol Noktaları ve GPX/KML/PDF</div>
+        <div>✓ Kıble pusulası ve SOS acil durum paketi</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Ölü bölgede güvenilir yönlendirme ve hizalama</h2>
+      <p>Cep telefonu şebekesi olmasa bile kesin ölçümlere ihtiyaç duyan yürüyüşçüler, kampçılar, zanaatkarlar ve gezginler için geliştirildi.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>Hassas yön pusulası ve kamera</h3>
+        <p>WGS84 sapma düzeltmesi, yön kilidi ve şeffaf kamera yön modu ile yüksek çözünürlüklü 360° pusula gülü.</p>
+        <ul>
+          <li>360° dereceleme, 6400 mil ölçek ve bilya seviyesi seviyesi</li>
+          <li>±10° sapma uyarılı rota kilidi</li>
+          <li>Artı işaretli ve otomatik bekleme özellikli kamera yatağı</li>
+          <li>Manyetik girişim için sekiz rakamlı kalibrasyon (>65 µT)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Çift ve kutu su terazisi</h3>
+        <p>Akustik ve dokunsal sıfır noktası sinyali kullanarak rafları, resimleri, mobil evleri veya teras eğimlerini milimetrik hassasiyetle hizalayın.</p>
+        <ul>
+          <li>Boru şeklinde seviye, çift seviye ve yüzey dairesel seviye</li>
+          <li>Derece (°) ve yüzde (%) cinsinden eğim ekranı</li>
+          <li>Dara kalibrasyonu (herhangi bir eğimli yüzeyde 0,0°)</li>
+          <li>Görüntülenmesi zor değerleri dondurmak için düğmeyi basılı tutun</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛰️</div>
+        <h3>Çevrimdışı GPS, hız göstergesi ve altimetre</h3>
+        <p>Uydu verilerini tamamen internet olmadan alır ve tüm önemli uluslararası koordinat formatlarını destekler.</p>
+        <ul>
+          <li>Tek tuşla DEC, DMS, DDM ve UTM koordinatları</li>
+          <li>Dijital hız göstergesi (km/sa / mph) ve barometrik yükseklik</li>
+          <li>Hava değişiklikleri için hava basıncı eğilimi (hPa/mmHg)</li>
+          <li>Tek dokunuşla kopyalayın ve kendi konumunuzu paylaşın</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📍</div>
+        <h3>Yol Noktaları ve Keşif Gezisini Dışa Aktarma</h3>
+        <p>Arabanızı ormanın kenarında, çadır kampınızda veya görüş noktalarında işaretleyin ve yön okunun sizi güvenli bir şekilde geri yönlendirmesine izin verin.</p>
+        <ul>
+          <li>Mesafe ve yön okuyla sınırsız ara noktalar</li>
+          <li>Dış mekan uydu navigasyonları için GPX ve KML rotasını dışa aktarma</li>
+          <li>PDF olarak yazdırılmaya hazır keşif raporu</li>
+          <li>Bulutsuz kalıcı yerel depolama</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🕌</div>
+        <h3>Kıble Pusulası ve Astronomi</h3>
+        <p>Mekke'ye giden büyük daire yönünün yanı sıra dünya çapında güneş ve ay saatlerini çevrimdışı olarak hesaplar.</p>
+        <ul>
+          <li>Dünyanın herhangi bir yerinde hassas Kıble yönü bulma oku</li>
+          <li>Geri sayımla gün doğumu ve gün batımı</li>
+          <li>Alacakaranlık evreleri ve mevcut ay evresi çevrimdışı</li>
+          <li>Dış mekan planlaması ve seyahat için ideal</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🚨</div>
+        <h3>SOS Acil Durum Paketi ve Gece Temaları</h3>
+        <p>%100 reklam korumasına sahip yerleşik kurtarma araçlarının yanı sıra karanlık ortamlar için özel gece görüşü renk modları.</p>
+        <ul>
+          <li>LED sabit ışık, 10Hz SOS flaş ve 3kHz düdük</li>
+          <li>AMOLED Altın, Taktik Yeşil ve Gece Kırmızı Temaları</li>
+          <li>Kıdemli ve kontrast modu + 12 dil</li>
+          <li>Abonelik tuzağı yerine tek seferlik ömür boyu geçiş</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Teknik mükemmellik</h2>
+      <p>Maksimum sensör hassasiyeti, pil tasarrufu sağlayan AMOLED çalışması ve %100 çevrimdışı güvenilirlik için tasarlanmıştır.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Pusula sensörleri</th><td>WGS84 sapma düzeltmeli 3 eksenli manyetometre + ivmeölçer</td></tr>
+        <tr><th>Su terazisi</th><td>Dara alma ve tutma fonksiyonlu boru şeklinde, çift ve yüzey dairesel terazi</td></tr>
+        <tr><th>GPS formatları</th><td>DEC (ondalık derece), DMS, DDM ve UTM (Evrensel Enine Mercator)</td></tr>
+        <tr><th>Ek modüller</th><td>Kıble büyük daire yönü, güneş/ay astronomisi ve barometre trendi</td></tr>
+        <tr><th>Formatları dışa aktar</th><td>GPX, KML (Google Earth / Navis) ve yapılandırılmış PDF raporu</td></tr>
+        <tr><th>Acil durum araçları</th><td>LED el feneri, SOS flaşı ve 3kHz sentetik düdük</td></tr>
+        <tr><th>diller</th><td>12 dil (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Veri koruma ve bulut</th><td>Akıllı telefonda %100 yerel · Sunuculara konum aktarımı yok</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Sık sorulan sorular</h2>
+      <p>Aura Compass Pro ve internet olmadan navigasyon hakkında bilmeniz gereken her şey.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Pusula ve GPS internet ve SIM kart olmadan tamamen çalışır mı?</h3>
+      <p>Evet, %100. Manyetik pusula, su terazisi ve GPS uydu alıcısı yalnızca akıllı telefonunuzdaki yerleşik sensörleri kullanır ve ölü bölgelerde veya uçuş modunda bile güvenilir şekilde çalışır.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Bir girişim alanı tespit edilirse pusulayı nasıl kalibre edebilirim?</h3>
+      <p>Manyetik kasalardan, metalden veya elektronik cihazlardan kısa bir mesafede durun ve üç sensör ekseni yeniden doğru şekilde ölçülene kadar akıllı telefonunuzu sekiz (∞) şeklinde yavaşça üç kez havada sallayın.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Dijital su terazisindeki dara fonksiyonu ne için tasarlanmıştır?</h3>
+      <p>Dara butonunu kullanarak istediğiniz eğim açısını ayarlayabilirsiniz.<code>0,0°</code>geri. Bu, göreceli açıları ölçmenize olanak tanır; örneğin, bir rafı eğimli bir çatıya tam olarak paralel olarak hizalayabilirsiniz.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kaydedilen ara noktalarım veya GPS koordinatlarım yüklenecek mi?</h3>
+      <p>Hayır. Yol noktalarınız, GPS verileriniz ve dışa aktarma dosyalarınız (GPX, KML, PDF) yalnızca yerel olarak cihazınızda kalır.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Uygulamada yinelenen bir abonelik var mı?</h3>
+      <p>Hayır. Temel pusula, tüp seviyesi, temel GPS, hız göstergesi ve acil durum paketi kalıcı olarak ücretsiz olarak kullanılabilir. İsteğe bağlı Lifetime Pass ile uygulamayı kalıcı olarak reklamsız hale getirebilir ve tek seferlik satın alma işlemiyle tüm profesyonel araçların kilidini açabilirsiniz.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Uygun pratik rehber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">İnternet olmadan yönlendirme: Manyetik pusulayı ve su terazisini doğru şekilde kalibre edin</span>
+      </div>
+      <a href="../ratgeber/kompass-wasserwaage-kalibrieren-offline.html" class="btn btn-gold">Kılavuzu okuyun →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Sahibi: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../../impressum.html">Baskı</a>
+      <a href="../../datenschutz.html">Veri koruma</a>
+      <a href="mailto:support@aura-appworks.de">İletişim</a>
+    </div>
+  </footer>
+</body>
+</html>

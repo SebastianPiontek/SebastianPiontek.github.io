@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 환율 계산기 Pro | Aura Appworks</title><meta name="description" content="150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑." /><link href="https://sebastianpiontek.github.io/ko/apps/waehrungsrechner.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura 환율 계산기 프로 – 150개 이상의 통화, 오프라인 요금 및 여행 금고 | 아우라 앱웍스</title>
+<meta content="Über 150 Weltwährungen plus Gold, Silber, BTC &amp; ETH sekundenschnell umrechnen. Mit 100 % Offline-Roaming-Schutz, Basar-Feilsch-Modus, Reise-Bargeld-Tresor &amp; Grenz-Radar." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/apps/waehrungsrechner.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/waehrungsrechner.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/waehrungsrechner.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/waehrungsrechner.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/waehrungsrechner.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/waehrungsrechner.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/waehrungsrechner.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/waehrungsrechner.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 목록으로 돌아가기</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp" alt="Aura 환율 계산기 Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura 환율 계산기 Pro</h1></div><p class="lead">150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">출시 예정</span><a href="../../apps/waehrungsrechner.html" class="btn btn-outline">🌐 메인에서 보기</a><a href="#vorteile" class="btn btn-outline">기능 살펴보기</a></div><div class="checks"><div>✓ 기기 내 100% 로컬 처리</div><div>✓ 클라우드·회원가입 불필요</div><div>✓ AMOLED 블랙 & 골드 디자인</div><div>✓ 월간 구독 없음</div></div></section><div class="sec-head" id="vorteile"><h2>핵심 기능 및 장점</h2><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>완전 오프라인 실행</h3><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>로컬 개인정보 보호</h3><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>깔끔한 파일 내보내기</h3><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12개 언어 기본 지원</h3><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>합리적인 일회성 결제</h3><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article></div><div class="sec-head"><h2>기술 사양</h2></div><table><tbody><tr><th>아키텍처</th><td>100% 온디바이스 처리</td></tr><tr><th>플랫폼</th><td>Android 스마트폰 및 태블릿</td></tr><tr><th>화면</th><td>AMOLED (#000000) & 골드 (#D4AF37)</td></tr><tr><th>지원 언어</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>라이선스</th><td>무료 기본 + Lifetime 패스</td></tr><tr><th>개인정보</th><td>클라우드 업로드 없음 · 독일 개발</td></tr></tbody></table><div class="sec-head"><h2>자주 묻는 질문</h2></div><details class="faq-item"><summary>완전 오프라인 실행 — Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details><details class="faq-item"><summary>로컬 개인정보 보호 — Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details><details class="faq-item"><summary>깔끔한 파일 내보내기 — Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details><details class="faq-item"><summary>12개 언어 기본 지원 — Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details><details class="faq-item"><summary>합리적인 일회성 결제 — Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details><div class="guide-banner"><strong>📖 Aura 환율 계산기 Pro</strong><a href="../ratgeber/urlaubskasse-wechselkurse-offline.html" class="btn btn-gold">가이드 보기 →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/waehrungsrechner.html">DE</a> <a href="../../en/apps/waehrungsrechner.html">EN</a> <a href="../../es/apps/waehrungsrechner.html">ES</a> <a href="../../fr/apps/waehrungsrechner.html">FR</a> <a href="../../hi/apps/waehrungsrechner.html">HI</a> <a href="../../it/apps/waehrungsrechner.html">IT</a> <a href="../../ja/apps/waehrungsrechner.html">JA</a> <a href="../../ko/apps/waehrungsrechner.html">KO</a> <a href="../../pl/apps/waehrungsrechner.html">PL</a> <a href="../../pt/apps/waehrungsrechner.html">PT</a> <a href="../../ru/apps/waehrungsrechner.html">RU</a> <a href="../../tr/apps/waehrungsrechner.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/waehrungsrechner.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← 개요로 돌아가기</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Währungsrechner Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp"/>
+<div>
+<span class="badge">여행 및 금융 · v1.0 Pro</span>
+<h1>Aura 통화 변환기 Pro</h1>
+</div>
+</div>
+<p class="lead">전 세계적으로 자신감 있는 여행 및 금융 동반자. 실제 오프라인 로밍 보호, 시장 흥정 모드, 여행용 현금 보관소 및 오프라인 국경 레이더를 통해 150개 이상의 세계 통화뿐만 아니라 순금, 순은, 비트코인 ​​및 이더리움을 몇 초 만에 변환할 수 있습니다.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">곧 출시 예정</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 메인 페이지에서 보기</a>
+        <a href="#funktionen" class="btn btn-outline">기능 검색</a>
+      </div>
+      <div class="checks">
+        <div>✓ 150개 이상의 세계 통화, 금, 은, 암호화폐</div>
+        <div>✓ 로밍 비용 대비 100% 오프라인 저장 공간</div>
+        <div>✓ 바자회 흥정 모드 (듀얼 스크린)</div>
+        <div>✓ 여행용 현금 금고 및 국경 레이더</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>수수료 및 로밍 없이 변환</h2>
+      <p>해외에 있는 동안 항상 명확한 가격을 확인하려는 휴가객, 출장자 및 국경을 넘는 통근자를 위해 개발되었습니다.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🌍</div>
+        <h3>150개 이상의 통화, 금 및 암호화폐</h3>
+        <p>세계의 모든 주요 국가 통화와 귀금속(XAU, XAG) 및 주요 암호화폐(BTC, ETH)를 하나의 명확한 인터페이스에서 만나보세요.</p>
+        <ul>
+          <li>동시에 여러 국가에 대한 다중 통화 목록</li>
+          <li>국가, 코드 또는 기호로 매우 빠른 검색</li>
+          <li>총액 및 할인을 위한 통합 주요 계산기</li>
+          <li>마지막 가격 업데이트의 명확한 타임스탬프</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✈️</div>
+        <h3>100% 오프라인 로밍 보호</h3>
+        <p>호텔 WiFi를 열면 모든 환율이 현지에 저장됩니다. 이는 스위스, 터키, 미국 또는 아시아에 이상적입니다.</p>
+        <ul>
+          <li>모바일 데이터 없이 비행기 모드로 완전 변환</li>
+          <li>환전소를 위한 수동 자체 환율 모드</li>
+          <li>백그라운드 쿼리로 인한 로밍 비용 없음</li>
+          <li>대기시간 없이 바로 시작</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🤝</div>
+        <h3>바자회 교섭 모드</h3>
+        <p>시장과 시장에서 자신 있게 협상하세요. 분할 화면에는 딜러가 읽을 수 있도록 제안 내용이 거꾸로 표시됩니다.</p>
+        <ul>
+          <li>실시간으로 반대 디스플레이</li>
+          <li>큰 0으로 오해 방지</li>
+          <li>자국 통화로 즉시 변환</li>
+          <li>현장에서 신중하고 공정한 가격 협상</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💳</div>
+        <h3>은행 수수료 및 팁 계산기</h3>
+        <p>레스토랑에서 결제할 때 신용카드의 해외 요금과 관례적인 팁을 고려하세요.</p>
+        <ul>
+          <li>자유롭게 선택 가능한 카드 추가 요금(예: 0% ~ 3%)</li>
+          <li>빠른 팁 계층(5%, 10%, 15%, 20%)</li>
+          <li>값비싼 즉시 유로 청구(DCC)로부터 보호</li>
+          <li>실제 최종 가격을 명확하게 표시</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💼</div>
+        <h3>여행용 현금 금고 및 폴더</h3>
+        <p>휴가 예산과 여행 후 남은 외화 지폐를 주의 깊게 살펴보세요.</p>
+        <ul>
+          <li>여러 통화로 현금 잔액 기록</li>
+          <li>자국 통화의 자동 총액</li>
+          <li>여행에서 남은 돈을 모아두는 폴더</li>
+          <li>100% 귀하의 기기에 로컬로 저장됩니다.</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>오프라인 국경 레이더 및 12개 언어</h3>
+        <p>현지 GPS 위치를 기반으로 투어 중 인터넷이 연결되지 않은 60개 이상의 국가를 감지하고 현지 통화를 자동으로 제안합니다.</p>
+        <ul>
+          <li>지도 데이터 다운로드 없이 GPS 국가 인식</li>
+          <li>AMOLED 트루 블랙 및 12개 언어</li>
+          <li>사용자 계정 없음, 클라우드 추적 없음</li>
+          <li>구독 트랩 대신 일회성 평생 패스</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>기술적 우수성</h2>
+      <p>이동 중에도 안정성을 극대화하고 배터리 소모를 최소화하며 완전한 오프라인 기능을 제공하도록 설계되었습니다.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>통화 범위</th><td>150개 이상의 세계 통화 + 순금(XAU), 은(XAG), BTC 및 ETH</td></tr>
+        <tr><th>오프라인 아키텍처</th><td>비행기 모드에서 제한 없이 사용할 수 있는 로컬 코스 캐시 엔진</td></tr>
+        <tr><th>여행 도구</th><td>바자 흥정 모드(듀얼 뷰), 수수료 및 팁 계산기</td></tr>
+        <tr><th>예산 및 재고</th><td>현지여행현금금고 & 외화수집폴더</td></tr>
+        <tr><th>국경 레이더</th><td>60개 이상의 여행 국가를 로밍 없이 오프라인 좌표 비교</td></tr>
+        <tr><th>언어</th><td>12개 언어(DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>설계 및 운영</th><td>AMOLED 트루 블랙, 샴페인 골드 및 지터 프리<code>표 형식의 숫자</code></td></tr>
+        <tr><th>데이터 보호 및 클라우드</th><td>스마트폰에서 100% 로컬 · 금융데이터 서버 저장 없음</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>자주 묻는 질문</h2>
+      <p>Aura 통화 변환기 Pro 및 해외 사용에 대해 알아야 할 모든 것.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>휴가 중에 인터넷 없이도 통화 변환기가 완전히 작동합니까?</h3>
+      <p>그렇습니다. WiFi를 통해 환율이 로드되면 앱은 해당 환율을 장치에 로컬로 저장합니다. 비행기 모드에서나 데이터 로밍 없이 언제든지 변환을 계속할 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Bazaar Haggle 모드는 어떻게 작동하나요?</h3>
+      <p>바자 모드에서는 화면이 두 부분으로 나뉩니다. 일반적으로 페이지에 가격 제안을 입력하고, 위쪽 절반에는 반대편 딜러에 대해 180° 회전된 금액이 표시됩니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>환전소에서 직접 환율을 입력할 수도 있나요?</h3>
+      <p>그렇습니다. 현지에서 고정 환율로 현금을 교환한 경우, 이에 따라 정확하게 비용을 계산하기 위해 이 개별 환율을 저장할 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>오프라인 국경 레이더는 모바일 데이터를 소비합니까?</h3>
+      <p>아니요. 국경 레이더는 GPS 위성 위치를 오프라인 국가 데이터베이스와 비교합니다. 지도 데이터는 다운로드되지 않습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>앱에 반복 구독이 있나요?</h3>
+      <p>아니요. 오프라인 저장을 포함한 통화 변환은 영구적으로 무료로 사용할 수 있습니다. 옵션인 Lifetime Pass를 사용하면 앱을 영구적으로 광고 없이 만들고 일회성 구매로 모든 여행 도구를 잠금 해제할 수 있습니다.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 적절한 실무 가이드</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">해외 휴가 예산: 환율 함정을 피하고 오프라인으로 전환하세요</span>
+      </div>
+      <a href="../ratgeber/urlaubskasse-wechselkurse-offline.html" class="btn btn-gold">가이드 읽기 →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · 소유자: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">홈페이지</a>
+      <a href="../../impressum.html">인쇄물</a>
+      <a href="../../datenschutz.html">데이터 보호</a>
+      <a href="mailto:support@aura-appworks.de">연락처</a>
+    </div>
+  </footer>
+</body>
+</html>

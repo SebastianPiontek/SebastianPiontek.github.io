@@ -1,4 +1,415 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura PDF स्कैनर और कन्वर्टर Pro | Aura Appworks</title><meta name="description" content="ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।" /><link href="https://sebastianpiontek.github.io/hi/apps/pdf-scanner.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ऑरा पीडीएफ स्कैनर और कन्वर्टर - एंड्रॉइड के लिए मोबाइल दस्तावेज़ स्टूडियो | ऑरा ऐपवर्क्स</title>
+<meta content="Das mobile Dokumenten-Studio für Android: 5 Scan-Modi, 2-in-1 Ausweis-Scan, lokale OCR-Texterkennung, durchsuchbare PDFs, Mergen, Splitten, Tintensparer, Passwortschutz und biometrischer Tresor. 100% lokal." name="description"/>
+<!-- Open Graph / Meta -->
+<meta content="website" property="og:type"/>
+<meta content="Aura PDF Scanner &amp; Konverter – Dokumente scannen, bearbeiten &amp; schützen" property="og:title"/>
+<meta content="5 Scan-Modi, 4-Ecken-Perspektivkorrektur, 12 Konvertierungs-Tools, lokale OCR-Texterkennung, durchsuchbare PDFs und biometrischer Tresor. 100% offline." property="og:description"/>
+<meta content="../Bilder-Fotos/Aura%20PDF%20Scanner.webp" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --bg-black: #000000;
+            --surface-black: #070707;
+            --card-black: rgba(18, 18, 18, 0.75);
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #997A15;
+            --gold-gradient: linear-gradient(135deg, #F4E4A6 0%, #D4AF37 50%, #997A15 100%);
+            --text-main: #FFFFFF;
+            --text-muted: #A3A3A3;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-hover: rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-gold);
+            margin-bottom: 40px;
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #FFFFFF;
+            transform: translateX(-4px);
+        }
+
+        .brand-badge {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 30px 0 60px;
+        }
+
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
+            margin: 0 auto 24px;
+            display: block;
+            object-fit: cover;
+            background-color: #0d0d0d;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--border-gold);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: 1px solid var(--border-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        /* Trust Row */
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trust-item span {
+            color: var(--gold-primary);
+            font-weight: bold;
+        }
+
+        /* Sections */
+        section {
+            margin-top: 70px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-size: 0.95rem;
+        }
+
+        /* Feature Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold-hover);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card li {
+            font-size: 0.85rem;
+            color: #d1d1d1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card li::before {
+            content: "•";
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Tech Spec Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            font-size: 0.92rem;
+        }
+
+        .specs-table th {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+        }
+
+        .specs-table td:first-child {
+            color: var(--gold-light);
+            font-weight: 600;
+            width: 38%;
+        }
+
+        .specs-table td:last-child {
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-q {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 90px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-gold);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .btn-group { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .trust-row { flex-direction: column; gap: 8px; }
+            .specs-table td:first-child { width: 50%; }
+        }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</link></link></link><style>.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.network{max-width:880px;margin:18px auto 0}</style><link href="https://sebastianpiontek.github.io/hi/apps/pdf-scanner.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/pdf-scanner.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/pdf-scanner.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/pdf-scanner.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +422,181 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/pdf-scanner.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/pdf-scanner.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/pdf-scanner.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/pdf-scanner.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← मुख्य सूची पर लौटें</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20PDF%20Scanner.webp" alt="Aura PDF स्कैनर और कन्वर्टर Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura PDF स्कैनर और कन्वर्टर Pro</h1></div><p class="lead">ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><div class="btn-row"><a href="https://play.google.com/store/apps/details?id=de.auraappworks.pdfscanner" target="_blank" rel="noopener noreferrer" class="btn btn-gold">▶ Google Play से डाउनलोड करें</a><a href="../../apps/pdf-scanner.html" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a><a href="#vorteile" class="btn btn-outline">फ़ीचर देखें</a></div><div class="checks"><div>✓ 100% डिवाइस पर प्रोसेसिंग</div><div>✓ बिना क्लाउड और लॉगिन</div><div>✓ AMOLED ब्लैक और गोल्ड डिज़ाइन</div><div>✓ कोई मासिक सब्सक्रिप्शन नहीं</div></div></section><div class="sec-head" id="vorteile"><h2>मुख्य फ़ीचर और लाभ</h2><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>ऑफ़लाइन प्रदर्शन</h3><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>स्थानीय गोपनीयता</h3><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>सटीक एक्सपोर्ट</h3><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 भाषाओं का समर्थन</h3><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>एक बार का उचित भुगतान</h3><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article></div><div class="sec-head"><h2>तकनीकी उत्कृष्टता</h2></div><table><tbody><tr><th>आर्किटेक्चर</th><td>100% ऑन-डिवाइस</td></tr><tr><th>प्लेटफ़ॉर्म</th><td>Android स्मार्टफोन और टैबलेट</td></tr><tr><th>डिस्प्ले</th><td>AMOLED (#000000) और गोल्ड (#D4AF37)</td></tr><tr><th>भाषाएँ</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>लाइसेंस</th><td>मुफ़्त बेस + Lifetime पास</td></tr><tr><th>गोपनीयता</th><td>क्लाउड अपलोड नहीं · जर्मनी</td></tr></tbody></table><div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न</h2></div><details class="faq-item"><summary>ऑफ़लाइन प्रदर्शन — Aura PDF स्कैनर और कन्वर्टर Pro</summary><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p></details><details class="faq-item"><summary>स्थानीय गोपनीयता — Aura PDF स्कैनर और कन्वर्टर Pro</summary><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p></details><details class="faq-item"><summary>सटीक एक्सपोर्ट — Aura PDF स्कैनर और कन्वर्टर Pro</summary><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p></details><details class="faq-item"><summary>12 भाषाओं का समर्थन — Aura PDF स्कैनर और कन्वर्टर Pro</summary><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p></details><details class="faq-item"><summary>एक बार का उचित भुगतान — Aura PDF स्कैनर और कन्वर्टर Pro</summary><p>ऑफ़लाइन OCR, ऑटो एज डिटेक्शन, स्क्रीन हस्ताक्षर, GDPR रिडैक्शन और बायोमेट्रिक वॉल्ट।</p></details><div class="guide-banner"><strong>📖 Aura PDF स्कैनर और कन्वर्टर Pro</strong><a href="../ratgeber/index.html" class="btn btn-gold">गाइड पढ़ें →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/pdf-scanner.html">DE</a> <a href="../../en/apps/pdf-scanner.html">EN</a> <a href="../../es/apps/pdf-scanner.html">ES</a> <a href="../../fr/apps/pdf-scanner.html">FR</a> <a href="../../hi/apps/pdf-scanner.html">HI</a> <a href="../../it/apps/pdf-scanner.html">IT</a> <a href="../../ja/apps/pdf-scanner.html">JA</a> <a href="../../ko/apps/pdf-scanner.html">KO</a> <a href="../../pl/apps/pdf-scanner.html">PL</a> <a href="../../pt/apps/pdf-scanner.html">PT</a> <a href="../../ru/apps/pdf-scanner.html">RU</a> <a href="../../tr/apps/pdf-scanner.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/pdf-scanner.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<div class="ambient-glow"></div>
+<div class="container">
+<!-- Navigation -->
+<nav>
+<a class="back-link" href="../index.html">← सिंहावलोकन पर वापस जाएँ</a>
+<div class="brand-badge">AURA APPWORKS</div>
+</nav>
+<!-- Hero -->
+<header class="hero">
+<img alt="Aura PDF Scanner &amp; Konverter Pro App Icon" class="app-icon" onerror="this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura%20PDF%20Scanner.webp"/>
+<div class="hero-tag">एंड्रॉइड दस्तावेज़ स्टूडियो और स्कैनर · v1.0 प्रो</div>
+<h1>ऑरा पीडीएफ स्कैनर और कनवर्टर</h1>
+<p class="hero-subtitle">आपका मोबाइल कार्यालय आपकी जेब में। स्वचालित एज सुधार, 2-इन-1 आईडी कार्ड स्कैनिंग, स्थानीय ओसीआर टेक्स्ट पहचान, खोजने योग्य पीडीएफ, विलय, विभाजन और बायोमेट्रिक वॉल्ट के साथ 5 स्कैनिंग मोड। बिना किसी क्लाउड आवश्यकता के 100% स्थानीय।</p>
+<div class="btn-group">
+<a class="btn-primary" href="https://play.google.com/store/apps/details?id=de.auraappworks.pdfscanner" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M3.609 1.814L13.792 12 3.61 22.186c-.328-.277-.523-.69-.523-1.157V2.971c0-.467.195-.88.522-1.157zM15.207 13.414l2.457 2.457-11.45 6.467 8.993-8.924zm0-2.828L6.214 1.662l11.45 6.467-2.457 2.457zm1.414 1.414l3.197 1.808c.783.443.783 1.168 0 1.611l-3.197 1.808-2.283-2.283 2.283-2.544z"></path></svg>Google Play Store में डाउनलोड करें</a>
+<a class="btn-secondary" href="../index.html#apps">🌐 मुख्य पृष्ठ पर देखें</a>
+<a class="btn-secondary" href="#vorteile">कार्यों की खोज करें</a>
+</div>
+<!-- Trust Badges -->
+<div class="trust-row">
+<div class="trust-item"><span>✓</span>स्वचालित 4-कोने परिप्रेक्ष्य सुधार</div>
+<div class="trust-item"><span>✓</span>स्थानीय ओसीआर और खोजने योग्य पीडीएफ</div>
+<div class="trust-item"><span>✓</span>2-इन-1 आईडी कार्ड और बैच स्कैन</div>
+<div class="trust-item"><span>✓</span>बॉयोमीट्रिक दस्तावेज़ तिजोरी</div>
+</div>
+</header>
+<!-- Vorteile / Features -->
+<section id="vorteile">
+<h2 class="section-title">पूर्णता में दस्तावेज़ प्रबंधन</h2>
+<p class="section-desc">स्व-रोज़गार करने वालों, छात्रों, व्यापारिक यात्रियों और अनुबंधों, रसीदों और आईडी कार्डों को डिजिटाइज़ करने के इच्छुक किसी भी व्यक्ति के लिए विकसित - बिल्कुल सुरक्षित और गोपनीय।</p>
+<div class="grid-3">
+<!-- Feature 1: Intelligenter Scanner -->
+<div class="card">
+<div class="card-icon">📷</div>
+<h3>5 विशेष स्कैनिंग मोड</h3>
+<p>प्रत्येक स्थिति के लिए सही मोड चुनें: सिंगल पेज, अनुबंधों के लिए बैच स्कैन, डबल पेज या रसीदें बुक करें। स्वचालित किनारे का पता लगाने से टेढ़ी-मेढ़ी छवियाँ तुरंत सीधी हो जाती हैं।</p>
+<ul>
+<li>स्वचालित कागज़ पहचान के लिए ओट्सू एल्गोरिदम</li>
+<li>मिलीमीटर-सटीक समीकरण के लिए 3×3 होमोग्राफी</li>
+<li>क्लिक ब्रेक के बिना निरंतर बैच स्कैनिंग</li>
+<li>शुद्ध सफेद पर गहरे काले रंग से लिखने के लिए मैजिक एन्हांस</li>
+</ul>
+</div>
+<!-- Feature 2: 2-in-1 Ausweis-Scan -->
+<div class="card">
+<div class="card-icon">🪪</div>
+<h3>2-इन-1 आईडी और कार्ड स्कैन</h3>
+<p>अपने आईडी कार्ड, ड्राइवर का लाइसेंस या स्वास्थ्य बीमा कार्ड के आगे और पीछे के भाग को एक के बाद एक स्कैन करें। ऐप स्वचालित रूप से दोनों पेजों को एक ही A4 प्रिंट पेज पर रखता है।</p>
+<ul>
+<li>एक दस्तावेज़ पर आगे और पीछे का संयोजन</li>
+<li>पोर्ट्रेट या लैंडस्केप प्रारूप में उपलब्ध (अगल-बगल)</li>
+<li>अधिकारियों, बैंकों और किराये के समझौतों के लिए बिल्कुल सही</li>
+<li>वॉटरमार्क सुरक्षा शामिल है (*'बैंक के लिए कॉपी'*)</li>
+</ul>
+</div>
+<!-- Feature 3: OCR & Durchsuchbares PDF -->
+<div class="card">
+<div class="card-icon">🔍</div>
+<h3>स्थानीय ओसीआर और पूर्ण पाठ खोज</h3>
+<p>मुद्रित पाठ को सीधे अपने स्मार्टफ़ोन पर पहचानें (DE, EN, FR, ES)। अदृश्य टेक्स्ट परत वाली तस्वीरों से वास्तविक खोजने योग्य पीडीएफ फाइलें बनाएं।</p>
+<ul>
+<li>बिना किसी सर्वर अपलोड के 100% ऑन-डिवाइस टेसेरैक्ट इंजन</li>
+<li>किसी भी पीडीएफ व्यूअर में टेक्स्ट को चिह्नित करें और कॉपी करें</li>
+<li>संग्रहीत दस्तावेज़ों में पूर्ण-पाठ खोज</li>
+<li>स्कैन को सीधे संपादन योग्य टेक्स्ट में परिवर्तित करता है</li>
+</ul>
+</div>
+<!-- Feature 4: 12 Konvertierungs-Tools -->
+<div class="card">
+<div class="card-icon">🛠️</div>
+<h3>12 स्टूडियो और पीडीएफ उपकरण</h3>
+<p>एक पूर्ण दस्तावेज़ प्रयोगशाला: एकाधिक पीडीएफ़ को संयोजित करें, पृष्ठ क्षेत्रों को अलग करें, दस्तावेज़ों को संपीड़ित करें या उन्हें पासवर्ड से सुरक्षित रखें।</p>
+<ul>
+<li>पीडीएफ़ को मर्ज करें और उन्हें लचीले ढंग से विभाजित करें</li>
+<li>छवियों को पीडीएफ़ में निकालें और पीडीएफ़ को वापस छवियों में निकालें</li>
+<li>अनधिकृत पहुंच के खिलाफ 128-बिट एईएस पासवर्ड सुरक्षा</li>
+<li>प्रिंट टेबल (सीएसवी) और मार्कडाउन पीडीएफ के रूप में स्वरूपित</li>
+</ul>
+</div>
+<!-- Feature 5: Tintensparer & Kompression -->
+<div class="card">
+<div class="card-icon">🖨️</div>
+<h3>स्याही सेवर और संपीड़न</h3>
+<p>मुद्रण या ईमेल करने से पहले दस्तावेज़ों को अनुकूलित करें। महंगी प्रिंटर स्याही बचाता है और गुणवत्ता की हानि के बिना कॉम्पैक्ट फ़ाइल आकार सुनिश्चित करता है।</p>
+<ul>
+<li>स्याही बचाने वाला फ़िल्टर प्रिंटर की स्याही को 40% तक बचाता है</li>
+<li>स्वचालित पृष्ठ क्रमांकन ("पेज 1/5"*)</li>
+<li>ईमेल अनुलग्नकों के लिए संपीड़न के 3 स्तर</li>
+<li>JPG, PNG और WebP के बीच रूपांतरण</li>
+</ul>
+</div>
+<!-- Feature 6: Biometrischer Tresor -->
+<div class="card">
+<div class="card-icon">🔐</div>
+<h3>बॉयोमीट्रिक दस्तावेज़ तिजोरी</h3>
+<p>अपने सबसे संवेदनशील दस्तावेज़ों को चुभती नज़रों से बचाएं। एकीकृत सुरक्षित दस्तावेज़ों को पिन या फ़िंगरप्रिंट से लॉक कर देता है।</p>
+<ul>
+<li>स्थानीय SQLite/IndexedDB एन्क्रिप्शन</li>
+<li>फ़िंगरप्रिंट और चेहरे की पहचान लॉक</li>
+<li>श्रेणियाँ: चालान, अनुबंध, कर, रसीद, पत्र</li>
+<li>बिना किसी क्लाउड खाते और बिना किसी ट्रैकिंग के 100% स्थानीय</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Technische Daten -->
+<section id="specs">
+<h2 class="section-title">तकनीकी उत्कृष्टता</h2>
+<p class="section-desc">प्राचीन गुणवत्ता, बिजली की तेजी से स्थानीय प्रसंस्करण, और समझौता न करने वाली गोपनीयता के लिए डिज़ाइन किया गया।</p>
+<table class="specs-table">
+<tr>
+<td>एज एवं डिवार्प इंजन</td>
+<td>ओत्सु हिस्टोग्राम विभाजन और 3×3 होमोग्राफी मैट्रिक्स परिवर्तन</td>
+</tr>
+<tr>
+<td>स्कैन मोड</td>
+<td>दस्तावेज़, बैच स्कैन (बैच), पुस्तक पृष्ठ, 2-इन-1 आईडी कार्ड, रसीद/रसीद</td>
+</tr>
+<tr>
+<td>पाठ पहचान (ओसीआर)</td>
+<td>टेसेरैक्ट इंजन (ब्राउज़र/वेबव्यू में स्थानीय, जर्मन, अंग्रेजी, फ़्रेंच, स्पैनिश)</td>
+</tr>
+<tr>
+<td>पीडीएफ मानक</td>
+<td>अदृश्य, खोजने योग्य पाठ परत के साथ आईएसओ 32000 अनुरूप पीडीएफ/ए संरचना</td>
+</tr>
+<tr>
+<td>एन्क्रिप्शन</td>
+<td>उपयोगकर्ता और अनुमति पासवर्ड के साथ मानक 128-बिट एईएस पीडीएफ एन्क्रिप्शन</td>
+</tr>
+<tr>
+<td>तिजोरी की सुरक्षा</td>
+<td>SHA-256 हैशेड पिन + मूल बायोमेट्रिक डिवाइस प्रमाणीकरण</td>
+</tr>
+<tr>
+<td>फ़ाइल स्वरूप</td>
+<td>पीडीएफ, जेपीईजी, पीएनजी, वेबपी, मार्कडाउन, स्वरूपित सीएसवी टेबल</td>
+</tr>
+<tr>
+<td>डेटा सुरक्षा और क्लाउड</td>
+<td>स्मार्टफोन पर 100% स्थानीय · बाहरी सर्वर पर कोई डेटा ट्रैफ़िक नहीं</td>
+</tr>
+</table>
+</section>
+<!-- FAQ -->
+<section id="faq">
+<h2 class="section-title">अक्सर पूछे जाने वाले प्रश्न</h2>
+<p class="section-desc">ऑरा पीडीएफ स्कैनर और कन्वर्टर और इसकी सुरक्षा सुविधाओं के बारे में आपको जो कुछ जानने की जरूरत है।</p>
+<div class="faq-item">
+<div class="faq-q">2-इन-1 आईडी कार्ड स्कैन कैसे काम करता है?</div>
+<div class="faq-a">आईडी मोड में, आप पहले अपने कार्ड के सामने और फिर पीछे की तस्वीर लेते हैं (जैसे आईडी कार्ड, ड्राइवर का लाइसेंस, बीमा कार्ड)। ऐप स्वचालित रूप से दोनों पृष्ठों की रूपरेखा को पहचानता है, उन्हें सीधा करता है और उन्हें एक एकल, प्रिंट-तैयार ए 4 पीडीएफ पर रखता है - या तो एक दूसरे के नीचे या एक दूसरे के बगल में। इससे अधिकारियों या बैंकों को दस्तावेज़ जमा करते समय कागज और समय की बचत होती है।</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">"खोजे जाने योग्य पीडीएफ़" का क्या लाभ है?</div>
+<div class="faq-a">दस्तावेज़ की एक सामान्य तस्वीर कंप्यूटर के लिए बस एक छवि है - आप टेक्स्ट को हाइलाइट या खोज नहीं सकते हैं। यदि वांछित है, तो ऑरा पीडीएफ स्कैनर और कन्वर्टर स्थानीय ओसीआर टेक्स्ट पहचान करता है और मान्यता प्राप्त टेक्स्ट को एक अदृश्य, मिलीमीटर-सटीक टेक्स्ट परत के रूप में छवि पर रखता है। इसका मतलब यह है कि दस्तावेज़ मूल की तरह बहुत तेज दिखता है, लेकिन Ctrl+F का उपयोग करके पीसी या स्मार्टफोन पर किसी भी पीडीएफ रीडर में खोजा जा सकता है और टेक्स्ट को माउस से कॉपी किया जा सकता है।</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">क्या मेरे दस्तावेज़ तृतीय-पक्ष सर्वर पर अपलोड किए जाएंगे?</div>
+<div class="faq-a">नहीं, किसी भी समय नहीं. सभी इमेज प्रोसेसिंग, फ़िल्टरिंग, टेक्स्ट रिकग्निशन (ओसीआर), पीडीएफ मर्जिंग और एन्क्रिप्शन आपके स्मार्टफोन पर 100% स्थानीय रूप से होता है। कोई क्लाउड कनेक्शन नहीं है, कोई लॉगिन नहीं है और कोई डेटा साझाकरण नहीं है।</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">इंक सेवर मोड क्या करता है?</div>
+<div class="faq-a">कई स्कैन की पृष्ठभूमि थोड़ी ग्रे या पीली होती है, जिसे होम प्रिंटर पर प्रिंट करने पर बहुत अधिक महंगी प्रिंटर स्याही का उपयोग होता है। स्याही बचत मोड विशेष रूप से पृष्ठभूमि को ब्लीच करता है, रंगों को किफायती ग्रेस्केल में परिवर्तित करता है और नीचे सूक्ष्म पृष्ठ क्रमांकन जोड़ता है। इससे 40% तक प्रिंटर स्याही की बचत होती है और पर्यावरण की सुरक्षा होती है।</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">क्या ऐप में कोई आवर्ती सदस्यता है?</div>
+<div class="faq-a">नहीं, ऑरा ऐपवर्क्स उचित स्थितियों पर निर्भर करता है। सभी मुख्य कार्यों का उपयोग स्थायी रूप से निःशुल्क किया जा सकता है। वैकल्पिक लाइफटाइम पास के साथ आप ऐप को स्थायी रूप से विज्ञापन-मुक्त बना सकते हैं और बिना समय सीमा के सभी उन्नत पेशेवर टूल अनलॉक कर सकते हैं - एक खरीदारी, कोई सदस्यता नहीं।</div>
+</div>
+</section>
+<!-- Footer -->
+<footer><div class="footer-bottom-bar"><p>© 2027 ऑरा ऐपवर्क्स · सेबेस्टियन पियोनटेक। सर्वाधिकार सुरक्षित।</p><p class="footer-links"><a href="../../impressum.html">छाप</a><a href="../../datenschutz.html">डेटा सुरक्षा</a><a href="../../nutzungsbedingungen.html">उपयोग की शर्तें</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">ऑरा ऐपवर्क्स NoCloud PDF और NoCloud Studio सहित सभी प्लेटफार्मों के लिए छत्र ब्रांड है। गाइड और एंड्रॉइड एप्लिकेशन ऑरा ऐपवर्क्स की कॉपीराइट पेशकश हैं।</p><p class="footer-network-names">नोक्लाउड पीडीएफ · नोक्लाउड स्टूडियो</p></div></footer>
+</div>
+</body>
+</html>

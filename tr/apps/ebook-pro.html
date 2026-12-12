@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura E-Kitap Okuyucu Pro | Aura Appworks</title><meta name="description" content="Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu." /><link href="https://sebastianpiontek.github.io/tr/apps/ebook-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura E-Kitap Okuyucu Pro – EPUB, PDF, CBZ ve çevrimdışı sesli okuma okuyucu | Aura Uygulamaları</title>
+<meta content="Augenschonender Offline E-Book Reader für EPUB, PDF, CBZ &amp; TXT. Mit Sepia-, Dunkelgrau- &amp; AMOLED-Modus, Wisch-Nacht-Dimmer, Lesejournal (TXT/PDF), OPDS-Katalogen &amp; TTS-Vorleser." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/tr/apps/ebook-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/ebook-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/ebook-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/ebook-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/ebook-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/ebook-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/ebook-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/ebook-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Genel bakışa dön</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-E-BOOK-PRO.webp" alt="Aura E-Kitap Okuyucu Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura E-Kitap Okuyucu Pro</h1></div><p class="lead">Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında kullanıma sunulacak</span><a href="../../apps/ebook-pro.html" class="btn btn-outline">🌐 Ana sayfada gör</a><a href="#vorteile" class="btn btn-outline">Özellikleri keşfet</a></div><div class="checks"><div>✓ %100 cihaz içi işleme</div><div>✓ Bulut ve hesap gerektirmez</div><div>✓ AMOLED siyah ve altın tasarım</div><div>✓ Aylık abonelik yok</div></div></section><div class="sec-head" id="vorteile"><h2>Temel özellikler ve avantajlar</h2><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Çevrimdışı çalışma</h3><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Yerel gizlilik koruması</h3><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Temiz dosya dışa aktarma</h3><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 yerleşik dil desteği</h3><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Tek seferlik adil ödeme</h3><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article></div><div class="sec-head"><h2>Teknik mükemmellik</h2></div><table><tbody><tr><th>Mimari</th><td>%100 cihaz üzerinde</td></tr><tr><th>Platform</th><td>Android telefon ve tabletler</td></tr><tr><th>Ekran</th><td>AMOLED (#000000) ve altın (#D4AF37)</td></tr><tr><th>Diller</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Lisans</th><td>Ücretsiz temel + Lifetime Pass</td></tr><tr><th>Gizlilik</th><td>Buluta yükleme yok · Almanya</td></tr></tbody></table><div class="sec-head"><h2>Sıkça sorulan sorular</h2></div><details class="faq-item"><summary>Çevrimdışı çalışma — Aura E-Kitap Okuyucu Pro</summary><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p></details><details class="faq-item"><summary>Yerel gizlilik koruması — Aura E-Kitap Okuyucu Pro</summary><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p></details><details class="faq-item"><summary>Temiz dosya dışa aktarma — Aura E-Kitap Okuyucu Pro</summary><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p></details><details class="faq-item"><summary>12 yerleşik dil desteği — Aura E-Kitap Okuyucu Pro</summary><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p></details><details class="faq-item"><summary>Tek seferlik adil ödeme — Aura E-Kitap Okuyucu Pro</summary><p>Sepya/AMOLED modları ve çevrimdışı sesli okuma (TTS) özellikli EPUB, PDF, CBZ ve TXT okuyucu.</p></details><div class="guide-banner"><strong>📖 Aura E-Kitap Okuyucu Pro</strong><a href="../ratgeber/augenschonend-lesen-ebook-smartphone.html" class="btn btn-gold">Rehberi oku →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/ebook-pro.html">DE</a> <a href="../../en/apps/ebook-pro.html">EN</a> <a href="../../es/apps/ebook-pro.html">ES</a> <a href="../../fr/apps/ebook-pro.html">FR</a> <a href="../../hi/apps/ebook-pro.html">HI</a> <a href="../../it/apps/ebook-pro.html">IT</a> <a href="../../ja/apps/ebook-pro.html">JA</a> <a href="../../ko/apps/ebook-pro.html">KO</a> <a href="../../pl/apps/ebook-pro.html">PL</a> <a href="../../pt/apps/ebook-pro.html">PT</a> <a href="../../ru/apps/ebook-pro.html">RU</a> <a href="../../tr/apps/ebook-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/ebook-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Genel bakışa geri dön</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura E-Book Reader Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-E-BOOK-PRO.webp"/>
+<div>
+<span class="badge">Okuma ve Bilgi · v1.0 Pro</span>
+<h1>Aura E-Kitap Okuyucu Pro</h1>
+</div>
+</div>
+<p class="lead">Android için sessiz, gözü yormayan özel kitaplığınız. EPUB, PDF, CBZ ve TXT formatlarındaki DRM'siz e-kitapları tamamen çevrimdışı okur - sepya, koyu gri ve AMOLED siyah modu, kaydırmalı gece karartıcı, okuma günlüğü, OPDS klasikleri ve çevrimdışı sesli okuma oynatıcısıyla.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ana sayfada görüntüle</a>
+        <a href="#funktionen" class="btn btn-outline">İşlevleri keşfedin</a>
+      </div>
+      <div class="checks">
+        <div>✓ EPUB, PDF, CBZ (Çizgi Roman) ve TXT</div>
+        <div>✓ Sepya, Koyu Gri ve AMOLED modları</div>
+        <div>✓ Çevrimdışı okuma işlevi (TTS)</div>
+        <div>✓ Okuma Dergisi ve OPDS Kütüphaneleri</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Dikkat dağıtmadan ve abonelik olmadan rahat okuma</h2>
+      <p>Kendi e-kitaplarından rahatça, pil dostu olarak ve buluta güvenmek zorunda kalmadan keyif almak isteyen sık okuyucular, öğrenciler ve işe gidip gelenler için geliştirildi.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>4 e-kitap ve çizgi roman formatı</h3>
+        <p>Kendi kopyasız kitaplarınızı ve belgelerinizi doğrudan cihazın depolama alanından kişisel rafınıza aktarın.</p>
+        <ul>
+          <li>Dinamik metin sarma ve içindekiler tablosu içeren EPUB</li>
+          <li>Düzgün sayfa ve yakınlaştırma moduna sahip PDF okuyucu</li>
+          <li>Tam ekranda CBZ çizgi roman ve manga görüntüleyici</li>
+          <li>Açıkça kitap olarak biçimlendirilmiş TXT dosyaları</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌙</div>
+        <h3>Sepya, AMOLED ve gece karartıcı</h3>
+        <p>Üç uyumlu kitap sayfası rengi ve kademesiz parlaklık kontrolüyle gece veya gündüz istediğiniz zaman gözlerinizi koruyun.</p>
+        <ul>
+          <li>Sıcak kitap sepyası, yumuşak koyu gri ve AMOLED siyah</li>
+          <li>Sol kenardaki kaydırma hareketi ile kademesiz gece karartıcı</li>
+          <li>OLED ekranlarda pilden önemli ölçüde tasarruf sağlar</li>
+          <li>Hiçbir aksaklık olmadan %100 reklamsız okuma görünümü</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✍️</div>
+        <h3>Tipografi ve Konfor İpucu Bölgeleri</h3>
+        <p>Her kitabı okuma alışkanlıklarınıza göre uyarlayın ve sayfaları tek elinizle zahmetsizce çevirin.</p>
+        <ul>
+          <li>Seçilebilir serif ve sans-serif yazı tipleri</li>
+          <li>Sürekli yazı tipi boyutu, kenar boşlukları ve satır aralığı (1,6–1,95)</li>
+          <li>Sezgisel uç bölgeleri (sol arka, sağ ileri, orta menü)</li>
+          <li>Tam okuma konumunun otomatik olarak kaydedilmesi</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎧</div>
+        <h3>Çevrimdışı Sesli Okuma Oynatıcısı (TTS)</h3>
+        <p>Araba sürerken, yürürken veya yemek pişirirken EPUB ve TXT kitaplarınızı hareket halindeyken çevrimdışı bir sesli kitaba dönüştürün.</p>
+        <ul>
+          <li>İnternet olmadan yerel Android konuşmasını kullanır</li>
+          <li>Ayarlanabilir okuma hızı (0,8× ila 1,5×)</li>
+          <li>Uykuya dalmak için pratik uyku zamanlayıcısı</li>
+          <li>Uçak modunda bile güvenilir şekilde çalışır</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔖</div>
+        <h3>Günlük okuma, alıntılar ve dışa aktarma</h3>
+        <p>Önemli metin bölümlerini işaretleyin, yer işaretleri koyun ve topladığınız bilgileri çalışma veya iş için dışa aktarın.</p>
+        <ul>
+          <li>Renkli metin işaretleri ve kendi notlarınız</li>
+          <li>Kitaba göre sıralanmış okuma günlüğünü temizle</li>
+          <li>Tüm teklifleri TXT dosyası veya PDF olarak dışa aktarın</li>
+          <li>Yüzde cinsinden ilerleme göstergesiyle istatistik okuma</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌐</div>
+        <h3>Ücretsiz OPDS katalogları ve gizlilik</h3>
+        <p>İsterseniz telifsiz dünya literatürüne doğrudan erişin; özel kitaplığınız cihazınızda %100 kalır.</p>
+        <ul>
+          <li>Project Gutenberg ve Standart E-kitaplara doğrudan erişim</li>
+          <li>Kullanıcı hesabı yok, okuma davranışı takibi yok</li>
+          <li>Kullanıcı arayüzü ve menüler için 12 dil</li>
+          <li>Aylık abonelik yerine tek seferlik ömür boyu geçiş</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Teknik mükemmellik</h2>
+      <p>Sorunsuz sayfa çevirme, göz dostu kontrast ve eksiksiz çevrimdışı güvenlik için tasarlanmıştır.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Desteklenen formatlar</th><td>DRM'siz EPUB, PDF, CBZ (çizgi roman arşivleri) ve TXT</td></tr>
+        <tr><th>Renk Modlarını Okuma</th><td>Sıcak Sepya, Yumuşak Koyu Gri ve Saf AMOLED Siyah (#000000)</td></tr>
+        <tr><th>Işık ve uç kontrolü</th><td>Sola kaydırmalı kısma ayarı ve yapılandırılabilir 3 bölgeli dokunma navigasyonu</td></tr>
+        <tr><th>Ses motoru</th><td>Uyku zamanlayıcısı dahil yerel metinden konuşmaya okuyucu (0,8×–1,5× hız)</td></tr>
+        <tr><th>Günlük okuma ve dışa aktarma</th><td>Metin vurguları, yer imleri, notların yanı sıra TXT ve PDF dışa aktarımı</td></tr>
+        <tr><th>Kütüphane bağlantısı</th><td>Kamu malı klasikler için OPDS istemcisi (Gutenberg / Standart E-kitaplar)</td></tr>
+        <tr><th>diller</th><td>12 dil (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Veri koruma ve bulut</th><td>Akıllı telefonda %100 yerel · Kendi e-kitaplarınızı sunucuya yüklemenize gerek yok</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Sık sorulan sorular</h2>
+      <p>Aura E-Book Reader Pro ve dijital kitaplığınız hakkında bilmeniz gereken her şey.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Uygulamayla hangi e-kitap formatlarını açabilirim?</h3>
+      <p>Tüm yaygın kopya korumasız (DRM'siz) dosyaları indirebilirsiniz<strong>EPUB</strong>-, <strong>PDF'ler</strong>-, <strong>CBZ</strong>- (çizgi roman/manga) ve<strong>TXT</strong>-Doğrudan akıllı telefonunuzun depolama alanından formatı açın.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kitaplarım üçüncü taraf sunuculara yüklenecek mi?</h3>
+      <p>Hayır, asla. E-kitaplarınız, yer imleriniz, notlarınız ve okuma ilerlemeniz, kendi Android cihazınızdaki veritabanında özel olarak yerel olarak depolanır.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Okuma fonksiyonu internet bağlantısı olmadan da çalışıyor mu?</h3>
+      <p>Evet. Uygulama, Android akıllı telefonunuza yüklenen ses çıkışını kullanır ve trende, uçakta veya ölü bölgede bile kitaplarınızı yüksek sesle okur.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Bir kitaptan yıldızlı alıntılarımı dışa aktarabilir miyim?</h3>
+      <p>Evet. İşaretlenen tüm metin pasajları ve notlar otomatik olarak okuma günlüğünüzde yer alır ve buradan temiz metin dosyası (.txt) veya baskıya hazır PDF olarak dışa aktarılabilir.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Uygulamada yinelenen bir abonelik var mı?</h3>
+      <p>Hayır. Sepya ve AMOLED modu da dahil olmak üzere e-kitaplarınızı okumak kalıcı olarak ücretsiz olarak kullanılabilir. İsteğe bağlı Ömür Boyu Geçiş ile, tek seferlik bir satın alma işlemiyle uygulamanın kalıcı olarak reklamsız ve tüm profesyonel araçların (okuma günlüğü dışa aktarımı ve sesli okuma oynatıcısı dahil) kilidini açarsınız.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Uygun pratik rehber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Akıllı telefonunuzda okumak gözleri yormaz: sepya modu, AMOLED siyah ve okuma işlevi</span>
+      </div>
+      <a href="../ratgeber/augenschonend-lesen-ebook-smartphone.html" class="btn btn-gold">Kılavuzu okuyun →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Sahibi: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../../impressum.html">Baskı</a>
+      <a href="../../datenschutz.html">Veri koruma</a>
+      <a href="mailto:support@aura-appworks.de">İletişim</a>
+    </div>
+  </footer>
+</body>
+</html>

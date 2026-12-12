@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Lettore E-Book Pro | Aura Appworks</title><meta name="description" content="Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS." /><link href="https://sebastianpiontek.github.io/it/apps/ebook-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura E-Book Reader Pro – EPUB, PDF, CBZ e lettore di lettura ad alta voce offline | Aura App funziona</title>
+<meta content="Augenschonender Offline E-Book Reader für EPUB, PDF, CBZ &amp; TXT. Mit Sepia-, Dunkelgrau- &amp; AMOLED-Modus, Wisch-Nacht-Dimmer, Lesejournal (TXT/PDF), OPDS-Katalogen &amp; TTS-Vorleser." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/it/apps/ebook-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/ebook-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/ebook-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/ebook-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/ebook-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/ebook-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/ebook-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/ebook-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Torna alla panoramica</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-E-BOOK-PRO.webp" alt="Aura Lettore E-Book Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Lettore E-Book Pro</h1></div><p class="lead">Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Prossimamente</span><a href="../../apps/ebook-pro.html" class="btn btn-outline">🌐 Vedi in home</a><a href="#vorteile" class="btn btn-outline">Scopri le funzioni</a></div><div class="checks"><div>✓ Elaborazione 100% locale</div><div>✓ Senza cloud né account</div><div>✓ Design AMOLED nero e oro</div><div>✓ Nessun abbonamento mensile</div></div></section><div class="sec-head" id="vorteile"><h2>Funzioni e vantaggi principali</h2><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Uso offline completo</h3><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Privacy sul dispositivo</h3><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Esportazione pulita</h3><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 lingue integrate</h3><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Acquisto singolo equo</h3><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article></div><div class="sec-head"><h2>Eccellenza tecnica</h2></div><table><tbody><tr><th>Architettura</th><td>100% locale sul dispositivo</td></tr><tr><th>Piattaforma</th><td>Smartphone e tablet Android</td></tr><tr><th>Schermo</th><td>AMOLED (#000000) e oro (#D4AF37)</td></tr><tr><th>Lingue</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licenza</th><td>Base gratuita + pass Lifetime</td></tr><tr><th>Privacy</th><td>Zero caricamenti cloud · Germania</td></tr></tbody></table><div class="sec-head"><h2>Domande frequenti</h2></div><details class="faq-item"><summary>Uso offline completo — Aura Lettore E-Book Pro</summary><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p></details><details class="faq-item"><summary>Privacy sul dispositivo — Aura Lettore E-Book Pro</summary><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p></details><details class="faq-item"><summary>Esportazione pulita — Aura Lettore E-Book Pro</summary><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p></details><details class="faq-item"><summary>12 lingue integrate — Aura Lettore E-Book Pro</summary><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p></details><details class="faq-item"><summary>Acquisto singolo equo — Aura Lettore E-Book Pro</summary><p>Lettore offline EPUB, PDF, CBZ e TXT con modalità Seppia/AMOLED e lettura vocale TTS.</p></details><div class="guide-banner"><strong>📖 Aura Lettore E-Book Pro</strong><a href="../ratgeber/augenschonend-lesen-ebook-smartphone.html" class="btn btn-gold">Leggi la guida →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/ebook-pro.html">DE</a> <a href="../../en/apps/ebook-pro.html">EN</a> <a href="../../es/apps/ebook-pro.html">ES</a> <a href="../../fr/apps/ebook-pro.html">FR</a> <a href="../../hi/apps/ebook-pro.html">HI</a> <a href="../../it/apps/ebook-pro.html">IT</a> <a href="../../ja/apps/ebook-pro.html">JA</a> <a href="../../ko/apps/ebook-pro.html">KO</a> <a href="../../pl/apps/ebook-pro.html">PL</a> <a href="../../pt/apps/ebook-pro.html">PT</a> <a href="../../ru/apps/ebook-pro.html">RU</a> <a href="../../tr/apps/ebook-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/ebook-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Torna alla panoramica</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura E-Book Reader Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-E-BOOK-PRO.webp"/>
+<div>
+<span class="badge">Lettura e conoscenza · v1.0 Pro</span>
+<h1>Lettore di e-book Aura Pro</h1>
+</div>
+</div>
+<p class="lead">La tua libreria privata silenziosa e gradevole per Android. Legge e-book senza DRM nei formati EPUB, PDF, CBZ e TXT completamente offline - con modalità seppia, grigio scuro e nero AMOLED, dimmer notturno a scorrimento, diario di lettura, classici OPDS e lettore di lettura ad alta voce offline.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Prossimamente</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Visualizza sulla pagina principale</a>
+        <a href="#funktionen" class="btn btn-outline">Scopri le funzioni</a>
+      </div>
+      <div class="checks">
+        <div>✓ EPUB, PDF, CBZ (Fumetti) e TXT</div>
+        <div>✓ Modalità seppia, grigio scuro e AMOLED</div>
+        <div>✓ Funzione di lettura offline (TTS)</div>
+        <div>✓ Lettura di diari e librerie OPDS</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Lettura rilassata senza distrazioni e abbonamento</h2>
+      <p>Sviluppato per lettori abituali, studenti e pendolari che desiderano godersi i propri e-book comodamente, risparmiando batteria e senza dover fare affidamento sul cloud.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>4 formati di e-book e fumetti</h3>
+        <p>Importa i tuoi libri e documenti senza copia direttamente dalla memoria del dispositivo nel tuo scaffale personale.</p>
+        <ul>
+          <li>EPUB con disposizione dinamica del testo e sommario</li>
+          <li>Lettore PDF con modalità pagina fluida e zoom</li>
+          <li>Visualizzatore di fumetti e manga CBZ a schermo intero</li>
+          <li>File TXT chiaramente formattati come un libro</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌙</div>
+        <h3>Seppia, AMOLED e dimmer notturno</h3>
+        <p>Proteggi i tuoi occhi a qualsiasi ora del giorno e della notte con tre colori armoniosi delle pagine del libro e un controllo della luminosità infinitamente variabile.</p>
+        <ul>
+          <li>Caldo seppia da libro, morbido grigio scuro e nero AMOLED</li>
+          <li>Dimmer notturno continuo tramite gesto di scorrimento sul bordo sinistro</li>
+          <li>Risparmia notevolmente la batteria sui display OLED</li>
+          <li>Visualizzazione di lettura senza pubblicità al 100% e senza problemi</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✍️</div>
+        <h3>Tipografia e zone di punta confortevoli</h3>
+        <p>Adatta ogni libro alle tue abitudini di lettura e sfoglia facilmente le pagine con una mano.</p>
+        <ul>
+          <li>Caratteri serif e sans-serif selezionabili</li>
+          <li>Dimensioni carattere, margini e interlinea continui (1,6–1,95)</li>
+          <li>Zone di suggerimento intuitive (indietro sinistro, avanti destro, menu centrale)</li>
+          <li>Memorizzazione automatica dell'esatta posizione di lettura</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎧</div>
+        <h3>Lettore di lettura ad alta voce offline (TTS)</h3>
+        <p>Trasforma i tuoi libri EPUB e TXT in un audiolibro offline mentre sei in movimento mentre guidi, cammini o cucini.</p>
+        <ul>
+          <li>Utilizza il parlato Android locale senza Internet</li>
+          <li>Velocità di lettura regolabile (da 0,8× a 1,5×)</li>
+          <li>Pratico timer di spegnimento per addormentarsi</li>
+          <li>Funziona in modo affidabile anche in modalità aereo</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔖</div>
+        <h3>Lettura del diario, citazioni ed esportazione</h3>
+        <p>Contrassegna passaggi importanti di testo, imposta segnalibri ed esporta gli approfondimenti raccolti per lo studio o il lavoro.</p>
+        <ul>
+          <li>Segni di testo colorati e note personalizzate</li>
+          <li>Diario di lettura chiaro ordinato per libro</li>
+          <li>Esporta tutte le citazioni come file TXT o PDF</li>
+          <li>Lettura delle statistiche con visualizzazione dell'avanzamento in percentuale</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌐</div>
+        <h3>Cataloghi OPDS gratuiti e privacy</h3>
+        <p>Se lo desideri, accedi direttamente alla letteratura mondiale esente da royalty, mentre la tua biblioteca privata rimane al 100% sul tuo dispositivo.</p>
+        <ul>
+          <li>Accesso diretto al Progetto Gutenberg e agli ebook standard</li>
+          <li>Nessun account utente, nessun monitoraggio del comportamento di lettura</li>
+          <li>12 lingue per interfaccia utente e menu</li>
+          <li>Abbonamento una tantum a vita invece di un abbonamento mensile</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Eccellenza tecnica</h2>
+      <p>Progettato per girare le pagine in modo fluido, contrasto gradevole per la vista e completa sicurezza offline.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Formati supportati</th><td>EPUB, PDF, CBZ (archivi di fumetti) e TXT senza DRM</td></tr>
+        <tr><th>Lettura delle modalità colore</th><td>Seppia caldo, grigio scuro morbido e nero AMOLED puro (#000000)</td></tr>
+        <tr><th>Controllo della luce e della punta</th><td>Dimmer con scorrimento a sinistra e navigazione con tocco a 3 zone configurabile</td></tr>
+        <tr><th>Motore audio</th><td>Lettore di sintesi vocale locale (velocità 0,8×–1,5×) incluso timer di spegnimento</td></tr>
+        <tr><th>Lettura del diario ed esportazione</th><td>Evidenziazioni di testo, segnalibri, note ed esportazione TXT e PDF</td></tr>
+        <tr><th>Collegamento alla biblioteca</th><td>Client OPDS per classici di pubblico dominio (Gutenberg/Ebook standard)</td></tr>
+        <tr><th>lingue</th><td>12 lingue (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Protezione dei dati e cloud</th><td>100% locale sullo smartphone · Nessun caricamento dei propri e-book sul server</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Domande frequenti</h2>
+      <p>Tutto quello che devi sapere su Aura E-Book Reader Pro e sulla tua biblioteca digitale.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Quali formati di e-book posso aprire con l'app?</h3>
+      <p>È possibile scaricare tutti i comuni file privi di protezione da copia (senza DRM).<strong>EPUB</strong>-, <strong>PDF</strong>-, <strong>CBZ</strong>- (fumetti/manga) e<strong>TXT</strong>-Formato aperto direttamente dalla memoria del tuo smartphone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>I miei libri verranno caricati su server di terze parti?</h3>
+      <p>No, mai. I tuoi e-book, segnalibri, note e progressi di lettura rimangono archiviati esclusivamente localmente nel database del tuo dispositivo Android.</p>
+    </div>
+    <div class="faq-item">
+      <h3>La funzione di lettura funziona anche senza connessione internet?</h3>
+      <p>Sì. L'app utilizza l'output vocale installato sul tuo smartphone Android e legge i tuoi libri ad alta voce anche in treno, in aereo o in una zona morta.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Posso esportare le mie citazioni speciali da un libro?</h3>
+      <p>Sì. Tutti i passaggi di testo e le note contrassegnati finiscono automaticamente nel tuo diario di lettura e possono essere esportati da lì come file di testo non crittografato (.txt) o PDF pronto per la stampa.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Esiste un abbonamento ricorrente nell'app?</h3>
+      <p>No. La lettura dei tuoi e-book, inclusa la modalità Seppia e AMOLED, può essere utilizzata in modo permanente e gratuito. Con il Lifetime Pass opzionale sblocchi l'app in modo permanente senza pubblicità e tutti gli strumenti professionali (inclusa l'esportazione del diario di lettura e il lettore di lettura ad alta voce) con un acquisto una tantum.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guida pratica adeguata</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Leggere sul tuo smartphone è un piacere per gli occhi: modalità seppia, nero AMOLED e funzione di lettura</span>
+      </div>
+      <a href="../ratgeber/augenschonend-lesen-ebook-smartphone.html" class="btn btn-gold">Leggi la guida →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Proprietario: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Pagina iniziale</a>
+      <a href="../../impressum.html">Impronta</a>
+      <a href="../../datenschutz.html">Protezione dei dati</a>
+      <a href="mailto:support@aura-appworks.de">Contatto</a>
+    </div>
+  </footer>
+</body>
+</html>

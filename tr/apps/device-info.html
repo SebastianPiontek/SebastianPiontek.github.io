@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Cihaz Bilgisi ve Donanım Testi Pro | Aura Appworks</title><meta name="description" content="Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu." /><link href="https://sebastianpiontek.github.io/tr/apps/device-info.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Cihaz Bilgisi ve Donanım Kontrolü Pro – Android Tanı ve Test Raporu | Aura Uygulamaları</title>
+<meta content="Umfassende Hardware-Diagnose für Android: Display-Hz &amp; OLED-Test, Touchscreen-Gitter, Akku-Zustand, alle Sensoren, Widevine-DRM-Level &amp; Gebrauchtkauf-Prüfbericht als PDF. 100 % offline." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/tr/apps/device-info.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/device-info.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/device-info.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/device-info.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/device-info.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/device-info.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/device-info.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/device-info.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Genel bakışa dön</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp" alt="Aura Cihaz Bilgisi ve Donanım Testi Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Cihaz Bilgisi ve Donanım Testi Pro</h1></div><p class="lead">Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında kullanıma sunulacak</span><a href="../../apps/device-info.html" class="btn btn-outline">🌐 Ana sayfada gör</a><a href="#vorteile" class="btn btn-outline">Özellikleri keşfet</a></div><div class="checks"><div>✓ %100 cihaz içi işleme</div><div>✓ Bulut ve hesap gerektirmez</div><div>✓ AMOLED siyah ve altın tasarım</div><div>✓ Aylık abonelik yok</div></div></section><div class="sec-head" id="vorteile"><h2>Temel özellikler ve avantajlar</h2><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Çevrimdışı çalışma</h3><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Yerel gizlilik koruması</h3><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Temiz dosya dışa aktarma</h3><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 yerleşik dil desteği</h3><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Tek seferlik adil ödeme</h3><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article></div><div class="sec-head"><h2>Teknik mükemmellik</h2></div><table><tbody><tr><th>Mimari</th><td>%100 cihaz üzerinde</td></tr><tr><th>Platform</th><td>Android telefon ve tabletler</td></tr><tr><th>Ekran</th><td>AMOLED (#000000) ve altın (#D4AF37)</td></tr><tr><th>Diller</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Lisans</th><td>Ücretsiz temel + Lifetime Pass</td></tr><tr><th>Gizlilik</th><td>Buluta yükleme yok · Almanya</td></tr></tbody></table><div class="sec-head"><h2>Sıkça sorulan sorular</h2></div><details class="faq-item"><summary>Çevrimdışı çalışma — Aura Cihaz Bilgisi ve Donanım Testi Pro</summary><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p></details><details class="faq-item"><summary>Yerel gizlilik koruması — Aura Cihaz Bilgisi ve Donanım Testi Pro</summary><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p></details><details class="faq-item"><summary>Temiz dosya dışa aktarma — Aura Cihaz Bilgisi ve Donanım Testi Pro</summary><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p></details><details class="faq-item"><summary>12 yerleşik dil desteği — Aura Cihaz Bilgisi ve Donanım Testi Pro</summary><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p></details><details class="faq-item"><summary>Tek seferlik adil ödeme — Aura Cihaz Bilgisi ve Donanım Testi Pro</summary><p>Tam donanım teşhisi: ekran Hz, OLED testi, sensörler, pil, Widevine DRM ve PDF raporu.</p></details><div class="guide-banner"><strong>📖 Aura Cihaz Bilgisi ve Donanım Testi Pro</strong><a href="../ratgeber/gebrauchtes-smartphone.html" class="btn btn-gold">Rehberi oku →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/device-info.html">DE</a> <a href="../../en/apps/device-info.html">EN</a> <a href="../../es/apps/device-info.html">ES</a> <a href="../../fr/apps/device-info.html">FR</a> <a href="../../hi/apps/device-info.html">HI</a> <a href="../../it/apps/device-info.html">IT</a> <a href="../../ja/apps/device-info.html">JA</a> <a href="../../ko/apps/device-info.html">KO</a> <a href="../../pl/apps/device-info.html">PL</a> <a href="../../pt/apps/device-info.html">PT</a> <a href="../../ru/apps/device-info.html">RU</a> <a href="../../tr/apps/device-info.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/device-info.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Genel bakışa geri dön</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Geräte-Info &amp; Hardware-Check Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp"/>
+<div>
+<span class="badge">Sistem, tanılama ve donanım testi · v1.0 Pro</span>
+<h1>Aura Cihaz Bilgisi ve Donanım Kontrolü Pro</h1>
+</div>
+</div>
+<p class="lead">Android için eksiksiz donanım ve sensör teşhis laboratuvarınız. Sistem verilerini, RAM'i, ekran yenileme hızını (Hz), OLED yanmasını, dokunmatik ekran bölgelerini, pil durumunu, tüm sensörleri ve Widevine DRM düzeyini kontrol edin; PDF dışa aktarımı olarak kullanılmış bir satın alma test raporu da dahil. %100 çevrimdışı.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ana sayfada görüntüle</a>
+        <a href="#funktionen" class="btn btn-outline">İşlevleri keşfedin</a>
+      </div>
+      <div class="checks">
+        <div>✓ Ekran Hz, OLED ve dokunmatik ekran testi</div>
+        <div>✓ Pil durumu, sıcaklık ve şarj kontrolü</div>
+        <div>✓ Tüm sensörler, ses, kamera ve Widevine</div>
+        <div>✓ Satın alma inceleme raporunu PDF olarak kullandı</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Donanımı objektif olarak kontrol edin – satın almadan önce ve sonra</h2>
+      <p>Bir akıllı telefonun tüm bileşenlerini yalnızca birkaç dakika içinde kapsamlı bir şekilde test etmek isteyen teknoloji hayranları, ikinci el alıcılar ve satıcılar için tasarlandı.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📱</div>
+        <h3>Ekran Hz, OLED ve dokunmatik ekran</h3>
+        <p>Etkileşimli tam ekran testleriyle gizli ekran kusurlarını veya kalitesiz kopya panelleri anında ortaya çıkarın.</p>
+        <ul>
+          <li>Yenileme hızının gerçek zamanlı ölçümü (60/90/120 Hz)</li>
+          <li>Piksel hataları ve OLED yanması için renk alanı kontrolü</li>
+          <li>Etkileşimli dokunmatik ekran ızgarası ve çoklu dokunma testi</li>
+          <li>Hassas çözünürlük, piksel yoğunluğu (PPI) ve en boy oranı</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔋</div>
+        <h3>Pil teşhisi ve şarj monitörü</h3>
+        <p>Pilinizin şarj seviyesini, sıcaklığını, voltajını ve şarj davranışını gerçek zamanlı olarak net bir şekilde izleyin.</p>
+        <ul>
+          <li>Şarj seviyesi, durum ve güç kaynağının canlı gösterimi</li>
+          <li>Yük altında sıcaklık ve voltaj izleme</li>
+          <li>USB-C şarj işlevini yerinde hızlı bir şekilde kontrol edin</li>
+          <li>Minimum tüketim için AMOLED gerçek siyah</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>Canlı Sensör Paketi (Tüm Eksenler)</h3>
+        <p>Sorunsuz gerçek zamanlı yanıt için tüm yerleşik hareket sensörlerini ve çevresel sensörleri test edin.</p>
+        <ul>
+          <li>İvmeölçer ve jiroskop</li>
+          <li>Manyetometre (pusula sensörü) ve barometre</li>
+          <li>Yakınlık sensörü ve ortam ışığı</li>
+          <li>X, Y ve Z eksenleri için görsel canlı değerler</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔊</div>
+        <h3>Ses, titreşim, LED ve kamera</h3>
+        <p>Akıllı telefonun tüm mekanik ve akustik bileşenlerini interaktif fonksiyon testleri ile sistematik olarak inceleyin.</p>
+        <ul>
+          <li>Kulaklıklar ve ana hoparlörler için ayrı stereo testi</li>
+          <li>Mikrofon seviyesi testi ve titreşim motoru kontrolü</li>
+          <li>LED el feneri ve fiziksel ses düğmeleri</li>
+          <li>Ana ve ön kameranın hızlı kontrolü</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎬</div>
+        <h3>Sistem bilgisi ve Widevine DRM seviyeleri</h3>
+        <p>İşlemci çekirdekleri, bellek, Android sürümü ve HD akış özelliği hakkında net bilgiler edinin.</p>
+        <ul>
+          <li>CPU çekirdekleri, mimari, RAM ve cihaz depolama</li>
+          <li>Android sürümü, güvenlik yaması ve derleme verileri</li>
+          <li>Widevine DRM kontrolü (Full HD/4K akış için L1 ve L3)</li>
+          <li>WiFi, Bluetooth ve GPS durumuna genel bakış</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📄</div>
+        <h3>Kullanılmış satın alma kontrolü ve PDF raporu</h3>
+        <p>İlan portallarına teslim etmek veya yeniden satmak için idealdir: Tüm test sonuçlarını PDF olarak belgeleyin.</p>
+        <ul>
+          <li>Başarılı/başarısız durumuyla birlikte kılavuzlu tam kontrol</li>
+          <li>Anlaşılır bir DIN A4 test raporu olarak dışa aktarın (PDF)</li>
+          <li>İnternet olmadan uçak modunda yerel olarak %100 kullanılabilir</li>
+          <li>Abonelik tuzağı yerine tek seferlik ömür boyu geçiş</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Teknik mükemmellik</h2>
+      <p>Hızlı yerinde teşhis, doğru sensör okumaları ve %100 yerel gizlilik için tasarlanmıştır.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Ekran testleri</th><td>Gerçek zamanlı FPS/Hz ölçümü, RGBW piksel hata testi ve çoklu dokunmatik matris</td></tr>
+        <tr><th>Sensör teşhisi</th><td>İvme Ölçer, Jiroskop, Manyetometre, Barometre, Işık ve Yakınlık</td></tr>
+        <tr><th>Donanım kontrolleri</th><td>Stereo ses, mikrofon, titreşim motoru, LED flaş, düğmeler ve kameralar</td></tr>
+        <tr><th>Sistem ve DRM</th><td>SoC/CPU çekirdekleri, RAM, Android yapısı ve Widevine DRM durumu (L1 / L3)</td></tr>
+        <tr><th>Sertifika ve İhracat</th><td>DIN A4 PDF formatında yapılandırılmış kullanılmış satın alma inceleme raporu</td></tr>
+        <tr><th>Çevrimdışı yetenek</th><td>Tüm donanım ve sensör testleri tamamen İnternet olmadan çalışır</td></tr>
+        <tr><th>diller</th><td>12 dil (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Veri koruma ve bulut</th><td>Akıllı telefonda %100 yerel · Cihaz verileri aktarımı yok</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Sık sorulan sorular</h2>
+      <p>Aura Cihaz Bilgisi ve Donanım Kontrolü Pro hakkında bilmeniz gereken her şey.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Kullanılmış bir akıllı telefon satın alırken uygulama bana nasıl yardımcı olur?</h3>
+      <p>Ödeme yapmadan önce satıcıyla iki dakika içinde tüm önemli bileşenlerin üzerinden geçersiniz: dokunmatik ekran köşeleri, OLED ekran, hoparlörler, mikrofon, sensörler, kameralar ve şarj soketi. Bu, gizli kusurları anında yerinde tespit edebileceğiniz anlamına gelir.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Donanım kontrolü SIM kart ve WLAN olmadan da çalışır mı?</h3>
+      <p>Evet, %100. Tüm sistem bilgileri, ekran testleri, sensörler ve donanım kontrolleri akıllı telefonda tamamen yerel olarak gerçekleştirilir.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Widevine DRM seviyesi ne diyor?</h3>
+      <p>Yayın platformları, akıllı telefon varsa filmleri yalnızca Full HD veya 4K olarak oynatır<strong>Geniş L1</strong>desteklendi. İçe aktarılan bazı cihazlar veya hatalı sistem güncellemeleri için yalnızca Widevine L3 (SD çözünürlüğü) mevcuttur.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Cihaz verilerim veya seri numaralarım bir sunucuya gönderilecek mi?</h3>
+      <p>Hayır. Okunan tüm sistem ve sensör verileri yalnızca yerel olarak cihazınızda kalır ve hiçbir yere yüklenmez.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Uygulamada yinelenen bir abonelik var mı?</h3>
+      <p>Hayır. Sisteme genel bakış ve en önemli donanım ve sensör testleri kalıcı olarak ücretsiz olarak kullanılabilir. İsteğe bağlı Ömür Boyu Geçiş ile uygulamayı kalıcı olarak reklamsız hale getirebilir ve tek seferlik satın alma işlemiyle PDF test raporunun kilidini açabilirsiniz.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Uygun pratik rehber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Kullanılmış bir akıllı telefon satın almak: Pahalı ve kötü satın alımlardan kaçınmak için 10 maddelik kontrol listesi</span>
+      </div>
+      <a href="../ratgeber/gebrauchtes-smartphone.html" class="btn btn-gold">Kılavuzu okuyun →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Sahibi: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../../impressum.html">Baskı</a>
+      <a href="../../datenschutz.html">Veri koruma</a>
+      <a href="mailto:support@aura-appworks.de">İletişim</a>
+    </div>
+  </footer>
+</body>
+</html>

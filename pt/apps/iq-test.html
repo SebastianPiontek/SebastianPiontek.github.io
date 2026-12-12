@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Teste de QI & Lógica Pro | Aura Appworks</title><meta name="description" content="Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss." /><link href="https://sebastianpiontek.github.io/pt/apps/iq-test.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura IQ Test & Logic Trainer – Auditoria Cognitiva, Neuro Radar e Brain Boost | Aplicativos Aura</title>
+<meta content="Altersnormierte Kognitions-Tests über 5 Disziplinen (Matrizen, Würfelnetze, Zahlenreihen, Punkte-Gedächtnis &amp; Analogien), 40-Hz-Gamma-Fokuswelle, Daily Brain Boost, Neuro-Radar &amp; Zertifikat." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/pt/apps/iq-test.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/iq-test.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/iq-test.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/iq-test.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/iq-test.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/iq-test.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/iq-test.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/iq-test.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Voltar à visão geral</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura-IQ-Test_.webp" alt="Aura Teste de QI & Lógica Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Teste de QI & Lógica Pro</h1></div><p class="lead">Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Disponível em breve</span><a href="../../apps/iq-test.html" class="btn btn-outline">🌐 Ver na página inicial</a><a href="#vorteile" class="btn btn-outline">Explorar recursos</a></div><div class="checks"><div>✓ Processamento 100% local</div><div>✓ Sem nuvem nem cadastro</div><div>✓ Design AMOLED preto e ouro</div><div>✓ Sem assinatura mensal</div></div></section><div class="sec-head" id="vorteile"><h2>Recursos e vantagens principais</h2><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Funcionamento offline</h3><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Privacidade no aparelho</h3><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Exportação limpa</h3><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 idiomas integrados</h3><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Pagamento único justo</h3><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article></div><div class="sec-head"><h2>Excelência técnica</h2></div><table><tbody><tr><th>Arquitetura</th><td>100% local no dispositivo</td></tr><tr><th>Plataforma</th><td>Smartphones e tablets Android</td></tr><tr><th>Tela</th><td>AMOLED (#000000) e ouro (#D4AF37)</td></tr><tr><th>Idiomas</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licença</th><td>Base gratuita + passe Lifetime</td></tr><tr><th>Privacidade</th><td>Zero envio para a nuvem · Alemanha</td></tr></tbody></table><div class="sec-head"><h2>Perguntas frequentes</h2></div><details class="faq-item"><summary>Funcionamento offline — Aura Teste de QI & Lógica Pro</summary><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p></details><details class="faq-item"><summary>Privacidade no aparelho — Aura Teste de QI & Lógica Pro</summary><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p></details><details class="faq-item"><summary>Exportação limpa — Aura Teste de QI & Lógica Pro</summary><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p></details><details class="faq-item"><summary>12 idiomas integrados — Aura Teste de QI & Lógica Pro</summary><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p></details><details class="faq-item"><summary>Pagamento único justo — Aura Teste de QI & Lógica Pro</summary><p>Testes cognitivos normatizados por idade em 5 disciplinas, radar neural e certificado de Gauss.</p></details><div class="guide-banner"><strong>📖 Aura Teste de QI & Lógica Pro</strong><a href="../ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" class="btn btn-gold">Ler guia →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/iq-test.html">DE</a> <a href="../../en/apps/iq-test.html">EN</a> <a href="../../es/apps/iq-test.html">ES</a> <a href="../../fr/apps/iq-test.html">FR</a> <a href="../../hi/apps/iq-test.html">HI</a> <a href="../../it/apps/iq-test.html">IT</a> <a href="../../ja/apps/iq-test.html">JA</a> <a href="../../ko/apps/iq-test.html">KO</a> <a href="../../pl/apps/iq-test.html">PL</a> <a href="../../pt/apps/iq-test.html">PT</a> <a href="../../ru/apps/iq-test.html">RU</a> <a href="../../tr/apps/iq-test.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/iq-test.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Voltar à visão geral</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura IQ-Test &amp; Logik-Trainer App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura-IQ-Test_.webp"/>
+<div>
+<span class="badge">Cognição, lógica e treinamento cerebral · v1.0 Pro</span>
+<h1>Teste Aura IQ e treinador lógico</h1>
+</div>
+</div>
+<p class="lead">Seu laboratório pessoal de cognição e lógica para Android. Testes normatizados por idade em 5 disciplinas (matrizes de padrões, redes cúbicas, retas numéricas, memória de pontos e analogias), onda de foco gama de 40 Hz, Daily Brain Boost com soluções de 3 etapas, neuro-radar de 5 eixos e certificado Gauss. 100% off-line.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Em breve</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ver na página principal</a>
+        <a href="#funktionen" class="btn btn-outline">Descubra funções</a>
+      </div>
+      <div class="checks">
+        <div>✓ 5 disciplinas cognitivas e norma de idade</div>
+        <div>✓ Impulso cerebral diário e soluções em 3 etapas</div>
+        <div>✓ Neuroradar e arquétipos de 5 eixos</div>
+        <div>✓ Certificado Gauss (PNG e PDF) + Multiperfil</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Treinamento de pensamento estruturado e análise cognitiva</h2>
+      <p>Desenvolvido para crianças em idade escolar, estudantes, profissionais e qualquer pessoa que queira treinar especificamente reconhecimento de padrões, imaginação espacial e concentração.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧠</div>
+        <h3>5 disciplinas cognitivas e auditoria</h3>
+        <p>Teste seu raciocínio lógico na verificação expressa gratuita de 5 minutos (12 tarefas) ou na grande auditoria de 20 minutos (36 tarefas).</p>
+        <ul>
+          <li>Matrizes padrão, redes cúbicas e linhas numéricas</li>
+          <li>Memória pontual e analogias conceituais</li>
+          <li>Cálculo normativo por idade (média 100, DP 15)</li>
+          <li>Proteção dupla contra perguntas e onda de foco gama de 40 Hz</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Impulso cerebral diário e soluções</h3>
+        <p>Treine todos os dias com 3 quebra-cabeças rotativos e entenda cada regra graças a explicações passo a passo compreensíveis.</p>
+        <ul>
+          <li>Desafio diário de 3 vias com chamas consecutivas (🔥) e anel semanal</li>
+          <li>5 módulos de treinamento direcionados (lógica, espaço, números, memória, velocidade)</li>
+          <li>Soluções detalhadas em 3 etapas após cada tarefa</li>
+          <li>O progresso do aprendizado é salvo permanentemente localmente</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🕸️</div>
+        <h3>Neuroradar e arquétipos de 5 eixos</h3>
+        <p>Reconheça rapidamente sua disciplina cognitiva mais forte, seu tempo de reação por tarefa e seu maior potencial de desenvolvimento.</p>
+        <ul>
+          <li>Diagrama de teia de aranha para lógica, espaço, números, memória e linguagem</li>
+          <li>5 arquétipos cognitivos (estrategista, arquiteto, analista, navegador, velocista)</li>
+          <li>Índice de Tempo, Barômetro de Excelência e Transferência de Carreira</li>
+          <li>Curva de longo prazo para todos os testes concluídos</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📜</div>
+        <h3>Certificado Gauss (PNG e PDF)</h3>
+        <p>Crie um cartão de avaliação de alta resolução com curva de sino gaussiana, classificação percentual, data e selo dourado pessoal.</p>
+        <ul>
+          <li>Entrada do nome individual diretamente acima do certificado</li>
+          <li>Distribuição normal gaussiana com marcador de posição pessoal</li>
+          <li>Exporte como imagem 9:16 (PNG) ou PDF vetorial</li>
+          <li>Compartilhe diretamente por meio da planilha de compartilhamento nativa do Android</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👨‍👩‍👧‍👦</div>
+        <h3>Vários perfis para família e amigos</h3>
+        <p>Crie perfis separados com nome e idade próprios em um único dispositivo para que cada membro da família tenha seu próprio histórico.</p>
+        <ul>
+          <li>Padronização adequada à idade por perfil</li>
+          <li>Neuroradares, faixas e resultados de testes separados</li>
+          <li>Exportação local e importação de backup de todos os dados</li>
+          <li>100% offline sem registro na nuvem</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Orientação transparente e 12 idiomas</h3>
+        <p>Classificação honesta de todos os resultados como uma estimativa de modelo não vinculativa - completamente local e projetada para ser agradável à vista.</p>
+        <ul>
+          <li>AMOLED preto verdadeiro e modo de luz pérola amigável aos olhos</li>
+          <li>Modo sênior e contraste para fontes maiores</li>
+          <li>12 idiomas (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</li>
+          <li>Passe vitalício único em vez de uma armadilha de assinatura</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Excelência técnica</h2>
+      <p>Projetado para tarefas lógicas variadas, estatísticas baseadas em idade e segurança offline completa.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Disciplinas de teste</th><td>Matrizes de padrões, redes de cubos, linhas numéricas, memória de pontos e analogias</td></tr>
+        <tr><th>Modelo de normalização</th><td>Estimativa normalizada por idade de acordo com a distribuição normal gaussiana (média 100, DP 15)</td></tr>
+        <tr><th>Áudio de foco</th><td>Onda de foco gama sintética de 40 Hz (Web Audio API, local para RAM)</td></tr>
+        <tr><th>Treinamento e didática</th><td>Daily Brain Boost + 5 módulos especiais incluindo soluções de 3 etapas</td></tr>
+        <tr><th>Certificado e Exportação</th><td>Certificado 9:16 com curva de sino (PNG e PDF) + backup JSON</td></tr>
+        <tr><th>Armazenamento de dados</th><td>IndexedDB local (Dexie.js) com suporte a vários perfis</td></tr>
+        <tr><th>idiomas</th><td>12 idiomas (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Proteção de dados e nuvem</th><td>100% local no smartphone · Sem upload de resultados de testes</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Perguntas frequentes</h2>
+      <p>Tudo o que você precisa saber sobre o teste Aura IQ e o treinador lógico e a avaliação.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>O teste substitui um exame psicológico clínico?</h3>
+      <p>Não. O Aura IQ Test & Logic Trainer é um programa independente de treinamento e orientação cognitiva. Todos os resultados representam estimativas de modelos não vinculativos e padronizados por idade e não são diagnósticos médicos ou clínico-psicológicos.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Por que a idade exata é perguntada antes do teste?</h3>
+      <p>Porque a velocidade de processamento e a memória de curto prazo mudam naturalmente ao longo da vida. A padronização de idade significa que seu desempenho é comparado de forma justa com o grupo de comparação de sua idade.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Também posso usar o aplicativo sem conexão com a internet?</h3>
+      <p>Sim, 100%. Todas as tarefas, onda de foco gama de 40 Hz, neuro radar, orientações e geração de certificados funcionam completamente offline.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Vários membros da família podem fazer seus próprios testes?</h3>
+      <p>Sim. Usando o gerenciamento de vários perfis, você pode criar perfis separados com seu próprio nome e idade para que os resultados permaneçam claramente separados.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Existe uma assinatura recorrente no aplicativo?</h3>
+      <p>A verificação expressa de 5 minutos, o reforço cerebral diário e o perfil neuro básico podem ser usados permanentemente e gratuitamente. Com o Lifetime Pass opcional, você pode tornar o aplicativo permanentemente livre de anúncios e desbloquear todos os módulos profissionais.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guia prático apropriado</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Treine o pensamento lógico: resolva matrizes padrão, linhas numéricas e redes cúbicas</span>
+      </div>
+      <a href="../ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" class="btn btn-gold">Leia o guia →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Proprietário: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Página inicial</a>
+      <a href="../../impressum.html">Impressão</a>
+      <a href="../../datenschutz.html">Proteção de dados</a>
+      <a href="mailto:support@aura-appworks.de">Contato</a>
+    </div>
+  </footer>
+</body>
+</html>

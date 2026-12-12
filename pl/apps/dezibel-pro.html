@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Decybelomierz Pro | Aura Appworks</title><meta name="description" content="Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF." /><link href="https://sebastianpiontek.github.io/pl/apps/dezibel-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Decibel Pro – precyzyjny miernik poziomu dźwięku i dziennik hałasu dla Androida | Aplikacja Aura</title>
+<meta content="Präzises Schallpegelmessgerät (dB(A) / dB(C)), Echtzeit-Spektrum, Frequenz-Analysator, Dosimeter und rechtssicheres Lärmprotokoll als PDF-Export. 100 % lokal ohne Cloud." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/pl/apps/dezibel-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/dezibel-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/dezibel-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/dezibel-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/dezibel-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/dezibel-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/dezibel-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/dezibel-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Powrót do przeglądu</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Dezibel.webp" alt="Aura Decybelomierz Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Decybelomierz Pro</h1></div><p class="lead">Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Wkrótce dostępne</span><a href="../../apps/dezibel-pro.html" class="btn btn-outline">🌐 Zobacz na głównej</a><a href="#vorteile" class="btn btn-outline">Poznaj funkcje</a></div><div class="checks"><div>✓ Przetwarzanie 100% lokalne</div><div>✓ Bez chmury i konta</div><div>✓ Styl AMOLED czerń i złoto</div><div>✓ Bez miesięcznej subskrypcji</div></div></section><div class="sec-head" id="vorteile"><h2>Najważniejsze funkcje i zalety</h2><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Praca offline</h3><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Lokalna prywatność</h3><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Czysty eksport plików</h3><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 języków w aplikacji</h3><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Uczciwy zakup jednorazowy</h3><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article></div><div class="sec-head"><h2>Doskonałość techniczna</h2></div><table><tbody><tr><th>Architektura</th><td>100% lokalnie na urządzeniu</td></tr><tr><th>Platforma</th><td>Smartfony i tablety Android</td></tr><tr><th>Ekran</th><td>AMOLED (#000000) i złoto (#D4AF37)</td></tr><tr><th>Języki</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licencja</th><td>Darmowa baza + Lifetime Pass</td></tr><tr><th>Prywatność</th><td>Zero wysyłania do chmury · Niemcy</td></tr></tbody></table><div class="sec-head"><h2>Najczęściej zadawane pytania</h2></div><details class="faq-item"><summary>Praca offline — Aura Decybelomierz Pro</summary><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p></details><details class="faq-item"><summary>Lokalna prywatność — Aura Decybelomierz Pro</summary><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p></details><details class="faq-item"><summary>Czysty eksport plików — Aura Decybelomierz Pro</summary><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p></details><details class="faq-item"><summary>12 języków w aplikacji — Aura Decybelomierz Pro</summary><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p></details><details class="faq-item"><summary>Uczciwy zakup jednorazowy — Aura Decybelomierz Pro</summary><p>Precyzyjny miernik dźwięku dB(A)/dB(C), widmo FFT, kalibracja mikrofonu i raport hałasu PDF.</p></details><div class="guide-banner"><strong>📖 Aura Decybelomierz Pro</strong><a href="../ratgeber/laermbelaestigung-dezibel.html" class="btn btn-gold">Czytaj poradnik →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/dezibel-pro.html">DE</a> <a href="../../en/apps/dezibel-pro.html">EN</a> <a href="../../es/apps/dezibel-pro.html">ES</a> <a href="../../fr/apps/dezibel-pro.html">FR</a> <a href="../../hi/apps/dezibel-pro.html">HI</a> <a href="../../it/apps/dezibel-pro.html">IT</a> <a href="../../ja/apps/dezibel-pro.html">JA</a> <a href="../../ko/apps/dezibel-pro.html">KO</a> <a href="../../pl/apps/dezibel-pro.html">PL</a> <a href="../../pt/apps/dezibel-pro.html">PT</a> <a href="../../ru/apps/dezibel-pro.html">RU</a> <a href="../../tr/apps/dezibel-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/dezibel-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Powrót do przeglądu</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Dezibel Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Dezibel.webp"/>
+<div>
+<span class="badge">Pomiary akustyki i dźwięku · v1.0 Pro</span>
+<h1>Aura Decibel Pro</h1>
+</div>
+</div>
+<p class="lead">Precyzyjny miernik poziomu dźwięku do kieszeni. Prędkościomierz w decybelach w czasie rzeczywistym z oceną dB(A) i dB(C), statystykami MIN/AVG/MAX, kalibracją mikrofonu, widmem częstotliwości i eksportem dziennika szumów strukturalnych do pliku PDF. 100% lokalnie, bez nagrywania w chmurze.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Już wkrótce</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Zobacz na stronie głównej</a>
+        <a href="#funktionen" class="btn btn-outline">Odkryj funkcje</a>
+      </div>
+      <div class="checks">
+        <div>✓ Pomiar dB(A) i dB(C) w czasie rzeczywistym</div>
+        <div>✓ MIN/ŚREDNIA/MAX i wartość szczytowa</div>
+        <div>✓ Przesunięcie kalibracji (±15 dB)</div>
+        <div>✓ Raport dotyczący hałasu w formie eksportu do pliku PDF</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Perfekcyjny pomiar akustyczny</h2>
+      <p>Opracowany dla najemców, handlowców, inżynierów dźwięku i każdego, kto chce obiektywnie rejestrować i dokumentować hałas otoczenia.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Precyzyjny prędkościomierz decybelowy</h3>
+        <p>Duży, pozbawiony drgań wyświetlacz czasu rzeczywistego w kolorze szampańskiego złota z natychmiastową klasyfikacją bieżącego szumu tła (od szeptów po hałas na budowie).</p>
+        <ul>
+          <li>Ocena częstotliwości według dB(A) i dB(C)</li>
+          <li>Przełączana stała czasowa (szybka/wolna)</li>
+          <li>Ciągłe wartości MIN, AVG i MAX</li>
+          <li>Codzienna skala porównawcza do szybkiej klasyfikacji</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎚️</div>
+        <h3>Kalibracja mikrofonu</h3>
+        <p>Ponieważ każdy mikrofon smartfona różni się nieco, poziom można precyzyjnie dostosować do referencyjnego urządzenia pomiarowego.</p>
+        <ul>
+          <li>Precyzyjna regulacja od -15,0 dB do +15,0 dB</li>
+          <li>Kroki co 0,5 dB dla precyzyjnej regulacji</li>
+          <li>Trwałe lokalne przechowywanie kalibracji</li>
+          <li>Reset do ustawień fabrycznych jednym dotknięciem</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>Historia i widmo w czasie rzeczywistym</h3>
+        <p>Obserwuj wahania poziomu w czasie i wykrywaj niskie, buczące tony lub wysokie, gwiżdżące dźwięki w paśmie częstotliwości.</p>
+        <ul>
+          <li>Płynny wykres historyczny w czasie rzeczywistym (60 FPS)</li>
+          <li>Widmo częstotliwości FFT od 20 Hz do 20 kHz</li>
+          <li>Oznaczanie wysypek na końcach</li>
+          <li>Prawdziwa czerń AMOLED zapobiegająca wypaleniu wyświetlacza</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📝</div>
+        <h3>Dziennik hałasu i raport w formacie PDF</h3>
+        <p>Prowadź przejrzysty rejestr powtarzających się zakłóceń, podając datę, godzinę, czas trwania, wartość średnią i poziom szczytowy.</p>
+        <ul>
+          <li>Ustrukturyzowana lista zdarzeń z polem na notatki</li>
+          <li>Obliczanie wartości średniej i maksymalnej</li>
+          <li>Oszczędzający atrament biały druk Eksport PDF</li>
+          <li>Idealny do dokumentacji dla właścicieli</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>Dozymetr hałasu i ochrona słuchu</h3>
+        <p>Miej oko na codzienne zanieczyszczenie hałasem w pracy lub na imprezach i chroń swój słuch przed przeciążeniem.</p>
+        <ul>
+          <li>Dźwiękowe i wizualne ostrzeżenie o progu</li>
+          <li>Wyświetlanie wskazówek zgodnie ze standardami miejsca pracy</li>
+          <li>Osłona wyświetlacza podczas trwającego pomiaru</li>
+          <li>Dotykowa informacja zwrotna w przypadku przekroczenia wartości granicznych</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>100% lokalne i brak przechowywania dźwięku</h3>
+        <p>Twoja prywatność jest na pierwszym miejscu: sygnał mikrofonu jest analizowany w pamięci RAM jedynie przelotnie.</p>
+        <ul>
+          <li>Żadnych nagrań audio ani nagrań głosowych</li>
+          <li>Bez przesyłania do chmury, bez konta użytkownika</li>
+          <li>W 100% użyteczny w trybie offline w trybie samolotowym</li>
+          <li>Jednorazowy karnet dożywotni zamiast pułapki subskrypcyjnej</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Doskonałość techniczna</h2>
+      <p>Opracowany z myślą o nieskazitelnym przetwarzaniu sygnału, ekonomicznym zużyciu baterii i bezkompromisowym bezpieczeństwie danych.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Silnik audio</th><td>Węzeł Web Audio API AnalyzerNode z wyłączoną redukcją szumu mowy</td></tr>
+        <tr><th>Krzywe ratingowe</th><td>dB(A) dla wrażliwości słuchu ludzkiego i dB(C) dla komponentów dźwiękowych o niskiej częstotliwości</td></tr>
+        <tr><th>Ocena czasu</th><td>Szybko (125 ms) dla szczytów impulsów i Wolno (1000 ms) dla cichych wartości średnich</td></tr>
+        <tr><th>Kalibracja</th><td>Ręczna kontrola przesunięcia (od -15,0 dB do +15,0 dB) w krokach co 0,5 dB</td></tr>
+        <tr><th>Eksportuj formaty</th><td>Gotowy do druku raport dotyczący hałasu w formacie DIN-A4 (PDF) i lokalna historia pomiarów</td></tr>
+        <tr><th>języki</th><td>12 języków (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Prywatność</th><td>Zmienna analiza poziomu w czasie rzeczywistym w pamięci RAM - bez żadnego nagrywania dźwięku</td></tr>
+        <tr><th>Ochrona danych i chmura</th><td>100% lokalnie na smartfonie · Brak przesyłania danych do serwerów zewnętrznych</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Często zadawane pytania</h2>
+      <p>Wszystko, co musisz wiedzieć o Aura Decibel Pro i pomiarze poziomu dźwięku na smartfonie.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Czy podczas pomiaru rejestrowane są rozmowy lub hałasy?</h3>
+      <p>Nie, w żadnym momencie. Aura Decibel Pro jedynie chwilowo ocenia aktualny poziom ciśnienia akustycznego w pamięci głównej. Żadne pliki audio nie są zapisywane, a dane nie są przesyłane na serwery.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Jaka jest różnica między dB(A) a dB(C)?</h3>
+      <p>The<strong>Krzywa dB(A).</strong>reprezentuje wrażliwość ludzkiego słuchu i jest standardem dla hałasu codziennego i otoczenia. The<strong>Krzywa dB(C).</strong>rejestruje również znacznie wyraźniej głębokie basy i buczenie maszyny.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Dlaczego powinienem skalibrować mikrofon?</h3>
+      <p>W każdym modelu smartfona zastosowano nieco inne kapsuły mikrofonowe. Dzięki przesunięciu kalibracji można dostosować wyświetlacz do skalibrowanego urządzenia referencyjnego, aby uzyskać jeszcze bardziej wiarygodne wartości porównawcze.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Czy aplikacja na smartfona zastępuje oficjalnie skalibrowany miernik poziomu dźwięku?</h3>
+      <p>Nie. Mikrofony do smartfonów mają ograniczenia techniczne i nie są oficjalnie kalibrowane. Aplikacja zapewnia wiarygodne wartości orientacyjne i dokumentacyjne w życiu codziennym, a także załącznik do raportu hałasu dla wynajmującego.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Czy w aplikacji dostępna jest subskrypcja cykliczna?</h3>
+      <p>Nie. Ze wszystkich podstawowych funkcji można korzystać stale i bezpłatnie. Dzięki opcjonalnej przepustce Lifetime Pass odblokowujesz aplikację na stałe bez reklam i ze wszystkimi profesjonalnymi narzędziami (w tym raportem dotyczącym szumów w formacie PDF) w ramach jednego jednorazowego zakupu.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Odpowiedni praktyczny przewodnik</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Uciążliwość hałasu w prawie najmu: wartości dopuszczalne, tabela decybeli i raport dotyczący hałasu</span>
+      </div>
+      <a href="../ratgeber/laermbelaestigung-dezibel.html" class="btn btn-gold">Przeczytaj poradnik →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Właściciel: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Strona główna</a>
+      <a href="../../impressum.html">Odcisk</a>
+      <a href="../../datenschutz.html">Ochrona danych</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>

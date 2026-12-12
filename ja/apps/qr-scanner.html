@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura QR＆バーコードスキャナー Pro | Aura Appworks</title><meta name="description" content="17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。" /><link href="https://sebastianpiontek.github.io/ja/apps/qr-scanner.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura QR & Barcode Scanner Pro – Android 用の安全なスキャナーとジェネレーター |オーラアプリワークス</title>
+<meta content="Blitzschneller QR- &amp; Barcode-Scanner mit 5-Punkte-Quishing-Schutz, WLAN-QR-Codes, E-Nummern-Ampel, Coupon-Ablaufdatum und Design-Generator. 100 % lokal ohne Cloud." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ja/apps/qr-scanner.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/qr-scanner.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/qr-scanner.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/qr-scanner.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/qr-scanner.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/qr-scanner.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/qr-scanner.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/qr-scanner.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 一覧へ戻る</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp" alt="Aura QR＆バーコードスキャナー Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura QR＆バーコードスキャナー Pro</h1></div><p class="lead">17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">近日公開</span><a href="../../apps/qr-scanner.html" class="btn btn-outline">🌐 トップページで見る</a><a href="#vorteile" class="btn btn-outline">機能を見る</a></div><div class="checks"><div>✓ 端末内で100%ローカル処理</div><div>✓ クラウド・登録不要</div><div>✓ AMOLED ブラック＆ゴールド</div><div>✓ 月額サブスクなし</div></div></section><div class="sec-head" id="vorteile"><h2>主な機能と特長</h2><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>完全オフライン動作</h3><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>端末内プライバシー保護</h3><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>高精度エクスポート</h3><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12言語ネイティブ対応</h3><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>買い切り型の公正設計</h3><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article></div><div class="sec-head"><h2>技術仕様</h2></div><table><tbody><tr><th>設計</th><td>100% オンデバイス処理</td></tr><tr><th>対応端末</th><td>Android スマートフォン・タブレット</td></tr><tr><th>表示</th><td>AMOLED (#000000) ＆ ゴールド (#D4AF37)</td></tr><tr><th>言語</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>ライセンス</th><td>無料版 + Lifetime パス</td></tr><tr><th>プライバシー</th><td>クラウド送信ゼロ · ドイツ開発</td></tr></tbody></table><div class="sec-head"><h2>よくある質問</h2></div><details class="faq-item"><summary>完全オフライン動作 — Aura QR＆バーコードスキャナー Pro</summary><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p></details><details class="faq-item"><summary>端末内プライバシー保護 — Aura QR＆バーコードスキャナー Pro</summary><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p></details><details class="faq-item"><summary>高精度エクスポート — Aura QR＆バーコードスキャナー Pro</summary><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p></details><details class="faq-item"><summary>12言語ネイティブ対応 — Aura QR＆バーコードスキャナー Pro</summary><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p></details><details class="faq-item"><summary>買い切り型の公正設計 — Aura QR＆バーコードスキャナー Pro</summary><p>17形式対応、5段階フィッシング対策ガード、Wi-Fi QR作成、食品添加物E番号チェック。</p></details><div class="guide-banner"><strong>📖 Aura QR＆バーコードスキャナー Pro</strong><a href="../ratgeber/quishing-schutz-qr-codes.html" class="btn btn-gold">ガイドを読む →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/qr-scanner.html">DE</a> <a href="../../en/apps/qr-scanner.html">EN</a> <a href="../../es/apps/qr-scanner.html">ES</a> <a href="../../fr/apps/qr-scanner.html">FR</a> <a href="../../hi/apps/qr-scanner.html">HI</a> <a href="../../it/apps/qr-scanner.html">IT</a> <a href="../../ja/apps/qr-scanner.html">JA</a> <a href="../../ko/apps/qr-scanner.html">KO</a> <a href="../../pl/apps/qr-scanner.html">PL</a> <a href="../../pt/apps/qr-scanner.html">PT</a> <a href="../../ru/apps/qr-scanner.html">RU</a> <a href="../../tr/apps/qr-scanner.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/qr-scanner.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← 概要に戻る</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura QR- &amp; Barcode-Scanner Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp"/>
+<div>
+<span class="badge">セキュリティと日常生活・v1.0 Pro</span>
+<h1>Aura QR & バーコード スキャナー プロ</h1>
+</div>
+</div>
+<p class="lead">Android 用の超高速スキャン & コード スタジオ。ギャラリー スキャンを含む 17 の QR およびバーコード フォーマットを認識し、ローカル 5 ポイント リンク ガードでクイッシング トラップから保護し、食品の電子番号をチェックし、個別の WLAN コードと名刺コードを作成します。クラウドなしの 100% ローカル。</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">近日公開予定</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 メインページで見る</a>
+        <a href="#funktionen" class="btn btn-outline">機能の発見</a>
+      </div>
+      <div class="checks">
+        <div>✓ 17 の QR およびバーコード形式 + ギャラリースキャン</div>
+        <div>✓ 5点リンクガード（アンチキッシング）</div>
+        <div>✓ 食品Eナンバー信号機</div>
+        <div>✓ WiFi & デザイン QR ジェネレーター</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>最大限のセキュリティを備えたスキャンと作成</h2>
+      <p>日常生活での高速スキャン、WiFi アクセスの安全な共有、操作されたリンクに対する信頼性の高い保護のために開発されました。</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📷</div>
+        <h3>超高速の 17 フォーマット スキャナ</h3>
+        <p>すべての一般的な 1D および 2D コードをミリ秒単位で認識します。カメラ経由でライブで、または保存されたスクリーンショットから直接認識されます。</p>
+        <ul>
+          <li>QR コード、EAN-13、EAN-8、UPC-A/E、コード-128</li>
+          <li>データマトリックス、アステカ、PDF417、ISBN 書籍コード</li>
+          <li>画像とスクリーンショットのギャラリースキャン</li>
+          <li>ファインダー内の懐中電灯とズームコントロール</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>5点リンクガード（キッシング防止）</h3>
+        <p>リンクをやみくもに開くことはなく、各 URL を純粋にローカルでチェックして、典型的なフィッシングや詐欺の特徴を確認します。</p>
+        <ul>
+          <li>ドメインの代わりに隠された IP アドレスを検出します</li>
+          <li>キリル文字のドッペルゲンガー文字について警告します (IDN)</li>
+          <li>短い URL と疑わしいドメイン末尾をマークします</li>
+          <li>リンク送信なしの 100% オフライン試験</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📶</div>
+        <h3>WiFi & 連絡先 QR ジェネレーター</h3>
+        <p>ゲスト WiFi、vCard 名刺、予定、Web リンク、またはフリー テキスト用の独自の QR コードをスマートフォンで直接作成します。</p>
+        <ul>
+          <li>1 回のスキャンで WiFi アクセス (WPA/WPA2/WPA3) を共有</li>
+          <li>vCard 名刺とカレンダー イベント (iCal)</li>
+          <li>個別のカラーと中央に独自のロゴ</li>
+          <li>高解像度の PNG および SVG エクスポート</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🥗</div>
+        <h3>Eナンバー信号機と起点</h3>
+        <p>買い物の際、アプリではバーコードの原産国を表示したり、食品添加物について分かりやすく説明したりする。</p>
+        <ul>
+          <li>E100 から E1520 までのオフライン データベース</li>
+          <li>明確な信号機の評価とアレルギー情報</li>
+          <li>一目で分かるEAN国コード認識</li>
+          <li>スーパーマーケットのネットワークがなくても完全に動作します</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎟️</div>
+        <h3>履歴とクーポントラッカー</h3>
+        <p>スキャンおよび作成されたすべてのコードは、バウチャーの有効期限を含め、ローカル履歴に明確に配置されます。</p>
+        <ul>
+          <li>有効期限付きのバウチャーと割引コード</li>
+          <li>コードカテゴリーによる検索＆フィルター機能</li>
+          <li>重要なチケットにお気に入りのマークを付ける</li>
+          <li>独自のスキャンリストの CSV および JSON エクスポート</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>100% ローカル & クラウド アカウントなし</h3>
+        <p>スキャン履歴や WiFi パスワードがスマートフォンから離れることはありません。ログイン、購読、追跡はありません。</p>
+        <ul>
+          <li>IndexedDB (Dexie.js) のローカル ストレージ</li>
+          <li>スキャンがアクティブな場合のみカメラにアクセスします</li>
+          <li>AMOLED トゥルーブラック & 12 言語</li>
+          <li>継続費用なしの 1 回限りの生涯パス</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>卓越した技術</h2>
+      <p>瞬時のコード検出、信頼性の高いリンク保護、妥協のないプライバシーを実現するように設計されています。</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>スキャンエンジン</th><td>17 の 1D/2D コード形式用の MLKit およびローカル デコード パイプライン</td></tr>
+        <tr><th>セキュリティチェック</th><td>5 点キッシングと IDN ホモグラフ チェックをメモリ内でのみ実行</td></tr>
+        <tr><th>コードジェネレーター</th><td>QRコード（エラー訂正L/M/Q/H）、WiFi、vCard、イベント、URL、テキスト</td></tr>
+        <tr><th>追加のデータベース</th><td>統合されたオフライン E ナンバー信号機 (E100 ～ E1520) および EAN プレフィックス</td></tr>
+        <tr><th>エクスポート形式</th><td>PNG、スケーラブルなベクター SVG、CSV、JSON グラデーション エクスポート</td></tr>
+        <tr><th>言語</th><td>12言語（ドイツ語、英語、フランス語、スペイン語、イタリア語、PT、PL、TR、RU、JA、HI、KO）</td></tr>
+        <tr><th>ハードウェアの利便性</th><td>懐中電灯、ピンチズーム、触覚フィードバック、ギャラリーインポート</td></tr>
+        <tr><th>データ保護とクラウド</th><td>スマートフォン上で 100% ローカル · 外部サーバーへのデータ トラフィックなし</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>よくある質問</h2>
+      <p>Aura QR & Barcode Scanner Pro と安全なスキャンについて知っておくべきすべてのこと。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Link-Guard は危険な QR コード (キッシュ) からどのように保護しますか?</h3>
+      <p>スキャンした Web アドレスをブラウザーですぐに開くのではなく、アプリはまずローカルでリンクを分解し、隠された IP アドレス、一見類似した特殊文字 (IDN トリック)、または偽装された短いリンクなど、5 つの典型的な詐欺の特徴をチェックします。こうすることで、コードを開く前にコードがどこに続くのかを正確に確認できます。</p>
+    </div>
+    <div class="faq-item">
+      <h3>写真やスクリーンショットから QR コードをスキャンすることもできますか?</h3>
+      <p>はい。ギャラリー スキャンを使用すると、フォト ライブラリから保存された画像を選択し、含まれている QR コードまたはバーコードを 2 台目のカメラを使わずに直接読み取ります。</p>
+    </div>
+    <div class="faq-item">
+      <h3>WiFi QR コードを作成するときに、WiFi パスワードはアップロードされますか?</h3>
+      <p>いいえ。WiFi QR コードはすべてデバイス上でローカルに生成されます。ネットワーク名とパスワードはスマートフォンにのみ残ります。</p>
+    </div>
+    <div class="faq-item">
+      <h3>スーパーのEナンバー信号機はインターネットなしでも機能しますか?</h3>
+      <p>はい。 E ナンバー データベース全体 (E100 ～ E1520) はアプリに直接保存され、携帯電話の電波が届かないスーパーマーケットでもすぐに使用できます。</p>
+    </div>
+    <div class="faq-item">
+      <h3>アプリに定期購読はありますか?</h3>
+      <p>いいえ。スキャナー、リンク ガード、E ナンバー信号機を含むすべてのコア機能は、永続的に無料で使用できます。オプションのライフタイム パスを使用すると、アプリを永久に広告なしにし、一度購入するだけですべてのデザインとエクスポート機能のロックを解除できます。</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 適切な実践ガイド</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">停止保護: 危険な QR コードを検出し、コード経由で WiFi を安全に共有します</span>
+      </div>
+      <a href="../ratgeber/quishing-schutz-qr-codes.html" class="btn btn-gold">ガイドを読む→</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · オーナー: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">ホームページ</a>
+      <a href="../../impressum.html">インプリント</a>
+      <a href="../../datenschutz.html">データ保護</a>
+      <a href="mailto:support@aura-appworks.de">お問い合わせ</a>
+    </div>
+  </footer>
+</body>
+</html>

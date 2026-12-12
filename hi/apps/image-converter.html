@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura इमेज कन्वर्टर और कंप्रेसर Pro | Aura Appworks</title><meta name="description" content="JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।" /><link href="https://sebastianpiontek.github.io/hi/apps/image-converter.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ऑरा इमेज कन्वर्टर और कंप्रेसर प्रो - ऑफ़लाइन JPG, PNG, WebP और EXIF ​​सुरक्षा | ऑरा ऐपवर्क्स</title>
+<meta content="Offline Bilder konvertieren &amp; verkleinern für Android: JPG, PNG, WebP &amp; HEIC mit 12 Profilen (inkl. Bewerbung unter 200 KB), Stapelverarbeitung, Wasserzeichen &amp; 1-Tap GPS/EXIF-Löschung." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/hi/apps/image-converter.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/image-converter.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/image-converter.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/image-converter.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/image-converter.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/image-converter.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/image-converter.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/image-converter.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← मुख्य सूची पर लौटें</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp" alt="Aura इमेज कन्वर्टर और कंप्रेसर Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura इमेज कन्वर्टर और कंप्रेसर Pro</h1></div><p class="lead">JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द उपलब्ध</span><a href="../../apps/image-converter.html" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a><a href="#vorteile" class="btn btn-outline">फ़ीचर देखें</a></div><div class="checks"><div>✓ 100% डिवाइस पर प्रोसेसिंग</div><div>✓ बिना क्लाउड और लॉगिन</div><div>✓ AMOLED ब्लैक और गोल्ड डिज़ाइन</div><div>✓ कोई मासिक सब्सक्रिप्शन नहीं</div></div></section><div class="sec-head" id="vorteile"><h2>मुख्य फ़ीचर और लाभ</h2><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>ऑफ़लाइन प्रदर्शन</h3><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>स्थानीय गोपनीयता</h3><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>सटीक एक्सपोर्ट</h3><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 भाषाओं का समर्थन</h3><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>एक बार का उचित भुगतान</h3><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article></div><div class="sec-head"><h2>तकनीकी उत्कृष्टता</h2></div><table><tbody><tr><th>आर्किटेक्चर</th><td>100% ऑन-डिवाइस</td></tr><tr><th>प्लेटफ़ॉर्म</th><td>Android स्मार्टफोन और टैबलेट</td></tr><tr><th>डिस्प्ले</th><td>AMOLED (#000000) और गोल्ड (#D4AF37)</td></tr><tr><th>भाषाएँ</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>लाइसेंस</th><td>मुफ़्त बेस + Lifetime पास</td></tr><tr><th>गोपनीयता</th><td>क्लाउड अपलोड नहीं · जर्मनी</td></tr></tbody></table><div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न</h2></div><details class="faq-item"><summary>ऑफ़लाइन प्रदर्शन — Aura इमेज कन्वर्टर और कंप्रेसर Pro</summary><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p></details><details class="faq-item"><summary>स्थानीय गोपनीयता — Aura इमेज कन्वर्टर और कंप्रेसर Pro</summary><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p></details><details class="faq-item"><summary>सटीक एक्सपोर्ट — Aura इमेज कन्वर्टर और कंप्रेसर Pro</summary><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p></details><details class="faq-item"><summary>12 भाषाओं का समर्थन — Aura इमेज कन्वर्टर और कंप्रेसर Pro</summary><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p></details><details class="faq-item"><summary>एक बार का उचित भुगतान — Aura इमेज कन्वर्टर और कंप्रेसर Pro</summary><p>JPG, PNG, WebP और HEIC ऑफ़लाइन बदलें (< 200 KB) और एक टैप में GPS/EXIF डेटा हटाएं।</p></details><div class="guide-banner"><strong>📖 Aura इमेज कन्वर्टर और कंप्रेसर Pro</strong><a href="../ratgeber/gps-daten-loeschen.html" class="btn btn-gold">गाइड पढ़ें →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/image-converter.html">DE</a> <a href="../../en/apps/image-converter.html">EN</a> <a href="../../es/apps/image-converter.html">ES</a> <a href="../../fr/apps/image-converter.html">FR</a> <a href="../../hi/apps/image-converter.html">HI</a> <a href="../../it/apps/image-converter.html">IT</a> <a href="../../ja/apps/image-converter.html">JA</a> <a href="../../ko/apps/image-converter.html">KO</a> <a href="../../pl/apps/image-converter.html">PL</a> <a href="../../pt/apps/image-converter.html">PT</a> <a href="../../ru/apps/image-converter.html">RU</a> <a href="../../tr/apps/image-converter.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/image-converter.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← सिंहावलोकन पर वापस जाएँ</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Bild-Konverter &amp; Komprimierer Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-IMAGE-CONVERTER.webp"/>
+<div>
+<span class="badge">मीडिया, फोटो और डेटा सुरक्षा · v1.0 प्रो</span>
+<h1>ऑरा इमेज कन्वर्टर और कंप्रेसर प्रो</h1>
+</div>
+</div>
+<p class="lead">Android के लिए आपका निजी छवि एवं संपीड़न स्टूडियो। JPG, PNG, WebP और HEIC को पूरी तरह से ऑफ़लाइन परिवर्तित करता है, 12 प्रैक्टिस प्रोफाइल के साथ एप्लिकेशन फ़ोटो और रसीदों को 200 KB या 500 KB से कम कर देता है, आपके स्वयं के वॉटरमार्क के साथ छवियों को सुरक्षित रखता है और एक टैप से GPS और EXIF ​​​​स्थान डेटा को हटा देता है।</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द आ रहा है</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a>
+        <a href="#funktionen" class="btn btn-outline">कार्यों की खोज करें</a>
+      </div>
+      <div class="checks">
+        <div>✓ JPG, PNG, WebP और HEIC कन्वर्टर्स</div>
+        <div>✓ 12 अभ्यास प्रोफाइल (200 केबी से कम सहित)</div>
+        <div>✓ 1-GPS और EXIF मेटाडेटा हटाने पर टैप करें</div>
+        <div>✓ बैच प्रोसेसिंग और वॉटरमार्किंग</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>रेज़र-शार्प ज़ूम आउट करें और स्थान डेटा सुरक्षित रखें</h2>
+      <p>ऑनलाइन एप्लिकेशन, सरकारी अपलोड, वर्गीकृत विज्ञापन विक्रेताओं और वेब डिज़ाइनरों के लिए डिज़ाइन किया गया है जो कभी भी अपनी तस्वीरें तीसरे पक्ष के सर्वर पर अपलोड नहीं करना चाहते हैं।</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔄</div>
+        <h3>JPG, PNG, WebP और HEIC कन्वर्टर्स</h3>
+        <p>ऐप्पल एचईआईसी या विशाल पीएनजी स्क्रीनशॉट जैसे असंगत स्मार्टफोन प्रारूपों को तुरंत यूनिवर्सल जेपीजी या आधुनिक वेबपी में परिवर्तित करें।</p>
+        <ul>
+          <li>इनपुट के रूप में JPG, PNG, WebP और HEIC को सपोर्ट करता है</li>
+          <li>10% से 100% तक कम हानि वाला गुणवत्ता नियंत्रण</li>
+          <li>केबी/एमबी बचत के साथ तुलना से पहले/बाद में जियो</li>
+          <li>100% स्थानीय प्रोसेसिंग सीधे मेमोरी में</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>12 अभ्यास प्रोफ़ाइल (200 केबी से कम)</h3>
+        <p>अब कोई अस्वीकृत अपलोड नहीं: एप्लिकेशन पोर्टल, प्राधिकरण, ईमेल या वेबसाइटों के लिए तैयार लक्ष्य प्रोफ़ाइल चुनें।</p>
+        <ul>
+          <li>एप्लिकेशन फोटो प्रोफ़ाइल (200 केबी से कम की गारंटी)</li>
+          <li>प्राधिकरण एवं बीमा अपलोड (500 केबी से कम)</li>
+          <li>सोशल मीडिया, वेबपी शॉप और ईमेल प्रोफाइल</li>
+          <li>पहलू अनुपात सुरक्षा के साथ व्यक्तिगत पिक्सेल चौड़ाई/ऊंचाई</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>1-GPS और EXIF मेटाडेटा सुरक्षा पर टैप करें</h3>
+        <p>वर्गीकृत विज्ञापनों या मंचों पर फ़ोटो साझा करने से पहले अदृश्य जीपीएस निर्देशांक, कैमरा डेटा और रिकॉर्डिंग समय को विश्वसनीय रूप से हटा दें।</p>
+        <ul>
+          <li>जीपीएस स्थान, डिवाइस मॉडल और टाइमस्टैम्प को साफ करता है</li>
+          <li>पूर्ण छवि तीक्ष्णता बरकरार रखी गई है</li>
+          <li>ऑनलाइन बेचते समय आपके निजी घर के पते की सुरक्षा करता है</li>
+          <li>आपकी मूल फ़ोटो का कोई सर्वर स्थानांतरण नहीं</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>बैच प्रोसेसिंग (बैच मोड)</h3>
+        <p>प्रत्येक छवि को अलग-अलग समायोजित करने के बजाय एक ही बार में दर्जनों फ़ोटो, दस्तावेज़ या उत्पाद छवियों को संपादित करें।</p>
+        <ul>
+          <li>एक साथ कई छवियों को परिवर्तित और आकार बदलें</li>
+          <li>पूरे बैच के लिए एकसमान EXIF विलोपन</li>
+          <li>ज़िप पैकेज के रूप में एकत्रित बचत या साझाकरण</li>
+          <li>दुर्घटनाओं को रोकने के लिए रैम-अनुकूल एकल-छवि पाइपलाइन</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💧</div>
+        <h3>स्वयं का टेक्स्ट और छवि वॉटरमार्क</h3>
+        <p>भेजने से पहले आईडी प्रतियां, ड्राफ्ट या उत्पाद फोटो को एक व्यक्तिगत नोट के साथ चिह्नित करें।</p>
+        <ul>
+          <li>नि:शुल्क वांछित पाठ (उदा.<em>"प्रतिलिपि केवल मकान मालिकों के लिए"</em>)</li>
+          <li>समायोज्य स्थिति, फ़ॉन्ट आकार और पारदर्शिता</li>
+          <li>आपकी तस्वीरों के अनधिकृत पुन: उपयोग से बचाता है</li>
+          <li>टेम्प्लेट डाउनलोड किए बिना पूरी तरह से ऑफ़लाइन</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✨</div>
+        <h3>AMOLED डिज़ाइन और 12 भाषाएँ</h3>
+        <p>स्मार्टफ़ोन और टैबलेट पर स्पष्ट संचालन - बिना किसी क्लाउड खाते, ट्रैकिंग या चालू सदस्यता के।</p>
+        <ul>
+          <li>AMOLED ट्रू ब्लैक (#000000) और शैंपेन गोल्ड</li>
+          <li>12 भाषाएँ (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</li>
+          <li>हवाई जहाज़ मोड में भी 100% काम करता है</li>
+          <li>सदस्यता जाल के बजाय एकमुश्त आजीवन पास</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>तकनीकी उत्कृष्टता</h2>
+      <p>सबसे छोटे फ़ाइल आकार, विश्वसनीय EXIF क्लीनअप और 100% गोपनीयता पर अधिकतम छवि स्पष्टता के लिए डिज़ाइन किया गया।</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>छवि इंजन</th><td>स्थानीय कैनवास और कोडेक पाइपलाइन (जेपीजी, पीएनजी, वेबपी, एचईआईसी डिकोडिंग)</td></tr>
+        <tr><th>लक्ष्य आकार तर्क</th><td>सटीक KB सीमा के लिए पुनरावृत्त गुणवत्ता और रिज़ॉल्यूशन समायोजन</td></tr>
+        <tr><th>12 अभ्यास प्रोफाइल</th><td>ऑनलाइन आवेदन (<200 केबी), प्राधिकरण (<500 केबी), ईमेल, वेबपी और कस्टम</td></tr>
+        <tr><th>मेटाडेटा सुरक्षा</th><td>हेडर में EXIF, GPS और कैमरा डेटा को पूरी तरह से हटाना</td></tr>
+        <tr><th>बैच प्रसंस्करण</th><td>वैकल्पिक ज़िप निर्यात के साथ अनुक्रमिक बैच पाइपलाइन</td></tr>
+        <tr><th>वॉटरमार्क</th><td>आईडी प्रतियों और कॉपीराइट सुरक्षा के लिए कॉन्फ़िगर करने योग्य टेक्स्ट ओवरले</td></tr>
+        <tr><th>भाषाएँ</th><td>12 भाषाएँ (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>डेटा सुरक्षा और क्लाउड</th><td>स्मार्टफोन पर 100% स्थानीय · सर्वर पर निजी फ़ोटो अपलोड नहीं</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
+      <p>ऑरा इमेज कन्वर्टर और कंप्रेसर प्रो और सुरक्षित इमेज ऑप्टिमाइजेशन के बारे में आपको जो कुछ जानने की जरूरत है।</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>क्या मेरी तस्वीरें या आईडी की प्रतियां किसी सर्वर पर अपलोड की जाएंगी?</h3>
+      <p>नहीं, कभी नहीं. ब्राउज़र में कई ऑनलाइन कन्वर्टर्स के विपरीत, ऑरा इमेज कन्वर्टर और कंप्रेसर प्रो आपके स्मार्टफोन की रैम में सभी छवियों को 100% स्थानीय रूप से प्रोसेस करता है।</p>
+    </div>
+    <div class="faq-item">
+      <h3>मैं 200 केबी से कम का एप्लिकेशन फोटो शार्प कैसे प्राप्त कर सकता हूं?</h3>
+      <p>बस तैयार प्रोफ़ाइल का चयन करें<em>"आवेदन (<200 KB)"</em>. ऐप आपके पोर्ट्रेट को 200KB की सीमा के तहत रेज़र-शार्प और सुरक्षित रखने के लिए स्वचालित रूप से रिज़ॉल्यूशन और JPG संपीड़न को समायोजित करता है।</p>
+    </div>
+    <div class="faq-item">
+      <h3>यदि मैं GPS और EXIF डेटा हटा दूं तो क्या छवि गुणवत्ता प्रभावित होगी?</h3>
+      <p>नहीं, EXIF ​​और स्थान डेटा को हटाने से फ़ाइल में केवल अदृश्य पाठ जानकारी हट जाती है - छवि पिक्सेल स्वयं अपरिवर्तित रहते हैं।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या मैं एक ही समय में कई छवियों का आकार भी कम कर सकता हूँ?</h3>
+      <p>हाँ. बैच मोड में, आप एक साथ कई फ़ोटो चुनते हैं, उन्हें अपनी चुनी हुई सेटिंग्स के साथ संपीड़ित करते हैं और उन्हें अपने डिवाइस पर सामूहिक रूप से सहेजते हैं।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या ऐप में कोई आवर्ती सदस्यता है?</h3>
+      <p>नहीं, एकल छवि रूपांतरण, संपीड़न और EXIF ​​हटाना उपयोग के लिए स्थायी रूप से निःशुल्क हैं। वैकल्पिक लाइफटाइम पास के साथ, आप ऐप को स्थायी रूप से विज्ञापन-मुक्त बना सकते हैं और एक बार की खरीदारी के साथ बैच प्रोसेसिंग सक्षम कर सकते हैं।</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖उचित व्यावहारिक मार्गदर्शिका</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">फ़ोटो से जीपीएस डेटा हटाएं और 200 केबी से कम की छवियों को संपीड़ित करें - बिना क्लाउड अपलोड के</span>
+      </div>
+      <a href="../ratgeber/gps-daten-loeschen.html" class="btn btn-gold">गाइड पढ़ें →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 ऑरा ऐपवर्क्स · मालिक: सेबस्टियन पियोनटेक</div>
+    <div class="footer-links">
+      <a href="../index.html">होम पेज</a>
+      <a href="../../impressum.html">छाप</a>
+      <a href="../../datenschutz.html">डेटा सुरक्षा</a>
+      <a href="mailto:support@aura-appworks.de">संपर्क करें</a>
+    </div>
+  </footer>
+</body>
+</html>

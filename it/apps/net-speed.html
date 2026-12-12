@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura NetSpeed Pro | Aura Appworks</title><meta name="description" content="Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo." /><link href="https://sebastianpiontek.github.io/it/apps/net-speed.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura NetSpeed ​​​​Pro – Test di velocità, analisi bufferbloat e radar WLAN | Aura App funziona</title>
+<meta content="Präziser Internet-Speedtest mit Download, Upload, Ping, Jitter, Paketverlust &amp; Bufferbloat-Bewertung (A+ bis F). Mit Live-Wandermonitor, Geigerzähler, DNS-Vergleich &amp; Tarif-Check." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/it/apps/net-speed.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/net-speed.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/net-speed.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/net-speed.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/net-speed.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/net-speed.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/net-speed.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/net-speed.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Torna alla panoramica</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Netspeed%20pro.webp" alt="Aura NetSpeed Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura NetSpeed Pro</h1></div><p class="lead">Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Prossimamente</span><a href="../../apps/net-speed.html" class="btn btn-outline">🌐 Vedi in home</a><a href="#vorteile" class="btn btn-outline">Scopri le funzioni</a></div><div class="checks"><div>✓ Elaborazione 100% locale</div><div>✓ Senza cloud né account</div><div>✓ Design AMOLED nero e oro</div><div>✓ Nessun abbonamento mensile</div></div></section><div class="sec-head" id="vorteile"><h2>Funzioni e vantaggi principali</h2><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Uso offline completo</h3><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Privacy sul dispositivo</h3><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Esportazione pulita</h3><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 lingue integrate</h3><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Acquisto singolo equo</h3><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p><ul><li>Elaborazione 100% locale</li><li>Senza cloud né account</li><li>Design AMOLED nero e oro</li><li>Nessun abbonamento mensile</li></ul></article></div><div class="sec-head"><h2>Eccellenza tecnica</h2></div><table><tbody><tr><th>Architettura</th><td>100% locale sul dispositivo</td></tr><tr><th>Piattaforma</th><td>Smartphone e tablet Android</td></tr><tr><th>Schermo</th><td>AMOLED (#000000) e oro (#D4AF37)</td></tr><tr><th>Lingue</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licenza</th><td>Base gratuita + pass Lifetime</td></tr><tr><th>Privacy</th><td>Zero caricamenti cloud · Germania</td></tr></tbody></table><div class="sec-head"><h2>Domande frequenti</h2></div><details class="faq-item"><summary>Uso offline completo — Aura NetSpeed Pro</summary><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p></details><details class="faq-item"><summary>Privacy sul dispositivo — Aura NetSpeed Pro</summary><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p></details><details class="faq-item"><summary>Esportazione pulita — Aura NetSpeed Pro</summary><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p></details><details class="faq-item"><summary>12 lingue integrate — Aura NetSpeed Pro</summary><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p></details><details class="faq-item"><summary>Acquisto singolo equo — Aura NetSpeed Pro</summary><p>Speed test completo (Download, Upload, Ping, Jitter, Bufferbloat) con monitor Wi-Fi dal vivo.</p></details><div class="guide-banner"><strong>📖 Aura NetSpeed Pro</strong><a href="../ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" class="btn btn-gold">Leggi la guida →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/net-speed.html">DE</a> <a href="../../en/apps/net-speed.html">EN</a> <a href="../../es/apps/net-speed.html">ES</a> <a href="../../fr/apps/net-speed.html">FR</a> <a href="../../hi/apps/net-speed.html">HI</a> <a href="../../it/apps/net-speed.html">IT</a> <a href="../../ja/apps/net-speed.html">JA</a> <a href="../../ko/apps/net-speed.html">KO</a> <a href="../../pl/apps/net-speed.html">PL</a> <a href="../../pt/apps/net-speed.html">PT</a> <a href="../../ru/apps/net-speed.html">RU</a> <a href="../../tr/apps/net-speed.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/net-speed.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Torna alla panoramica</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura NetSpeed Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Netspeed%20pro.webp"/>
+<div>
+<span class="badge">Diagnostica di rete e WiFi · v1.0 Pro</span>
+<h1>Aura NetSpeed Pro</h1>
+</div>
+</div>
+<p class="lead">Test di velocità di precisione e analisi WLAN senza tracciamento dei dati. Misura download, upload, ping, jitter, perdita di pacchetti e buffer bloat (gradi da A+ a F), incluso monitoraggio dell'escursione in tempo reale, contatore Geiger audio, confronto DNS, avviso di canale e rilevatore di frodi tariffarie locali.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Prossimamente</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Visualizza sulla pagina principale</a>
+        <a href="#funktionen" class="btn btn-outline">Scopri le funzioni</a>
+      </div>
+      <div class="checks">
+        <div>✓ Download, caricamento, ping, jitter e perdita di pacchetti</div>
+        <div>✓ Valutazione Bufferbloat (gradi da A+ a F)</div>
+        <div>✓ Monitor dell'escursione in tempo reale e contatore Geiger audio</div>
+        <div>✓ Rilevatore di frodi tariffarie e protocollo PDF/CSV</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Diagnostica di rete a livello di studio</h2>
+      <p>Progettato per l'ufficio domestico, i giochi, lo streaming e chiunque desideri trovare punti morti WiFi e controllare oggettivamente la propria connessione Internet.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Test di velocità Trias e bufferbloat</h3>
+        <p>Tachimetro intelligente preciso con numeri senza jitter, ago di memoria di picco, previsione pratica e valutazione della latenza di lavoro sotto carico.</p>
+        <ul>
+          <li>Download, caricamento, ping, jitter e perdita di pacchetti</li>
+          <li>Grado Bufferbloat (da A+ a F) per giochi e videochiamate</li>
+          <li>Classificazione pratica (streaming 4K, home office, gaming)</li>
+          <li>Scheda risultati divisibili e modalità di salvataggio del volume dei dati</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📡</div>
+        <h3>Monitoraggio delle escursioni in tempo reale e contatore Geiger</h3>
+        <p>Cammina per il tuo appartamento e riconosci immediatamente acusticamente e visivamente dove il segnale WiFi si sta indebolendo.</p>
+        <ul>
+          <li>Grafico storico continuo di 1 secondo</li>
+          <li>Contatore Geiger sintetico proporzionale al segnale</li>
+          <li>Allarme zona morta acustico e tattile</li>
+          <li>Mappatore delle zone morte per la marcatura della planimetria della stanza</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <h3>Test in 3 passaggi e confronto DNS</h3>
+        <p>Scopri se il tuo WiFi o l'ISP ti rallenta e confronta i server DNS più veloci.</p>
+        <ul>
+          <li>Controllo separato: Dispositivo ➔ Router ➔ Internet</li>
+          <li>Test di latenza in tempo reale per Cloudflare, Google, Quad9 e OpenDNS</li>
+          <li>Punteggio del tempo di caricamento del sito Web con un voto comprensibile</li>
+          <li>Advisor canale WiFi (canali 1, 6, 11 non sovrapposti)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>Rilevatore di frodi e rapporto di misurazione</h3>
+        <p>Confrontate direttamente la velocità misurata con i valori della vostra tariffa Internet prenotati contrattualmente.</p>
+        <ul>
+          <li>Confronto target/effettivo con chiara valutazione a semaforo</li>
+          <li>Confronto A/B di due misurazioni (ad esempio 2,4 vs. 5 GHz)</li>
+          <li>Analisi delle ore di punta (rilevamento delle ore di punta)</li>
+          <li>Esporta come report PDF o tabella CSV</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Storia locale e privacy</h3>
+        <p>Tutte le misurazioni, le denominazioni delle stanze e i confronti delle tariffe rimangono esclusivamente nel database locale del tuo dispositivo.</p>
+        <ul>
+          <li>Filtra per misurazioni Wi-Fi e cellulari</li>
+          <li>Nessun account utente, nessuna condivisione dei dati sulla posizione</li>
+          <li>Riferimento giuridicamente sicuro alla procedura ai sensi dell'articolo 57 TKG</li>
+          <li>Prova in qualsiasi momento la protezione dello schermo di arresto e riattivazione del blocco</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👑</div>
+        <h3>Design AMOLED e 12 lingue</h3>
+        <p>Display nitidissimo di notte e contrasto completo grazie alla modalità senior commutabile.</p>
+        <ul>
+          <li>AMOLED True Black (#000000) e oro champagne</li>
+          <li>Modalità Senior e contrasto per la massima leggibilità</li>
+          <li>12 lingue (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, JA, KO)</li>
+          <li>Abbonamento una tantum a vita invece di una trappola di abbonamento</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Eccellenza tecnica</h2>
+      <p>Sviluppato per risultati di misura riproducibili, carico minimo del sistema e completa memorizzazione dei dati locali.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Motore di misurazione</th><td>Misurazione HTTP/CDN multi-stream con AbortController e triade di latenza</td></tr>
+        <tr><th>Metriche di latenza</th><td>Ping, jitter, perdita di pacchetti e bufferbloat non caricati (gradi da A+ a F)</td></tr>
+        <tr><th>Diagnostica Wi-Fi</th><td>Monitor mobile dal vivo, contatore Geiger audio, test in 3 fasi e consulente del canale</td></tr>
+        <tr><th>Punto di riferimento DNS</th><td>Confronto della latenza in tempo reale (1.1.1.1, 8.8.8.8, 9.9.9.9, 208.67.222.222)</td></tr>
+        <tr><th>Documentazione</th><td>Cronologia del database indicizzato locale, confronto A/B, esportazione PDF e CSV</td></tr>
+        <tr><th>Avviso legale</th><td>Classificazione trasparente per l'orientamento privato (nota § 57 TKG)</td></tr>
+        <tr><th>lingue</th><td>12 lingue (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, JA, KO)</td></tr>
+        <tr><th>Protezione dei dati e cloud</th><td>100% locale sullo smartphone · Nessuna memorizzazione dei dati di misurazione sul server</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Domande frequenti</h2>
+      <p>Tutto quello che devi sapere su Aura NetSpeed Pro e sull'analisi della tua connessione Internet.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Cosa significa il grado Bufferbloat (da A+ a F)?</h3>
+      <p>Bufferbloat mostra quanto aumenta il tempo di risposta della tua linea (ping) mentre è in esecuzione contemporaneamente un download o upload di grandi dimensioni. Un buon voto (A o B) significa che le videochiamate e i giochi online rimangono fluidi anche a pieno carico.</p>
+    </div>
+    <div class="faq-item">
+      <h3>In che modo il monitor dell'escursione in tempo reale mi aiuta a trovare i punti morti?</h3>
+      <p>Avvia il monitor e cammini lentamente per il tuo appartamento. Il grafico in tempo reale e il contatore Geiger opzionale reagiscono ogni secondo ai cambiamenti del segnale, così puoi vedere immediatamente dietro quale muro si sta rompendo la WLAN.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Il verbale di misurazione in PDF conta come verbale ufficiale per una riduzione di prezzo?</h3>
+      <p>No. Il verbale di misurazione serve per l'orientamento e la documentazione privata. Per una procedura di verifica ufficiale per far valere diritti legali ai sensi del § 57 TKG è necessaria anche l'app desktop ufficiale dell'Agenzia federale delle reti sul cavo LAN.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Uno speed test utilizza molto volume di dati mobili?</h3>
+      <p>Sulle linee veloci vengono trasferiti diversi megabyte per una misurazione accurata. Quando sei in movimento sulla rete mobile puoi attivare in qualsiasi momento nelle impostazioni la modalità di risparmio del volume di dati.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Esiste un abbonamento ricorrente nell'app?</h3>
+      <p>No. Il test di velocità completo, il radar offline e le ultime 5 misurazioni possono essere utilizzati in modo permanente e gratuito. Con il Lifetime Pass opzionale puoi rendere l'app permanentemente priva di pubblicità e sbloccare tutte le diagnosi professionali con un acquisto una tantum.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guida pratica adeguata</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Download, ping, jitter e bufferbloat: ecco come puoi sapere se il tuo WiFi è stabile</span>
+      </div>
+      <a href="../ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" class="btn btn-gold">Leggi la guida →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Proprietario: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Pagina iniziale</a>
+      <a href="../../impressum.html">Impronta</a>
+      <a href="../../datenschutz.html">Protezione dei dati</a>
+      <a href="mailto:support@aura-appworks.de">Contatto</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,154 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura वॉइस रिकॉर्डर और वॉइस मेमो | Aura Appworks</title><meta name="description" content="Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।" /><link href="https://sebastianpiontek.github.io/hi/apps/diktiergeraet.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>ऑरा वॉयस रिकॉर्डर और वॉयस मेमो | ऑरा ऐपवर्क्स</title><meta content="Dein lokales Aufnahmestudio für Android. Sprachmemos, Meetings und Vorlesungen mit einem Tipp aufnehmen, mit Zeitstempeln markieren, im PIN-Tresor ablegen und im Wellenform-Studio schneiden – die Audioinhalte bleiben auf deinem Gerät." name="description"/><meta content="Aura Diktiergerät &amp; Sprachmemo | Aura Appworks" name="twitter:title"/><meta content="Dein lokales Aufnahmestudio für Android. Sprachmemos, Meetings und Vorlesungen mit einem Tipp aufnehmen, mit Zeitstempeln markieren, im PIN-Tresor ablegen und im Wellenform-Studio schneiden – die Audioinhalte bleiben auf deinem Gerät." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Diktiergerät &amp; Sprachmemo | Aura Appworks" property="og:title"/><meta content="Dein lokales Aufnahmestudio für Android. Sprachmemos, Meetings und Vorlesungen mit einem Tipp aufnehmen, mit Zeitstempeln markieren, im PIN-Tresor ablegen und im Wellenform-Studio schneiden – die Audioinhalte bleiben auf deinem Gerät." property="og:description"/><meta content="https://sebastianpiontek.github.io/apps/diktiergeraet.html" property="og:url"/><meta content="article" property="og:type"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.btn-soon{border:1px dashed rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold-light);cursor:default}
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+.shots{max-width:340px;margin:0 auto;text-align:center}.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
+.shots-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.shots-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;cursor:pointer}
+.shots-bar button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.network{max-width:880px;margin:18px auto 0}
+table{table-layout:fixed}th,td{overflow-wrap:anywhere}.lead,.feat-card,.faq-item,.checks div{overflow-wrap:anywhere}
+@media(max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}.grid-6{grid-template-columns:minmax(0,1fr)}}
+</style><link href="https://sebastianpiontek.github.io/hi/apps/diktiergeraet.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/diktiergeraet.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/es/apps/diktiergeraet.html" hreflang="es" rel="alternate"/>
@@ -11,4 +161,8 @@
 <link href="https://sebastianpiontek.github.io/pt/apps/diktiergeraet.html" hreflang="pt" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ru/apps/diktiergeraet.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/tr/apps/diktiergeraet.html" hreflang="tr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← मुख्य सूची पर लौटें</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" alt="Aura वॉइस रिकॉर्डर और वॉइस मेमो" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">ऑफ़िस और ऑडियो · विकास जारी है</span><h1>Aura वॉइस रिकॉर्डर और वॉइस मेमो</h1></div><p class="lead">Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द उपलब्ध</span><a href="../../apps/diktiergeraet.html" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a><a href="#vorteile" class="btn btn-outline">फ़ीचर देखें</a></div><div class="checks"><div>✓ 100% डिवाइस पर प्रोसेसिंग</div><div>✓ बिना क्लाउड और लॉगिन</div><div>✓ AMOLED ब्लैक और गोल्ड डिज़ाइन</div><div>✓ कोई मासिक सब्सक्रिप्शन नहीं</div></div></section><div class="sec-head" id="vorteile"><h2>मुख्य फ़ीचर और लाभ</h2><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>ऑफ़लाइन प्रदर्शन</h3><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>स्थानीय गोपनीयता</h3><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>सटीक एक्सपोर्ट</h3><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 भाषाओं का समर्थन</h3><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>एक बार का उचित भुगतान</h3><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article></div><div class="sec-head"><h2>तकनीकी उत्कृष्टता</h2></div><table><tbody><tr><th>आर्किटेक्चर</th><td>100% ऑन-डिवाइस</td></tr><tr><th>प्लेटफ़ॉर्म</th><td>Android स्मार्टफोन और टैबलेट</td></tr><tr><th>डिस्प्ले</th><td>AMOLED (#000000) और गोल्ड (#D4AF37)</td></tr><tr><th>भाषाएँ</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>लाइसेंस</th><td>मुफ़्त बेस + Lifetime पास</td></tr><tr><th>गोपनीयता</th><td>क्लाउड अपलोड नहीं · जर्मनी</td></tr></tbody></table><div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न</h2></div><details class="faq-item"><summary>ऑफ़लाइन प्रदर्शन — Aura वॉइस रिकॉर्डर और वॉइस मेमो</summary><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p></details><details class="faq-item"><summary>स्थानीय गोपनीयता — Aura वॉइस रिकॉर्डर और वॉइस मेमो</summary><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p></details><details class="faq-item"><summary>सटीक एक्सपोर्ट — Aura वॉइस रिकॉर्डर और वॉइस मेमो</summary><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p></details><details class="faq-item"><summary>12 भाषाओं का समर्थन — Aura वॉइस रिकॉर्डर और वॉइस मेमो</summary><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p></details><details class="faq-item"><summary>एक बार का उचित भुगतान — Aura वॉइस रिकॉर्डर और वॉइस मेमो</summary><p>Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। एक टैप में वॉइस मेमो, मीटिंग और व्याख्यान रिकॉर्ड करें, टाइमस्टैम्प लगाएँ, PIN वॉल्ट में रखें और वेवफ़ॉर्म स्टूडियो में काटें-छाँटें – ऑडियो सामग्री आपके डिवाइस पर ही रहती है।</p></details><div class="guide-banner"><strong>📖 Aura वॉइस रिकॉर्डर और वॉइस मेमो</strong><a href="../ratgeber/sprachmemos-audioaufnahmen-offline.html" class="btn btn-gold">गाइड पढ़ें →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/diktiergeraet.html">DE</a> <a href="../../en/apps/diktiergeraet.html">EN</a> <a href="../../es/apps/diktiergeraet.html">ES</a> <a href="../../fr/apps/diktiergeraet.html">FR</a> <a href="../../hi/apps/diktiergeraet.html">HI</a> <a href="../../it/apps/diktiergeraet.html">IT</a> <a href="../../ja/apps/diktiergeraet.html">JA</a> <a href="../../ko/apps/diktiergeraet.html">KO</a> <a href="../../pl/apps/diktiergeraet.html">PL</a> <a href="../../pt/apps/diktiergeraet.html">PT</a> <a href="../../ru/apps/diktiergeraet.html">RU</a> <a href="../../tr/apps/diktiergeraet.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="x-default" rel="alternate"/>
+</head><body><header><div class="nav-wrap"><a href="../index.html#apps">← सिंहावलोकन पर वापस जाएँ</a><a class="brand" href="../index.html">AURA APPWORKS</a></div></header><main><section class="hero"><div class="hero-top"><img alt="Aura Diktiergerät &amp; Sprachmemo" class="hero-icon" height="96" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" width="96"/><div><span class="badge">कार्यालय एवं ऑडियो · विकास में</span><h1>ऑरा वॉयस रिकॉर्डर और वॉयस मेमो</h1></div></div><p class="lead">Android के लिए आपका स्थानीय रिकॉर्डिंग स्टूडियो। वॉयस मेमो, मीटिंग और लेक्चर को एक टैप से रिकॉर्ड करें, उन्हें टाइम स्टैम्प से चिह्नित करें, उन्हें पिन वॉल्ट में स्टोर करें और वेवफॉर्म स्टूडियो में संपादित करें - ऑडियो सामग्री आपके डिवाइस पर रहती है।</p><div class="btn-row"><span class="btn btn-soon">जल्द ही Google Play Store पर आ रहा है</span><a class="btn btn-outline" href="../index.html#apps">🌐 मुख्य पृष्ठ पर देखें</a><a class="btn btn-outline" href="#funktionen">कार्यों की खोज करें</a></div><div class="checks"><div>✓ M4A, OGG और WAV में 1-टैप रिकॉर्डिंग</div><div>✓ टाइमस्टैम्प टैग और श्रेणियां</div><div>✓ पिन वॉल्ट और ए/बी लूप</div><div>✓ लाइफटाइम पास के साथ तरंगरूप संपादन</div></div></section><div class="sec-head" id="funktionen"><h2>रिकॉर्ड करें, व्यवस्थित करें और काटें - बिना क्लाउड और सब्सक्रिप्शन के</h2><p>छात्रों, पेशेवरों और ऐसे किसी भी व्यक्ति के लिए योजना बनाई गई है जो अपनी कही गई बातों को विश्वसनीय रूप से रिकॉर्ड करना चाहता है और इसे निजी तौर पर प्रबंधित करना चाहता है।</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">🎙️</div><h3>1-त्वरित रिकॉर्डिंग टैप करें</h3><p>एक टैप से रिकॉर्डिंग प्रारंभ करें। मेमोरी के छोटे ब्लॉकों का उद्देश्य लंबे सत्रों को अधिक मजबूत बनाना है।</p><ul><li>कोई कृत्रिम समय सीमा नहीं - मेमोरी और बैटरी सीमा निर्धारित करते हैं</li><li>उसी रिकॉर्डिंग में रुकें और फिर से शुरू करें</li><li>ब्लॉक स्टोरेज मेमोरी बचाता है</li><li>इनकमिंग कॉल आने पर रिकॉर्डिंग रुक जाती है</li></ul></article><article class="feat-card"><div class="feat-icon">🎚️</div><h3>परिदृश्य प्रोफाइल</h3><p>अलग-अलग तकनीकी मान निर्धारित करने के बजाय प्रत्येक स्थिति के लिए सही गुणवत्ता चुनें।</p><ul><li>वॉयस मेमो: कॉम्पैक्ट और जगह बचाने वाला</li><li>बैठक एवं व्याख्यान: लंबे सत्रों के लिए संतुलित</li><li>48 kHz/256 kbit/s तक स्टूडियो HD (प्रो)</li><li>डिवाइस के आधार पर प्रारूप M4A/AAC, OGG और WAV</li></ul></article><article class="feat-card"><div class="feat-icon">🔖</div><h3>चिह्नांकन एवं व्यवस्था</h3><p>पूरी रिकॉर्डिंग सुने बिना बाद में महत्वपूर्ण भाग ढूंढें।</p><ul><li>रिकॉर्डिंग के दौरान टाइमस्टैम्प के साथ सोने का बुकमार्क</li><li>कार्य, अध्ययन और निजी जीवन के लिए श्रेणियाँ</li><li>नाम बदलें, क्रमबद्ध करें और खोजें</li><li>प्रति रिकॉर्डिंग प्लेबैक स्थिति सहेजी गई</li></ul></article><article class="feat-card"><div class="feat-icon">🔒</div><h3>स्थानीय पिन वॉल्ट</h3><p>गोपनीय रिकॉर्डिंग को निजी ऐप स्टोरेज में पिन के पीछे स्टोर करें।</p><ul><li>आधार में दो संरक्षित रिकॉर्डिंग</li><li>लाइफटाइम पास के साथ असीमित वॉल्ट स्थान</li><li>निजी ऐप क्षेत्र में भंडारण</li><li>नोट: पिन लॉक फ़ाइल एन्क्रिप्शन नहीं है</li></ul></article><article class="feat-card"><div class="feat-icon">🎧</div><h3>सीखने और टाइपिंग के लिए प्लेयर</h3><p>जितनी बार और जितनी जल्दी आपको आवश्यकता हो अंशों को सुनें।</p><ul><li>गति 0.5× से 2× तक</li><li>दस सेकंड आगे और पीछे कूदता है</li><li>व्यक्तिगत मार्ग के लिए ए/बी लूप</li><li>लंबे ब्रेक छोड़ें (प्रो)</li></ul></article><article class="feat-card"><div class="feat-icon">✂️</div><h3>वेवफॉर्म स्टूडियो (प्रो)</h3><p>रिकॉर्डिंग को ग्राफ़िक रूप से छोटा करें और वाक् बोधगम्यता में सुधार करें।</p><ul><li>सीधे तरंगरूप पर काटें</li><li>दिखाओ और छुपाओ</li><li>आवाज की स्पष्टता: कंप्रेसर के साथ हाई-पास फिल्टर</li><li>हैंड्स-फ़्री रिकॉर्डिंग के लिए VOX ध्वनि सक्रियण</li></ul></article></div><section hidden="" id="screenshots"><div class="sec-head"><h2>स्क्रीनशॉट</h2></div><div class="shots"><img alt="" height="680" loading="lazy" width="340"/><div class="shots-bar"><button aria-label="Zurück" type="button">‹</button><span data-count=""></span><button aria-label="Weiter" type="button">›</button></div></div></section><div class="sec-head"><h2>तकनीकी उत्कृष्टता</h2><p>नियोजित मुख्य डेटा - लंबी रिकॉर्डिंग, शांत संचालन और स्थानीय भंडारण के लिए डिज़ाइन किया गया।</p></div><table><tbody><tr><th>रिकॉर्डिंग प्रारूप</th><td>M4A/AAC, OGG और WAV - डिवाइस समर्थन पर निर्भर करता है</td></tr><tr><th>गुणवत्ता स्तर</th><td>वॉयस मेमो, मीटिंग और व्याख्यान, स्टूडियो एचडी 48 kHz / 256 kbit/s (प्रो) तक</td></tr><tr><th>प्लेबैक</th><td>0.5×-2× गति, दस सेकंड की छलांग, ए/बी लूप, सहेजी गई स्थिति</td></tr><tr><th>सुरक्षित</th><td>निजी ऐप स्टोरेज में पिन-संरक्षित क्षेत्र (2 स्थान निःशुल्क, प्रो के साथ असीमित)</td></tr><tr><th>संपादन स्टूडियो</th><td>तरंगरूप संपादन, फ़ेड इन/आउट, ध्वनि स्पष्टता - प्रति पास 60 मिनट तक (प्रो)</td></tr><tr><th>अनुमतियाँ</th><td>रिकॉर्डिंग के लिए माइक्रोफ़ोन; रिकॉर्डिंग चालू होने की सूचना</td></tr><tr><th>डेटा सुरक्षा और क्लाउड</th><td>ऑडियो सामग्री डिवाइस पर रहती है · कोई खाता नहीं · विज्ञापन और खरीदारी के लिए इंटरनेट की आवश्यकता होती है</td></tr><tr><th>भाषाएँ</th><td>12 भाषाएँ (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr><tr><th>कीमत</th><td>विज्ञापन के साथ निःशुल्क आधार · लाइफटाइम पास एकमुश्त €9.99 · कोई सदस्यता नहीं</td></tr><tr><th>पैकेज आईडी</th><td>de.auraappworks.voicerecorderpro</td></tr></tbody></table><div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न</h2><p>आरंभ करने से पहले आपको ऑरा वॉयस रिकॉर्डर और वॉयस मेमो के बारे में सब कुछ पता होना चाहिए।</p></div><div class="faq-item"><h3>क्या मेरी रिकॉर्डिंग क्लाउड पर अपलोड की जाएगी?</h3><p>नहीं, ऑडियो सामग्री केवल आपके डिवाइस पर स्थानीय रूप से संग्रहीत की जानी चाहिए; उपयोगकर्ता खाता उपलब्ध नहीं कराया गया है. Google Play के माध्यम से विज्ञापन, विज्ञापन सहमति और खरीदारी के लिए अभी भी इंटरनेट कनेक्शन की आवश्यकता हो सकती है।</p></div><div class="faq-item"><h3>मैं एक बार में कितनी देर तक रिकॉर्ड कर सकता हूँ?</h3><p>किसी कृत्रिम समय सीमा की योजना नहीं बनाई गई है. मुफ़्त मेमोरी, बैटरी और एंड्रॉइड के पृष्ठभूमि नियमों का सीमित प्रभाव पड़ता है। किसी महत्वपूर्ण मीटिंग से पहले स्क्रीन लॉक करके लंबे सत्र आज़माएं।</p></div><div class="faq-item"><h3>क्या पिन में एन्क्रिप्ट की गई रिकॉर्डिंग सुरक्षित हैं?</h3><p>पिन ऐप के भीतर पहुंच की सुरक्षा करता है और लोगों की नज़रों को दूर रखता है। यह स्वचालित रूप से फ़ाइलों का क्रिप्टोग्राफ़िक एन्क्रिप्शन नहीं है। इसके अतिरिक्त, अपने स्मार्टफोन पर डिवाइस लॉक का उपयोग करें।</p></div><div class="faq-item"><h3>क्या मैं बातचीत और बैठकें रिकॉर्ड कर सकता हूँ?</h3><p>केवल इसमें शामिल सभी लोगों की आवश्यक सहमति के साथ। अनधिकृत रिकॉर्डिंग के कानूनी परिणाम हो सकते हैं. प्रवेश से पहले यह स्पष्ट करें - ऐप कानूनी सलाह का विकल्प नहीं है।</p></div><div class="faq-item"><h3>क्या कोई सदस्यता है?</h3><p>नहीं, आधार का उपयोग विज्ञापन के साथ निःशुल्क किया जा सकता है। €9.99 का लाइफटाइम पास एक बार की खरीदारी है और इसका उद्देश्य विज्ञापन हटाना और स्टूडियो एचडी, वीओएक्स, असीमित वॉल्ट स्पेस और वेवफॉर्म एडिटिंग को अनलॉक करना है। अंतिम कीमत Google Play Store में प्रदर्शित की जाएगी।</p></div><div class="guide-banner"><div><strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖उचित व्यावहारिक मार्गदर्शिका</strong><span style="color: var(--muted); font-size: 0.92rem;">क्लाउड के बिना वॉयस मेमो: रोजमर्रा की जिंदगी में रिकॉर्डिंग, सुरक्षा और संपादन</span></div><a class="btn btn-gold" href="../ratgeber/sprachmemos-audioaufnahmen-offline.html">गाइड पढ़ें →</a></div><p class="notice">नियोजित कार्यक्षमता - ऐप विकासाधीन है। प्रकाशन से पहले व्यक्तिगत कार्य बदल सकते हैं।</p></main><footer><div class="footer-bottom-bar"><p>© 2027 ऑरा ऐपवर्क्स · सेबेस्टियन पियोनटेक। सर्वाधिकार सुरक्षित।</p><p class="footer-links"><a href="../../impressum.html">छाप</a><a href="../../datenschutz.html">डेटा सुरक्षा</a><a href="../../nutzungsbedingungen.html">उपयोग की शर्तें</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">ऑरा ऐपवर्क्स NoCloud PDF और NoCloud Studio सहित सभी प्लेटफार्मों के लिए छत्र ब्रांड है। गाइड और एंड्रॉइड एप्लिकेशन ऑरा ऐपवर्क्स की कॉपीराइट पेशकश हैं।</p><p class="footer-network-names">नोक्लाउड पीडीएफ · नोक्लाउड स्टूडियो</p></div></footer><script>(async()=>{const box=document.getElementById('screenshots'),img=box.querySelector('img'),count=box.querySelector('[data-count]'),urls=[];
+for(let i=1;;i++){const src="../"+'Bilder-Fotos/screens/'+"diktiergeraet"+'-'+i+'.webp';const ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src});if(!ok)break;urls.push(src)}
+if(!urls.length)return;let n=0;const show=()=>{img.src=urls[n];img.alt=document.querySelector('h1').textContent+' – '+(n+1)+' / '+urls.length;count.textContent=(n+1)+' / '+urls.length};
+box.querySelectorAll('button').forEach((b,k)=>{b.hidden=urls.length<2;b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()}});box.hidden=false;show()})();</script></body></html>

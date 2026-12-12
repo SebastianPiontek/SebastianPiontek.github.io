@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Trener Testów Kwalifikacyjnych | Aura Appworks</title><meta name="description" content="Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów." /><link href="https://sebastianpiontek.github.io/pl/apps/einstellungstrainer.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trener testów umiejętności Aura – symulator egzaminu dla policji, celników i administracji | Aplikacja Aura</title>
+<meta content="Realistischer Einstellungstest-Simulator für 9 Berufsfelder (Polizei, Bundeswehr, Zoll, Feuerwehr, Justiz, Verwaltung, Finanzamt, Bahn &amp; Industrie) inkl. 60s-Timer, d2-Test &amp; Fehler-Trainer." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/pl/apps/einstellungstrainer.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/einstellungstrainer.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/einstellungstrainer.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/einstellungstrainer.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/einstellungstrainer.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/einstellungstrainer.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/einstellungstrainer.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/einstellungstrainer.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Powrót do przeglądu</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura-Einstellungs-Trainer.webp" alt="Aura Trener Testów Kwalifikacyjnych" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Trener Testów Kwalifikacyjnych</h1></div><p class="lead">Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Wkrótce dostępne</span><a href="../../apps/einstellungstrainer.html" class="btn btn-outline">🌐 Zobacz na głównej</a><a href="#vorteile" class="btn btn-outline">Poznaj funkcje</a></div><div class="checks"><div>✓ Przetwarzanie 100% lokalne</div><div>✓ Bez chmury i konta</div><div>✓ Styl AMOLED czerń i złoto</div><div>✓ Bez miesięcznej subskrypcji</div></div></section><div class="sec-head" id="vorteile"><h2>Najważniejsze funkcje i zalety</h2><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Praca offline</h3><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Lokalna prywatność</h3><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Czysty eksport plików</h3><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 języków w aplikacji</h3><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Uczciwy zakup jednorazowy</h3><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p><ul><li>Przetwarzanie 100% lokalne</li><li>Bez chmury i konta</li><li>Styl AMOLED czerń i złoto</li><li>Bez miesięcznej subskrypcji</li></ul></article></div><div class="sec-head"><h2>Doskonałość techniczna</h2></div><table><tbody><tr><th>Architektura</th><td>100% lokalnie na urządzeniu</td></tr><tr><th>Platforma</th><td>Smartfony i tablety Android</td></tr><tr><th>Ekran</th><td>AMOLED (#000000) i złoto (#D4AF37)</td></tr><tr><th>Języki</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licencja</th><td>Darmowa baza + Lifetime Pass</td></tr><tr><th>Prywatność</th><td>Zero wysyłania do chmury · Niemcy</td></tr></tbody></table><div class="sec-head"><h2>Najczęściej zadawane pytania</h2></div><details class="faq-item"><summary>Praca offline — Aura Trener Testów Kwalifikacyjnych</summary><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p></details><details class="faq-item"><summary>Lokalna prywatność — Aura Trener Testów Kwalifikacyjnych</summary><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p></details><details class="faq-item"><summary>Czysty eksport plików — Aura Trener Testów Kwalifikacyjnych</summary><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p></details><details class="faq-item"><summary>12 języków w aplikacji — Aura Trener Testów Kwalifikacyjnych</summary><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p></details><details class="faq-item"><summary>Uczciwy zakup jednorazowy — Aura Trener Testów Kwalifikacyjnych</summary><p>Symulator egzaminów do policji, służby celnej i administracji z testem d2 i powtórką błędów.</p></details><div class="guide-banner"><strong>📖 Aura Trener Testów Kwalifikacyjnych</strong><a href="../ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" class="btn btn-gold">Czytaj poradnik →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/einstellungstrainer.html">DE</a> <a href="../../en/apps/einstellungstrainer.html">EN</a> <a href="../../es/apps/einstellungstrainer.html">ES</a> <a href="../../fr/apps/einstellungstrainer.html">FR</a> <a href="../../hi/apps/einstellungstrainer.html">HI</a> <a href="../../it/apps/einstellungstrainer.html">IT</a> <a href="../../ja/apps/einstellungstrainer.html">JA</a> <a href="../../ko/apps/einstellungstrainer.html">KO</a> <a href="../../pl/apps/einstellungstrainer.html">PL</a> <a href="../../pt/apps/einstellungstrainer.html">PT</a> <a href="../../ru/apps/einstellungstrainer.html">RU</a> <a href="../../tr/apps/einstellungstrainer.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/einstellungstrainer.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Powrót do przeglądu</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Einstellungstest-Trainer App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura-Einstellungs-Trainer.webp"/>
+<div>
+<span class="badge">Test kariery, autorytetów i umiejętności · v1.0 Pro</span>
+<h1>Trener testów umiejętności aury</h1>
+</div>
+</div>
+<p class="lead">Twój kompletny symulator egzaminu dla policji, Bundeswehry, celników, zawodowej straży pożarnej, więziennictwa, administracji, urzędu skarbowego, kolei i służby publicznej. Zawiera 4 duże katalogi pytań, licznik pytań indywidualnych z lat 60., test koncentracji d2, dyktando luk, inteligentny trener błędów i przewodnik po rozmowie kwalifikacyjnej. 100% offline.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Już wkrótce</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Zobacz na stronie głównej</a>
+        <a href="#funktionen" class="btn btn-outline">Odkryj funkcje</a>
+      </div>
+      <div class="checks">
+        <div>✓ 9 dziedzin zawodowych i 2 kariery (mD / gD)</div>
+        <div>✓ Timer z lat 60., test d2 i dyktowanie przerwy</div>
+        <div>✓ Inteligentny trener błędów (powtarzanie w odstępach)</div>
+        <div>✓ Przewodnik po testach sportowych i rozmowach kwalifikacyjnych</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Ukierunkowane przygotowanie do wymarzonej pracy</h2>
+      <p>Opracowany dla kandydatów w służbach publicznych, organach bezpieczeństwa i przemyśle - można z niego korzystać całkowicie offline w pociągu, w domu lub podczas przerwy.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <h3>9 dziedzin zawodowych i 2 kariery</h3>
+        <p>Wybierz swój dokładny cel i trenuj odpowiednio do szkolenia/usługi dla średniozaawansowanych lub podwójnej nauki/usługi dla seniorów.</p>
+        <ul>
+          <li>Policja, Bundeswehra, służby celne, straż pożarna i system więzienny</li>
+          <li>Administracja, urząd skarbowy, kolej i służba publiczna</li>
+          <li>Do 3 oddzielnych profili nauki z odliczaniem daty egzaminu</li>
+          <li>Usługa średnia (35 pytań) i usługa wyższa (45 pytań)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>4 duże katalogi i dyktando luk</h3>
+        <p>Opanuj wszystkie klasyczne obszary egzaminacyjne, w tym zintegrowany arkusz arytmetyczny i dwa tryby dyktowania.</p>
+        <ul>
+          <li>Matematyka (reguła trzech, procent, odsetki, ułamki zwykłe) z papierem ściernym</li>
+          <li>Poznanie i logika (szereg liczbowy, analogie, sylogizmy)</li>
+          <li>Kompetencja językowa i dyktando (tryb czytania + tryb czytania 4s)</li>
+          <li>Wiedza ogólna, stan, prawo, testy pamięci i skrzynka pocztowa</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Symulator egzaminu i timer z lat 60</h3>
+        <p>Trenuj w rzeczywistych warunkach egzaminacyjnych, bez powielania pytań w ramach jednej serii.</p>
+        <ul>
+          <li>Timer całkowity 45 minut + timer indywidualny 60 sekund w trybie wyższej jakości</li>
+          <li>Oficjalny system ocen (1-6) i skala 0-15 punktów</li>
+          <li>Konkretna lista słabych punktów po każdym teście testowym</li>
+          <li>Przejdź do ukierunkowanego treningu słabych punktów jednym dotknięciem</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Test koncentracji d2 i trener błędów</h3>
+        <p>Wyostrz swoją uwagę pod presją czasu i systematycznie powtarzaj pytania, na które udzielono błędnych odpowiedzi, aż nabierzesz pewności.</p>
+        <ul>
+          <li>60-sekundowe dopasowywanie znaków d2 pod presją czasu</li>
+          <li>Inteligentny trener błędów (rozwiązuj dwa razy bez błędów do opanowania)</li>
+          <li>Codzienne wyzwanie składające się z 10 pytań i lista ulubionych</li>
+          <li>Zrozumiałe rozwiązania każdego zadania</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎤</div>
+        <h3>Ściągawka Formuły, sport i wywiad</h3>
+        <p>Przygotuj się nie tylko do egzaminu pisemnego, ale także do testu sportowego i rozmowy kwalifikacyjnej.</p>
+        <ul>
+          <li>40 kompaktowych ściągawek do formuł i reguł z filtrem wyszukiwania</li>
+          <li>Lista kontrolna testów sportowych dla policji, sił zbrojnych, służb celnych i straży pożarnej</li>
+          <li>40 typowych pytań do rozmowy kwalifikacyjnej i pytań stresowych z przykładowymi odpowiedziami</li>
+          <li>Wszystko składa się z 5 faz rozmowy</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Radar Opportunity i certyfikat białego druku</h3>
+        <p>Śledź swój rzeczywisty postęp w nauce w 5 osiach i eksportuj przegląd szkoleń w formacie PDF.</p>
+        <ul>
+          <li>5-osiowa pajęczyna (matematyka, logika, język, wiedza, koncentracja)</li>
+          <li>Analiza przeszkód nokautowych i rzeczywisty 7-dniowy trend postępu</li>
+          <li>9:16 Udostępnij certyfikat i oszczędzający atrament biały druk PDF</li>
+          <li>100% offline, tryb AMOLED czarny i starszy/kontrastowy</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Doskonałość techniczna</h2>
+      <p>Zaprojektowany z myślą o realistycznych symulacjach egzaminów, pełnej dostępności offline i przejrzystym pomiarze postępów.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Pola zawodowe</th><td>9 punktów kontaktowych (policja, Bundeswehra, służby celne, straż pożarna, wymiar sprawiedliwości, administracja itp.)</td></tr>
+        <tr><th>Silnik symulacyjny</th><td>Losowanie bez zamiany, 45 min. licznik czasu i indywidualny pasek pytań z lat 60. (gD)</td></tr>
+        <tr><th>Koncentracja i dyktando</th><td>60-sekundowy test d2 + dyktando w przerwie (tryb odczytu TTS i przeglądania 4 s)</td></tr>
+        <tr><th>System uczenia się</th><td>Trener błędów powtarzania odstępów, ulubione i 40 ściągawek z zasadami</td></tr>
+        <tr><th>Proces selekcji plus</th><td>Listy kontrolne testów sportowych w serwisie i 40 pytań do rozmowy kwalifikacyjnej w ośrodku oceny</td></tr>
+        <tr><th>Profil i przechowywanie danych</th><td>Do 3 oddzielnych profili edukacyjnych w lokalnym IndexedDB (Dexie.js)</td></tr>
+        <tr><th>Eksport i wygoda</th><td>Certyfikat 9:16, biały druk PDF, tryb czarno-jasny AMOLED</td></tr>
+        <tr><th>Ochrona danych i chmura</th><td>100% lokalnie na smartfonie · Brak konta użytkownika, brak śledzenia nauki</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Często zadawane pytania</h2>
+      <p>Wszystko, co musisz wiedzieć o trenerze testów umiejętności Aura i przygotowaniach do egzaminu.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Jaka jest różnica pomiędzy obsługą średnią i wyższą w symulatorze?</h3>
+      <p>w<strong>Średni serwis/szkolenie</strong>rozwiązujesz 35 pytań w 45 minut. w<strong>Wyższa usługa/studia dualne</strong>Egzamin składa się z 45 pytań w 45 minut – na każde pytanie przypada również 60-sekundowy licznik czasu, co przygotowuje Cię na dużą presję czasu.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Czy mogę ćwiczyć dyktando w trybie gap w podróży, bez słuchawek?</h3>
+      <p>Tak. Oprócz trybu czytania (przetwarzania tekstu na mowę) dostępny jest tryb awaryjny<em>„Bez dźwięku: wyświetl zdanie przez 4 sekundy”</em>– zdanie jest pokazywane krótko, następnie ukrywane i uzupełniane są luki z pamięci.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Czy aplikacja działa całkowicie bez połączenia z Internetem?</h3>
+      <p>Tak, 100%. Wszystkie katalogi pytań, symulacje, test koncentracji d2, arkusze zdrapek, ściągawki i statystyki dotyczące nauki są przechowywane lokalnie na urządzeniu.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Czy dobry wynik na symulatorze gwarantuje zdanie prawdziwego testu umiejętności?</h3>
+      <p>Nie. Wszystkie oceny, punkty i analizy możliwości służą jako realistyczna orientacja szkoleniowa w celu optymalnego przygotowania, ale nie stanowią oficjalnej gwarancji przydatności.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Czy w aplikacji dostępna jest subskrypcja cykliczna?</h3>
+      <p>Nie. Z pierwszych dwóch podsekcji każdego katalogu, dziennego wyzwania i pełnego testu próbnego można korzystać stale i bezpłatnie. Dzięki opcjonalnej przepustce Lifetime Pass możesz trwale pozbyć się reklam w aplikacji i odblokować całą zawartość na całym urządzeniu dla wszystkich 3 profili.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Odpowiedni praktyczny przewodnik</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Test rekrutacyjny na policję, urząd celny i administrację: test koncentracji d2 i wskazówki egzaminacyjne</span>
+      </div>
+      <a href="../ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" class="btn btn-gold">Przeczytaj poradnik →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Właściciel: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Strona główna</a>
+      <a href="../../impressum.html">Odcisk</a>
+      <a href="../../datenschutz.html">Ochrona danych</a>
+      <a href="mailto:support@aura-appworks.de">Kontakt</a>
+    </div>
+  </footer>
+</body>
+</html>

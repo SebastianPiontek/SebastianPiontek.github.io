@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura ZIP и Архиватор Pro | Aura Appworks</title><meta name="description" content="Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром." /><link href="https://sebastianpiontek.github.io/ru/apps/zip-extractor.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura ZIP & Archive Unpacker Pro – ZIP, RAR, 7Z и AES-256 для Android | Аура Appworks</title>
+<meta content="Öffne ZIP, RAR, 7Z, TAR &amp; TAR.GZ 100 % offline auf Android. Erstelle Archive mit AES-256-Verschlüsselung, Passwortgenerator, Split-Archiven, CRC32-Check und Quick-Peek-Vorschau." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ru/apps/zip-extractor.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/zip-extractor.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/zip-extractor.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/zip-extractor.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/zip-extractor.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/zip-extractor.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/zip-extractor.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/zip-extractor.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Назад к обзору</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp" alt="Aura ZIP и Архиватор Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura ZIP и Архиватор Pro</h1></div><p class="lead">Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Скоро будет доступно</span><a href="../../apps/zip-extractor.html" class="btn btn-outline">🌐 На главную</a><a href="#vorteile" class="btn btn-outline">Смотреть функции</a></div><div class="checks"><div>✓ 100% локальная обработка</div><div>✓ Без облака и регистрации</div><div>✓ Дизайн AMOLED чёрный и золото</div><div>✓ Без ежемесячной подписки</div></div></section><div class="sec-head" id="vorteile"><h2>Ключевые функции и преимущества</h2><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Работа офлайн</h3><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Локальная приватность</h3><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Чистый экспорт файлов</h3><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 встроенных языков</h3><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Разовая покупка без подписок</h3><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article></div><div class="sec-head"><h2>Техническое совершенство</h2></div><table><tbody><tr><th>Архитектура</th><td>100% локально на устройстве</td></tr><tr><th>Платформа</th><td>Смартфоны и планшеты Android</td></tr><tr><th>Экран</th><td>AMOLED (#000000) и золото (#D4AF37)</td></tr><tr><th>Языки</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Лицензия</th><td>Бесплатная база + Lifetime Pass</td></tr><tr><th>Приватность</th><td>Без загрузки в облако · Германия</td></tr></tbody></table><div class="sec-head"><h2>Частые вопросы</h2></div><details class="faq-item"><summary>Работа офлайн — Aura ZIP и Архиватор Pro</summary><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p></details><details class="faq-item"><summary>Локальная приватность — Aura ZIP и Архиватор Pro</summary><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p></details><details class="faq-item"><summary>Чистый экспорт файлов — Aura ZIP и Архиватор Pro</summary><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p></details><details class="faq-item"><summary>12 встроенных языков — Aura ZIP и Архиватор Pro</summary><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p></details><details class="faq-item"><summary>Разовая покупка без подписок — Aura ZIP и Архиватор Pro</summary><p>Распаковка ZIP, RAR, 7Z и TAR.GZ офлайн с шифрованием AES-256 и быстрым предпросмотром.</p></details><div class="guide-banner"><strong>📖 Aura ZIP и Архиватор Pro</strong><a href="../ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" class="btn btn-gold">Читать руководство →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/zip-extractor.html">DE</a> <a href="../../en/apps/zip-extractor.html">EN</a> <a href="../../es/apps/zip-extractor.html">ES</a> <a href="../../fr/apps/zip-extractor.html">FR</a> <a href="../../hi/apps/zip-extractor.html">HI</a> <a href="../../it/apps/zip-extractor.html">IT</a> <a href="../../ja/apps/zip-extractor.html">JA</a> <a href="../../ko/apps/zip-extractor.html">KO</a> <a href="../../pl/apps/zip-extractor.html">PL</a> <a href="../../pt/apps/zip-extractor.html">PT</a> <a href="../../ru/apps/zip-extractor.html">RU</a> <a href="../../tr/apps/zip-extractor.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/zip-extractor.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Вернуться к обзору</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura ZIP &amp; Archiv Entpacker Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp"/>
+<div>
+<span class="badge">Файлы, архивы и безопасность · v1.0 Pro</span>
+<h1>Aura ZIP и распаковка архивов Pro</h1>
+</div>
+</div>
+<p class="lead">Ваша мощная студия архивирования и шифрования для Android. Распаковывает архивы ZIP, RAR, 7Z, TAR и TAR.GZ на 100% в автономном режиме через локальную WebAssembly и создает собственные пакеты с защитой паролем AES-256, разделенными архивами, проверкой целостности CRC32 и предварительным просмотром Quick Peek.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Скоро</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Посмотреть на главной странице</a>
+        <a href="#funktionen" class="btn btn-outline">Откройте для себя функции</a>
+      </div>
+      <div class="checks">
+        <div>✓ Распаковывает ZIP, RAR, 7Z, TAR и TAR.GZ.</div>
+        <div>✓ 100% автономная WebAssembly без облака</div>
+        <div>✓ Генератор шифрования и паролей AES-256</div>
+        <div>✓ Быстрый просмотр и разделение архивов</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Открывайте, проверяйте и надежно шифруйте архивы</h2>
+      <p>Разработано для офиса, учебы и технологий: ни один конфиденциальный файл не покидает ваш смартфон при упаковке или распаковке.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔓</div>
+        <h3>Распаковщик ZIP, RAR, 7Z, TAR и GZ</h3>
+        <p>Открывайте все распространенные форматы архивов прямо на своем смартфоне — совершенно без Интернета благодаря локально встроенным движкам WebAssembly.</p>
+        <ul>
+          <li>Поддерживается<code>.zip</code>, <code>.rar</code>, <code>.7z</code>, <code>.tar</code>&<code>.tar.gz</code>(ТГЗ)</li>
+          <li>Очистить дерево каталогов с функцией поиска и сортировки</li>
+          <li>Сохраняет все структуры подпапок в чистоте при распаковке.</li>
+          <li>Также работает безупречно в режиме полета.</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>Упаковщики ZIP, TAR и TAR.GZ</h3>
+        <p>Объедините документы, фотографии или папки проектов в компактные архивы с прозрачным отображением экономии места.</p>
+        <ul>
+          <li>Создано<code>.zip</code>, <code>.tar</code>и сильно сжатый<code>.tar.gz</code></li>
+          <li>Выбираемые уровни сжатия от 0 (Сохранить) до 9 (Максимум).</li>
+          <li>Карта результатов с исходным размером и экономией в процентах</li>
+          <li>Уведомление о защите оперативной памяти для больших пакетов данных (> 200 МБ)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>Защита AES-256 и генератор паролей</h3>
+        <p>Защитите конфиденциальные контракты, платежные ведомости или налоговые документы с помощью надежной шифрования перед отправкой их по электронной почте.</p>
+        <ul>
+          <li>Шифрование паролей AES-256 для создаваемых архивов</li>
+          <li>Встроенный криптографический генератор случайных паролей.</li>
+          <li>Копирование в один клик для быстрого обмена</li>
+          <li>Также безопасно извлекает архивы, защищенные паролем, локально.</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👁️</div>
+        <h3>Быстрый просмотр и индивидуальный выбор</h3>
+        <p>Экономьте время и место для хранения, просматривая или специально извлекая отдельные файлы непосредственно из архива.</p>
+        <ul>
+          <li>Прямой предварительный просмотр изображений, PDF-файлов и текстовых файлов</li>
+          <li>Автоматическое освобождение оперативной памяти при закрытии предварительного просмотра</li>
+          <li>Выборочный множественный выбор для отдельных файлов из больших архивов</li>
+          <li>Никакой лишней распаковки сотен дополнительных файлов</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✂️</div>
+        <h3>Разделение архивов и целостность CRC32</h3>
+        <p>Разделяйте большие файлы на предмет ограничения размера электронной почты и предварительно проверяйте загруженные архивы на наличие повреждений.</p>
+        <ul>
+          <li>Многотомные разделенные архивы (например, части по 10 МБ или 20 МБ)</li>
+          <li>Проверка контрольной суммы CRC32 без полной распаковки</li>
+          <li>Немедленно обнаруживает неправильные или неполные загрузки</li>
+          <li>Идеально подходит для отправки больших пакетов мультимедиа и документов.</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📱</div>
+        <h3>Прямое открытие, 12 языков и местный</h3>
+        <p>Открывайте архивы прямо из файловых менеджеров или мессенджеров — все файлы остаются на 100% конфиденциальными на вашем устройстве.</p>
+        <ul>
+          <li>Намерения Android (<code>ПОСМОТРЕТЬ</code>&<code>ОТПРАВИТЬ</code>) для немедленного импорта</li>
+          <li>Управление локальным архивом с фильтрами поиска и форматирования</li>
+          <li>AMOLED настоящий черный цвет и 12 языков</li>
+          <li>Одноразовый пожизненный пропуск вместо ловушки подписки</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Техническое совершенство</h2>
+      <p>Разработан для максимального разнообразия форматов, локальной скорости WebAssembly и бескомпромиссной безопасности данных.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Распаковать форматы</th><td>ЗИП, РАР (<code>узел-unrar-js</code>), 7З (<code>7z-васм</code>), ТАР & ТАР.ГЗ/ТГЗ</td></tr>
+        <tr><th>Форматы пакетов</th><td>ZIP, TAR и TAR.GZ с выбираемыми уровнями сжатия (0–9).</td></tr>
+        <tr><th>Офлайн-архитектура</th><td>100% локальные механизмы WASM – перезагрузка CDN не требуется</td></tr>
+        <tr><th>Шифрование</th><td>Защита паролем AES-256 + криптографический генератор случайных паролей</td></tr>
+        <tr><th>Предварительный просмотр и выбор</th><td>Быстрый просмотр (PDF, изображение, текст) с автоматической очисткой оперативной памяти больших двоичных объектов</td></tr>
+        <tr><th>Дополнительные инструменты</th><td>Многотомные разделенные архивы и проверка целостности CRC32</td></tr>
+        <tr><th>языки</th><td>12 языков (DE, EN, FR, ES, IT, PT, JA, PL, TR, RU, HI, KO)</td></tr>
+        <tr><th>Защита данных и облако</th><td>100% локально на смартфоне · Никакой передачи файлов на серверы</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Часто задаваемые вопросы</h2>
+      <p>Все, что вам нужно знать об Aura ZIP & Archive Unpacker Pro и безопасных архивах на Android.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Действительно ли распаковка файлов RAR и 7Z работает без Интернета?</h3>
+      <p>Да. Все необходимые механизмы распаковки (WebAssembly) включены непосредственно в приложение. Это откроет вам<code>.rar</code>-, <code>.7z</code>-, <code>.zip</code>- и<code>.tar.gz</code>- Архивирует даже в режиме полета без подключения.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Будут ли мои архивы или документы загружены на сервер?</h3>
+      <p>Нет, не в любое время. Все процессы упаковки, распаковки и шифрования выполняются исключительно локально в оперативной памяти и памяти устройства вашего смартфона.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Как защитить конфиденциальные файлы от отправки по электронной почте?</h3>
+      <p>Выберите свои документы на вкладке «Сжать», активируйте защиту паролем AES-256, сгенерируйте безопасный случайный пароль одним нажатием и поделитесь защищенным архивом напрямую по электронной почте или в мессенджере.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Что делает предварительный просмотр Quick Peek в распаковщике?</h3>
+      <p>С помощью Quick-Peek вы можете просмотреть один PDF-файл, фотографию или текстовый документ непосредственно в открытом архиве без необходимости предварительно распаковывать все остальные файлы на свой смартфон.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Есть ли в приложении повторяющаяся подписка?</h3>
+      <p>Нет. Полная распаковка всех форматов (ZIP, RAR, 7Z, TAR, GZ), проверка целостности и стандартная ZIP-упаковка бесплатны навсегда. С дополнительным Lifetime Pass вы навсегда избавите приложение от рекламы и разблокируете все профессиональные инструменты.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Соответствующее практическое руководство</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Открывайте ZIP, RAR и 7Z на Android и шифруйте файлы с помощью AES-256.</span>
+      </div>
+      <a href="../ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" class="btn btn-gold">Читать руководство →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Владелец: Себастьян Пионтек</div>
+    <div class="footer-links">
+      <a href="../index.html">Домашняя страница</a>
+      <a href="../../impressum.html">Выходные данные</a>
+      <a href="../../datenschutz.html">Защита данных</a>
+      <a href="mailto:support@aura-appworks.de">Контакт</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura ZIP और आर्काइव एक्सट्रैक्टर Pro | Aura Appworks</title><meta name="description" content="AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।" /><link href="https://sebastianpiontek.github.io/hi/apps/zip-extractor.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ऑरा ज़िप और आर्काइव अनपैकर प्रो - एंड्रॉइड के लिए ज़िप, आरएआर, 7जेड और एईएस-256 | ऑरा ऐपवर्क्स</title>
+<meta content="Öffne ZIP, RAR, 7Z, TAR &amp; TAR.GZ 100 % offline auf Android. Erstelle Archive mit AES-256-Verschlüsselung, Passwortgenerator, Split-Archiven, CRC32-Check und Quick-Peek-Vorschau." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/hi/apps/zip-extractor.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/zip-extractor.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/zip-extractor.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/zip-extractor.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/zip-extractor.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/zip-extractor.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/zip-extractor.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/zip-extractor.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← मुख्य सूची पर लौटें</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp" alt="Aura ZIP और आर्काइव एक्सट्रैक्टर Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</h1></div><p class="lead">AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द उपलब्ध</span><a href="../../apps/zip-extractor.html" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a><a href="#vorteile" class="btn btn-outline">फ़ीचर देखें</a></div><div class="checks"><div>✓ 100% डिवाइस पर प्रोसेसिंग</div><div>✓ बिना क्लाउड और लॉगिन</div><div>✓ AMOLED ब्लैक और गोल्ड डिज़ाइन</div><div>✓ कोई मासिक सब्सक्रिप्शन नहीं</div></div></section><div class="sec-head" id="vorteile"><h2>मुख्य फ़ीचर और लाभ</h2><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>ऑफ़लाइन प्रदर्शन</h3><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>स्थानीय गोपनीयता</h3><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>सटीक एक्सपोर्ट</h3><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 भाषाओं का समर्थन</h3><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>एक बार का उचित भुगतान</h3><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article></div><div class="sec-head"><h2>तकनीकी उत्कृष्टता</h2></div><table><tbody><tr><th>आर्किटेक्चर</th><td>100% ऑन-डिवाइस</td></tr><tr><th>प्लेटफ़ॉर्म</th><td>Android स्मार्टफोन और टैबलेट</td></tr><tr><th>डिस्प्ले</th><td>AMOLED (#000000) और गोल्ड (#D4AF37)</td></tr><tr><th>भाषाएँ</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>लाइसेंस</th><td>मुफ़्त बेस + Lifetime पास</td></tr><tr><th>गोपनीयता</th><td>क्लाउड अपलोड नहीं · जर्मनी</td></tr></tbody></table><div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न</h2></div><details class="faq-item"><summary>ऑफ़लाइन प्रदर्शन — Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</summary><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p></details><details class="faq-item"><summary>स्थानीय गोपनीयता — Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</summary><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p></details><details class="faq-item"><summary>सटीक एक्सपोर्ट — Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</summary><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p></details><details class="faq-item"><summary>12 भाषाओं का समर्थन — Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</summary><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p></details><details class="faq-item"><summary>एक बार का उचित भुगतान — Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</summary><p>AES-256 एन्क्रिप्शन और क्विक-पीक प्रीव्यू के साथ ZIP, RAR, 7Z और TAR.GZ ऑफ़लाइन खोलें।</p></details><div class="guide-banner"><strong>📖 Aura ZIP और आर्काइव एक्सट्रैक्टर Pro</strong><a href="../ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" class="btn btn-gold">गाइड पढ़ें →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/zip-extractor.html">DE</a> <a href="../../en/apps/zip-extractor.html">EN</a> <a href="../../es/apps/zip-extractor.html">ES</a> <a href="../../fr/apps/zip-extractor.html">FR</a> <a href="../../hi/apps/zip-extractor.html">HI</a> <a href="../../it/apps/zip-extractor.html">IT</a> <a href="../../ja/apps/zip-extractor.html">JA</a> <a href="../../ko/apps/zip-extractor.html">KO</a> <a href="../../pl/apps/zip-extractor.html">PL</a> <a href="../../pt/apps/zip-extractor.html">PT</a> <a href="../../ru/apps/zip-extractor.html">RU</a> <a href="../../tr/apps/zip-extractor.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/zip-extractor.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← सिंहावलोकन पर वापस जाएँ</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura ZIP &amp; Archiv Entpacker Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp"/>
+<div>
+<span class="badge">फ़ाइलें, पुरालेख एवं सुरक्षा · v1.0 प्रो</span>
+<h1>ऑरा ज़िप और आर्काइव अनजिपर प्रो</h1>
+</div>
+</div>
+<p class="lead">Android के लिए आपका शक्तिशाली संग्रह और एन्क्रिप्शन स्टूडियो। ZIP, RAR, 7Z, TAR और TAR.GZ आर्काइव्स को स्थानीय WebAssembly के माध्यम से 100% ऑफ़लाइन अनपैक करता है और AES-256 पासवर्ड सुरक्षा, स्प्लिट आर्काइव्स, CRC32 अखंडता जांच और क्विक पीक पूर्वावलोकन के साथ कस्टम पैकेज बनाता है।</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द आ रहा है</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a>
+        <a href="#funktionen" class="btn btn-outline">कार्यों की खोज करें</a>
+      </div>
+      <div class="checks">
+        <div>✓ ज़िप, RAR, 7Z, TAR और TAR.GZ को अनपैक करता है</div>
+        <div>✓ क्लाउड के बिना 100% ऑफ़लाइन वेबअसेंबली</div>
+        <div>✓ AES-256 एन्क्रिप्शन और पासवर्ड जनरेटर</div>
+        <div>✓ त्वरित झलक पूर्वावलोकन और विभाजित पुरालेख</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>अभिलेखागार खोलें, जांचें और सुरक्षित रूप से एन्क्रिप्ट करें</h2>
+      <p>कार्यालय, अध्ययन और प्रौद्योगिकी के लिए विकसित: पैकिंग या अनपैक करते समय कोई भी गोपनीय फ़ाइल आपके स्मार्टफोन को नहीं छोड़ती है।</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔓</div>
+        <h3>ज़िप, RAR, 7Z, TAR और GZ अनपैकर</h3>
+        <p>सभी सामान्य संग्रह प्रारूपों को सीधे अपने स्मार्टफोन पर खोलें - पूरी तरह से इंटरनेट के बिना, स्थानीय रूप से बंडल किए गए वेबअसेंबली इंजनों के लिए धन्यवाद।</p>
+        <ul>
+          <li>समर्थित<code>.ज़िप</code>, <code>.rar</code>, <code>.7z</code>, <code>.tar</code>&<code>.tar.gz</code>(टीजीजेड)</li>
+          <li>खोज और सॉर्टिंग फ़ंक्शन के साथ निर्देशिका ट्री साफ़ करें</li>
+          <li>अनपैक करते समय सभी सबफ़ोल्डर संरचनाओं को साफ़ रखता है</li>
+          <li>हवाई जहाज़ मोड में भी त्रुटिहीन रूप से काम करता है</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>ज़िप, TAR और TAR.GZ पैकर्स</h3>
+        <p>पारदर्शी भंडारण बचत प्रदर्शन के साथ अंतरिक्ष-बचत अभिलेखागार में दस्तावेज़ों, फ़ोटो या प्रोजेक्ट फ़ोल्डरों को बंडल करें।</p>
+        <ul>
+          <li>बनाया गया<code>.ज़िप</code>, <code>.tar</code>और अत्यधिक संकुचित<code>.tar.gz</code></li>
+          <li>चयन योग्य संपीड़न स्तर 0 (सहेजें) से 9 (अधिकतम) तक</li>
+          <li>मूल आकार और प्रतिशत में बचत के साथ परिणाम मानचित्र</li>
+          <li>बड़े डेटा पैकेट के लिए रैम सुरक्षा सूचना (> 200 एमबी)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>AES-256 सुरक्षा एवं पासवर्ड जनरेटर</h3>
+        <p>गोपनीय अनुबंधों, भुगतान पर्ची या कर दस्तावेजों को ईमेल के माध्यम से भेजने से पहले मजबूत क्रिप्टोग्राफी के साथ सुरक्षित रखें।</p>
+        <ul>
+          <li>निर्मित अभिलेखों के लिए AES-256 पासवर्ड एन्क्रिप्शन</li>
+          <li>अंतर्निहित क्रिप्टोग्राफ़िक यादृच्छिक पासवर्ड जनरेटर</li>
+          <li>त्वरित साझाकरण के लिए 1-क्लिक कॉपी</li>
+          <li>स्थानीय स्तर पर पासवर्ड से सुरक्षित अभिलेखों को भी सुरक्षित रूप से निकालता है</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👁️</div>
+        <h3>त्वरित झलक पूर्वावलोकन और व्यक्तिगत चयन</h3>
+        <p>सीधे संग्रह से अलग-अलग फ़ाइलों को देखकर या विशेष रूप से निकालकर समय और संग्रहण स्थान बचाएं।</p>
+        <ul>
+          <li>छवियों, पीडीएफ और पाठ फ़ाइलों का प्रत्यक्ष पूर्वावलोकन</li>
+          <li>पूर्वावलोकन बंद होने पर स्वचालित रैम रिलीज</li>
+          <li>बड़े संग्रहों से अलग-अलग फ़ाइलों के लिए चयनात्मक बहु-चयन</li>
+          <li>सैकड़ों अतिरिक्त फ़ाइलों की कोई अनावश्यक अनपैकिंग नहीं</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">✂️</div>
+        <h3>विभाजित अभिलेखागार और CRC32 अखंडता</h3>
+        <p>ईमेल आकार सीमा के लिए बड़ी फ़ाइलों को विभाजित करें और भ्रष्टाचार के लिए डाउनलोड किए गए अभिलेखों की पूर्व-जांच करें।</p>
+        <ul>
+          <li>मल्टी-वॉल्यूम स्प्लिट आर्काइव्स (उदाहरण के लिए 10 एमबी या 20 एमबी भाग)</li>
+          <li>पूर्ण अनपैकिंग के बिना CRC32 चेकसम परीक्षण</li>
+          <li>गलत या अपूर्ण डाउनलोड का तुरंत पता लगाता है</li>
+          <li>बड़े मीडिया और दस्तावेज़ पैकेज भेजने के लिए आदर्श</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📱</div>
+        <h3>सीधी शुरुआत, 12 भाषाएँ और स्थानीय</h3>
+        <p>फ़ाइल प्रबंधकों या मैसेंजर से सीधे संग्रह खोलें - सभी फ़ाइलें आपके डिवाइस पर 100% निजी रहती हैं।</p>
+        <ul>
+          <li>एंड्रॉइड इरादे (<code>देखें</code>&<code>भेजें</code>) तत्काल आयात के लिए</li>
+          <li>खोज एवं प्रारूप फ़िल्टर के साथ स्थानीय संग्रह प्रबंधन</li>
+          <li>AMOLED ट्रू ब्लैक और 12 भाषाएँ</li>
+          <li>सदस्यता जाल के बजाय एकमुश्त आजीवन पास</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>तकनीकी उत्कृष्टता</h2>
+      <p>अधिकतम प्रारूप विविधता, स्थानीय वेबअसेंबली गति और समझौता रहित डेटा सुरक्षा के लिए डिज़ाइन किया गया।</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>प्रारूपों को अनपैक करें</th><td>ज़िप, आरएआर (<code>नोड-अनरार-जे.एस</code>), 7Z (<code>7z-wasm</code>), TAR और TAR.GZ / TGZ</td></tr>
+        <tr><th>पैक प्रारूप</th><td>चयन योग्य संपीड़न स्तर (0-9) के साथ ज़िप, TAR और TAR.GZ</td></tr>
+        <tr><th>ऑफ़लाइन वास्तुकला</th><td>100% स्थानीय रूप से बंडल किए गए WASM इंजन - कोई CDN पुनः लोड करने की आवश्यकता नहीं है</td></tr>
+        <tr><th>एन्क्रिप्शन</th><td>AES-256 पासवर्ड सुरक्षा + क्रिप्टोग्राफ़िक रैंडम पासवर्ड जनरेटर</td></tr>
+        <tr><th>पूर्वावलोकन एवं चयन</th><td>स्वचालित ब्लॉब रैम क्लीनअप के साथ त्वरित झलक (पीडीएफ, छवि, पाठ)।</td></tr>
+        <tr><th>अतिरिक्त उपकरण</th><td>मल्टी-वॉल्यूम विभाजन अभिलेखागार और CRC32 अखंडता जांच</td></tr>
+        <tr><th>भाषाएँ</th><td>12 भाषाएँ (DE, EN, FR, ES, IT, PT, JA, PL, TR, RU, HI, KO)</td></tr>
+        <tr><th>डेटा सुरक्षा और क्लाउड</th><td>स्मार्टफोन पर 100% स्थानीय · सर्वर पर कोई फ़ाइल स्थानांतरण नहीं</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
+      <p>ऑरा ज़िप और आर्काइव अनपैकर प्रो और एंड्रॉइड पर सुरक्षित आर्काइव्स के बारे में आपको जो कुछ जानने की ज़रूरत है।</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>क्या RAR और 7Z फ़ाइलों को अनपैक करना वास्तव में इंटरनेट के बिना काम करता है?</h3>
+      <p>हाँ. सभी आवश्यक अनपैकिंग इंजन (वेबअसेंबली) सीधे ऐप में शामिल हैं। इससे आप खुल जायेंगे<code>.rar</code>-, <code>.7z</code>-, <code>.ज़िप</code>- और<code>.tar.gz</code>-बिना कनेक्शन के हवाई जहाज़ मोड में भी संग्रह।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या मेरे अभिलेख या दस्तावेज़ किसी सर्वर पर अपलोड किए जाएंगे?</h3>
+      <p>नहीं, किसी भी समय नहीं. सभी पैकिंग, अनपैकिंग और एन्क्रिप्शन प्रक्रियाएं विशेष रूप से आपके स्मार्टफोन की रैम और डिवाइस स्टोरेज में स्थानीय रूप से चलती हैं।</p>
+    </div>
+    <div class="faq-item">
+      <h3>मैं गोपनीय फ़ाइलों को ईमेल के माध्यम से भेजे जाने से कैसे सुरक्षित रख सकता हूँ?</h3>
+      <p>"कंप्रेस" टैब में अपने दस्तावेज़ चुनें, AES-256 पासवर्ड सुरक्षा सक्रिय करें, एक टैप से एक सुरक्षित यादृच्छिक पासवर्ड बनाएं और संरक्षित संग्रह को सीधे ईमेल या मैसेंजर के माध्यम से साझा करें।</p>
+    </div>
+    <div class="faq-item">
+      <h3>अनपैकर में क्विक पीक पूर्वावलोकन क्या करता है?</h3>
+      <p>क्विक-पीक के साथ आप अपने स्मार्टफ़ोन पर अन्य सभी फ़ाइलों को अनज़िप किए बिना सीधे एक खुले संग्रह में एक एकल पीडीएफ, फोटो या टेक्स्ट दस्तावेज़ देख सकते हैं।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या ऐप में कोई आवर्ती सदस्यता है?</h3>
+      <p>नहीं, सभी प्रारूपों (ZIP, RAR, 7Z, TAR, GZ) की पूर्ण अनपैकिंग, अखंडता जांच और मानक ज़िप पैकिंग स्थायी रूप से उपयोग के लिए निःशुल्क है। वैकल्पिक लाइफटाइम पास के साथ आप ऐप को स्थायी रूप से विज्ञापन-मुक्त बनाते हैं और सभी पेशेवर टूल अनलॉक करते हैं।</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖उचित व्यावहारिक मार्गदर्शिका</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">एंड्रॉइड पर ज़िप, RAR और 7Z खोलें और AES-256 के साथ फ़ाइलों को एन्क्रिप्ट करें</span>
+      </div>
+      <a href="../ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" class="btn btn-gold">गाइड पढ़ें →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 ऑरा ऐपवर्क्स · मालिक: सेबस्टियन पियोनटेक</div>
+    <div class="footer-links">
+      <a href="../index.html">होम पेज</a>
+      <a href="../../impressum.html">छाप</a>
+      <a href="../../datenschutz.html">डेटा सुरक्षा</a>
+      <a href="mailto:support@aura-appworks.de">संपर्क करें</a>
+    </div>
+  </footer>
+</body>
+</html>

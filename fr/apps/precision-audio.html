@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Precision Audio Pro | Aura Appworks</title><meta name="description" content="Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux." /><link href="https://sebastianpiontek.github.io/fr/apps/precision-audio.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Precision Audio Pro – Générateur de fréquence, nettoyeur de haut-parleurs et audiométrie | Applications Aura</title>
+<meta content="Präzisions-Frequenzgenerator (1 Hz–22 kHz) mit Sweep, Echtzeit-Oszilloskop, WAV-Export, Stereo-Phasen-Check, 165-Hz-Wasser-Auswurf, Binaural Beats, Rauschgenerator &amp; Hörselbsttest." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/fr/apps/precision-audio.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/precision-audio.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/precision-audio.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/precision-audio.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/precision-audio.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/precision-audio.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/precision-audio.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/precision-audio.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Retour à l’aperçu</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp" alt="Aura Precision Audio Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Precision Audio Pro</h1></div><p class="lead">Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Bientôt disponible</span><a href="../../apps/precision-audio.html" class="btn btn-outline">🌐 Voir sur l’accueil</a><a href="#vorteile" class="btn btn-outline">Découvrir les fonctions</a></div><div class="checks"><div>✓ Traitement 100 % local</div><div>✓ Sans cloud ni compte</div><div>✓ Design AMOLED noir et or</div><div>✓ Sans abonnement mensuel</div></div></section><div class="sec-head" id="vorteile"><h2>Fonctions et avantages clés</h2><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Mode hors ligne</h3><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Confidentialité locale</h3><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Exportation propre</h3><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 langues intégrées</h3><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Achat unique équitable</h3><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article></div><div class="sec-head"><h2>Excellence technique</h2></div><table><tbody><tr><th>Architecture</th><td>100 % locale sur l’appareil</td></tr><tr><th>Plateforme</th><td>Smartphones et tablettes Android</td></tr><tr><th>Écran</th><td>AMOLED (#000000) et or (#D4AF37)</td></tr><tr><th>Langues</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licence</th><td>Base gratuite + pass Lifetime</td></tr><tr><th>Confidentialité</th><td>Zéro envoi cloud · Allemagne</td></tr></tbody></table><div class="sec-head"><h2>Questions fréquentes</h2></div><details class="faq-item"><summary>Mode hors ligne — Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details><details class="faq-item"><summary>Confidentialité locale — Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details><details class="faq-item"><summary>Exportation propre — Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details><details class="faq-item"><summary>12 langues intégrées — Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details><details class="faq-item"><summary>Achat unique équitable — Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details><div class="guide-banner"><strong>📖 Aura Precision Audio Pro</strong><a href="../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" class="btn btn-gold">Lire le guide →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/precision-audio.html">DE</a> <a href="../../en/apps/precision-audio.html">EN</a> <a href="../../es/apps/precision-audio.html">ES</a> <a href="../../fr/apps/precision-audio.html">FR</a> <a href="../../hi/apps/precision-audio.html">HI</a> <a href="../../it/apps/precision-audio.html">IT</a> <a href="../../ja/apps/precision-audio.html">JA</a> <a href="../../ko/apps/precision-audio.html">KO</a> <a href="../../pl/apps/precision-audio.html">PL</a> <a href="../../pt/apps/precision-audio.html">PT</a> <a href="../../ru/apps/precision-audio.html">RU</a> <a href="../../tr/apps/precision-audio.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/precision-audio.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Retour à l'aperçu</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Precision Audio Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp"/>
+<div>
+<span class="badge">Laboratoire d'acoustique, d'audio et de son · v1.0 Pro</span>
+<h1>Aura Précision Audio Pro</h1>
+</div>
+</div>
+<p class="lead">Votre laboratoire audio et fréquence de haute précision pour Android. Génère des ondes sinusoïdales, carrées, triangulaires et en dents de scie de 1 Hz à 22 000 Hz avec balayage de fréquence, oscilloscope en temps réel et exportation WAV pure en studio - complétées par une vérification de phase stéréo, un nettoyeur de haut-parleur 165 Hz, des battements binauraux, un générateur de bruit et un auto-test d'écoute.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Bientôt disponible</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Voir sur la page principale</a>
+        <a href="#funktionen" class="btn btn-outline">Découvrez les fonctions</a>
+      </div>
+      <div class="checks">
+        <div>✓ Générateur de fréquence 1 Hz – 22 kHz & balayage</div>
+        <div>✓ Oscilloscope en temps réel et exportation WAV 16 bits</div>
+        <div>✓ Vérification de phase stéréo et éjection d'eau à 165 Hz</div>
+        <div>✓ Battements binauraux, bruit et audiométrie</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Synthèse sonore précise et diagnostic matériel</h2>
+      <p>Conçu pour les amateurs de hi-fi, les ingénieurs du son, les musiciens et tous ceux qui souhaitent vérifier objectivement leurs écouteurs et haut-parleurs ou se détendre acoustiquement.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔊</div>
+        <h3>Oscillateur (1 Hz – 22 kHz) et balayage</h3>
+        <p>Générez des tonalités de test précises dans quatre formes d'onde avec un fondu enchaîné sans clic et un balayage de fréquence fluide.</p>
+        <ul>
+          <li>Sinusoïdal, carré, triangle et dents de scie avec réglage fin à 0,1 Hz</li>
+          <li>Balayage de fréquence (1 s – 60 s) une fois ou en boucle continue</li>
+          <li>Oscilloscope en temps réel sur toile cyan fluo</li>
+          <li>Préréglages pour hauteur de concert 440 Hz, 432 Hz et cordes de guitare</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💿</div>
+        <h3>Exportation PCM-WAV hors ligne (44,1 kHz)</h3>
+        <p>Rendu les fréquences de test et les balayages définis sous forme de fichiers audio de studio sans perte directement sur l'appareil à une vitesse fulgurante.</p>
+        <ul>
+          <li>PCM-WAV 44,1 kHz / 16 bits via<code>Contexte audio hors ligne</code></li>
+          <li>Calculé 100% localement sans connexion internet</li>
+          <li>Idéal pour vos propres mesures acoustiques et projets DAW</li>
+          <li>Protection d'arrêt d'urgence et de verrouillage tactile dans le collecteur</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎧</div>
+        <h3>Vérification du canal stéréo et de la phase</h3>
+        <p>Pour les écouteurs et les systèmes stéréo, vérifiez immédiatement l'affectation des canaux et la bonne polarité des deux enceintes.</p>
+        <ul>
+          <li>Test isolé pour les canaux gauche, droit ou les deux</li>
+          <li>En phase (0°) ou déphasé (test d'inversion de polarité à 180°)</li>
+          <li>Révèle les câbles d'enceintes échangés en quelques secondes</li>
+          <li>Outil de diagnostic utilisable en permanence et gratuitement</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💦</div>
+        <h3>Nettoyeur de haut-parleurs 165 Hz</h3>
+        <p>Après des éclaboussures d'eau ou de poussière, il aide à libérer de fines gouttes de la grille grâce à des vibrations ciblées de la membrane à basse fréquence.</p>
+        <ul>
+          <li>Onde résonante de 165 Hz avec animation d'onde physique</li>
+          <li>Support haptique synchrone et contrôle avant/après</li>
+          <li>Requête de sécurité avant le démarrage (enlever les écouteurs)</li>
+          <li>Annulation immédiate possible à tout moment en 1 clic</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧠</div>
+        <h3>Battements binauraux et entraîneur de respiration 4-7-8</h3>
+        <p>Synthèse de fréquence séparée pour les oreilles gauche et droite pour favoriser le sommeil profond, la méditation, la relaxation ou la concentration.</p>
+        <ul>
+          <li>Delta (1-4 Hz), Thêta (4-8 Hz), Alpha (8-13 Hz), Bêta et Gamma</li>
+          <li>Cercle respiratoire visuel 4-7-8 et minuterie de sommeil (15-60 minutes)</li>
+          <li>Doux fondu de 60 secondes pendant que vous vous endormez</li>
+          <li>Informations de sécurité et de volume directement intégrées</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Générateur de bruit et autotest auditif</h3>
+        <p>Couvrez les bruits ambiants dérangeants avec des timbres ou créez une courbe auditive informative sur 8 fréquences standard.</p>
+        <ul>
+          <li>Blanc, rose (1/f) et bruit brun (1/f²) + filtre coupe-bande</li>
+          <li>Autotest auditif (250 Hz – 8 000 Hz) pour les oreilles gauche et droite</li>
+          <li>Stockage local d'audiogrammes et exportation PDF en impression blanche</li>
+          <li>Avec une référence honnête au diagnostic du spécialiste ORL</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Excellence technique</h2>
+      <p>Conçu pour un traitement propre du signal sans fissuration, une protection auditive et une exécution hors ligne 100 % locale.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Synthèse audio</th><td>Oscillateurs API Web Audio (1 Hz – 22 kHz) avec sourdine en fondu croisé de 25 ms</td></tr>
+        <tr><th>Formes d'onde</th><td>Sinusoïdal, carré, triangulaire et en dents de scie, y compris une protection contre la marge de −6 dB</td></tr>
+        <tr><th>Moteur d'exportation</th><td>Rendu PCM-WAV hors ligne (44,1 kHz / 16 bits) et PDF imprimé en blanc (jsPDF)</td></tr>
+        <tr><th>Outils pour haut-parleurs</th><td>Isolateur de canal stéréo, contrôle de phase à 180° et éjecteur d'eau à 165 Hz</td></tr>
+        <tr><th>Mise au point et tons</th><td>Battements binauraux (Delta-Gamma), circuit respiratoire 4-7-8 et bruit blanc/rose/marron</td></tr>
+        <tr><th>Audiométrie</th><td>Autotest à 8 fréquences (250 Hz - 8 kHz) incluant un filtre coupe-coupe pour les acouphènes</td></tr>
+        <tr><th>langues</th><td>12 langues (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, KO, JA)</td></tr>
+        <tr><th>Protection des données et cloud</th><td>100% local sur le smartphone · Pas de trafic de données vers des serveurs externes</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Questions fréquemment posées</h2>
+      <p>Tout ce que vous devez savoir sur Aura Precision Audio Pro et les tests acoustiques sécurisés.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Comment fonctionne l'éjecteur d'eau du haut-parleur 165 Hz ?</h3>
+      <p>Les basses fréquences de résonance dans la plage de 165 Hz font vibrer puissamment la membrane du haut-parleur du smartphone, ce qui entraîne le transport des gouttelettes d'eau ou des particules de poussière piégées vers l'extérieur. Assurez-vous d'enlever vos écouteurs avant de commencer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Que vérifie le contrôle de phase stéréo (0° contre 180°) ?</h3>
+      <p>Il teste si vos haut-parleurs stéréo sont connectés en phase. À 0° (en phase), le son est plein et centré ; à 180° (déphasé), le son est diffus et faible - tout comme avec des câbles d'enceintes inversés.</p>
+    </div>
+    <div class="faq-item">
+      <h3>L'autotest auditif intégré remplace-t-il une visite chez le médecin ORL ?</h3>
+      <p>Non. L'autotest auditif sert exclusivement à vous orienter dans la vie quotidienne et ne remplace pas un diagnostic médical posé par un médecin ORL ou un audioprothésiste.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Ai-je besoin d’un casque stéréo pour Binaural Beats ?</h3>
+      <p>Oui. Étant donné que les battements binauraux sont basés sur deux fréquences légèrement différentes pour les oreilles gauche et droite, ils ne fonctionnent qu'avec des écouteurs stéréo.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Y a-t-il un abonnement récurrent dans l'application ?</h3>
+      <p>Non. Le générateur de fréquence complet (1 Hz - 22 kHz), le balayage, l'oscilloscope, les préréglages ainsi que le contrôle des canaux stéréo et de la phase peuvent être utilisés gratuitement en permanence. Avec le Lifetime Pass en option, vous pouvez rendre l'application définitivement sans publicité et débloquer tous les modules professionnels.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guide pratique adapté</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Test des haut-parleurs et des écouteurs : plages de fréquences, vérification de phase et éjection d'eau</span>
+      </div>
+      <a href="../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" class="btn btn-gold">Lire le guide →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Propriétaire : Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Page d'accueil</a>
+      <a href="../../impressum.html">Mentions légales</a>
+      <a href="../../datenschutz.html">Protection des données</a>
+      <a href="mailto:support@aura-appworks.de">Contacter</a>
+    </div>
+  </footer>
+</body>
+</html>

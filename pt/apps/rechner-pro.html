@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Calculadora Pro | Aura Appworks</title><meta name="description" content="Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades." /><link href="https://sebastianpiontek.github.io/pt/apps/rechner-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Calculator Pro – Calculadora Comercial e Científica | Aplicativos Aura</title>
+<meta content="Präziser Alltags-, Finanz- &amp; Wissenschaftsrechner für Android. Mit Kassenrollen-Verlauf (PDF/CSV), MwSt.- &amp; Rabattrechner, Trinkgeld-Split, Zinseszins, Einheiten- &amp; Bruchrechner." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/pt/apps/rechner-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/rechner-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/rechner-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/rechner-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/rechner-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/rechner-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/rechner-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/rechner-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Voltar à visão geral</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Rechner%20Pro.webp" alt="Aura Calculadora Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Calculadora Pro</h1></div><p class="lead">Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Disponível em breve</span><a href="../../apps/rechner-pro.html" class="btn btn-outline">🌐 Ver na página inicial</a><a href="#vorteile" class="btn btn-outline">Explorar recursos</a></div><div class="checks"><div>✓ Processamento 100% local</div><div>✓ Sem nuvem nem cadastro</div><div>✓ Design AMOLED preto e ouro</div><div>✓ Sem assinatura mensal</div></div></section><div class="sec-head" id="vorteile"><h2>Recursos e vantagens principais</h2><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Funcionamento offline</h3><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Privacidade no aparelho</h3><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Exportação limpa</h3><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 idiomas integrados</h3><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Pagamento único justo</h3><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article></div><div class="sec-head"><h2>Excelência técnica</h2></div><table><tbody><tr><th>Arquitetura</th><td>100% local no dispositivo</td></tr><tr><th>Plataforma</th><td>Smartphones e tablets Android</td></tr><tr><th>Tela</th><td>AMOLED (#000000) e ouro (#D4AF37)</td></tr><tr><th>Idiomas</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licença</th><td>Base gratuita + passe Lifetime</td></tr><tr><th>Privacidade</th><td>Zero envio para a nuvem · Alemanha</td></tr></tbody></table><div class="sec-head"><h2>Perguntas frequentes</h2></div><details class="faq-item"><summary>Funcionamento offline — Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details><details class="faq-item"><summary>Privacidade no aparelho — Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details><details class="faq-item"><summary>Exportação limpa — Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details><details class="faq-item"><summary>12 idiomas integrados — Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details><details class="faq-item"><summary>Pagamento único justo — Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details><div class="guide-banner"><strong>📖 Aura Calculadora Pro</strong><a href="../ratgeber/rabatte-mehrwertsteuer-berechnen.html" class="btn btn-gold">Ler guia →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/rechner-pro.html">DE</a> <a href="../../en/apps/rechner-pro.html">EN</a> <a href="../../es/apps/rechner-pro.html">ES</a> <a href="../../fr/apps/rechner-pro.html">FR</a> <a href="../../hi/apps/rechner-pro.html">HI</a> <a href="../../it/apps/rechner-pro.html">IT</a> <a href="../../ja/apps/rechner-pro.html">JA</a> <a href="../../ko/apps/rechner-pro.html">KO</a> <a href="../../pl/apps/rechner-pro.html">PL</a> <a href="../../pt/apps/rechner-pro.html">PT</a> <a href="../../ru/apps/rechner-pro.html">RU</a> <a href="../../tr/apps/rechner-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/rechner-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Voltar à visão geral</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Rechner Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Rechner%20Pro.webp"/>
+<div>
+<span class="badge">Vida Cotidiana, Finanças e Ciência · v1.0 Pro</span>
+<h1>Calculadora de Aura Pro</h1>
+</div>
+</div>
+<p class="lead">Sua elegante calculadora multifuncional para Android. Combina cálculo de porcentagem comercial, um histórico de rolagem de dinheiro salvável (PDF/CSV) e um grande modo de chave sênior com calculadora científica, IVA, gorjeta, juros compostos, unidade e ferramentas de programador. 100% off-line.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Em breve</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ver na página principal</a>
+        <a href="#funktionen" class="btn btn-outline">Descubra funções</a>
+      </div>
+      <div class="checks">
+        <div>✓ Lógica percentual comercial e chaves de capital</div>
+        <div>✓ Histórico de rolagem da caixa registradora (exportação de PDF e CSV)</div>
+        <div>✓ Calculadora de IVA, desconto, gorjeta e poupança</div>
+        <div>✓ Ciência (SCI), Unidades e HEX/BIN</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Computação precisa para a vida cotidiana, escritório e estudo</h2>
+      <p>Desenvolvido para cálculos extremamente rápidos no caixa, no escritório, na realização de trabalhos manuais ou em estudos técnicos - sem qualquer publicidade durante a digitação.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧮</div>
+        <h3>Calculadora diária e de teclas grandes</h3>
+        <p>Teclas grandes e de alto contraste com feedback tátil perceptível, visualização ao vivo do resultado e lógica comercial de porcentagem.</p>
+        <ul>
+          <li>Cálculo percentual direto (<code>100 + 19% = 119</code>)</li>
+          <li>Tecla grande e modo de contraste para melhor legibilidade</li>
+          <li>Botões de memória (MC, MR, M+, M−) e botão de correção</li>
+          <li>A exibição de vírgula e ponto pode ser trocada</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧾</div>
+        <h3>Registrar histórico de rolagem e exportar</h3>
+        <p>Cada fatura é registrada de forma organizada - ideal para somar recibos, faturas ou despesas domésticas.</p>
+        <ul>
+          <li>Transfira os resultados para uma nova fatura com uma gorjeta</li>
+          <li>Anexe notas pessoais a linhas de cálculo individuais</li>
+          <li>Exporte o rolo da caixa registradora como uma tabela PDF ou CSV</li>
+          <li>Armazenamento 100% local sem conta na nuvem</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💶</div>
+        <h3>Calculadora de IVA, descontos e gorjetas</h3>
+        <p>Calculadoras financeiras especializadas para compras, restaurantes e contabilidade resolvem tarefas típicas do dia a dia em segundos.</p>
+        <ul>
+          <li>Bruto ⇄ Líquido com 19%, 7% ou alíquota própria</li>
+          <li>Calculadora de descontos e descontos duplos com exibição de economia</li>
+          <li>Calculadora de divisão de gorjetas e pessoas no restaurante</li>
+          <li>Calculadora de desconto e comparação de preços</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>Calculadora de juros compostos, empréstimos e poupança</h3>
+        <p>Planeje metas de poupança, pagamentos mensais e acumulação de ativos com um detalhamento anual claro diretamente no seu smartphone.</p>
+        <ul>
+          <li>Calculadora de juros compostos e plano de poupança ETF</li>
+          <li>Calculadora de empréstimos e parcelamentos com visão geral de juros</li>
+          <li>Regra do módulo de três e por cento para condições rápidas</li>
+          <li>Todos os cálculos são executados completamente offline</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔬</div>
+        <h3>Calculadora de ciência (SCI) e frações</h3>
+        <p>Mude para funções matemáticas avançadas para escola, tecnologia e engenharia com o toque de um dedo.</p>
+        <ul>
+          <li>Trigonometria (sin, cos, tan) em DEG e RAD</li>
+          <li>Logaritmos (ln, log), potências, raízes e fatorial</li>
+          <li>Calculadora de frações reais com redução automática</li>
+          <li>Constantes como π (Pi) e e com o apertar de um botão</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📐</div>
+        <h3>Modo Unidade e Programador</h3>
+        <p>Converta mais de 120 unidades diárias ou mude para o modo IT para cálculos binários e hexadecimais.</p>
+        <ul>
+          <li>Comprimento, área, volume, peso, temperatura e velocidade</li>
+          <li>Volumes de dados (KB, MB, GB, TB) e energia</li>
+          <li>Calculadora Programadora (DEC, HEX, OCT, BIN)</li>
+          <li>Passe vitalício único em vez de uma armadilha de assinatura</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Excelência técnica</h2>
+      <p>Projetado para máxima precisão de computação, entrada sem atrasos e display AMOLED nítido.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Motor de computação</th><td>Aritmética de ponto flutuante de precisão contra erros de arredondamento em valores em centavos</td></tr>
+        <tr><th>Modos de calculadora</th><td>Padrão (Comercial), Científico (SCI), Programador (HEX/BIN)</td></tr>
+        <tr><th>Ferramentas financeiras</th><td>IVA (19%/7%), desconto, divisão de gorjeta, juros compostos, crédito e multa</td></tr>
+        <tr><th>Suíte Conversora</th><td>Calculadora de frações + mais de 120 unidades em 10 categorias</td></tr>
+        <tr><th>História e Exportação</th><td>Histórico persistente de rolagem de caixa registradora com exportação de PDF e CSV</td></tr>
+        <tr><th>Acessibilidade</th><td>Botão grande e modo de contraste + feedback tátil e de clique</td></tr>
+        <tr><th>idiomas</th><td>12 idiomas (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Proteção de dados e nuvem</th><td>100% local no smartphone · Sem tráfego de dados para servidores externos</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Perguntas frequentes</h2>
+      <p>Tudo o que você precisa saber sobre o Aura Calculator Pro e as ferramentas financeiras e unitárias integradas.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Como funciona o cálculo do percentual comercial no computador principal?</h3>
+      <p>Por exemplo, se você<code>100 + 19%</code>ou<code>80 - 25%</code>Ao digitar, o aplicativo calcula automaticamente o valor percentual com base no número inicial e mostra o resultado final diretamente (<code>119</code>ou<code>60</code>).</p>
+    </div>
+    <div class="faq-item">
+      <h3>Posso salvar meu histórico de cálculos como PDF ou planilha?</h3>
+      <p>Sim. Todos os cálculos vão para o histórico do caixa e podem ser exportados com uma dica como um documento PDF claro ou como um arquivo CSV para Excel.</p>
+    </div>
+    <div class="faq-item">
+      <h3>O aplicativo funciona completamente sem conexão com a internet?</h3>
+      <p>Sim, 100%. Todas as calculadoras, conversores de unidades, módulos financeiros e histórico de caixa funcionam de forma totalmente local no seu dispositivo Android.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Existe um modo com botões extra grandes?</h3>
+      <p>Sim. Nas configurações você pode ativar o modo de tecla grande e contraste, o que aumenta significativamente a legibilidade de números e operadores.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Existe uma assinatura recorrente no aplicativo?</h3>
+      <p>Não. O computador principal, incluindo histórico de caixa, IVA e calculadora de gorjetas, pode ser usado permanentemente e gratuitamente. Com o Lifetime Pass opcional, você pode tornar o aplicativo permanentemente livre de anúncios e desbloquear todas as ferramentas profissionais com uma compra única.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guia prático apropriado</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Calcule descontos, gorjetas e IVA rapidamente na loja</span>
+      </div>
+      <a href="../ratgeber/rabatte-mehrwertsteuer-berechnen.html" class="btn btn-gold">Leia o guia →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Proprietário: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Página inicial</a>
+      <a href="../../impressum.html">Impressão</a>
+      <a href="../../datenschutz.html">Proteção de dados</a>
+      <a href="mailto:support@aura-appworks.de">Contato</a>
+    </div>
+  </footer>
+</body>
+</html>

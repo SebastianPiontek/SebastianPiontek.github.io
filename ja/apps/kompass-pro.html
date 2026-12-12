@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura コンパス Pro | Aura Appworks</title><meta name="description" content="360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。" /><link href="https://sebastianpiontek.github.io/ja/apps/kompass-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Compass Pro – 高精度ベアリングコンパス、デュアル水準器、オフライン GPS |オーラアプリワークス</title>
+<meta content="360°-Peilkompass mit 6400-Mils-Skala, Kamera-Peilung, Dual- &amp; Dosen-Wasserwaage mit Tara, Offline-GPS mit Wegpunkten, Qibla-Kompass, GPX/KML/PDF-Export &amp; SOS-Suite." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ja/apps/kompass-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/kompass-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/kompass-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/kompass-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/kompass-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/kompass-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/kompass-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/kompass-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 一覧へ戻る</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Kommpass.webp" alt="Aura コンパス Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura コンパス Pro</h1></div><p class="lead">360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">近日公開</span><a href="../../apps/kompass-pro.html" class="btn btn-outline">🌐 トップページで見る</a><a href="#vorteile" class="btn btn-outline">機能を見る</a></div><div class="checks"><div>✓ 端末内で100%ローカル処理</div><div>✓ クラウド・登録不要</div><div>✓ AMOLED ブラック＆ゴールド</div><div>✓ 月額サブスクなし</div></div></section><div class="sec-head" id="vorteile"><h2>主な機能と特長</h2><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>完全オフライン動作</h3><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>端末内プライバシー保護</h3><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>高精度エクスポート</h3><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12言語ネイティブ対応</h3><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>買い切り型の公正設計</h3><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p><ul><li>端末内で100%ローカル処理</li><li>クラウド・登録不要</li><li>AMOLED ブラック＆ゴールド</li><li>月額サブスクなし</li></ul></article></div><div class="sec-head"><h2>技術仕様</h2></div><table><tbody><tr><th>設計</th><td>100% オンデバイス処理</td></tr><tr><th>対応端末</th><td>Android スマートフォン・タブレット</td></tr><tr><th>表示</th><td>AMOLED (#000000) ＆ ゴールド (#D4AF37)</td></tr><tr><th>言語</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>ライセンス</th><td>無料版 + Lifetime パス</td></tr><tr><th>プライバシー</th><td>クラウド送信ゼロ · ドイツ開発</td></tr></tbody></table><div class="sec-head"><h2>よくある質問</h2></div><details class="faq-item"><summary>完全オフライン動作 — Aura コンパス Pro</summary><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p></details><details class="faq-item"><summary>端末内プライバシー保護 — Aura コンパス Pro</summary><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p></details><details class="faq-item"><summary>高精度エクスポート — Aura コンパス Pro</summary><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p></details><details class="faq-item"><summary>12言語ネイティブ対応 — Aura コンパス Pro</summary><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p></details><details class="faq-item"><summary>買い切り型の公正設計 — Aura コンパス Pro</summary><p>360°方位磁針、2軸水準器、オフラインGPSウェイポイント、キブラ方位、SOS緊急ツール。</p></details><div class="guide-banner"><strong>📖 Aura コンパス Pro</strong><a href="../ratgeber/kompass-wasserwaage-kalibrieren-offline.html" class="btn btn-gold">ガイドを読む →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/kompass-pro.html">DE</a> <a href="../../en/apps/kompass-pro.html">EN</a> <a href="../../es/apps/kompass-pro.html">ES</a> <a href="../../fr/apps/kompass-pro.html">FR</a> <a href="../../hi/apps/kompass-pro.html">HI</a> <a href="../../it/apps/kompass-pro.html">IT</a> <a href="../../ja/apps/kompass-pro.html">JA</a> <a href="../../ko/apps/kompass-pro.html">KO</a> <a href="../../pl/apps/kompass-pro.html">PL</a> <a href="../../pt/apps/kompass-pro.html">PT</a> <a href="../../ru/apps/kompass-pro.html">RU</a> <a href="../../tr/apps/kompass-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/kompass-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← 概要に戻る</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Kompass Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Kommpass.webp"/>
+<div>
+<span class="badge">アウトドア、ナビゲーション、クラフト · v1.0 Pro</span>
+<h1>オーラ コンパス プロ</h1>
+</div>
+</div>
+<p class="lead">Android 用の高精度アウトドア&クラフト マルチツール。 6400ミルスケールとカメラベアリングを備えた360°方位コンパス、風袋付きデュアル＆缶水準器、ウェイポイントストレージ付きオフラインGPS、Qiblaコンパス、GPX/KML/PDFエクスポート、統合されたSOS緊急スイート。</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">近日公開予定</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 メインページで見る</a>
+        <a href="#funktionen" class="btn btn-outline">機能の発見</a>
+      </div>
+      <div class="checks">
+        <div>✓ 360° 方位コンパス & 6400 ミルスケール</div>
+        <div>✓ 風袋付きデュアル＆缶水準器</div>
+        <div>✓ オフライン GPS、ウェイポイント、GPX/KML/PDF</div>
+        <div>✓ Qibla コンパス & SOS 緊急スイート</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>デッドゾーンでの信頼性の高い方向と位置合わせ</h2>
+      <p>携帯電話ネットワークがなくても正確な測定を必要とするハイカー、キャンパー、職人、旅行者向けに開発されました。</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>精密方位コンパスとカメラ</h3>
+        <p>WGS84偏角補正、ヘディングロック、透明カメラ方位モードを備えた高解像度360°コンパスローズ。</p>
+        <ul>
+          <li>360°目盛り、6400ミル目盛り、ボールレベルレベル</li>
+          <li>±10°偏差警告付きコースロック</li>
+          <li>十字線と自動スタンバイ付きカメラベアリング</li>
+          <li>磁気干渉に対する 8 桁の校正 (>65 µT)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">⚖️</div>
+        <h3>デュアル＆缶水準器</h3>
+        <p>音響および触覚ゼロ点信号を使用して、棚、絵画、トレーラーハウス、またはテラスの斜面をミリ単位の精度で位置合わせします。</p>
+        <ul>
+          <li>管状レベル、デュアルレベル、表面円形レベル</li>
+          <li>角度 (°) とパーセント (%) で表示</li>
+          <li>風袋校正 (あらゆる傾斜面で 0.0°)</li>
+          <li>ボタンを押し続けると、見にくい値を固定できます</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛰️</div>
+        <h3>オフライン GPS、速度計、高度計</h3>
+        <p>インターネットを使用せずに衛星データを完全に受信し、すべての重要な国際座標形式をサポートします。</p>
+        <ul>
+          <li>ボタンを押すだけで DEC、DMS、DDM、UTM 座標を設定</li>
+          <li>デジタル速度計 (km/h / mph) と気圧高度</li>
+          <li>天候変化に対する気圧傾向（hPa / mmHg）</li>
+          <li>1 タップで自分のポジションをコピーして共有</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📍</div>
+        <h3>ウェイポイントと遠征のエクスポート</h3>
+        <p>森の端、テントキャンプ、または展望台にある車にマークを付け、方向矢印が安全に戻ってくるように導きます。</p>
+        <ul>
+          <li>距離と方位矢印を備えた無制限のウェイポイント</li>
+          <li>屋外ナビ用の GPX および KML ルートのエクスポート</li>
+          <li>印刷可能な遠征レポートを PDF 形式で提供</li>
+          <li>クラウドを使用しない永続的なローカル ストレージ</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🕌</div>
+        <h3>キブラコンパスと天文学</h3>
+        <p>世界中のオフラインで、メッカへの正確な大圏の方向と太陽と月の時刻を計算します。</p>
+        <ul>
+          <li>地球上のどこにでも正確なキブラの方向を見つける矢印</li>
+          <li>日の出と日の入り、カウントダウン付き</li>
+          <li>トワイライトフェイズと現在のムーンフェイズをオフラインで表示</li>
+          <li>アウトドアの計画や旅行に最適</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🚨</div>
+        <h3>SOS 緊急スイートと夜のテーマ</h3>
+        <p>100% 広告保護と暗い環境用の特別な暗視カラー モードを備えた内蔵レスキュー ツール。</p>
+        <ul>
+          <li>LED定常光、10Hz SOSストロボ、3kHzホイッスル</li>
+          <li>AMOLED ゴールド、タクティカル グリーン、ナイト レッドのテーマ</li>
+          <li>シニア＆コントラストモード + 12言語</li>
+          <li>サブスクリプショントラップの代わりに 1 回限りのライフタイムパス</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>卓越した技術</h2>
+      <p>センサーの精度を最大限に高め、バッテリーを節約する AMOLED 動作と 100% のオフライン信頼性を実現するように設計されています。</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>コンパスセンサー</th><td>3 軸磁力計 + 加速度計、WGS84 赤緯補正付き</td></tr>
+        <tr><th>水準器</th><td>風袋引き機能付きの管状、デュアル、表面円形水準器</td></tr>
+        <tr><th>GPSフォーマット</th><td>DEC (10 進度)、DMS、DDM、UTM (ユニバーサル横メルカトル図法)</td></tr>
+        <tr><th>追加モジュール</th><td>キブラ大圏の方位、太陽/月の天文学、気圧計の傾向</td></tr>
+        <tr><th>エクスポート形式</th><td>GPX、KML (Google Earth / Navis)、および構造化された PDF レポート</td></tr>
+        <tr><th>緊急ツール</th><td>LED懐中電灯、SOSストロボ、3kHz合成ホイッスル</td></tr>
+        <tr><th>言語</th><td>12言語（ドイツ語、英語、フランス語、スペイン語、イタリア語、PT、PL、TR、RU、JA、HI、KO）</td></tr>
+        <tr><th>データ保護とクラウド</th><td>スマートフォン上で100%ローカル・サーバーへの位置送信なし</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>よくある質問</h2>
+      <p>Aura Compass Pro とインターネットを使用しないナビゲーションについて知っておくべきすべてのこと。</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>コンパスと GPS はインターネットや SIM カードなしでも完全に機能しますか?</h3>
+      <p>はい、100%です。磁気コンパス、水準器、GPS 衛星受信機はスマートフォンの内蔵センサーのみを使用し、デッドゾーンや飛行モードでも確実に動作します。</p>
+    </div>
+    <div class="faq-item">
+      <h3>干渉フィールドが検出された場合、コンパスを校正するにはどうすればよいですか?</h3>
+      <p>磁気ケース、金属、電子機器から少し距離を保ち、3 つのセンサー軸すべてが再度正しく測定されるまで、スマートフォンを空中で 8 の字 (∞) の形に 3 回ゆっくりと振ります。</p>
+    </div>
+    <div class="faq-item">
+      <h3>デジタル水準器の風袋機能は何のためにあるのですか？</h3>
+      <p>風袋ボタンを使用して任意の傾斜角度を設定できます<code>0.0°</code>戻って。これにより、相対的な角度を測定することができます。たとえば、傾斜した屋根に対して棚を正確に平行に配置することができます。</p>
+    </div>
+    <div class="faq-item">
+      <h3>保存したウェイポイントまたは GPS 座標はアップロードされますか?</h3>
+      <p>いいえ。ウェイポイント、GPS データ、エクスポート ファイル (GPX、KML、PDF) は、デバイス上にのみローカルに残ります。</p>
+    </div>
+    <div class="faq-item">
+      <h3>アプリに定期購読はありますか?</h3>
+      <p>いいえ。基本的なコンパス、管水準器、基本的な GPS、速度計、緊急スイートは永続的に無料で使用できます。オプションのライフタイム パスを使用すると、アプリを永久に広告なしにし、1 回の購入ですべてのプロフェッショナル ツールのロックを解除できます。</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 適切な実践ガイド</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">インターネットを使用しない方位測定: 磁気コンパスと水準器を適切に校正します。</span>
+      </div>
+      <a href="../ratgeber/kompass-wasserwaage-kalibrieren-offline.html" class="btn btn-gold">ガイドを読む→</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · オーナー: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">ホームページ</a>
+      <a href="../../impressum.html">インプリント</a>
+      <a href="../../datenschutz.html">データ保護</a>
+      <a href="mailto:support@aura-appworks.de">お問い合わせ</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Notas Pro | Aura Appworks</title><meta name="description" content="Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital." /><link href="https://sebastianpiontek.github.io/pt/apps/note-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Notes Pro – Notas offline seguras, listas de compras e cofre AES-256 | Aplicativos Aura</title>
+<meta content="Unbegrenzte Offline-Notizen mit Math-Notes, Wiki-Links, Sprachmemos, Einkaufsliste mit Kassenbon-Scanner und AES-256-Tresor mit Fingerabdruck. 100 % lokal ohne Cloud." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/pt/apps/note-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/note-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/note-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/note-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/note-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/note-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/note-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/note-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Voltar à visão geral</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Note%20Pro.webp" alt="Aura Notas Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Notas Pro</h1></div><p class="lead">Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Disponível em breve</span><a href="../../apps/note-pro.html" class="btn btn-outline">🌐 Ver na página inicial</a><a href="#vorteile" class="btn btn-outline">Explorar recursos</a></div><div class="checks"><div>✓ Processamento 100% local</div><div>✓ Sem nuvem nem cadastro</div><div>✓ Design AMOLED preto e ouro</div><div>✓ Sem assinatura mensal</div></div></section><div class="sec-head" id="vorteile"><h2>Recursos e vantagens principais</h2><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Funcionamento offline</h3><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Privacidade no aparelho</h3><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Exportação limpa</h3><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 idiomas integrados</h3><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Pagamento único justo</h3><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p><ul><li>Processamento 100% local</li><li>Sem nuvem nem cadastro</li><li>Design AMOLED preto e ouro</li><li>Sem assinatura mensal</li></ul></article></div><div class="sec-head"><h2>Excelência técnica</h2></div><table><tbody><tr><th>Arquitetura</th><td>100% local no dispositivo</td></tr><tr><th>Plataforma</th><td>Smartphones e tablets Android</td></tr><tr><th>Tela</th><td>AMOLED (#000000) e ouro (#D4AF37)</td></tr><tr><th>Idiomas</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licença</th><td>Base gratuita + passe Lifetime</td></tr><tr><th>Privacidade</th><td>Zero envio para a nuvem · Alemanha</td></tr></tbody></table><div class="sec-head"><h2>Perguntas frequentes</h2></div><details class="faq-item"><summary>Funcionamento offline — Aura Notas Pro</summary><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p></details><details class="faq-item"><summary>Privacidade no aparelho — Aura Notas Pro</summary><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p></details><details class="faq-item"><summary>Exportação limpa — Aura Notas Pro</summary><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p></details><details class="faq-item"><summary>12 idiomas integrados — Aura Notas Pro</summary><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p></details><details class="faq-item"><summary>Pagamento único justo — Aura Notas Pro</summary><p>Notas offline ilimitadas, Math-Notes, lista de compras e cofre AES-256 com impressão digital.</p></details><div class="guide-banner"><strong>📖 Aura Notas Pro</strong><a href="../ratgeber/pin-tresor-offline-notizen.html" class="btn btn-gold">Ler guia →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/note-pro.html">DE</a> <a href="../../en/apps/note-pro.html">EN</a> <a href="../../es/apps/note-pro.html">ES</a> <a href="../../fr/apps/note-pro.html">FR</a> <a href="../../hi/apps/note-pro.html">HI</a> <a href="../../it/apps/note-pro.html">IT</a> <a href="../../ja/apps/note-pro.html">JA</a> <a href="../../ko/apps/note-pro.html">KO</a> <a href="../../pl/apps/note-pro.html">PL</a> <a href="../../pt/apps/note-pro.html">PT</a> <a href="../../ru/apps/note-pro.html">RU</a> <a href="../../tr/apps/note-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/note-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Voltar à visão geral</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Notizen Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Note%20Pro.webp"/>
+<div>
+<span class="badge">Privacidade e produtividade · v1.0 Pro</span>
+<h1>Notas de Aura Pro</h1>
+</div>
+</div>
+<p class="lead">Sua nota privada e estúdio seguro sem a necessidade da nuvem. Notas de rich text ilimitadas com notas matemáticas, links de wiki, notas de voz, listas de compras com scanner de recibos e um cofre AES-256 100% livre de anúncios com bloqueio de impressão digital.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Em breve</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ver na página principal</a>
+        <a href="#funktionen" class="btn btn-outline">Descubra funções</a>
+      </div>
+      <div class="checks">
+        <div>✓ Notas e pastas off-line ilimitadas</div>
+        <div>✓ AES-256 seguro com impressão digital</div>
+        <div>✓ Notas matemáticas e links wiki</div>
+        <div>✓ Planejador de compras e ZIP de redução</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Ideias, tarefas e segredos mantidos em segurança</h2>
+      <p>Projetado para quem prefere manter suas idéias, listas de verificação e notas confidenciais no armazenamento de seu próprio dispositivo, em vez de servidores em nuvem de terceiros.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📝</div>
+        <h3>Notas em rich text e links wiki</h3>
+        <p>Escreva notas claras com títulos, marcadores, tags coloridas, fixação e referências cruzadas diretas entre projetos.</p>
+        <ul>
+          <li>Vincular entradas relacionadas por meio de<code>[[Título da nota]]</code></li>
+          <li>Categorias coloridas e fixação de notas importantes</li>
+          <li>Pesquisa de texto completo off-line extremamente rápida e em tempo real</li>
+          <li>Lixeira com recuperação segura</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>AES-256 seguro e bloqueio automático</h3>
+        <p>Proteja PINs confidenciais, chaves de Wi-Fi, códigos de backup e pensamentos pessoais com criptografia verdadeira diretamente no dispositivo.</p>
+        <ul>
+          <li>Criptografia AES-GCM de 256 bits (PBKDF2)</li>
+          <li>Desbloqueio rápido de impressão digital</li>
+          <li>Bloqueio automático de 60 segundos</li>
+          <li>100% livre de anúncios, mesmo na versão básica</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧮</div>
+        <h3>Notas matemáticas (cálculo no texto)</h3>
+        <p>Calcule orçamentos, compre valores ou áreas diretamente enquanto você escreve, sem precisar alternar entre aplicativos.</p>
+        <ul>
+          <li>Reconhece expressões como<code>15 * 4 = 60</code>imediatamente</li>
+          <li>Ideal para despesas de viagem, projetos e uso doméstico</li>
+          <li>Notação de vírgula e ponto final suportada</li>
+          <li>Funciona completamente sem internet</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛒</div>
+        <h3>Planejador de compras e digitalização de recibos</h3>
+        <p>Crie listas de compras claras com quantidades, preços, proteção ativa de exibição no supermercado e anexos de recibos.</p>
+        <ul>
+          <li>Marque com classificação automática</li>
+          <li>Exibir guarda durante as compras</li>
+          <li>Fixe o scanner de recibos diretamente na lista</li>
+          <li>Total automaticamente de relance</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎙️</div>
+        <h3>Memorandos de voz e anexos de fotos</h3>
+        <p>Grave ideias espontâneas em qualquer lugar usando gravação de voz ou insira fotos de quadros brancos e esboços diretamente em sua nota.</p>
+        <ul>
+          <li>Gravação e reprodução de áudio local</li>
+          <li>Anexos de imagem compactados para pouco armazenamento</li>
+          <li>Tudo permanece protegido no armazenamento local do aplicativo</li>
+          <li>Ideal para reuniões, palestras e vida cotidiana</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>Markdown ZIP e backup criptografado</h3>
+        <p>Sem dependência de formatos fechados: exporte todas as suas notas como um arquivo Markdown aberto para troca móvel.</p>
+        <ul>
+          <li>Exportação com 1 toque como Markdown ZIP incluindo imagens</li>
+          <li>Backup de cofre criptografado separado</li>
+          <li>AMOLED verdadeiro preto e 12 idiomas</li>
+          <li>Passe vitalício único em vez de uma armadilha de assinatura</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Excelência técnica</h2>
+      <p>Projetado para máxima segurança de dados, pesquisas off-line extremamente rápidas e controle total sobre seu próprio conteúdo.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Mecanismo de armazenamento</th><td>IndexedDB local (Dexie.js) com<code>navegador.storage.persist()</code></td></tr>
+        <tr><th>Criptografia de cofre</th><td>API Web Crypto (derivação de chave AES-GCM de 256 bits e PBKDF2)</td></tr>
+        <tr><th>Biometria e Proteção</th><td>Autenticação de impressão digital nativa e bloqueio de inatividade dos anos 60</td></tr>
+        <tr><th>Ferramentas de edição</th><td>Rich text, listas de verificação, notas matemáticas, links wiki e notas de voz</td></tr>
+        <tr><th>Backup e exportação</th><td>Arquivo ZIP Markdown aberto, impressão de PDF e backup JSON criptografado</td></tr>
+        <tr><th>idiomas</th><td>12 idiomas (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Coerção de conta</th><td>Nenhum – pode ser usado imediatamente sem registro ou endereço de e-mail</td></tr>
+        <tr><th>Proteção de dados e nuvem</th><td>100% local no smartphone · Sem tráfego de dados para servidores externos</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Perguntas frequentes</h2>
+      <p>Tudo o que você precisa saber sobre o Aura Notes Pro e o cofre AES-256.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Minhas notas ou entradas do cofre serão carregadas em um servidor?</h3>
+      <p>Não. O Aura Notes Pro funciona 100% localmente no seu smartphone. Não há nuvem, nenhuma conta de usuário e nenhuma transferência de suas notas, notas de voz ou dados do cofre para terceiros.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Quão seguros são o PIN integrado e a impressão digital?</h3>
+      <p>Suas inscrições protegidas serão feitas usando o padrão reconhecido<strong>AES-GCM 256 bits</strong>criptografado localmente e protegido adicionalmente por uma consulta de impressão digital e um bloqueio automático após 60 segundos.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Como transfiro minhas anotações para um novo smartphone?</h3>
+      <p>Nas configurações você exporta suas notas incluindo anexos de fotos como universais<strong>Arquivo ZIP Markdown</strong>bem como o seu cofre como um arquivo de backup criptografado - e restaure-o no novo dispositivo.</p>
+    </div>
+    <div class="faq-item">
+      <h3>O que são notas matemáticas no Editor?</h3>
+      <p>Se você escrever um problema aritmético com um sinal de igual em uma nota (por exemplo<code>24,50 + 18,90 =</code>), o aplicativo calcula o resultado diretamente no local.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Existe uma assinatura recorrente no aplicativo?</h3>
+      <p>Não. Notas ilimitadas, listas de compras e o cofre básico podem ser usados permanentemente e gratuitamente. Com o Lifetime Pass opcional, você pode tornar o aplicativo permanentemente livre de anúncios e desbloquear todos os recursos profissionais com uma compra única.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guia prático apropriado</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Proteja PINs, ideias e listas de verificação localmente: por que os cofres offline são mais seguros</span>
+      </div>
+      <a href="../ratgeber/pin-tresor-offline-notizen.html" class="btn btn-gold">Leia o guia →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Proprietário: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Página inicial</a>
+      <a href="../../impressum.html">Impressão</a>
+      <a href="../../datenschutz.html">Proteção de dados</a>
+      <a href="mailto:support@aura-appworks.de">Contato</a>
+    </div>
+  </footer>
+</body>
+</html>

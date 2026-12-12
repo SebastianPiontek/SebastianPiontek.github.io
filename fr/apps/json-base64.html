@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura JSON & Base64 Pro | Aura Appworks</title><meta name="description" content="Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256." /><link href="https://sebastianpiontek.github.io/fr/apps/json-base64.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura JSON et Base64 Pro – Décodeur JWT hors ligne, explorateur JSON et hachage | Applications Aura</title>
+<meta content="100 % lokales Entwickler-Studio für Android: 4-Wege Base64/Hex/Binär-Konverter, Offline JWT-Decoder mit Live-Countdown, JSON/XML-Explorer mit Auto-Reparatur &amp; Diff, SHA-256 Hasher, RegEx &amp; Cron." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/fr/apps/json-base64.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/json-base64.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/json-base64.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/json-base64.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/json-base64.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/json-base64.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/json-base64.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/json-base64.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Retour à l’aperçu</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20JSON%20Base64.webp" alt="Aura JSON & Base64 Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura JSON & Base64 Pro</h1></div><p class="lead">Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Bientôt disponible</span><a href="../../apps/json-base64.html" class="btn btn-outline">🌐 Voir sur l’accueil</a><a href="#vorteile" class="btn btn-outline">Découvrir les fonctions</a></div><div class="checks"><div>✓ Traitement 100 % local</div><div>✓ Sans cloud ni compte</div><div>✓ Design AMOLED noir et or</div><div>✓ Sans abonnement mensuel</div></div></section><div class="sec-head" id="vorteile"><h2>Fonctions et avantages clés</h2><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Mode hors ligne</h3><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Confidentialité locale</h3><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Exportation propre</h3><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 langues intégrées</h3><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Achat unique équitable</h3><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article></div><div class="sec-head"><h2>Excellence technique</h2></div><table><tbody><tr><th>Architecture</th><td>100 % locale sur l’appareil</td></tr><tr><th>Plateforme</th><td>Smartphones et tablettes Android</td></tr><tr><th>Écran</th><td>AMOLED (#000000) et or (#D4AF37)</td></tr><tr><th>Langues</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licence</th><td>Base gratuite + pass Lifetime</td></tr><tr><th>Confidentialité</th><td>Zéro envoi cloud · Allemagne</td></tr></tbody></table><div class="sec-head"><h2>Questions fréquentes</h2></div><details class="faq-item"><summary>Mode hors ligne — Aura JSON & Base64 Pro</summary><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p></details><details class="faq-item"><summary>Confidentialité locale — Aura JSON & Base64 Pro</summary><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p></details><details class="faq-item"><summary>Exportation propre — Aura JSON & Base64 Pro</summary><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p></details><details class="faq-item"><summary>12 langues intégrées — Aura JSON & Base64 Pro</summary><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p></details><details class="faq-item"><summary>Achat unique équitable — Aura JSON & Base64 Pro</summary><p>Convertisseur Base64/Hex, décodeur JWT hors-ligne, explorateur JSON/XML et hachage SHA-256.</p></details><div class="guide-banner"><strong>📖 Aura JSON & Base64 Pro</strong><a href="../ratgeber/json-validieren-jwt-token-offline-pruefen.html" class="btn btn-gold">Lire le guide →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/json-base64.html">DE</a> <a href="../../en/apps/json-base64.html">EN</a> <a href="../../es/apps/json-base64.html">ES</a> <a href="../../fr/apps/json-base64.html">FR</a> <a href="../../hi/apps/json-base64.html">HI</a> <a href="../../it/apps/json-base64.html">IT</a> <a href="../../ja/apps/json-base64.html">JA</a> <a href="../../ko/apps/json-base64.html">KO</a> <a href="../../pl/apps/json-base64.html">PL</a> <a href="../../pt/apps/json-base64.html">PT</a> <a href="../../ru/apps/json-base64.html">RU</a> <a href="../../tr/apps/json-base64.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/json-base64.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Retour à l'aperçu</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura JSON &amp; Base64 Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20JSON%20Base64.webp"/>
+<div>
+<span class="badge">Développement, données et sécurité · v1.0 Pro</span>
+<h1>Aura JSON et Base64 Pro</h1>
+</div>
+</div>
+<p class="lead">Votre studio de développement sur appareil sans compromis pour Android. Convertisseur 4 voies (Texte, Base64, Hex, Binaire), décodeur JWT hors ligne avec compte à rebours en direct, explorateur JSON/XML pliable avec réparation automatique, JSONPath & Diff, hachage local SHA-256/512 et MD5, générateur d'URI de données, testeur RegEx et traducteur cron.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Bientôt disponible</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Voir sur la page principale</a>
+        <a href="#funktionen" class="btn btn-outline">Découvrez les fonctions</a>
+      </div>
+      <div class="checks">
+        <div>✓ Aperçu en temps réel Base64, Hex, Binaire et Image</div>
+        <div>✓ Décodeur JWT hors ligne avec compte à rebours en direct</div>
+        <div>✓ Explorateur JSON/XML, réparation automatique et différences</div>
+        <div>✓ Outils de hachage, RegEx et Cron SHA-256/512</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Débogage sécurisé sans fuite de données</h2>
+      <p>Conçu pour les développeurs de logiciels, les ingénieurs DevOps, les administrateurs informatiques et les étudiants qui ne souhaitent jamais copier des charges utiles et des jetons sensibles vers des outils publics en ligne.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔤</div>
+        <h3>Convertisseur 4 voies et décodeur JWT</h3>
+        <p>Convertissez les données en temps réel et décomposez les jetons Web JSON insérés directement en mémoire sans requête du serveur.</p>
+        <ul>
+          <li>Texte UTF-8, Base64 (URL sécurisé), hexadécimal et binaire/décimal</li>
+          <li>Détection automatique JWT (<code>hé...</code>) avec badge d'expiration</li>
+          <li>Compte à rebours jusqu'à la seconde jusqu'à l'expiration (<code>exp</code>)</li>
+          <li>Aperçu de l'image en direct en Base64-PNG, JPEG, SVG et WebP</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🌿</div>
+        <h3>Explorateur JSON/XML, correction automatique et différence</h3>
+        <p>Examinez les réponses d'API imbriquées dans l'arborescence syntaxique réductible, réparez les erreurs de syntaxe ou comparez deux versions.</p>
+        <ul>
+          <li>Arbre pliable avec recherche en texte intégral et XML ⇄ JSON</li>
+          <li>Copiez en 1 clic le JSONPath exact (<code>$.articles[0]</code>)</li>
+          <li>Réparation automatique des virgules finales et des guillemets simples</li>
+          <li>Différentiel bidirectionnel (vert = nouveau, rouge = modifié/supprimé)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>Cryptographie et hachage de fichiers (SHA/MD5)</h3>
+        <p>Calculez localement les sommes de contrôle cryptographiques pour les textes et les fichiers - avec protection automatique des entrées sensibles.</p>
+        <ul>
+          <li>SHA-256, SHA-512, SHA-1 (cryptoWeb) et MD5</li>
+          <li>Comparaison de la somme de contrôle cible/réelle avec l'état vert/rouge</li>
+          <li>Effacement automatique de 60 secondes et aucune conservation de l'historique</li>
+          <li>Traitement basé sur des fragments pour des résultats fiables</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🖼️</div>
+        <h3>URI de données et studio d'extraits d'images</h3>
+        <p>Convertissez des graphiques en URI de données prêts à être intégrés, en balises HTML ou en arrière-plans CSS directement sur votre smartphone.</p>
+        <ul>
+          <li>Prend en charge PNG, SVG, JPG et WebP avec aperçu</li>
+          <li>Extraits prêts à l'emploi pour HTML<code><img></code>& CSS</li>
+          <li>Exportation automatique de fichiers à partir de 500 Ko (protection du presse-papier)</li>
+          <li>Partagez directement via la feuille de partage native Android</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛠️</div>
+        <h3>Extraits de code, UUID, RegEx et Cron</h3>
+        <p>Outils quotidiens regroupés pour l’administration backend, frontend et système dans quatre catégories claires.</p>
+        <ul>
+          <li>Générateur de code (JS, TS, Python, C#, Rust & cURL)</li>
+          <li>Générateur UUID v4, horodatage UNIX et encodeur URL</li>
+          <li>Testeur RegEx avec modèles et convertisseur de cas de chaîne</li>
+          <li>Traducteur de tâches Cron (5 champs ➔ texte brut en 12 langues)</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>100 % sur l'appareil et zéro suivi</h3>
+        <p>Aucun texte, aucun jeton et aucun fichier ne quitte votre smartphone. Les onglets 1 et 2 peuvent être utilisés gratuitement et en permanence.</p>
+        <ul>
+          <li>Fonctionne 100 % hors ligne en mode avion</li>
+          <li>AMOLED true black & 3 thèmes (Or, Océan, Titane)</li>
+          <li>12 langues (nom de marque et termes techniques inchangés)</li>
+          <li>Pass à vie unique au lieu d'un piège d'abonnement</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Excellence technique</h2>
+      <p>Conçu pour une sécurité maximale des données, une réponse hors ligne instantanée et une qualité de code optimale.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Moteur de conversion</th><td>UTF-8 en temps réel, Base64 (standard/URL sécurisé), Hex, Binaire et Décimal</td></tr>
+        <tr><th>Analyse JWT</th><td>Décodage local d'en-tête/charge utile avec<code>exp</code>-Compte à rebours en direct</td></tr>
+        <tr><th>Studio JSON/XML</th><td>Tree Explorer, générateur JSONPath, réparation automatique, réduction et différence</td></tr>
+        <tr><th>Cryptographie</th><td>API de cryptographie Web native (SHA-256/512/1) et Chunk-MD5+60s-Auto-Clear</td></tr>
+        <tr><th>Outils de développement</th><td>Export de code (6 langues), UUID v4, heure UNIX, RegEx, HEX/RGB/HSL & Cron</td></tr>
+        <tr><th>Protection du presse-papiers</th><td>Plus automatique<code>.txt</code>-Exportation de fichiers pour les URI de données de plus de 500 Ko</td></tr>
+        <tr><th>langues</th><td>12 langues (DE, EN, FR, ES, IT, PT, JA, PL, TR, RU, HI, KO)</td></tr>
+        <tr><th>Protection des données et cloud</th><td>100 % local sur le smartphone · Aucun journal de serveur de jetons ou de code</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Questions fréquemment posées</h2>
+      <p>Tout ce que vous devez savoir sur Aura JSON et Base64 Pro et les outils de développement hors ligne sécurisés.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Mes jetons JWT ou charges utiles JSON insérés seront-ils envoyés à un serveur ?</h3>
+      <p>Non, pas à aucun moment. Toutes les conversions, décodages JWT et calculs de hachage s'effectuent exclusivement localement dans la RAM de votre smartphone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Comment fonctionne le décodeur JWT hors ligne ?</h3>
+      <p>Une fois que vous avez un jeton (<code>hé...</code>) dans le champ de saisie, l'application décompose localement l'en-tête et la charge utile, affiche clairement toutes les réclamations et les calcule à partir de cela.<code>exp</code>-Définissez un compte à rebours d'expiration précis à la seconde près.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Quelles fonctions peuvent être utilisées gratuitement en permanence ?</h3>
+      <p>Le convertisseur 4 voies complet (Texte, Base64, Hex, Binaire), le décodeur JWT hors ligne incluant le compte à rebours en direct ainsi que l'explorateur JSON/XML complet avec réparation automatique, JSONPath et Diff (onglets 1 & 2) sont gratuits en permanence et peuvent être utilisés hors ligne.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Pourquoi l'outil de hachage n'enregistre-t-il pas les entrées dans l'historique ?</h3>
+      <p>Parce que les mots de passe, les clés API ou les sommes de contrôle secrètes sont souvent vérifiés dans le hachage. Pour votre sécurité, les entrées ne sont volontairement pas enregistrées et sont automatiquement vidées après 60 secondes.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Y a-t-il un abonnement récurrent dans l'application ?</h3>
+      <p>Non. Avec le pass unique à vie, vous débloquez l'application en permanence sans publicité et tous les onglets professionnels avancés (Hasher, Data-URI & Tools & Code) sans abonnement.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guide pratique adapté</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Validez JSON, décodez Base64 et vérifiez les jetons JWT hors ligne</span>
+      </div>
+      <a href="../ratgeber/json-validieren-jwt-token-offline-pruefen.html" class="btn btn-gold">Lire le guide →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Propriétaire : Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Page d'accueil</a>
+      <a href="../../impressum.html">Mentions légales</a>
+      <a href="../../datenschutz.html">Protection des données</a>
+      <a href="mailto:support@aura-appworks.de">Contacter</a>
+    </div>
+  </footer>
+</body>
+</html>

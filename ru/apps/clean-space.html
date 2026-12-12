@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Clean & Space | Aura Appworks</title><meta name="description" content="Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото." /><link href="https://sebastianpiontek.github.io/ru/apps/clean-space.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Clean & Space – очистка памяти, дублирование радара и галерея прокрутки | Аура Appworks</title>
+<meta content="Ehrliche Speicherpflege ohne Fake-RAM-Booster: Interaktiver Speichertacho, Tiefenreinigung per sicherem SAF-Ordnerzugriff, Treemap-Kachelkarte, Duplikat-Radar &amp; Swipe-Foto-Galerie." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ru/apps/clean-space.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/clean-space.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/clean-space.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/clean-space.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/clean-space.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/clean-space.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/clean-space.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/clean-space.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Назад к обзору</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Clean%20und%20Space.webp" alt="Aura Clean & Space" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Clean & Space</h1></div><p class="lead">Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Скоро будет доступно</span><a href="../../apps/clean-space.html" class="btn btn-outline">🌐 На главную</a><a href="#vorteile" class="btn btn-outline">Смотреть функции</a></div><div class="checks"><div>✓ 100% локальная обработка</div><div>✓ Без облака и регистрации</div><div>✓ Дизайн AMOLED чёрный и золото</div><div>✓ Без ежемесячной подписки</div></div></section><div class="sec-head" id="vorteile"><h2>Ключевые функции и преимущества</h2><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Работа офлайн</h3><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Локальная приватность</h3><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Чистый экспорт файлов</h3><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 встроенных языков</h3><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Разовая покупка без подписок</h3><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><ul><li>100% локальная обработка</li><li>Без облака и регистрации</li><li>Дизайн AMOLED чёрный и золото</li><li>Без ежемесячной подписки</li></ul></article></div><div class="sec-head"><h2>Техническое совершенство</h2></div><table><tbody><tr><th>Архитектура</th><td>100% локально на устройстве</td></tr><tr><th>Платформа</th><td>Смартфоны и планшеты Android</td></tr><tr><th>Экран</th><td>AMOLED (#000000) и золото (#D4AF37)</td></tr><tr><th>Языки</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Лицензия</th><td>Бесплатная база + Lifetime Pass</td></tr><tr><th>Приватность</th><td>Без загрузки в облако · Германия</td></tr></tbody></table><div class="sec-head"><h2>Частые вопросы</h2></div><details class="faq-item"><summary>Работа офлайн — Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details class="faq-item"><summary>Локальная приватность — Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details class="faq-item"><summary>Чистый экспорт файлов — Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details class="faq-item"><summary>12 встроенных языков — Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details class="faq-item"><summary>Разовая покупка без подписок — Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><div class="guide-banner"><strong>📖 Aura Clean & Space</strong><a href="../ratgeber/android-speicher-voll-freigeben.html" class="btn btn-gold">Читать руководство →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/clean-space.html">DE</a> <a href="../../en/apps/clean-space.html">EN</a> <a href="../../es/apps/clean-space.html">ES</a> <a href="../../fr/apps/clean-space.html">FR</a> <a href="../../hi/apps/clean-space.html">HI</a> <a href="../../it/apps/clean-space.html">IT</a> <a href="../../ja/apps/clean-space.html">JA</a> <a href="../../ko/apps/clean-space.html">KO</a> <a href="../../pl/apps/clean-space.html">PL</a> <a href="../../pt/apps/clean-space.html">PT</a> <a href="../../ru/apps/clean-space.html">RU</a> <a href="../../tr/apps/clean-space.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/clean-space.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Вернуться к обзору</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Clean &amp; Space App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Clean%20und%20Space.webp"/>
+<div>
+<span class="badge">Система, хранилище и галерея · v1.0 Pro</span>
+<h1>Аура Чистота и Пространство</h1>
+</div>
+</div>
+<p class="lead">Честное обслуживание памяти без поддельных ускорителей оперативной памяти и без загрузок в облако. Интерактивный спидометр в хранилище SVG, глубокая очистка через безопасный доступ к папкам (SAF), карта тайлов визуального хранилища (деревовидная карта), дублирующийся радар с оригинальным обнаружением, проигрыватель голосовых сообщений и пролистывание фотогалереи.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Скоро</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Посмотреть на главной странице</a>
+        <a href="#funktionen" class="btn btn-outline">Откройте для себя функции</a>
+      </div>
+      <div class="checks">
+        <div>✓ Интерактивный спидометр хранилища (%/ГБ)</div>
+        <div>✓ Карта плиток зрительной памяти (деревовидная карта)</div>
+        <div>✓ Дублирующий радар и проигрыватель голосовых заметок</div>
+        <div>✓ Листайте фотогалерею с обзором теста</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Прозрачный обзор хранилища и безопасная уборка</h2>
+      <p>Разработано для всех, кто хочет специально обнаружить реальные потери памяти и самостоятельно решить, какие файлы удалять.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>Интерактивный спидометр и оценка памяти</h3>
+        <p>Следите за объемом памяти вашего устройства, разбивкой по типам файлов и историей обслуживания.</p>
+        <ul>
+          <li>Нажимаемый спидометр SVG (% / Занятый ГБ / Свободный ГБ)</li>
+          <li>Сегментируйте панели для фотографий, видео, аудио и документов.</li>
+          <li>Быстрая очистка временных веб-кэшей в одно касание</li>
+          <li>6 карт быстрого доступа для типичных тратителей пространства</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔎</div>
+        <h3>Глубокая очистка и умная очистка</h3>
+        <p>Ищет выбранные папки в соответствии с реальными критериями файлов - без какого-либо инвазивного полного доступа к системе.</p>
+        <ul>
+          <li>Устаревший<code>.apk</code>-Установочные пакеты и файлы > 100 МБ</li>
+          <li>Загрузка остатков прервана (<code>.часть</code>, <code>.tmp</code>, архивы)</li>
+          <li>Остатки Messenger и пустые 0-байтовые папки</li>
+          <li>Умная чистая волшебная палочка для быстрого предварительного выбора</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🗺️</div>
+        <h3>Карта визуальной памяти (деревовидная карта)</h3>
+        <p>Переключитесь со списка файлов на пропорциональную тайловую карту и мгновенно распознавайте огромные файлы по их площади.</p>
+        <ul>
+          <li>Размер плитки точно такой же, как размер файла в байтах.</li>
+          <li>Прямое прослушивание и маркировка больших затрат памяти</li>
+          <li>Динамический счетчик в реальном времени на кнопке удаления</li>
+          <li>Двойной запрос безопасности перед каждым удалением</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">👯</div>
+        <h3>Дублирующий радар и аудиоплеер</h3>
+        <p>Сравнивайте идентичные файлы рядом и прослушивайте голосовые сообщения непосредственно перед удалением.</p>
+        <ul>
+          <li>Группировка по точному размеру в байтах и сходству имен.</li>
+          <li>Золотая корона – лучший оригинал</li>
+          <li>Встроенный быстрый проигрыватель для<code>.opus</code>&<code>.m4a</code></li>
+          <li>Защищает от случайной потери важных воспоминаний.</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🖼️</div>
+        <h3>Пролистните фотогалерею с контрольной сеткой</h3>
+        <p>Легко сортируйте фотографии из отпуска и серии фотографий с помощью жеста смахивания - с полной защитой в конце.</p>
+        <ul>
+          <li>Смахните влево = мусор · Смахните вправо = сохранить</li>
+          <li>Полноэкранная проверка резкости и кнопка отмены</li>
+          <li>Фильтровать скриншоты за последние 30 дней и старше 6 месяцев.</li>
+          <li>Обзор управления перед окончательным удалением</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>Совместимость с Google Play и 100 % локальная поддержка</h3>
+        <p>Никаких ложных обещаний «увеличения оперативной памяти» и фонового удаления: ваши файлы никогда не покидают ваше устройство.</p>
+        <ul>
+          <li>Безопасный доступ к папкам через Storage Access Framework (SAF)</li>
+          <li>AMOLED настоящий черный цвет и 12 языков</li>
+          <li>Нет учетной записи пользователя, нет облачного анализа</li>
+          <li>Одноразовый пожизненный пропуск вместо ловушки подписки</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Техническое совершенство</h2>
+      <p>Разработан для максимальной безопасности файлов, высочайшего соответствия политике Google Play и бесперебойной работы.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Доступ к файлам</th><td>Официальная платформа доступа к хранилищу Android (SAF) без<code>MANAGE_EXTERNAL_STORAGE</code></td></tr>
+        <tr><th>Механизм анализа</th><td>Реальный размер байта, расширение файла и обнаружение дубликатов в памяти</td></tr>
+        <tr><th>Визуализация</th><td>Интерактивный спидометр в формате SVG и пропорциональная древовидная карта.</td></tr>
+        <tr><th>Движок галереи</th><td>Сенсорное пролистывание с полноэкранным масштабированием, отменой и окончательной проверкой матрицы</td></tr>
+        <tr><th>Предварительный просмотр аудио</th><td>Прямой проигрыватель Web Audio API с эквалайзером для голосовых заметок</td></tr>
+        <tr><th>языки</th><td>12 языков (DE, EN, FR, ES, IT, PT, JA, PL, TR, RU, HI, KO)</td></tr>
+        <tr><th>Темы и комфорт</th><td>AMOLED Gold, Ocean Blue, Titanium Silver и режим уменьшения движения</td></tr>
+        <tr><th>Защита данных и облако</th><td>100% локально на смартфоне · Никакой передачи фотографий или файлов</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Часто задаваемые вопросы</h2>
+      <p>Все, что вам нужно знать об Aura Clean & Space и безопасной уборке на Android.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Удаляет ли приложение автоматически фотографии или документы без моего согласия?</h3>
+      <p>Нет, никогда. Ни глубокая очистка, ни смахивание галереи ничего не удаляют в фоновом режиме. Вы получите четкий обзор и запрос безопасности перед каждым окончательным процессом удаления.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Почему приложение намеренно избегает «усилителя оперативной памяти» или «кулера процессора»?</h3>
+      <p>Современные системы Android управляют оперативной памятью независимо. Так называемые усилители оперативной памяти заставляют приложения перезапускаться и часто расходуют больше заряда батареи. Вместо этого Aura Clean & Space честно фокусируется на настоящих космических свиньях в памяти устройств.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Будут ли мои фотографии или голосовые сообщения загружены на сервер?</h3>
+      <p>Нет. Все сканирования, предварительный просмотр изображений, сравнение дубликатов и воспроизведение голосовых заметок выполняются на 100% локально на вашем смартфоне.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Могу ли я получить в галерее фотографию, которую я случайно смахнул влево?</h3>
+      <p>Да. Вы можете использовать кнопку отмены, чтобы немедленно вернуть последнюю фотографию, а в конце вы также можете отменить выбор каждой отмеченной фотографии по отдельности в обзоре проверки.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Есть ли в приложении повторяющаяся подписка?</h3>
+      <p>Нет. Панель управления хранилищем, полное сканирование системы с отдельными списками файлов и до 15 фотографий на каждый запуск галереи можно использовать постоянно и бесплатно. С дополнительным Lifetime Pass вы навсегда избавите приложение от рекламы и разблокируете все профессиональные инструменты.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Соответствующее практическое руководство</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Память Android заполнена? Находите скрытые мусорщики и безопасно дублируйте фотографии</span>
+      </div>
+      <a href="../ratgeber/android-speicher-voll-freigeben.html" class="btn btn-gold">Читать руководство →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Владелец: Себастьян Пионтек</div>
+    <div class="footer-links">
+      <a href="../index.html">Домашняя страница</a>
+      <a href="../../impressum.html">Выходные данные</a>
+      <a href="../../datenschutz.html">Защита данных</a>
+      <a href="mailto:support@aura-appworks.de">Контакт</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Info Appareil & Test Matériel Pro | Aura Appworks</title><meta name="description" content="Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF." /><link href="https://sebastianpiontek.github.io/fr/apps/device-info.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Informations sur l'appareil Aura et vérification du matériel Pro – Diagnostic et rapport de test Android | Applications Aura</title>
+<meta content="Umfassende Hardware-Diagnose für Android: Display-Hz &amp; OLED-Test, Touchscreen-Gitter, Akku-Zustand, alle Sensoren, Widevine-DRM-Level &amp; Gebrauchtkauf-Prüfbericht als PDF. 100 % offline." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/fr/apps/device-info.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/device-info.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/device-info.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/device-info.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/device-info.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/device-info.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/device-info.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/device-info.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Retour à l’aperçu</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp" alt="Aura Info Appareil & Test Matériel Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Info Appareil & Test Matériel Pro</h1></div><p class="lead">Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Bientôt disponible</span><a href="../../apps/device-info.html" class="btn btn-outline">🌐 Voir sur l’accueil</a><a href="#vorteile" class="btn btn-outline">Découvrir les fonctions</a></div><div class="checks"><div>✓ Traitement 100 % local</div><div>✓ Sans cloud ni compte</div><div>✓ Design AMOLED noir et or</div><div>✓ Sans abonnement mensuel</div></div></section><div class="sec-head" id="vorteile"><h2>Fonctions et avantages clés</h2><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Mode hors ligne</h3><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Confidentialité locale</h3><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Exportation propre</h3><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 langues intégrées</h3><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Achat unique équitable</h3><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p><ul><li>Traitement 100 % local</li><li>Sans cloud ni compte</li><li>Design AMOLED noir et or</li><li>Sans abonnement mensuel</li></ul></article></div><div class="sec-head"><h2>Excellence technique</h2></div><table><tbody><tr><th>Architecture</th><td>100 % locale sur l’appareil</td></tr><tr><th>Plateforme</th><td>Smartphones et tablettes Android</td></tr><tr><th>Écran</th><td>AMOLED (#000000) et or (#D4AF37)</td></tr><tr><th>Langues</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Licence</th><td>Base gratuite + pass Lifetime</td></tr><tr><th>Confidentialité</th><td>Zéro envoi cloud · Allemagne</td></tr></tbody></table><div class="sec-head"><h2>Questions fréquentes</h2></div><details class="faq-item"><summary>Mode hors ligne — Aura Info Appareil & Test Matériel Pro</summary><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p></details><details class="faq-item"><summary>Confidentialité locale — Aura Info Appareil & Test Matériel Pro</summary><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p></details><details class="faq-item"><summary>Exportation propre — Aura Info Appareil & Test Matériel Pro</summary><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p></details><details class="faq-item"><summary>12 langues intégrées — Aura Info Appareil & Test Matériel Pro</summary><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p></details><details class="faq-item"><summary>Achat unique équitable — Aura Info Appareil & Test Matériel Pro</summary><p>Diagnostic complet : Hz écran, test OLED, capteurs, batterie, Widevine DRM et rapport PDF.</p></details><div class="guide-banner"><strong>📖 Aura Info Appareil & Test Matériel Pro</strong><a href="../ratgeber/gebrauchtes-smartphone.html" class="btn btn-gold">Lire le guide →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/device-info.html">DE</a> <a href="../../en/apps/device-info.html">EN</a> <a href="../../es/apps/device-info.html">ES</a> <a href="../../fr/apps/device-info.html">FR</a> <a href="../../hi/apps/device-info.html">HI</a> <a href="../../it/apps/device-info.html">IT</a> <a href="../../ja/apps/device-info.html">JA</a> <a href="../../ko/apps/device-info.html">KO</a> <a href="../../pl/apps/device-info.html">PL</a> <a href="../../pt/apps/device-info.html">PT</a> <a href="../../ru/apps/device-info.html">RU</a> <a href="../../tr/apps/device-info.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/device-info.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Retour à l'aperçu</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Geräte-Info &amp; Hardware-Check Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp"/>
+<div>
+<span class="badge">Test du système, des diagnostics et du matériel · v1.0 Pro</span>
+<h1>Informations sur l'appareil Aura et vérification du matériel Pro</h1>
+</div>
+</div>
+<p class="lead">Votre laboratoire complet de diagnostic du matériel et des capteurs pour Android. Vérifiez les données du système, la RAM, le taux de rafraîchissement de l'affichage (Hz), le burn-in OLED, les zones de l'écran tactile, l'état de la batterie, tous les capteurs et le niveau Widevine DRM - y compris un rapport de test d'achat d'occasion sous forme d'exportation PDF. 100% hors ligne.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Bientôt disponible</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Voir sur la page principale</a>
+        <a href="#funktionen" class="btn btn-outline">Découvrez les fonctions</a>
+      </div>
+      <div class="checks">
+        <div>✓ Test d'affichage Hz, OLED et écran tactile</div>
+        <div>✓ Vérification de l'état de la batterie, de la température et de la charge</div>
+        <div>✓ Tous les capteurs, audio, caméra et Widevine</div>
+        <div>✓ Rapport d'inspection d'achat d'occasion au format PDF</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Vérifiez le matériel objectivement – avant et après l’achat</h2>
+      <p>Conçu pour les fans de technologie, les acheteurs et les vendeurs d'occasion qui souhaitent tester minutieusement tous les composants d'un smartphone en quelques minutes seulement.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📱</div>
+        <h3>Affichage Hz, OLED et écran tactile</h3>
+        <p>Exposez immédiatement les défauts d’affichage cachés ou les répliques de panneaux de qualité inférieure grâce à des tests interactifs en plein écran.</p>
+        <ul>
+          <li>Mesure en temps réel du taux de rafraîchissement (60/90/120 Hz)</li>
+          <li>Vérification de la zone de couleur pour les erreurs de pixels et le burn-in OLED</li>
+          <li>Grille tactile interactive et test multi-touch</li>
+          <li>Résolution précise, densité de pixels (PPI) et rapport hauteur/largeur</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔋</div>
+        <h3>Diagnostic de batterie et moniteur de charge</h3>
+        <p>Surveillez clairement le niveau de charge, la température, la tension et le comportement de charge de votre batterie en temps réel.</p>
+        <ul>
+          <li>Affichage en direct du niveau de charge, de l'état et de la source d'alimentation</li>
+          <li>Surveillance de la température et de la tension sous charge</li>
+          <li>Vérifiez rapidement la fonction de chargement USB-C sur place</li>
+          <li>AMOLED vrai noir pour une consommation minimale</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧭</div>
+        <h3>Suite de capteurs en direct (tous les axes)</h3>
+        <p>Testez tous les capteurs de mouvement et capteurs environnementaux intégrés pour une réponse fluide en temps réel.</p>
+        <ul>
+          <li>Accéléromètre et gyroscope</li>
+          <li>Magnétomètre (capteur boussole) et baromètre</li>
+          <li>Capteur de proximité et lumière ambiante</li>
+          <li>Valeurs visuelles en direct pour les axes X, Y et Z</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔊</div>
+        <h3>Audio, vibration, LED et caméra</h3>
+        <p>Parcourez systématiquement tous les composants mécaniques et acoustiques du smartphone avec des tests de fonctionnement interactifs.</p>
+        <ul>
+          <li>Test stéréo séparé pour les écouteurs et les haut-parleurs principaux</li>
+          <li>Test de niveau du microphone et vérification du moteur de vibration</li>
+          <li>Lampe de poche LED et boutons de volume physiques</li>
+          <li>Vérification rapide de la caméra principale et frontale</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎬</div>
+        <h3>Informations système et niveaux de DRM Widevine</h3>
+        <p>Obtenez des informations claires sur les cœurs de processeur, la mémoire, la version d'Android et la capacité de streaming HD.</p>
+        <ul>
+          <li>Cœurs de processeur, architecture, RAM et stockage des appareils</li>
+          <li>Version Android, correctif de sécurité et données de build</li>
+          <li>Vérification DRM Widevine (L1 pour le streaming Full HD/4K contre L3)</li>
+          <li>Aperçu de l'état du WiFi, du Bluetooth et du GPS</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📄</div>
+        <h3>Chèque d'achat d'occasion et rapport PDF</h3>
+        <p>Idéal pour la remise à des portails de petites annonces ou pour la revente : documentez tous les résultats des tests au format PDF.</p>
+        <ul>
+          <li>Vérification complète guidée avec statut réussite/échec</li>
+          <li>Exporter sous forme de rapport de test clair DIN A4 (PDF)</li>
+          <li>100% utilisable localement en mode avion sans internet</li>
+          <li>Pass à vie unique au lieu d'un piège d'abonnement</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Excellence technique</h2>
+      <p>Conçu pour des diagnostics rapides sur site, des lectures précises des capteurs et une confidentialité locale à 100 %.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Tests d'affichage</th><td>Mesure FPS/Hz en temps réel, test d'erreur de pixel RGBW et matrice multi-touch</td></tr>
+        <tr><th>Diagnostic du capteur</th><td>Accéléromètre, Gyroscope, Magnétomètre, Baromètre, Lumière & Proximité</td></tr>
+        <tr><th>Vérifications du matériel</th><td>Audio stéréo, microphone, moteur vibrant, flash LED, boutons et caméras</td></tr>
+        <tr><th>Système et DRM</th><td>Cœurs SoC/CPU, RAM, version Android et état Widevine DRM (L1/L3)</td></tr>
+        <tr><th>Certificat et exportation</th><td>Rapport de contrôle d'achat d'occasion structuré au format PDF DIN A4</td></tr>
+        <tr><th>Capacité hors ligne</th><td>Tous les tests de matériel et de capteurs fonctionnent entièrement sans Internet</td></tr>
+        <tr><th>langues</th><td>12 langues (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Protection des données et cloud</th><td>100% local sur le smartphone · Aucun transfert de données de l'appareil</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Questions fréquemment posées</h2>
+      <p>Tout ce que vous devez savoir sur Aura Device Info & Hardware Check Pro.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Comment l'application m'aide-t-elle lors de l'achat d'un smartphone d'occasion ?</h3>
+      <p>Avant de payer, vous passez en revue tous les composants importants avec le vendeur en deux minutes : coins de l'écran tactile, écran OLED, haut-parleurs, microphone, capteurs, caméras et prise de charge. Cela signifie que vous pouvez identifier les vices cachés immédiatement sur place.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Le contrôle matériel fonctionne-t-il également sans carte SIM et sans WLAN ?</h3>
+      <p>Oui, 100%. Toutes les informations système, les tests d'affichage, les capteurs et les contrôles matériels s'exécutent entièrement localement sur le smartphone.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Que dit le niveau Widevine DRM ?</h3>
+      <p>Les plateformes de streaming ne diffusent des films qu'en Full HD ou 4K si le smartphone<strong>Widevine L1</strong>pris en charge. Pour certains appareils importés ou mises à jour système incorrectes, seul Widevine L3 (résolution SD) est disponible.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Les données ou les numéros de série de mon appareil seront-ils envoyés à un serveur ?</h3>
+      <p>Non. Toutes les données du système et des capteurs lues restent uniquement localement sur votre appareil et ne sont téléchargées nulle part.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Y a-t-il un abonnement récurrent dans l'application ?</h3>
+      <p>Non. L’aperçu du système ainsi que les principaux tests du matériel et des capteurs peuvent être utilisés gratuitement en permanence. Avec le Lifetime Pass en option, vous pouvez rendre l'application sans publicité en permanence et débloquer le rapport de test PDF avec un achat unique.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Guide pratique adapté</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">Acheter un smartphone d'occasion : la liste de contrôle en 10 points pour éviter les achats coûteux et inappropriés</span>
+      </div>
+      <a href="../ratgeber/gebrauchtes-smartphone.html" class="btn btn-gold">Lire le guide →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Propriétaire : Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Page d'accueil</a>
+      <a href="../../impressum.html">Mentions légales</a>
+      <a href="../../datenschutz.html">Protection des données</a>
+      <a href="mailto:support@aura-appworks.de">Contacter</a>
+    </div>
+  </footer>
+</body>
+</html>

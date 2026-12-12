@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Precision Audio Pro | Aura Appworks</title><meta name="description" content="1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।" /><link href="https://sebastianpiontek.github.io/hi/apps/precision-audio.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ऑरा प्रिसिजन ऑडियो प्रो - फ्रीक्वेंसी जेनरेटर, स्पीकर क्लीनर और ऑडियोमेट्री | ऑरा ऐपवर्क्स</title>
+<meta content="Präzisions-Frequenzgenerator (1 Hz–22 kHz) mit Sweep, Echtzeit-Oszilloskop, WAV-Export, Stereo-Phasen-Check, 165-Hz-Wasser-Auswurf, Binaural Beats, Rauschgenerator &amp; Hörselbsttest." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/hi/apps/precision-audio.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/precision-audio.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/precision-audio.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/precision-audio.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/precision-audio.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/precision-audio.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/precision-audio.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/precision-audio.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← मुख्य सूची पर लौटें</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp" alt="Aura Precision Audio Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Precision Audio Pro</h1></div><p class="lead">1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द उपलब्ध</span><a href="../../apps/precision-audio.html" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a><a href="#vorteile" class="btn btn-outline">फ़ीचर देखें</a></div><div class="checks"><div>✓ 100% डिवाइस पर प्रोसेसिंग</div><div>✓ बिना क्लाउड और लॉगिन</div><div>✓ AMOLED ब्लैक और गोल्ड डिज़ाइन</div><div>✓ कोई मासिक सब्सक्रिप्शन नहीं</div></div></section><div class="sec-head" id="vorteile"><h2>मुख्य फ़ीचर और लाभ</h2><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>ऑफ़लाइन प्रदर्शन</h3><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>स्थानीय गोपनीयता</h3><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>सटीक एक्सपोर्ट</h3><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 भाषाओं का समर्थन</h3><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>एक बार का उचित भुगतान</h3><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p><ul><li>100% डिवाइस पर प्रोसेसिंग</li><li>बिना क्लाउड और लॉगिन</li><li>AMOLED ब्लैक और गोल्ड डिज़ाइन</li><li>कोई मासिक सब्सक्रिप्शन नहीं</li></ul></article></div><div class="sec-head"><h2>तकनीकी उत्कृष्टता</h2></div><table><tbody><tr><th>आर्किटेक्चर</th><td>100% ऑन-डिवाइस</td></tr><tr><th>प्लेटफ़ॉर्म</th><td>Android स्मार्टफोन और टैबलेट</td></tr><tr><th>डिस्प्ले</th><td>AMOLED (#000000) और गोल्ड (#D4AF37)</td></tr><tr><th>भाषाएँ</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>लाइसेंस</th><td>मुफ़्त बेस + Lifetime पास</td></tr><tr><th>गोपनीयता</th><td>क्लाउड अपलोड नहीं · जर्मनी</td></tr></tbody></table><div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न</h2></div><details class="faq-item"><summary>ऑफ़लाइन प्रदर्शन — Aura Precision Audio Pro</summary><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p></details><details class="faq-item"><summary>स्थानीय गोपनीयता — Aura Precision Audio Pro</summary><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p></details><details class="faq-item"><summary>सटीक एक्सपोर्ट — Aura Precision Audio Pro</summary><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p></details><details class="faq-item"><summary>12 भाषाओं का समर्थन — Aura Precision Audio Pro</summary><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p></details><details class="faq-item"><summary>एक बार का उचित भुगतान — Aura Precision Audio Pro</summary><p>1 Hz–22 kHz टोन जनरेटर, WAV एक्सपोर्ट, स्टीरियो फ़ेज़ चेक और 165 Hz स्पीकर वॉटर इजेक्ट।</p></details><div class="guide-banner"><strong>📖 Aura Precision Audio Pro</strong><a href="../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" class="btn btn-gold">गाइड पढ़ें →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/precision-audio.html">DE</a> <a href="../../en/apps/precision-audio.html">EN</a> <a href="../../es/apps/precision-audio.html">ES</a> <a href="../../fr/apps/precision-audio.html">FR</a> <a href="../../hi/apps/precision-audio.html">HI</a> <a href="../../it/apps/precision-audio.html">IT</a> <a href="../../ja/apps/precision-audio.html">JA</a> <a href="../../ko/apps/precision-audio.html">KO</a> <a href="../../pl/apps/precision-audio.html">PL</a> <a href="../../pt/apps/precision-audio.html">PT</a> <a href="../../ru/apps/precision-audio.html">RU</a> <a href="../../tr/apps/precision-audio.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/precision-audio.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← सिंहावलोकन पर वापस जाएँ</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Precision Audio Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp"/>
+<div>
+<span class="badge">ध्वनिकी, ऑडियो और ध्वनि लैब · v1.0 प्रो</span>
+<h1>ऑरा प्रिसिजन ऑडियो प्रो</h1>
+</div>
+</div>
+<p class="lead">Android के लिए आपकी उच्च परिशुद्धता वाली ऑडियो एवं फ़्रीक्वेंसी प्रयोगशाला। फ़्रीक्वेंसी स्वीप, रियल-टाइम ऑसिलोस्कोप और स्टूडियो-शुद्ध WAV निर्यात के साथ 1 हर्ट्ज से 22,000 हर्ट्ज तक साइन, स्क्वायर, त्रिकोण और सॉटूथ तरंगें उत्पन्न करता है - स्टीरियो चरण जांच, 165 हर्ट्ज स्पीकर क्लीनर, बाइनॉरल बीट्स, शोर जनरेटर और श्रवण स्व-परीक्षण द्वारा पूरक।</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">जल्द आ रहा है</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 मुख्य पृष्ठ पर देखें</a>
+        <a href="#funktionen" class="btn btn-outline">कार्यों की खोज करें</a>
+      </div>
+      <div class="checks">
+        <div>✓ फ्रीक्वेंसी जनरेटर 1 हर्ट्ज - 22 किलोहर्ट्ज़ और स्वीप</div>
+        <div>✓ वास्तविक समय ऑसिलोस्कोप और 16-बिट WAV निर्यात</div>
+        <div>✓ स्टीरियो चरण जांच और 165 हर्ट्ज पानी इजेक्शन</div>
+        <div>✓ बिनौरल बीट्स, शोर और ऑडियोमेट्री</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>सटीक ध्वनि संश्लेषण और हार्डवेयर निदान</h2>
+      <p>हाई-फाई प्रेमियों, ध्वनि इंजीनियरों, संगीतकारों और ऐसे किसी भी व्यक्ति के लिए डिज़ाइन किया गया है जो हेडफ़ोन और स्पीकर की निष्पक्ष जांच करना चाहता है या ध्वनिक रूप से आराम करना चाहता है।</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">🔊</div>
+        <h3>थरथरानवाला (1 हर्ट्ज - 22 किलोहर्ट्ज़) और स्वीप</h3>
+        <p>क्लिक-मुक्त क्रॉसफ़ेडिंग और स्मूथ फ़्रीक्वेंसी स्वीप के साथ चार तरंग रूपों में सटीक परीक्षण टोन उत्पन्न करें।</p>
+        <ul>
+          <li>0.1 हर्ट्ज फाइन ट्यूनिंग के साथ साइन, स्क्वायर, त्रिकोण और सॉटूथ</li>
+          <li>फ़्रीक्वेंसी स्वीप (1 सेकंड - 60 सेकंड) एक बार या निरंतर लूप के रूप में</li>
+          <li>नियॉन सियान कैनवास पर वास्तविक समय आस्टसीलस्कप</li>
+          <li>कॉन्सर्ट पिच 440 हर्ट्ज, 432 हर्ट्ज और गिटार स्ट्रिंग के लिए प्रीसेट</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💿</div>
+        <h3>ऑफ़लाइन PCM-WAV निर्यात (44.1 kHz)</h3>
+        <p>अपने सेट परीक्षण आवृत्तियों और स्वीप को बिजली की गति से सीधे डिवाइस पर दोषरहित स्टूडियो ऑडियो फ़ाइलों के रूप में प्रस्तुत करें।</p>
+        <ul>
+          <li>44.1 kHz / 16-बिट PCM-WAV के माध्यम से<code>ऑफ़लाइनऑडियोकॉन्टेक्स्ट</code></li>
+          <li>इंटरनेट कनेक्शन के बिना 100% स्थानीय रूप से गणना की गई</li>
+          <li>आपके स्वयं के ध्वनिक माप और DAW परियोजनाओं के लिए आदर्श</li>
+          <li>हेडर में आपातकालीन स्टॉप और टच लॉक सुरक्षा</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎧</div>
+        <h3>स्टीरियो चैनल और चरण जांच</h3>
+        <p>हेडफ़ोन और स्टीरियो सिस्टम के लिए, तुरंत चैनल असाइनमेंट और दोनों स्पीकर की सही ध्रुवता की जाँच करें।</p>
+        <ul>
+          <li>बाएँ, दाएँ या दोनों चैनलों के लिए पृथक परीक्षण</li>
+          <li>इन-फ़ेज़ (0°) बनाम आउट-ऑफ़-फ़ेज़ (180° रिवर्स पोलरिटी परीक्षण)</li>
+          <li>बदले हुए स्पीकर केबल को सेकंडों में प्रकट करता है</li>
+          <li>डायग्नोस्टिक टूल जिसका उपयोग स्थायी रूप से निःशुल्क किया जा सकता है</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">💦</div>
+        <h3>165Hz स्पीकर क्लीनर</h3>
+        <p>पानी या धूल के छींटे पड़ने के बाद, यह लक्षित कम-आवृत्ति झिल्ली कंपन के माध्यम से ग्रिड से बारीक बूंदों को छोड़ने में मदद करता है।</p>
+        <ul>
+          <li>भौतिक तरंग एनीमेशन के साथ 165 हर्ट्ज गुंजयमान तरंग</li>
+          <li>सिंक्रोनस हैप्टिक समर्थन और जांच से पहले/बाद में</li>
+          <li>प्रारंभ से पहले सुरक्षा प्रश्न (हेडफ़ोन उतारें)</li>
+          <li>1 टैप से किसी भी समय तत्काल रद्दीकरण संभव</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧠</div>
+        <h3>बाइनॉरल बीट्स और 4-7-8 ब्रीदिंग ट्रेनर</h3>
+        <p>गहरी नींद, ध्यान, विश्राम या फोकस का समर्थन करने के लिए बाएं और दाएं कानों के लिए अलग-अलग आवृत्ति संश्लेषण।</p>
+        <ul>
+          <li>डेल्टा (1-4 हर्ट्ज़), थीटा (4-8 हर्ट्ज़), अल्फा (8-13 हर्ट्ज़), बीटा और गामा</li>
+          <li>दृश्य 4-7-8 श्वास चक्र और स्लीप टाइमर (15-60 मिनट)</li>
+          <li>जैसे ही आप सो जाते हैं, 60 सेकंड का हल्का सा फीकापन खत्म हो जाता है</li>
+          <li>सुरक्षा और वॉल्यूम जानकारी सीधे एकीकृत</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>शोर जनरेटर और श्रवण स्व-परीक्षण</h3>
+        <p>परेशान करने वाले परिवेशीय शोर को लकड़ी से ढकें या 8 मानक आवृत्तियों पर एक सूचनात्मक श्रवण वक्र बनाएं।</p>
+        <ul>
+          <li>सफ़ेद, गुलाबी (1/f²) और भूरा शोर (1/f²) + नॉच फ़िल्टर</li>
+          <li>बाएँ और दाएँ कानों के लिए श्रवण स्व-परीक्षण (250 हर्ट्ज़ - 8,000 हर्ट्ज़)।</li>
+          <li>स्थानीय ऑडियोग्राम भंडारण और सफेद प्रिंट पीडीएफ निर्यात</li>
+          <li>ईएनटी विशेषज्ञ निदान के ईमानदार संदर्भ के साथ</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>तकनीकी उत्कृष्टता</h2>
+      <p>क्रैकिंग, श्रवण सुरक्षा और 100% स्थानीय ऑफ़लाइन निष्पादन के बिना स्वच्छ सिग्नल प्रोसेसिंग के लिए डिज़ाइन किया गया।</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>ऑडियो संश्लेषण</th><td>25 एमएस क्रॉस-फ़ेड म्यूटिंग के साथ वेब ऑडियो एपीआई ऑसिलेटर (1 हर्ट्ज - 22 किलोहर्ट्ज़)</td></tr>
+        <tr><th>तरंगरूप</th><td>-6 डीबी हेडरूम सुरक्षा सहित साइन, वर्ग, त्रिकोण और सॉटूथ</td></tr>
+        <tr><th>निर्यात इंजन</th><td>ऑफ़लाइन पीसीएम-डब्ल्यूएवी रेंडरिंग (44.1 किलोहर्ट्ज़ / 16-बिट) और सफ़ेद प्रिंट पीडीएफ (जेएसपीडीएफ)</td></tr>
+        <tr><th>वक्ता उपकरण</th><td>स्टीरियो चैनल आइसोलेटर, 180° फेज़ चेक और 165 हर्ट्ज वॉटर इजेक्टर</td></tr>
+        <tr><th>फोकस और टोन</th><td>बाइनॉरल बीट्स (डेल्टा-गामा), 4-7-8 श्वास सर्किट और सफेद/गुलाबी/भूरा शोर</td></tr>
+        <tr><th>ऑडियोमेट्री</th><td>टिनिटस नॉच फिल्टर सहित 8-आवृत्ति स्व-परीक्षण (250 हर्ट्ज - 8 किलोहर्ट्ज़)</td></tr>
+        <tr><th>भाषाएँ</th><td>12 भाषाएँ (DE, EN, FR, ES, IT, PT, PL, TR, RU, HI, KO, JA)</td></tr>
+        <tr><th>डेटा सुरक्षा और क्लाउड</th><td>स्मार्टफोन पर 100% स्थानीय · बाहरी सर्वर पर कोई डेटा ट्रैफ़िक नहीं</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>अक्सर पूछे जाने वाले प्रश्न</h2>
+      <p>ऑरा प्रिसिजन ऑडियो प्रो और सुरक्षित ध्वनिक परीक्षण के बारे में आपको जो कुछ जानने की जरूरत है।</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>165Hz स्पीकर वॉटर इजेक्टर कैसे काम करता है?</h3>
+      <p>165 हर्ट्ज रेंज में कम अनुनाद आवृत्तियों के कारण स्मार्टफोन की स्पीकर झिल्ली शक्तिशाली रूप से कंपन करती है, जिससे फंसी हुई पानी की बूंदें या धूल के कण बाहर की ओर चले जाते हैं। कृपया शुरू करने से पहले अपने हेडफोन उतारना सुनिश्चित करें।</p>
+    </div>
+    <div class="faq-item">
+      <h3>स्टीरियो फेज़ चेक (0° बनाम 180°) क्या जांचता है?</h3>
+      <p>यह परीक्षण करता है कि आपके स्टीरियो स्पीकर चरण में जुड़े हुए हैं या नहीं। 0° (चरण में) पर स्वर पूर्ण और केन्द्रित लगता है; 180° (आउट-ऑफ़-फ़ेज़) पर यह फैला हुआ और कम-बास लगता है - बिल्कुल उल्टे स्पीकर केबल की तरह।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या एकीकृत श्रवण स्व-परीक्षण ईएनटी डॉक्टर के पास जाने की जगह ले लेता है?</h3>
+      <p>नहीं, श्रवण स्व-परीक्षण विशेष रूप से रोजमर्रा की जिंदगी में सूचनात्मक अभिविन्यास के लिए कार्य करता है और ईएनटी डॉक्टर या श्रवण देखभाल पेशेवर द्वारा किए गए चिकित्सा निदान को प्रतिस्थापित नहीं करता है।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या मुझे बाइनॉरल बीट्स के लिए स्टीरियो हेडफ़ोन की आवश्यकता है?</h3>
+      <p>हाँ. चूँकि बाइन्यूरल बीट्स बाएँ और दाएँ कानों के लिए दो अलग-अलग आवृत्तियों पर आधारित होती हैं, वे केवल स्टीरियो हेडफ़ोन के माध्यम से काम करती हैं।</p>
+    </div>
+    <div class="faq-item">
+      <h3>क्या ऐप में कोई आवर्ती सदस्यता है?</h3>
+      <p>नहीं, संपूर्ण आवृत्ति जनरेटर (1 हर्ट्ज - 22 किलोहर्ट्ज़), स्वीप, ऑसिलोस्कोप, प्रीसेट के साथ-साथ स्टीरियो चैनल और चरण जांच का उपयोग स्थायी रूप से नि:शुल्क किया जा सकता है। वैकल्पिक लाइफटाइम पास के साथ आप ऐप को स्थायी रूप से विज्ञापन-मुक्त बना सकते हैं और सभी पेशेवर मॉड्यूल अनलॉक कर सकते हैं।</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖उचित व्यावहारिक मार्गदर्शिका</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">टेस्ट स्पीकर और हेडफोन: फ्रीक्वेंसी रेंज, चरण जांच और पानी इजेक्शन</span>
+      </div>
+      <a href="../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" class="btn btn-gold">गाइड पढ़ें →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 ऑरा ऐपवर्क्स · मालिक: सेबस्टियन पियोनटेक</div>
+    <div class="footer-links">
+      <a href="../index.html">होम पेज</a>
+      <a href="../../impressum.html">छाप</a>
+      <a href="../../datenschutz.html">डेटा सुरक्षा</a>
+      <a href="mailto:support@aura-appworks.de">संपर्क करें</a>
+    </div>
+  </footer>
+</body>
+</html>

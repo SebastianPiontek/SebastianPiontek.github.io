@@ -1,4 +1,154 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 텍스트 리더 &amp; OCR Pro | Aura Appworks</title><meta name="description" content="Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다." /><link href="https://sebastianpiontek.github.io/ko/apps/textvorleser-ocr.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Aura 텍스트 리더 및 OCR Pro | 아우라 앱웍스</title><meta content="Dein persönlicher Vorleser für Android. Eigene Texte, Zwischenablage und TXT-Dateien anhören und mitlesen – mit Satzmarkierung, Leselineal und bionischer Darstellung. Mit dem Lifetime Pass kommen Kamera-Texterkennung sowie PDF- und EPUB-Imp" name="description"/><meta content="Aura Text Vorleser &amp; OCR Pro | Aura Appworks" name="twitter:title"/><meta content="Dein persönlicher Vorleser für Android. Eigene Texte, Zwischenablage und TXT-Dateien anhören und mitlesen – mit Satzmarkierung, Leselineal und bionischer Darstellung. Mit dem Lifetime Pass kommen Kamera-Texterkennung sowie PDF- und EPUB-Imp" name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Text Vorleser &amp; OCR Pro | Aura Appworks" property="og:title"/><meta content="Dein persönlicher Vorleser für Android. Eigene Texte, Zwischenablage und TXT-Dateien anhören und mitlesen – mit Satzmarkierung, Leselineal und bionischer Darstellung. Mit dem Lifetime Pass kommen Kamera-Texterkennung sowie PDF- und EPUB-Imp" property="og:description"/><meta content="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" property="og:url"/><meta content="article" property="og:type"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.btn-soon{border:1px dashed rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold-light);cursor:default}
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+.shots{max-width:340px;margin:0 auto;text-align:center}.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
+.shots-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.shots-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;cursor:pointer}
+.shots-bar button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.network{max-width:880px;margin:18px auto 0}
+table{table-layout:fixed}th,td{overflow-wrap:anywhere}.lead,.feat-card,.faq-item,.checks div{overflow-wrap:anywhere}
+@media(max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}.grid-6{grid-template-columns:minmax(0,1fr)}}
+</style><link href="https://sebastianpiontek.github.io/ko/apps/textvorleser-ocr.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/textvorleser-ocr.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/es/apps/textvorleser-ocr.html" hreflang="es" rel="alternate"/>
@@ -11,4 +161,8 @@
 <link href="https://sebastianpiontek.github.io/pt/apps/textvorleser-ocr.html" hreflang="pt" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ru/apps/textvorleser-ocr.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" hreflang="tr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 목록으로 돌아가기</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" alt="Aura 텍스트 리더 &amp; OCR Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">업무 &amp; 읽어주기 · 개발 중</span><h1>Aura 텍스트 리더 &amp; OCR Pro</h1></div><p class="lead">Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">출시 예정</span><a href="../../apps/textvorleser-ocr.html" class="btn btn-outline">🌐 메인에서 보기</a><a href="#vorteile" class="btn btn-outline">기능 살펴보기</a></div><div class="checks"><div>✓ 기기 내 100% 로컬 처리</div><div>✓ 클라우드·회원가입 불필요</div><div>✓ AMOLED 블랙 & 골드 디자인</div><div>✓ 월간 구독 없음</div></div></section><div class="sec-head" id="vorteile"><h2>핵심 기능 및 장점</h2><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>완전 오프라인 실행</h3><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>로컬 개인정보 보호</h3><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>깔끔한 파일 내보내기</h3><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12개 언어 기본 지원</h3><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>합리적인 일회성 결제</h3><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article></div><div class="sec-head"><h2>기술 사양</h2></div><table><tbody><tr><th>아키텍처</th><td>100% 온디바이스 처리</td></tr><tr><th>플랫폼</th><td>Android 스마트폰 및 태블릿</td></tr><tr><th>화면</th><td>AMOLED (#000000) & 골드 (#D4AF37)</td></tr><tr><th>지원 언어</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>라이선스</th><td>무료 기본 + Lifetime 패스</td></tr><tr><th>개인정보</th><td>클라우드 업로드 없음 · 독일 개발</td></tr></tbody></table><div class="sec-head"><h2>자주 묻는 질문</h2></div><details class="faq-item"><summary>완전 오프라인 실행 — Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details><details class="faq-item"><summary>로컬 개인정보 보호 — Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details><details class="faq-item"><summary>깔끔한 파일 내보내기 — Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details><details class="faq-item"><summary>12개 언어 기본 지원 — Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details><details class="faq-item"><summary>합리적인 일회성 결제 — Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details><div class="guide-banner"><strong>📖 Aura 텍스트 리더 &amp; OCR Pro</strong><a href="../ratgeber/offline-ocr-text-vorlesen.html" class="btn btn-gold">가이드 보기 →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/textvorleser-ocr.html">DE</a> <a href="../../en/apps/textvorleser-ocr.html">EN</a> <a href="../../es/apps/textvorleser-ocr.html">ES</a> <a href="../../fr/apps/textvorleser-ocr.html">FR</a> <a href="../../hi/apps/textvorleser-ocr.html">HI</a> <a href="../../it/apps/textvorleser-ocr.html">IT</a> <a href="../../ja/apps/textvorleser-ocr.html">JA</a> <a href="../../ko/apps/textvorleser-ocr.html">KO</a> <a href="../../pl/apps/textvorleser-ocr.html">PL</a> <a href="../../pt/apps/textvorleser-ocr.html">PT</a> <a href="../../ru/apps/textvorleser-ocr.html">RU</a> <a href="../../tr/apps/textvorleser-ocr.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="x-default" rel="alternate"/>
+</head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 개요로 돌아가기</a><a class="brand" href="../index.html">AURA APPWORKS</a></div></header><main><section class="hero"><div class="hero-top"><img alt="Aura Text Vorleser &amp; OCR Pro" class="hero-icon" height="96" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" width="96"/><div><span class="badge">사무실 및 독서 · 개발 중</span><h1>Aura 텍스트 리더 및 OCR Pro</h1></div></div><p class="lead">Android용 개인 리더입니다. 문장 표시, 판독 눈금자 및 생체 공학 디스플레이를 사용하여 자신의 텍스트, 클립보드 및 TXT 파일을 듣고 읽으십시오. Lifetime Pass에는 카메라 텍스트 인식 기능과 PDF 및 EPUB 가져오기 기능이 추가되었습니다.</p><div class="btn-row"><span class="btn btn-soon">Google Play 스토어에 곧 출시 예정</span><a class="btn btn-outline" href="../index.html#apps">🌐 메인 페이지에서 보기</a><a class="btn btn-outline" href="#funktionen">기능 검색</a></div><div class="checks"><div>✓ Android 시스템 음성으로 큰 소리로 읽기</div><div>✓ 문장 표시, 판독 자 및 생체 공학 판독</div><div>✓ 카메라 및 갤러리 OCR (Pro)</div><div>✓ PDF 및 EPUB 가져오기(Pro)</div></div></section><div class="sec-head" id="funktionen"><h2>구독 없이 로컬에서 텍스트를 듣고, 읽고, 녹음하세요.</h2><p>통근자, 학습자 및 텍스트 듣기를 선호하거나 인쇄된 페이지를 빠르게 음성으로 변환하려는 모든 사람을 위해 계획되었습니다.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📝</div><h3>텍스트 허브</h3><p>최단 경로를 통해 앱으로 문자를 받으세요.</p><ul><li>자신만의 텍스트를 입력하거나 삽입하세요.</li><li>탭 한 번으로 클립보드를 장악하세요</li><li>Android 공유 메뉴를 사용하여 문자 보내기</li><li>TXT 파일 가져오기</li></ul></article><article class="feat-card"><div class="feat-icon">🧹</div><h3>스마트클리너</h3><p>읽기 흐름이 원활하게 유지되도록 소리내어 읽기 전에 텍스트를 정리합니다.</p><ul><li>불필요한 줄바꿈을 제거합니다.</li><li>이중 공백과 남은 서식을 부드럽게 처리합니다.</li><li>PDF 및 웹페이지에서 복사한 후 유용합니다.</li><li>장치에서 로컬로 작동</li></ul></article><article class="feat-card"><div class="feat-icon">📖</div><h3>노래방 리더</h3><p>방금 읽은 문장을 본문에서 직접 따라해보세요.</p><ul><li>현재 문장 강조 표시</li><li>더 집중할 수 있는 눈금자 읽기</li><li>독서 보조 수단으로서의 생체 공학적 표현</li><li>글꼴 크기를 자유롭게 조정 가능</li></ul></article><article class="feat-card"><div class="feat-icon">📷</div><h3>오프라인 OCR(프로)</h3><p>인쇄된 페이지의 사진을 찍고 인식된 텍스트를 큰 소리로 읽어줍니다.</p><ul><li>카메라와 갤러리를 통한 텍스트 인식</li><li>여러 페이지를 하나의 텍스트로 결합</li><li>처음에는 독일어와 영어용 OCR 언어 패키지</li><li>사용하기 전에 인식된 텍스트를 확인하세요.</li></ul></article><article class="feat-card"><div class="feat-icon">📚</div><h3>PDF 및 EPUB 가져오기(Pro)</h3><p>섹션별로 긴 문서와 책을 들어보세요.</p><ul><li>텍스트 레이어가 있는 PDF에서 텍스트 가져오기</li><li>EPUB 책을 장별로 다운로드하세요.</li><li>페이지별 처리로 메모리 절약</li><li>스캔한 PDF에는 텍스트 인식이 필요합니다</li></ul></article><article class="feat-card"><div class="feat-icon">🔊</div><h3>목소리, 속도, 편안함</h3><p>청취 습관에 맞게 재생을 조정하십시오.</p><ul><li>템포 0.5×–1.5× 무료, Pro에서는 최대 3×</li><li>피치 조절 가능</li><li>수면 타이머 및 발음 사전 (Pro)</li><li>3개의 재생 목록 항목이 무료이며 Pro에서는 무제한입니다.</li></ul></article></div><section hidden="" id="screenshots"><div class="sec-head"><h2>스크린샷</h2></div><div class="shots"><img alt="" height="680" loading="lazy" width="340"/><div class="shots-bar"><button aria-label="Zurück" type="button">〈</button><span data-count=""></span><button aria-label="Weiter" type="button">›</button></div></div></section><div class="sec-head"><h2>기술적 우수성</h2><p>계획된 핵심 데이터 – 조용한 청취, 명확한 읽기 보조 및 로컬 처리를 위해 설계되었습니다.</p></div><table><tbody><tr><th>텍스트 입력</th><td>나만의 텍스트, 클립보드, 안드로이드 공유 메뉴, TXT 파일</td></tr><tr><th>프로 수입</th><td>섹션별로 처리된 텍스트 레이어와 EPUB가 포함된 PDF</td></tr><tr><th>텍스트 인식(OCR)</th><td>카메라 및 갤러리, 다중 페이지; 처음에는 독일어와 영어(Pro)</td></tr><tr><th>음성 출력</th><td>로컬에 설치된 Android 시스템 음성 다운로드한 오프라인 음성으로 오프라인에서만 가능</td></tr><tr><th>독서 보조기구</th><td>문장 마킹, 판독 눈금자, 생체공학 표현, 글꼴 크기</td></tr><tr><th>권한</th><td>텍스트 인식 전용 카메라; 사진은 본인이 선택한 경우에만 가능</td></tr><tr><th>데이터 보호 및 클라우드</th><td>텍스트, 사진 및 문서는 로컬에서 처리됩니다. · 계정이 없습니다. · 광고 및 구매에는 인터넷이 필요합니다.</td></tr><tr><th>언어</th><td>12개 언어(DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr><tr><th>가격</th><td>광고 포함 무료 · 평생 패스 1회 €9.99 · 구독 없음</td></tr><tr><th>패키지 ID</th><td>de.auraappworks.aurattspro</td></tr></tbody></table><div class="sec-head"><h2>자주 묻는 질문</h2><p>시작하기 전에 Aura Text Reader 및 OCR Pro에 대해 알아야 할 모든 것입니다.</p></div><div class="faq-item"><h3>인터넷 없이도 소리내어 읽는 것이 가능합니까?</h3><p>예, 오프라인으로 사용할 수 있는 Android 음성이 기기에 설치되어 있으면 가능합니다. 음성의 선택과 품질은 스마트폰에 따라 다릅니다. 여행 전 음성을 다운받아 비행기 모드에서 테스트해 보세요.</p></div><div class="faq-item"><h3>오프라인 OCR은 어떤 언어를 인식합니까?</h3><p>처음에는 독일어와 영어 언어 패키지가 계획되어 있습니다. 앱의 12개 메뉴 언어는 이와 무관하며 자동으로 12개 OCR 언어를 의미하지 않습니다.</p></div><div class="faq-item"><h3>텍스트 인식은 얼마나 정확합니까?</h3><p>이는 이미지 선명도, 조명, 글꼴 및 레이아웃에 따라 다릅니다. 명확하게 인쇄된 실행 텍스트는 일반적으로 잘 작동합니다. 필기, 표 및 열은 더 까다롭습니다. 항상 원본의 번호, 이름, 중요한 설명을 확인하세요.</p></div><div class="faq-item"><h3>내 글이나 사진이 업로드되나요?</h3><p>아니요. 텍스트, 사진, 문서 콘텐츠는 장치에서 로컬로 처리되어야 합니다. Google Play를 통한 광고 및 구매는 여전히 네트워크 액세스를 유발할 수 있습니다.</p></div><div class="faq-item"><h3>구독이 있나요?</h3><p>아니요. 리더기, 재생기, 독서 도구가 포함된 베이스를 광고와 함께 무료로 사용할 수 있습니다. €9.99의 Lifetime Pass는 일회성 구매로 광고를 제거하고 OCR, PDF 및 EPUB 가져오기, 최대 3배 속도 및 무제한 재생 목록을 활성화하기 위한 것입니다. 최종 가격은 Google Play 스토어에 표시됩니다.</p></div><div class="guide-banner"><div><strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 적절한 실무 가이드</strong><span style="color: var(--muted); font-size: 0.92rem;">텍스트 사진을 찍어 오프라인에서 읽기: OCR 및 시스템 음성 이해</span></div><a class="btn btn-gold" href="../ratgeber/offline-ocr-text-vorlesen.html">가이드 읽기 →</a></div><p class="notice">계획된 기능 - 앱이 개발 중입니다. 개별 기능은 게시 전에 변경될 수 있습니다.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer><script>(async()=>{const box=document.getElementById('screenshots'),img=box.querySelector('img'),count=box.querySelector('[data-count]'),urls=[];
+for(let i=1;;i++){const src="../"+'Bilder-Fotos/screens/'+"textvorleser-ocr"+'-'+i+'.webp';const ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src});if(!ok)break;urls.push(src)}
+if(!urls.length)return;let n=0;const show=()=>{img.src=urls[n];img.alt=document.querySelector('h1').textContent+' – '+(n+1)+' / '+urls.length;count.textContent=(n+1)+' / '+urls.length};
+box.querySelectorAll('button').forEach((b,k)=>{b.hidden=urls.length<2;b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()}});box.hidden=false;show()})();</script></body></html>

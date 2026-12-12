@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 데시벨 Pro | Aura Appworks</title><meta name="description" content="정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지." /><link href="https://sebastianpiontek.github.io/ko/apps/dezibel-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Decibel Pro – Android용 정밀 사운드 레벨 측정기 및 소음 로그 | 아우라 앱웍스</title>
+<meta content="Präzises Schallpegelmessgerät (dB(A) / dB(C)), Echtzeit-Spektrum, Frequenz-Analysator, Dosimeter und rechtssicheres Lärmprotokoll als PDF-Export. 100 % lokal ohne Cloud." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/apps/dezibel-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/dezibel-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/dezibel-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/dezibel-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/dezibel-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/dezibel-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/dezibel-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/dezibel-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 목록으로 돌아가기</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Dezibel.webp" alt="Aura 데시벨 Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura 데시벨 Pro</h1></div><p class="lead">정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">출시 예정</span><a href="../../apps/dezibel-pro.html" class="btn btn-outline">🌐 메인에서 보기</a><a href="#vorteile" class="btn btn-outline">기능 살펴보기</a></div><div class="checks"><div>✓ 기기 내 100% 로컬 처리</div><div>✓ 클라우드·회원가입 불필요</div><div>✓ AMOLED 블랙 & 골드 디자인</div><div>✓ 월간 구독 없음</div></div></section><div class="sec-head" id="vorteile"><h2>핵심 기능 및 장점</h2><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>완전 오프라인 실행</h3><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>로컬 개인정보 보호</h3><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>깔끔한 파일 내보내기</h3><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12개 언어 기본 지원</h3><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>합리적인 일회성 결제</h3><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article></div><div class="sec-head"><h2>기술 사양</h2></div><table><tbody><tr><th>아키텍처</th><td>100% 온디바이스 처리</td></tr><tr><th>플랫폼</th><td>Android 스마트폰 및 태블릿</td></tr><tr><th>화면</th><td>AMOLED (#000000) & 골드 (#D4AF37)</td></tr><tr><th>지원 언어</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>라이선스</th><td>무료 기본 + Lifetime 패스</td></tr><tr><th>개인정보</th><td>클라우드 업로드 없음 · 독일 개발</td></tr></tbody></table><div class="sec-head"><h2>자주 묻는 질문</h2></div><details class="faq-item"><summary>완전 오프라인 실행 — Aura 데시벨 Pro</summary><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p></details><details class="faq-item"><summary>로컬 개인정보 보호 — Aura 데시벨 Pro</summary><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p></details><details class="faq-item"><summary>깔끔한 파일 내보내기 — Aura 데시벨 Pro</summary><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p></details><details class="faq-item"><summary>12개 언어 기본 지원 — Aura 데시벨 Pro</summary><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p></details><details class="faq-item"><summary>합리적인 일회성 결제 — Aura 데시벨 Pro</summary><p>정밀 dB(A)/dB(C) 소음 측정기, FFT 주파수 스펙트럼, 마이크 보정 및 PDF 소음 일지.</p></details><div class="guide-banner"><strong>📖 Aura 데시벨 Pro</strong><a href="../ratgeber/laermbelaestigung-dezibel.html" class="btn btn-gold">가이드 보기 →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/dezibel-pro.html">DE</a> <a href="../../en/apps/dezibel-pro.html">EN</a> <a href="../../es/apps/dezibel-pro.html">ES</a> <a href="../../fr/apps/dezibel-pro.html">FR</a> <a href="../../hi/apps/dezibel-pro.html">HI</a> <a href="../../it/apps/dezibel-pro.html">IT</a> <a href="../../ja/apps/dezibel-pro.html">JA</a> <a href="../../ko/apps/dezibel-pro.html">KO</a> <a href="../../pl/apps/dezibel-pro.html">PL</a> <a href="../../pt/apps/dezibel-pro.html">PT</a> <a href="../../ru/apps/dezibel-pro.html">RU</a> <a href="../../tr/apps/dezibel-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/dezibel-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← 개요로 돌아가기</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Dezibel Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Dezibel.webp"/>
+<div>
+<span class="badge">음향 및 음향 측정 · v1.0 Pro</span>
+<h1>아우라 데시벨 프로</h1>
+</div>
+</div>
+<p class="lead">주머니에 맞는 정확한 소음 측정기. dB(A) 및 dB(C) 등급, MIN/AVG/MAX 통계, 마이크 교정, 주파수 스펙트럼 및 구조화된 소음 로그를 PDF로 내보낼 수 있는 실시간 데시벨 속도계입니다. 클라우드 녹화 없이 100% 로컬입니다.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">곧 출시 예정</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 메인 페이지에서 보기</a>
+        <a href="#funktionen" class="btn btn-outline">기능 검색</a>
+      </div>
+      <div class="checks">
+        <div>✓ 실시간 dB(A) 및 dB(C) 측정</div>
+        <div>✓ 최소/평균/최대 및 최고값</div>
+        <div>✓ 교정 오프셋(±15dB)</div>
+        <div>✓ PDF 내보내기로 소음 보고서</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>완벽한 음향 측정</h2>
+      <p>세입자, 상인, 사운드 엔지니어 및 주변 소음을 객관적으로 기록하고 문서화하려는 모든 사람을 위해 개발되었습니다.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📊</div>
+        <h3>정밀 데시벨 속도계</h3>
+        <p>현재 배경 소음(속삭임부터 건설 현장 소음까지)을 즉시 분류하여 흔들림 없는 샴페인 골드 색상의 대형 실시간 디스플레이입니다.</p>
+        <ul>
+          <li>dB(A) 및 dB(C)에 따른 주파수 평가</li>
+          <li>전환 가능한 시정수(빠름/느림)</li>
+          <li>연속 MIN, AVG 및 MAX 값</li>
+          <li>빠른 분류를 위한 일상 비교 척도</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎚️</div>
+        <h3>마이크 교정</h3>
+        <p>모든 스마트폰 마이크는 조금씩 다르기 때문에 기준 측정 장치에 맞게 레벨을 세밀하게 조정할 수 있습니다.</p>
+        <ul>
+          <li>-15.0dB에서 +15.0dB까지 미세 조정</li>
+          <li>0.5dB 단계로 정밀한 조정 가능</li>
+          <li>교정의 영구 로컬 저장</li>
+          <li>한 번의 탭으로 공장 설정으로 재설정</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📈</div>
+        <h3>실시간 기록 및 스펙트럼</h3>
+        <p>시간에 따른 레벨 변동을 관찰하고 주파수 대역에서 낮은 윙윙거리는 소리나 높은 음의 휘파람 소리를 감지합니다.</p>
+        <ul>
+          <li>부드러운 실시간 기록 그래프(60FPS)</li>
+          <li>20Hz ~ 20kHz의 FFT 주파수 스펙트럼</li>
+          <li>팁 발진 표시</li>
+          <li>디스플레이 번인 방지 AMOLED 리얼 블랙</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📝</div>
+        <h3>소음 기록 및 PDF 보고서</h3>
+        <p>날짜, 시간, 기간, 평균값 및 최고 수준과 함께 반복되는 장애를 명확하게 기록해 두십시오.</p>
+        <ul>
+          <li>메모 필드가 포함된 구조화된 이벤트 목록</li>
+          <li>평균 및 최대값 계산</li>
+          <li>잉크 절약형 흰색 인쇄 PDF 내보내기</li>
+          <li>집주인을 위한 문서화에 이상적</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛡️</div>
+        <h3>소음선량계 및 청력 보호 장치</h3>
+        <p>직장이나 행사에서 일상적인 소음 공해를 감시하고 과부하로부터 청력을 보호하세요.</p>
+        <ul>
+          <li>청각 및 시각적 임계값 경고</li>
+          <li>작업장 기준에 따른 가이드라인 표시</li>
+          <li>측정이 진행되는 동안 가드를 표시합니다.</li>
+          <li>한계값 초과 시 촉각 피드백</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <h3>100% 로컬 및 오디오 저장 없음</h3>
+        <p>개인 정보 보호가 최우선입니다. 마이크 신호는 RAM에서 일시적으로만 분석됩니다.</p>
+        <ul>
+          <li>오디오 녹음이나 음성 녹음이 없습니다.</li>
+          <li>클라우드 업로드 없음, 사용자 계정 없음</li>
+          <li>비행기 모드에서는 오프라인으로 100% 사용 가능</li>
+          <li>구독 트랩 대신 일회성 평생 패스</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>기술적 우수성</h2>
+      <p>깨끗한 신호 처리, 경제적인 배터리 소비 및 탁월한 데이터 보안을 위해 개발되었습니다.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>오디오 엔진</th><td>음성 잡음 감소가 비활성화된 Web Audio API 분석기 노드</td></tr>
+        <tr><th>등급 곡선</th><td>사람의 청력 감도에 대한 dB(A) 및 저주파 사운드 구성 요소에 대한 dB(C)</td></tr>
+        <tr><th>시간 평가</th><td>펄스 피크의 경우 빠른(125ms) 및 조용한 평균 값의 경우 느린(1,000ms)</td></tr>
+        <tr><th>교정</th><td>0.5dB 단위의 수동 오프셋 제어(−15.0dB ~ +15.0dB)</td></tr>
+        <tr><th>내보내기 형식</th><td>인쇄 가능한 DIN-A4 소음 보고서(PDF) 및 로컬 측정 기록</td></tr>
+        <tr><th>언어</th><td>12개 언어(DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>개인 정보 보호</th><td>RAM의 휘발성 실시간 레벨 분석 - 오디오 녹음 없음</td></tr>
+        <tr><th>데이터 보호 및 클라우드</th><td>스마트폰에서 100% 로컬 · 외부 서버로의 데이터 트래픽 없음</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>자주 묻는 질문</h2>
+      <p>Aura Decibel Pro 및 스마트폰의 사운드 레벨 측정에 대해 알아야 할 모든 것입니다.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>측정 중에 대화나 소음이 녹음되나요?</h3>
+      <p>아니요, 언제든지는 아닙니다. Aura Decibel Pro는 메인 메모리에서 일시적으로 현재 음압 레벨을 평가합니다. 오디오 파일은 저장되지 않으며 데이터도 서버로 전송되지 않습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>dB(A)와 dB(C)의 차이점은 무엇입니까?</h3>
+      <p>는<strong>dB(A) 곡선</strong>사람의 청각 민감도를 나타내며 일상 소음과 주변 소음의 기준이 됩니다. 는<strong>dB(C) 곡선</strong>또한 깊은 저음과 기계적인 윙윙거리는 소리를 훨씬 더 명확하게 포착합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>마이크를 교정해야 하는 이유는 무엇입니까?</h3>
+      <p>각 스마트폰 모델은 약간씩 다른 마이크 캡슐을 사용합니다. 교정 오프셋을 사용하면 더욱 신뢰할 수 있는 비교 값을 얻기 위해 디스플레이를 교정된 기준 장치에 맞게 조정할 수 있습니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>스마트폰 앱이 공식적으로 보정된 소음 측정기를 대체합니까?</h3>
+      <p>아니요. 스마트폰 마이크는 기술적 한계가 있어 공식적으로 보정되지 않았습니다. 이 앱은 집주인을 위한 소음 보고서 첨부 파일은 물론 일상생활에 대한 신뢰할 수 있는 방향과 문서 값을 제공합니다.</p>
+    </div>
+    <div class="faq-item">
+      <h3>앱에 반복 구독이 있나요?</h3>
+      <p>아니요. 모든 기본 기능은 무료로 영구적으로 사용할 수 있습니다. 옵션인 Lifetime Pass를 사용하면 단 한 번의 구매로 영구적으로 광고 없는 앱과 모든 전문 도구(PDF 소음 보고서 포함)를 잠금 해제할 수 있습니다.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 적절한 실무 가이드</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">임대차 관련 법률상의 소음 공해: 한계값, 데시벨 표 및 소음 보고서</span>
+      </div>
+      <a href="../ratgeber/laermbelaestigung-dezibel.html" class="btn btn-gold">가이드 읽기 →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · 소유자: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">홈페이지</a>
+      <a href="../../impressum.html">인쇄물</a>
+      <a href="../../datenschutz.html">데이터 보호</a>
+      <a href="mailto:support@aura-appworks.de">연락처</a>
+    </div>
+  </footer>
+</body>
+</html>

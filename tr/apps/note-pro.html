@@ -1,4 +1,166 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Notlar Pro | Aura Appworks</title><meta name="description" content="Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa." /><link href="https://sebastianpiontek.github.io/tr/apps/note-pro.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura Notes Pro – Çevrimdışı Notları, Alışveriş Listelerini ve AES-256 Kasasını Güvenli Hale Getirin | Aura Uygulamaları</title>
+<meta content="Unbegrenzte Offline-Notizen mit Math-Notes, Wiki-Links, Sprachmemos, Einkaufsliste mit Kassenbon-Scanner und AES-256-Tresor mit Fingerabdruck. 100 % lokal ohne Cloud." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/tr/apps/note-pro.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/apps/note-pro.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/apps/note-pro.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/apps/note-pro.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +173,177 @@
 <link href="https://sebastianpiontek.github.io/ru/apps/note-pro.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/apps/note-pro.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/apps/note-pro.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/apps/note-pro.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:1080px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:1080px;margin:0 auto;padding:44px 22px 72px}.hero{text-align:center;padding:24px 0 42px;border-bottom:1px solid rgba(212,175,55,.16);margin-bottom:44px}.hero-icon{width:96px;height:96px;object-fit:cover;border-radius:22px;border:1px solid rgba(212,175,55,.45);display:block;margin:0 auto 18px;background:#111;box-shadow:0 10px 30px rgba(212,175,55,.18)}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:.03em;margin-bottom:14px;line-height:1.22}h2{color:#f3e5ab;font-size:clamp(1.3rem,2.6vw,1.8rem);letter-spacing:.04em;margin-bottom:10px}.lead{max-width:700px;margin:0 auto 24px;color:#d4d4d8;font-size:1rem}.btn-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid rgba(212,175,55,.35);transition:transform .2s ease,box-shadow .2s ease}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(212,175,55,.25)}.checks{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;text-align:left;color:#6ee7b7;font-size:.92rem}.sec-head{text-align:center;margin:48px 0 24px}.sec-head p{max-width:660px;margin:0 auto;color:#a1a1aa;font-size:.96rem}.grid-6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:44px}@media(max-width:860px){.grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.grid-6,.checks{grid-template-columns:1fr}}.feat-card{background:linear-gradient(160deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.24);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}.feat-icon{font-size:1.5rem;line-height:1}.feat-card h3{color:#f3e5ab;font-size:1.05rem;letter-spacing:.02em}.feat-card p{color:#d4d4d8;font-size:.9rem}.feat-card ul{padding-left:18px;color:#a1a1aa;font-size:.86rem;display:flex;flex-direction:column;gap:5px;margin-top:4px}.feat-card li::marker{color:#d4af37}table{width:100%;border-collapse:collapse;background:#101010;border:1px solid rgba(212,175,55,.24);border-radius:16px;overflow:hidden;margin-bottom:40px}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}th{width:34%;color:#f3e5ab;background:rgba(212,175,55,.07)}details.faq-item{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:16px 20px;margin-bottom:12px}details.faq-item summary{cursor:pointer;color:#f3e5ab;font-weight:600;font-size:.96rem}details.faq-item p{color:#d4d4d8;font-size:.92rem;margin-top:10px}.guide-banner{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid rgba(212,175,55,.32);border-radius:18px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:36px}footer{border-top:1px solid rgba(212,175,55,.2);padding:32px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← Genel bakışa dön</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura%20Note%20Pro.webp" alt="Aura Notlar Pro" class="hero-icon" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><span class="badge">Aura Appworks · v1.0 Pro</span><h1>Aura Notlar Pro</h1></div><p class="lead">Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında kullanıma sunulacak</span><a href="../../apps/note-pro.html" class="btn btn-outline">🌐 Ana sayfada gör</a><a href="#vorteile" class="btn btn-outline">Özellikleri keşfet</a></div><div class="checks"><div>✓ %100 cihaz içi işleme</div><div>✓ Bulut ve hesap gerektirmez</div><div>✓ AMOLED siyah ve altın tasarım</div><div>✓ Aylık abonelik yok</div></div></section><div class="sec-head" id="vorteile"><h2>Temel özellikler ve avantajlar</h2><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>Çevrimdışı çalışma</h3><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>Yerel gizlilik koruması</h3><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>Temiz dosya dışa aktarma</h3><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12 yerleşik dil desteği</h3><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>Tek seferlik adil ödeme</h3><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p><ul><li>%100 cihaz içi işleme</li><li>Bulut ve hesap gerektirmez</li><li>AMOLED siyah ve altın tasarım</li><li>Aylık abonelik yok</li></ul></article></div><div class="sec-head"><h2>Teknik mükemmellik</h2></div><table><tbody><tr><th>Mimari</th><td>%100 cihaz üzerinde</td></tr><tr><th>Platform</th><td>Android telefon ve tabletler</td></tr><tr><th>Ekran</th><td>AMOLED (#000000) ve altın (#D4AF37)</td></tr><tr><th>Diller</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>Lisans</th><td>Ücretsiz temel + Lifetime Pass</td></tr><tr><th>Gizlilik</th><td>Buluta yükleme yok · Almanya</td></tr></tbody></table><div class="sec-head"><h2>Sıkça sorulan sorular</h2></div><details class="faq-item"><summary>Çevrimdışı çalışma — Aura Notlar Pro</summary><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p></details><details class="faq-item"><summary>Yerel gizlilik koruması — Aura Notlar Pro</summary><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p></details><details class="faq-item"><summary>Temiz dosya dışa aktarma — Aura Notlar Pro</summary><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p></details><details class="faq-item"><summary>12 yerleşik dil desteği — Aura Notlar Pro</summary><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p></details><details class="faq-item"><summary>Tek seferlik adil ödeme — Aura Notlar Pro</summary><p>Sınırsız çevrimdışı notlar, Math-Notes, alışveriş listesi ve parmak izli AES-256 kasa.</p></details><div class="guide-banner"><strong>📖 Aura Notlar Pro</strong><a href="../ratgeber/pin-tresor-offline-notizen.html" class="btn btn-gold">Rehberi oku →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/note-pro.html">DE</a> <a href="../../en/apps/note-pro.html">EN</a> <a href="../../es/apps/note-pro.html">ES</a> <a href="../../fr/apps/note-pro.html">FR</a> <a href="../../hi/apps/note-pro.html">HI</a> <a href="../../it/apps/note-pro.html">IT</a> <a href="../../ja/apps/note-pro.html">JA</a> <a href="../../ko/apps/note-pro.html">KO</a> <a href="../../pl/apps/note-pro.html">PL</a> <a href="../../pt/apps/note-pro.html">PT</a> <a href="../../ru/apps/note-pro.html">RU</a> <a href="../../tr/apps/note-pro.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/apps/note-pro.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a href="../index.html#apps">← Genel bakışa geri dön</a>
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="hero-top">
+<img alt="Aura Notizen Pro App Icon" class="hero-icon" src="../../Bilder-Fotos/Aura%20Note%20Pro.webp"/>
+<div>
+<span class="badge">Gizlilik ve Üretkenlik · v1.0 Pro</span>
+<h1>Aura Notları Pro</h1>
+</div>
+</div>
+<p class="lead">Buluta ihtiyaç duymadan özel notunuz ve güvenli stüdyonuz. Matematik notları, wiki bağlantısı, sesli notlar, makbuz tarayıcılı alışveriş listeleri ve parmak izi kilitli %100 reklamsız AES-256 kasası içeren sınırsız zengin metin notları.</p>
+      <div class="btn-row">
+        <span class="btn btn-gold btn-store-soon" data-i18n="new_soon">Yakında</span>
+        <a href="../index.html#apps" class="btn btn-outline">🌐 Ana sayfada görüntüle</a>
+        <a href="#funktionen" class="btn btn-outline">İşlevleri keşfedin</a>
+      </div>
+      <div class="checks">
+        <div>✓ Sınırsız çevrimdışı notlar ve klasörler</div>
+        <div>✓ AES-256 parmak iziyle güvenli</div>
+        <div>✓ Matematik notları ve wiki bağlantısı</div>
+        <div>✓ Alışveriş Planlayıcı ve İndirimli Posta Kodu</div>
+      </div>
+    </section>
+    <div class="sec-head" id="funktionen">
+      <h2>Fikirler, görevler ve sırlar güvende tutulur</h2>
+      <p>Düşüncelerini, kontrol listelerini ve hassas notlarını üçüncü taraf bulut sunucuları yerine kendi cihaz depolama alanında saklamayı tercih eden herkes için tasarlanmıştır.</p>
+    </div>
+
+    <div class="grid-6">
+      <article class="feat-card">
+        <div class="feat-icon">📝</div>
+        <h3>Zengin metin notları ve wiki bağlantıları</h3>
+        <p>Başlıklar, madde işaretleri, renk etiketleri, sabitlemeler ve projeler arasında doğrudan çapraz referanslar içeren net notlar yazın.</p>
+        <ul>
+          <li>İlgili girişleri şu yolla bağlayın:<code>[[Başlığı not edin]]</code></li>
+          <li>Renkli kategoriler ve önemli notların sabitlenmesi</li>
+          <li>Işık hızında gerçek zamanlı tam metin araması çevrimdışı</li>
+          <li>Güvenli kurtarma özellikli geri dönüşüm kutusu</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🔐</div>
+        <h3>AES-256 kasa ve otomatik kilit</h3>
+        <p>Hassas PIN'leri, Wi-Fi anahtarlarını, yedek kodları ve kişisel düşüncelerinizi doğrudan cihazda gerçek şifrelemeyle koruyun.</p>
+        <ul>
+          <li>AES-GCM 256 bit şifreleme (PBKDF2)</li>
+          <li>Hızlı parmak izi kilidini açma</li>
+          <li>Otomatik 60 saniyelik otomatik kilitleme</li>
+          <li>Temel sürümde bile %100 reklamsız</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🧮</div>
+        <h3>Matematik Notları (metinde hesaplama)</h3>
+        <p>Uygulamalar arasında geçiş yapmak zorunda kalmadan doğrudan yazdığınız sırada bütçeleri, satın alma tutarlarını veya alanlarını hesaplayın.</p>
+        <ul>
+          <li>Gibi ifadeleri tanır<code>15*4 = 60</code>hemen</li>
+          <li>Seyahat masrafları, projeler ve ev için ideal</li>
+          <li>Virgül ve nokta gösterimi desteklenir</li>
+          <li>Tamamen internet olmadan çalışır</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🛒</div>
+        <h3>Alışveriş planlayıcı ve makbuz taraması</h3>
+        <p>Adetler, fiyatlar, süpermarkette aktif ekran koruması ve fatura ekleriyle anlaşılır alışveriş listeleri oluşturun.</p>
+        <ul>
+          <li>Otomatik sıralamayla onaylayın</li>
+          <li>Alışveriş yaparken ekran koruyucusu</li>
+          <li>Makbuz tarayıcısını doğrudan listeye sabitleyin</li>
+          <li>Bir bakışta otomatik olarak toplama</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">🎙️</div>
+        <h3>Sesli notlar ve fotoğraf ekleri</h3>
+        <p>Hareket halindeyken, ses kaydını kullanarak spontane fikirleri kaydedin veya beyaz tahtalardan ve eskizlerden fotoğrafları doğrudan notunuza ekleyin.</p>
+        <ul>
+          <li>Yerel ses kaydı ve oynatma</li>
+          <li>Düşük depolama için sıkıştırılmış görüntü ekleri</li>
+          <li>Yerel uygulama depolama alanında her şey korunmaya devam eder</li>
+          <li>Toplantılar, konferanslar ve günlük yaşam için ideal</li>
+        </ul>
+      </article>
+
+      <article class="feat-card">
+        <div class="feat-icon">📦</div>
+        <h3>Markdown ZIP ve Şifreli Yedekleme</h3>
+        <p>Kapalı formatlara bağımlılık yok: Tüm notlarınızı mobil geçiş için açık Markdown arşivi olarak dışa aktarın.</p>
+        <ul>
+          <li>Görüntüleri içeren Markdown ZIP olarak tek dokunuşla dışa aktarma</li>
+          <li>Ayrı şifreli kasa yedeklemesi</li>
+          <li>AMOLED gerçek siyah ve 12 dil</li>
+          <li>Abonelik tuzağı yerine tek seferlik ömür boyu geçiş</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="sec-head">
+      <h2>Teknik mükemmellik</h2>
+      <p>Maksimum veri güvenliği, ışık hızında çevrimdışı aramalar ve kendi içeriğiniz üzerinde tam kontrol için tasarlanmıştır.</p>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><th>Depolama motoru</th><td>Yerel IndexedDB (Dexie.js) ile<code>navigator.storage.persist()</code></td></tr>
+        <tr><th>Kasa şifrelemesi</th><td>Web Kripto API'si (AES-GCM 256 bit ve PBKDF2 anahtar türetme)</td></tr>
+        <tr><th>Biyometri ve Koruma</th><td>Yerel parmak izi kimlik doğrulaması ve 60'larda hareketsizlik kilidi</td></tr>
+        <tr><th>Düzenleyici araçları</th><td>Zengin metin, kontrol listeleri, matematik notları, wiki bağlantıları ve sesli notlar</td></tr>
+        <tr><th>Yedekleme ve Dışa Aktarma</th><td>Markdown ZIP arşivini, PDF yazdırmayı ve şifreli JSON yedeklemesini açın</td></tr>
+        <tr><th>diller</th><td>12 dil (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr>
+        <tr><th>Hesap zorlaması</th><td>Yok - kayıt olmadan veya e-posta adresi olmadan hemen kullanılabilir</td></tr>
+        <tr><th>Veri koruma ve bulut</th><td>Akıllı telefonda %100 yerel · Harici sunuculara veri trafiği yok</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec-head">
+      <h2>Sık sorulan sorular</h2>
+      <p>Aura Notes Pro ve AES-256 kasası hakkında bilmeniz gereken her şey.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Notlarım veya kasa girişlerim bir sunucuya yüklenecek mi?</h3>
+      <p>Hayır. Aura Notes Pro, akıllı telefonunuzda %100 yerel olarak çalışır. Bulut yok, kullanıcı hesabı yok ve notlarınızın, sesli notlarınızın veya kasa verilerinizin üçüncü taraflara aktarımı yok.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Entegre PIN ve parmak izi ne kadar güvenli?</h3>
+      <p>Korumalı girişleriniz tanınmış standart kullanılarak yapılacaktır.<strong>AES-GCM 256 bit</strong>yerel olarak şifrelenir ve ayrıca bir parmak izi sorgusu ve 60 saniye sonra otomatik kilitleme ile güvenlik altına alınır.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Notlarımı yeni bir akıllı telefona nasıl aktarırım?</h3>
+      <p>Ayarlarda, fotoğraf ekleri de dahil olmak üzere notlarınızı evrensel olarak dışa aktarırsınız<strong>Markdown ZIP arşivi</strong>şifrelenmiş bir yedekleme dosyası olarak kasanızın yanı sıra onu yeni cihaza geri yükleyin.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Editördeki Matematik Notları Nedir?</h3>
+      <p>Bir notta eşittir işareti bulunan bir aritmetik problemi yazarsanız (örn.<code>24,50 + 18,90 =</code>), uygulama sonucu doğrudan yerinde hesaplar.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Uygulamada yinelenen bir abonelik var mı?</h3>
+      <p>Hayır. Sınırsız not, alışveriş listesi ve temel kasa ücretsiz olarak kalıcı olarak kullanılabilir. İsteğe bağlı Lifetime Pass ile uygulamayı kalıcı olarak reklamsız hale getirebilir ve tek seferlik satın alma işlemiyle tüm profesyonel özelliklerin kilidini açabilirsiniz.</p>
+    </div>
+
+    <div class="guide-banner">
+      <div>
+        <strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Uygun pratik rehber</strong>
+        <span style="color: var(--muted); font-size: 0.92rem;">PIN'leri, fikirleri ve kontrol listelerini yerel olarak koruyun: Çevrimdışı kasalar neden daha güvenlidir</span>
+      </div>
+      <a href="../ratgeber/pin-tresor-offline-notizen.html" class="btn btn-gold">Kılavuzu okuyun →</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2027 Aura Appworks · Sahibi: Sebastian Piontek</div>
+    <div class="footer-links">
+      <a href="../index.html">Ana sayfa</a>
+      <a href="../../impressum.html">Baskı</a>
+      <a href="../../datenschutz.html">Veri koruma</a>
+      <a href="mailto:support@aura-appworks.de">İletişim</a>
+    </div>
+  </footer>
+</body>
+</html>
