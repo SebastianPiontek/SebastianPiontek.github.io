@@ -200,7 +200,7 @@ const file = path.join(lang, 'index.html');
 if (!fs.existsSync(file)) continue;
 let html = fs.readFileSync(file, 'utf8');
 const beforeImg = html;
-html = html.replace(/(["'])(/?Bilder-Fotos/)/g, '$1../Bilder-Fotos/');
+  html = html.split('"Bilder-Fotos/').join('"../Bilder-Fotos/').split('"/Bilder-Fotos/').join('"../Bilder-Fotos/');
 if (html !== beforeImg) imgFixed++;
 if (LANGS.includes(lang)) {
 html = html.replace(/<h3([^>])>([\s\S]?)</h3>/g, (m, attrs, text) => {
@@ -208,7 +208,7 @@ const clean = text.replace(/<[^>]+>/g, '').trim();
 for (const [key, rx] of MATCHERS) {
 if (rx.test(clean) && TITLES[key]?.[lang]) {
 titlesFixed++;
-return '<h3' + attrs + '>' + TITLES[key][lang] + '';
+        return '<h3' + attrs + '>' + TITLES[key][lang] + '</h3>';
 }
 }
 return m;
