@@ -1289,7 +1289,7 @@ a:focus,
   text-decoration: none !important;
   text-decoration-line: none !important;
 }
-header nav a {
+header nav a:not(:last-child) {
   font-size: 0.96rem !important;
   font-weight: 500 !important;
   color: #e4e4e7 !important;
@@ -1299,7 +1299,7 @@ header nav a {
 header nav {
   gap: 20px !important;
 }
-header nav a:hover {
+header nav a:not(:last-child):hover {
   color: #f3e5ab !important;
 }
 .usp-card,
