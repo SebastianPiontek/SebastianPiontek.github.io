@@ -8,7 +8,7 @@ const SEP = '\n[[AURA_SEP]]\n';
 
 async function trBatch(items, to) {
   if (!items.length) return [];
-  const url = 'https://googleapis.com' + to + '&dt=t&q=' + encodeURIComponent(items.join(SEP));
+  const url = 'https://https://googleapis.com/translate_a/single?client=gtx&sl=de&tl=' + to + '&dt=t&q=' + encodeURIComponent(items.join(SEP));
   const res = await fetch(url);
   if (!res.ok) return items;
   const data = await res.json();
