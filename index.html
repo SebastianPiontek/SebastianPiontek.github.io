@@ -1275,7 +1275,58 @@ body:has(.shots-modal.open) .floating-top { display:none; }
   <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/" />
   <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/" />
   <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/" />
-<style id="aura-hover-fix">.web-platform,.feedback-box{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.web-platform:hover,.feedback-box:hover{transform:translateY(-3px)!important;border-color:rgba(212,175,55,.65)!important;box-shadow:0 8px 25px rgba(212,175,55,.28)!important}</style>
+<style id="aura-hover-fix">
+.usp-card,
+.web-platform,
+.feedback-box {
+  position: relative !important;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease !important;
+}
+.aura-corner-arrow {
+  position: absolute !important;
+  top: 14px !important;
+  right: 16px !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  font-weight: 600 !important;
+  color: #d4af37 !important;
+  opacity: .85 !important;
+  pointer-events: none !important;
+}
+.web-platform {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  background: linear-gradient(145deg, #141414, #0b0b0b) !important;
+  border: 1px solid rgba(212, 175, 55, .28) !important;
+  border-radius: 18px !important;
+  padding: 20px !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.web-platform img {
+  width: 100% !important;
+  max-width: 360px !important;
+  height: auto !important;
+  border-radius: 12px !important;
+  display: block !important;
+  margin-bottom: 14px !important;
+}
+.web-platforms,
+.web-platform-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+.usp-card:hover,
+.web-platform:hover,
+.feedback-box:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(212, 175, 55, .7) !important;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, .28) !important;
+}
+</style>
 </head>
 <body>
 <div class="wrapper" id="top">
@@ -1309,28 +1360,28 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 <section id="vorteile">
 <h2 class="section-title" data-i18n="usp_section_title">Warum Aura Appworks?</h2>
 <div class="usp-grid">
-<a class="usp-card" href="ratgeber/blitzschnell-leichte-android-apps.html">
+<a class="usp-card" href="ratgeber/blitzschnell-leichte-android-apps.html"><span class="aura-corner-arrow" aria-hidden="true">↗</span>
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M13 2L3 14h7v8l11-12h-7l-1-8z"></path></svg>
 </span>
 <h3 data-i18n="usp_1_title">Blitzschnell &amp; Leicht</h3>
 <p data-i18n="usp_1_desc">Minimale App-Größe, startet ohne Verzögerung und schont deinen Akku.</p>
 </a>
-<a class="usp-card" href="ratgeber/on-device-datenschutz.html">
+<a class="usp-card" href="ratgeber/on-device-datenschutz.html"><span class="aura-corner-arrow" aria-hidden="true">↗</span>
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12.99H5V6.3l7-2.33v8.02z"></path></svg>
 </span>
 <h3 data-i18n="usp_2_title">100% On-Device</h3>
 <p data-i18n="usp_2_desc">Deine Daten verbleiben ausschließlich lokal auf deinem Smartphone.</p>
 </a>
-<a class="usp-card" href="ratgeber/amoled-gold-design.html">
+<a class="usp-card" href="ratgeber/amoled-gold-design.html"><span class="aura-corner-arrow" aria-hidden="true">↗</span>
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M16 2H8L2 8l10 14L22 8l-6-6zm-1.2 2l3.6 3.6h-4.4L12.8 4h2zm-5.6 0h2.4l1.2 3.6H9.2L10.4 4zm-4.8 3.6L9.2 4H7.2L3.6 7.6h2zM12 19.3L4.8 9.6h14.4L12 19.3z"></path></svg>
 </span>
 <h3 data-i18n="usp_3_title">AMOLED Gold Design</h3>
 <p data-i18n="usp_3_desc">Echtschwarz kombiniert mit edlen Metallic- und Gold-Akzenten.</p>
 </a>
-<a class="usp-card" href="ratgeber/google-play-sicher-installieren.html">
+<a class="usp-card" href="ratgeber/google-play-sicher-installieren.html"><span class="aura-corner-arrow" aria-hidden="true">↗</span>
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"></path></svg>
 </span>
@@ -2015,7 +2066,7 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
 <a class="btn-details-gold" data-i18n="btn_details" href="apps/aura-biblia.html">App-Details ➔</a></article>
 --></div><div class="search-empty" hidden="" id="appSearchEmpty" role="status"><p data-i18n="search_empty">Keine passende App gefunden.</p><div class="feedback-actions"><button class="feedback-share" data-i18n="search_reset" onclick="resetAppFilters()" type="button">Filter zurücksetzen</button><a class="feedback-share" data-i18n="search_wish" href="#feedback">App-Wunsch senden</a></div></div>
 </section>
-<section aria-label="NoCloud PDF &amp; NoCloud Studio" class="web-suite" id="web-suite"><article class="web-platform"><img alt="NoCloud PDF" height="180" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/NoCloud-PDF-Banner.webp" width="460"/><div><h2 data-i18n="suite_pdf_title">NoCloud PDF</h2><p data-i18n="suite_pdf_desc">Vertrauliche Dokumente und PDFs mit Fokus auf Datensicherheit direkt im Browser bearbeiten. Die Inhaltsverarbeitung ist lokal vorgesehen, ohne Cloud-Upload. Die Plattform wird gesondert monetarisiert.</p></div><span class="web-status" data-i18n="new_soon">Demnächst verfügbar</span></article><article class="web-platform"><img alt="NoCloud Studio" height="180" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/NoCloud Studio.webp" width="460"/><div><h2 data-i18n="suite_studio_title">NoCloud Studio</h2><p data-i18n="suite_studio_desc">Bilder, Audio und Video mit Fokus auf Datensicherheit direkt im Browser bearbeiten. Die Inhaltsverarbeitung ist lokal vorgesehen, ohne Upload deiner Medien zu eigenen Servern. Die Plattform wird gesondert monetarisiert.</p></div><span class="web-status" data-i18n="new_soon">Demnächst verfügbar</span></article></section><section class="feedback-box" id="feedback"><h2 data-i18n="feedback_title">Deine Meinung zählt</h2><p data-i18n="feedback_desc">Hast du Fragen, Verbesserungsvorschläge oder Feedback zu meinen Apps? Schreib mir direkt – ich freue mich über jede Nachricht.</p><a class="btn-store" href="mailto:aura-appworks@web.de?subject=Feedback%20zu%20Aura%20Appworks"><span data-i18n="feedback_btn">Feedback per E-Mail senden</span></a><p class="share-label" data-i18n="share_label">Seite teilen &amp; weiterempfehlen:</p><div class="feedback-actions"><a class="feedback-share" href="https://wa.me/" id="whatsappLink" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zM8.8 7.3c-.5-.3-1.2.2-1.2 1.2 0 2.3 3.5 5.8 5.8 6.6 1.6.5 2.6-.4 2.6-1.2 0-.4-1.7-1.1-2-1.1-.4 0-.8.7-1 .7-.7 0-2.9-1.9-3.1-2.7-.1-.2.7-.8.7-1.1 0-.4-1.4-2.3-1.8-2.4z"></path></svg><span data-i18n="share_whatsapp">Per WhatsApp teilen</span></a><button class="feedback-share" id="copyLinkBtn" onclick="copyWebsiteLink()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 8V4H4v11h4"></path></svg><span data-i18n="share_copy">Link kopieren</span></button></div></section>
+<section aria-label="NoCloud PDF &amp; NoCloud Studio" class="web-suite" id="web-suite"><article class="web-platform"><span class="aura-corner-arrow" aria-hidden="true">↗</span><img alt="NoCloud PDF" height="180" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/NoCloud-PDF-Banner.webp" width="460"/><div><h2 data-i18n="suite_pdf_title">NoCloud PDF</h2><p data-i18n="suite_pdf_desc">Vertrauliche Dokumente und PDFs mit Fokus auf Datensicherheit direkt im Browser bearbeiten. Die Inhaltsverarbeitung ist lokal vorgesehen, ohne Cloud-Upload. Die Plattform wird gesondert monetarisiert.</p></div><span class="web-status" data-i18n="new_soon">Demnächst verfügbar</span></article><article class="web-platform"><span class="aura-corner-arrow" aria-hidden="true">↗</span><img alt="NoCloud Studio" height="180" loading="lazy" onerror="this.onerror=null;this.src='Bilder-Fotos/Aura-Appworks.webp'" src="Bilder-Fotos/NoCloud Studio.webp" width="460"/><div><h2 data-i18n="suite_studio_title">NoCloud Studio</h2><p data-i18n="suite_studio_desc">Bilder, Audio und Video mit Fokus auf Datensicherheit direkt im Browser bearbeiten. Die Inhaltsverarbeitung ist lokal vorgesehen, ohne Upload deiner Medien zu eigenen Servern. Die Plattform wird gesondert monetarisiert.</p></div><span class="web-status" data-i18n="new_soon">Demnächst verfügbar</span></article></section><section class="feedback-box" id="feedback"><h2 data-i18n="feedback_title">Deine Meinung zählt</h2><p data-i18n="feedback_desc">Hast du Fragen, Verbesserungsvorschläge oder Feedback zu meinen Apps? Schreib mir direkt – ich freue mich über jede Nachricht.</p><a class="btn-store" href="mailto:aura-appworks@web.de?subject=Feedback%20zu%20Aura%20Appworks"><span data-i18n="feedback_btn">Feedback per E-Mail senden</span></a><p class="share-label" data-i18n="share_label">Seite teilen &amp; weiterempfehlen:</p><div class="feedback-actions"><a class="feedback-share" href="https://wa.me/" id="whatsappLink" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zM8.8 7.3c-.5-.3-1.2.2-1.2 1.2 0 2.3 3.5 5.8 5.8 6.6 1.6.5 2.6-.4 2.6-1.2 0-.4-1.7-1.1-2-1.1-.4 0-.8.7-1 .7-.7 0-2.9-1.9-3.1-2.7-.1-.2.7-.8.7-1.1 0-.4-1.4-2.3-1.8-2.4z"></path></svg><span data-i18n="share_whatsapp">Per WhatsApp teilen</span></a><button class="feedback-share" id="copyLinkBtn" onclick="copyWebsiteLink()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 8V4H4v11h4"></path></svg><span data-i18n="share_copy">Link kopieren</span></button></div></section>
 <!-- FAQ SECTION (H2) -->
 <!-- SEKTION: AKTUELLE RATGEBER & PRAXISTIPPS -->
 <section class="ratgeber-preview-box" id="ratgeber-vorschau">
