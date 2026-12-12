@@ -1261,17 +1261,53 @@ body:has(.shots-modal.open) .floating-top { display:none; }
   .nav-text-group a { white-space: nowrap !important; font-size: 0.79rem !important; letter-spacing: 0 !important; }
   @media (max-width: 1024px) { .nav-text-group { display: none !important; } }
 </style>
-<style>
-/* December revision: keep the existing Aura shell and catalog. */
-.web-suite{margin:36px auto;display:grid;gap:20px}.web-platform{min-width:0;overflow:hidden;display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr) auto;gap:26px;align-items:center;border:1px solid var(--gold-primary,#D4AF37);border-radius:20px;background:#080808;padding:26px}.web-platform img{width:100%;height:140px;object-fit:contain;border-radius:12px}.web-platform h2{font-size:1.45rem;line-height:1.3;margin:0 0 12px}.web-platform p{margin:0;color:var(--text-muted,#B0B0B0);line-height:1.65}.web-status{min-width:0;box-sizing:border-box;white-space:normal;border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:12px 16px;color:var(--gold-primary,#D4AF37);text-align:center;font-size:.9rem;max-width:200px}.usp-card{display:block;color:inherit;text-decoration:none}.usp-card:focus-visible{outline:2px solid #D4AF37;outline-offset:4px}.network{max-width:900px;margin:20px auto;color:var(--text-muted,#B0B0B0);line-height:1.65}.footer-links{flex-wrap:wrap;gap:14px}.footer-network-names{color:var(--gold-primary,#D4AF37)}.app-card{max-width:360px;min-width:0}.planned-card .app-header img{object-fit:contain}@media(min-width:901px){.header-nav .nav-text-group{gap:18px!important}.header-nav .nav-text-group a{font-size:1rem!important}}
-@media(max-width:767px){.web-platform{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px}.web-platform img{max-width:320px;margin:auto}.web-status{max-width:100%;width:100%;min-width:0;justify-self:stretch}.nav-text-group a{font-size:.8rem}.app-card{max-width:360px}}
-</style><link href="https://sebastianpiontek.github.io/fr/index.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/index.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/index.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/index.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/index.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/index.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/index.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/index.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/index.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/index.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/index.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/index.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/index.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/index.html" hreflang="x-default" rel="alternate"/><style>
-/* Revision 11: opening one card never stretches its neighbours; principle cards show that they are links. */
-.category-track{align-items:start!important}
-@media(min-width:768px){.category-track .app-header{min-height:104px}}
-.card-actions-row .btn-store-soon{font-size:.8rem;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center}
-.usp-arrow{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--gold-primary,#D4AF37);pointer-events:none}
-</style></head>
+  <link rel="canonical" href="https://aura-appworks.de/fr/" />
+  <link rel="alternate" hreflang="de" href="https://aura-appworks.de/" />
+  <link rel="alternate" hreflang="en" href="https://aura-appworks.de/en/" />
+  <link rel="alternate" hreflang="fr" href="https://aura-appworks.de/fr/" />
+  <link rel="alternate" hreflang="es" href="https://aura-appworks.de/es/" />
+  <link rel="alternate" hreflang="it" href="https://aura-appworks.de/it/" />
+  <link rel="alternate" hreflang="pt" href="https://aura-appworks.de/pt/" />
+  <link rel="alternate" hreflang="ja" href="https://aura-appworks.de/ja/" />
+  <link rel="alternate" hreflang="pl" href="https://aura-appworks.de/pl/" />
+  <link rel="alternate" hreflang="tr" href="https://aura-appworks.de/tr/" />
+  <link rel="alternate" hreflang="ru" href="https://aura-appworks.de/ru/" />
+  <link rel="alternate" hreflang="hi" href="https://aura-appworks.de/hi/" />
+  <link rel="alternate" hreflang="ko" href="https://aura-appworks.de/ko/" />
+  <link rel="alternate" hreflang="x-default" href="https://aura-appworks.de/" />
+<style id="aura-hover-fix">
+.web-platform,
+.feedback-box {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.web-platform::after,
+.feedback-box::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent 30%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+  transform: rotate(25deg) translateX(-100%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.web-platform:hover,
+.feedback-box:hover {
+  border-color: var(--border-gold-hover) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: inset 0 1px 0 rgba(252, 246, 186, 0.5), 0 8px 25px rgba(212, 175, 55, 0.35) !important;
+}
+.web-platform:hover::after,
+.feedback-box:hover::after {
+  transform: rotate(25deg) translateX(100%);
+}
+</style>
+</head>
 <body>
 <div class="wrapper" id="top">
 <!-- NAVIGATION -->
@@ -1674,7 +1710,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </details>
 <div class="card-actions-row">
 <button class="btn-shots" onclick="openShots('precision-audio',this.closest('.app-card').querySelector('h3').textContent)" type="button">📸 <span data-i18n="shots_btn">Voir les captures</span></button>
-<a class="btn-store" data-i18n="btn_store" href="https://google.com" rel="noopener noreferrer" target="_blank">Play Store</a>
+<span class="btn-store btn-store-soon" data-i18n="new_soon">À venir</span>
 </div>
 <a class="btn-details-gold" data-i18n="btn_details" href="../fr/apps/precision-audio.html">Détails de l’application ➔</a>
 </div><div class="app-card" data-cat="tech" data-search="json base64 studio developer entwickler">
@@ -1696,7 +1732,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </details>
 <div class="card-actions-row">
 <button class="btn-shots" onclick="openShots('json-base64',this.closest('.app-card').querySelector('h3').textContent)" type="button">📸 <span data-i18n="shots_btn">Voir les captures</span></button>
-<a class="btn-store" data-i18n="btn_store" href="https://google.com" rel="noopener noreferrer" target="_blank">Play Store</a>
+<span class="btn-store btn-store-soon" data-i18n="new_soon">À venir</span>
 </div>
 <a class="btn-details-gold" data-i18n="btn_details" href="../fr/apps/json-base64.html">Détails de l’application ➔</a>
 </div></div></section><section aria-labelledby="category-academy" class="app-category" data-category="academy"><div class="category-heading"><h3 data-i18n="cat_academy" id="category-academy">Aura Académie</h3><div class="category-controls"><button aria-label="Zurück" class="rail-arrow" data-i18n-aria="previous" data-step="-1" type="button">‹</button><button aria-label="Weiter" class="rail-arrow" data-i18n-aria="next" data-step="1" type="button">›</button></div></div><div aria-labelledby="category-academy" class="category-track" tabindex="0"><div class="app-card" data-cat="academy" data-search="iq logic logik training">
