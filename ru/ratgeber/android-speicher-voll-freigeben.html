@@ -1,56 +1,392 @@
-<!DOCTYPE html>
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Clean & Space — Руководства | Aura Appworks</title><meta name="description" content="Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото." /><link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" rel="canonical"/>
+  <link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="de" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/en/ratgeber/android-speicher-voll-freigeben.html" hreflang="en" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/fr/ratgeber/android-speicher-voll-freigeben.html" hreflang="fr" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/es/ratgeber/android-speicher-voll-freigeben.html" hreflang="es" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/it/ratgeber/android-speicher-voll-freigeben.html" hreflang="it" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/pt/ratgeber/android-speicher-voll-freigeben.html" hreflang="pt" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ja/ratgeber/android-speicher-voll-freigeben.html" hreflang="ja" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/pl/ratgeber/android-speicher-voll-freigeben.html" hreflang="pl" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/tr/ratgeber/android-speicher-voll-freigeben.html" hreflang="tr" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" hreflang="ru" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/hi/ratgeber/android-speicher-voll-freigeben.html" hreflang="hi" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ko/ratgeber/android-speicher-voll-freigeben.html" hreflang="ko" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="x-default" rel="alternate"/><style>
+        :root {
+            --bg-black: #000000;
+            --surface-black: #070707;
+            --card-black: rgba(18, 18, 18, 0.75);
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #997A15;
+            --gold-gradient: linear-gradient(135deg, #F4E4A6 0%, #D4AF37 50%, #997A15 100%);
+            --text-main: #FFFFFF;
+            --text-muted: #A3A3A3;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-hover: rgba(212, 175, 55, 0.6);
+        }
 
-<html lang="ru">
-<head>
-<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
-<title>Android Storage Full? Safely Find Hidden Space Hogs &amp; Duplicate Photos | Aura Appworks</title>
-<style>
-  :root{--bg:#050505;--surface:#111;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65}
-  a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
-  header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);border-bottom:1px solid var(--border);padding:14px 20px}
-  .nav-wrap{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
-  .brand{font-weight:700;letter-spacing:.08em;color:var(--gold)}
-  main{max-width:1060px;margin:0 auto;padding:36px 20px 68px}
-  .hero{background:linear-gradient(145deg,#131313,#080808);border:1px solid var(--border);border-radius:22px;padding:32px;margin-bottom:40px}
-  .badge{display:inline-block;font-size:.78rem;color:var(--gold);border:1px solid var(--border);padding:4px 12px;border-radius:999px;margin-bottom:12px}
-  h1{font-size:clamp(1.8rem,4vw,2.5rem);color:#fff;margin-bottom:12px}
-  p{color:#d4d4d8;margin-bottom:16px}
-  .btn{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:600;background:var(--gold);color:#111;margin-right:10px}
-  .btn-o{display:inline-block;padding:12px 18px;border-radius:12px;border:1px solid var(--border);color:var(--gold-light)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:20px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
-  .card img{width:64px;height:64px;border-radius:16px;object-fit:cover;margin-bottom:10px}
-  .cat{font-size:.75rem;color:var(--gold);margin-bottom:4px}
-  .card h3,.card h2{color:#fff;font-size:1.05rem;margin-bottom:6px}
-  .card p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
-  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.88rem}
-</style>
-<link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" rel="canonical"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="de" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/en/ratgeber/android-speicher-voll-freigeben.html" hreflang="en" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/fr/ratgeber/android-speicher-voll-freigeben.html" hreflang="fr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/es/ratgeber/android-speicher-voll-freigeben.html" hreflang="es" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/it/ratgeber/android-speicher-voll-freigeben.html" hreflang="it" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/pt/ratgeber/android-speicher-voll-freigeben.html" hreflang="pt" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ja/ratgeber/android-speicher-voll-freigeben.html" hreflang="ja" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/pl/ratgeber/android-speicher-voll-freigeben.html" hreflang="pl" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/tr/ratgeber/android-speicher-voll-freigeben.html" hreflang="tr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" hreflang="ru" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/hi/ratgeber/android-speicher-voll-freigeben.html" hreflang="hi" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ko/ratgeber/android-speicher-voll-freigeben.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="x-default" rel="alternate"/>
-<meta content="Most storage warnings come from forgotten downloads, duplicate burst shots, and large video files rather than system cache." name="description"/><style>.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.network{max-width:880px;margin:18px auto 0}</style></head>
-<body>
-  <header><div class="nav-wrap"><a href="../index.html" style="font-weight:700">AURA APPWORKS</a><a href="index.html">Смотреть все 22 руководств →</a></div></header>
-  <main>
-    <h1>Android Storage Full? Safely Find Hidden Space Hogs & Duplicate Photos</h1><p>Most storage warnings come from forgotten downloads, duplicate burst shots, and large video files rather than system cache.</p><p>Use a visual treemap and a swipe photo gallery with a final review screen to clean up safely without losing memories.</p>
-    <div style="background:var(--surface);border:1px solid var(--gold);border-radius:18px;padding:22px;margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-      <img src="../../Bilder-Fotos/Aura%20Clean%20und%20Space.webp" alt="Aura Clean & Space" style="width:72px;height:72px;border-radius:16px"/>
-      <div style="flex:1;min-width:220px"><h3 style="color:var(--gold-light)">Aura Clean & Space</h3><p style="margin:6px 0">Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><a href="../apps/clean-space.html" class="btn">Подробнее →</a></div>
-    </div>
-  </main>
-  <footer>© 2027 Aura Appworks · Sebastian Piontek</footer>
-</body>
-</html>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-gold);
+            margin-bottom: 40px;
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #FFFFFF;
+            transform: translateX(-4px);
+        }
+
+        .brand-badge {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 30px 0 60px;
+        }
+
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
+            margin: 0 auto 24px;
+            display: block;
+            object-fit: cover;
+            background-color: #0d0d0d;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--border-gold);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: 1px solid var(--border-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        /* Trust Row */
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trust-item span {
+            color: var(--gold-primary);
+            font-weight: bold;
+        }
+
+        /* Sections */
+        section {
+            margin-top: 70px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-size: 0.95rem;
+        }
+
+        /* Feature Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold-hover);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card li {
+            font-size: 0.85rem;
+            color: #d1d1d1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card li::before {
+            content: "•";
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Tech Spec Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            font-size: 0.92rem;
+        }
+
+        .specs-table th {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+        }
+
+        .specs-table td:first-child {
+            color: var(--gold-light);
+            font-weight: 600;
+            width: 38%;
+        }
+
+        .specs-table td:last-child {
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-q {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 90px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-gold);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .btn-group { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .trust-row { flex-direction: column; gap: 8px; }
+            .specs-table td:first-child { width: 50%; }
+        }
+    </style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Все 27 руководств →</a></div></header><main><div style="font-size:.86rem;color:var(--muted);margin-bottom:14px"><a href="../index.html">Главная</a> &gt; <a href="index.html">Руководства</a> &gt; Aura Clean & Space</div><section class="hero"><span class="badge">Руководства · 100% Offline</span><h1>Aura Clean & Space</h1><p class="lead">Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><div class="checks"><div>✓ Кратко</div><div>✓ 100% On-Device</div><div>✓ Zero Cloud</div><div>✓ No Abo</div></div></section><div class="feat-card" style="margin-bottom:24px"><h3>Содержание</h3><p>1. Кратко · 2. Ключевые функции · 3. FAQ</p></div><div class="sec-head"><h2>1. Кратко</h2><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></div><div class="sec-head"><h2>2. Ключевые функции</h2><p>100% локально на устройстве.</p></div><div class="guide-banner"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="../../Bilder-Fotos/Aura%20Clean%20und%20Space.webp" alt="Aura Clean & Space" class="hero-icon" style="width:68px;height:68px" /><div><strong style="color:var(--gold-light);display:block">Aura Clean & Space</strong><span style="color:var(--muted);font-size:.9rem">Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</span></div></div><div class="btn-row" style="margin:0"><a href="../apps/clean-space.html" class="btn btn-gold">Подробнее →</a><a href="../index.html#apps" class="btn btn-outline">Все 23 приложений</a></div></div><div class="sec-head"><h2>3. FAQ</h2></div><details class="faq-item"><summary>1. Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details class="faq-item"><summary>2. Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details class="faq-item"><summary>3. Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../index.html">Главная</a><a href="index.html">Все 27 руководств →</a><a href="../../impressum.html">Право</a><a href="../../datenschutz.html">Конфиденциальность</a><a href="../../nutzungsbedingungen.html">Условия</a></div><div class="footer-links" style="margin-top:14px"><a href="../../ratgeber/android-speicher-voll-freigeben.html">DE</a> <a href="../../en/ratgeber/android-speicher-voll-freigeben.html">EN</a> <a href="../../es/ratgeber/android-speicher-voll-freigeben.html">ES</a> <a href="../../fr/ratgeber/android-speicher-voll-freigeben.html">FR</a> <a href="../../hi/ratgeber/android-speicher-voll-freigeben.html">HI</a> <a href="../../it/ratgeber/android-speicher-voll-freigeben.html">IT</a> <a href="../../ja/ratgeber/android-speicher-voll-freigeben.html">JA</a> <a href="../../ko/ratgeber/android-speicher-voll-freigeben.html">KO</a> <a href="../../pl/ratgeber/android-speicher-voll-freigeben.html">PL</a> <a href="../../pt/ratgeber/android-speicher-voll-freigeben.html">PT</a> <a href="../../ru/ratgeber/android-speicher-voll-freigeben.html">RU</a> <a href="../../tr/ratgeber/android-speicher-voll-freigeben.html">TR</a></div><div style="margin-top:10px;font-size:.82rem">NoCloud PDF · NoCloud Studio</div></footer></body></html>

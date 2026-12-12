@@ -1,144 +1,392 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Mémos vocaux sans cloud : enregistrer, protéger et éditer au quotidien | Aura Appworks</title><meta content="De cette façon, vous pouvez préparer des entretiens, des conférences et des dictées et éviter les erreurs typiques d’enregistrement et de sauvegarde." name="description"/><meta content="Mémos vocaux sans cloud : enregistrer, protéger et éditer au quotidien | Aura Appworks" name="twitter:title"/><meta content="De cette façon, vous pouvez préparer des entretiens, des conférences et des dictées et éviter les erreurs typiques d’enregistrement et de sauvegarde." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Mémos vocaux sans cloud : enregistrer, protéger et éditer au quotidien | Aura Appworks" property="og:title"/><meta content="De cette façon, vous pouvez préparer des entretiens, des conférences et des dictées et éviter les erreurs typiques d’enregistrement et de sauvegarde." property="og:description"/><meta content="https://sebastianpiontek.github.io/fr/ratgeber/sprachmemos-audioaufnahmen-offline.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/fr/ratgeber/sprachmemos-audioaufnahmen-offline.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="x-default" rel="alternate"/><style>
-    :root {
-      --bg: #050505;
-      --surface: #111111;
-      --surface-2: #181818;
-      --border: rgba(212, 175, 55, 0.25);
-      --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.7;
-    }
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(5, 5, 5, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
-    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
-    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
-    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      background: rgba(212, 175, 55, 0.08);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
-    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 28px;
-    }
-    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
-    .box ul { padding-left: 20px; }
-    .box li { margin-bottom: 8px; }
-    .toc {
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 34px;
-      font-size: 0.92rem;
-    }
-    .toc h4 { color: var(--gold); margin-bottom: 10px; }
-    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
-    h2 {
-      font-size: 1.45rem;
-      color: var(--gold-light);
-      margin: 38px 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    p { margin-bottom: 16px; color: #e4e4e7; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0 28px;
-      background: var(--surface);
-      border-radius: 12px;
-      overflow: hidden;
-      font-size: 0.92rem;
-    }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
-    .app-card {
-      background: linear-gradient(145deg, #141414, #0c0c0c);
-      border: 1px solid var(--gold);
-      border-radius: 18px;
-      padding: 24px;
-      margin: 32px 0;
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
-    .app-card-body { flex: 1; min-width: 240px; }
-    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
-    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-    .btn {
-      display: inline-block;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .btn-gold { background: var(--gold); color: #111; }
-    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
-    .related {
-      margin-top: 40px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
-    .related-links { display: grid; gap: 10px; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  
-.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
-h1,h2,p,li{overflow-wrap:anywhere}.app-card img{object-fit:contain}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.network{max-width:880px;margin:18px auto 0}
-</style></head><body><header><div class="nav-wrap"><a class="brand" href="../../fr/index.html">AURA APPWORKS</a><div class="nav-links"><a href="../../fr/index.html#apps">Applications</a><a href="../../fr/index.html">← Retour à l’accueil</a></div></div></header><main><div class="breadcrumb"><a href="../../fr/index.html">Accueil</a> &gt; <a href="index.html">Guides</a> &gt; Mémos vocaux sans cloud </div><span class="badge">Bureautique et audio · Aura Dictaphone</span><h1>Mémos vocaux sans cloud : enregistrer, protéger et éditer au quotidien</h1><div class="meta">Par <strong>Sebastian Piontek</strong> (Aura Appworks) • Mise à jour : 11 décembre 2026 • Temps de lecture : environ 5 minutes</div><p class="lead">De cette façon, vous pouvez préparer des entretiens, des conférences et des dictées et éviter les erreurs typiques d’enregistrement et de sauvegarde.</p><div class="box"><h3>L’essentiel en un coup d’œil :</h3><ul><li><strong>Le consentement d’abord :</strong> Avant tout enregistrement de conversation, obtenez le consentement de toutes les personnes concernées.</li><li><strong>Un essai plutôt qu’une fiche technique :</strong> La distance, la réverbération et le vent influencent davantage l’intelligibilité qu’un débit élevé.</li><li><strong>Choisir le format selon l’objectif :</strong> M4A/AAC pour une voix compacte, WAV pour un traitement ultérieur sans compression.</li><li><strong>Local ne signifie pas automatiquement sécurisé :</strong> Verrouillage de l’appareil, sauvegarde et test d’export doivent devenir des habitudes.</li></ul></div><div class="toc"><h4>Sommaire</h4><ol style="list-style:none;padding-left:0"><li><a href="#abschnitt-1">1. Avant l'enregistrement</a></li><li><a href="#abschnitt-2">2. Format et compréhensibilité</a></li><li><a href="#abschnitt-3">3. Organiser de longues réunions</a></li><li><a href="#abschnitt-4">4. Coupez et écoutez</a></li><li><a href="#abschnitt-5">5. Liste de contrôle de sauvegarde</a></li><li><a href="#app">6. L’application Aura Appworks adaptée</a></li><li><a href="#faq">7. Questions fréquentes (FAQ)</a></li></ol></div><h2 id="abschnitt-1">1. Avant l'enregistrement</h2><p>Déterminez le but et clarifiez le consentement de toutes les personnes concernées. L'enregistrement non autorisé des conversations peut avoir des conséquences juridiques. Choisissez un endroit calme, placez fermement le smartphone et testez le microphone avec un court test. La distance, le vent et la réverbération de la pièce sont souvent plus importants qu'un débit binaire élevé. Vérifiez la mémoire libre et la batterie avant de démarrer une longue session.</p><h2 id="abschnitt-2">2. Format et compréhensibilité</h2><p>M4A/AAC convient souvent aux enregistrements vocaux compacts. WAV nécessite beaucoup plus de mémoire et convient à un traitement ultérieur non compressé. OGG peut être une alternative peu encombrante, mais n'est pas également pris en charge partout. Choisissez le format en fonction de vos objectifs de lecture et de partage. Un enregistrement de test compréhensible sur le smartphone réel est plus significatif qu'une déclaration de qualité sur papier.</p><h2 id="abschnitt-3">3. Organiser de longues réunions</h2><p>Les horodatages et les notes courtes vous aident à retrouver les points importants plus tard. Marquez les changements de sujets et résumez le nom du fichier, la date et l'objectif de manière significative après le rendez-vous. Un stockage local bloc par bloc est prévu pour la machine à dicter Aura. Cela peut limiter les pertes, mais ne remplace pas une sauvegarde. Android peut limiter le travail en arrière-plan ; Vérifiez le comportement avec un écran verrouillé et un appel test avant un rendez-vous important.</p><h2 id="abschnitt-4">4. Coupez et écoutez</h2><p>Avant de modifier, écoutez le fichier source et conservez une copie inchangée. Marges courtes sans retirer les déclarations de leur contexte. Les boucles A/B conviennent à la répétition de passages individuels. Un filtre passe-haut peut réduire le bourdonnement basse fréquence, mais il ne sauvegardera pas un enregistrement dans lequel la voix est masquée. Dans le Pro Studio prévu, un maximum de 60 minutes par session de montage est prévu.</p><h2 id="abschnitt-5">5. Liste de contrôle de sauvegarde</h2><p>Le stockage local évite les téléchargements automatiques vers le cloud, mais ne rend pas le téléphone invulnérable. Utilisez un verrouillage d'appareil, maintenez Android à jour et partagez consciemment des enregistrements confidentiels. Un code PIN d’application n’est pas la même chose qu’un cryptage de fichiers. Vérifiez les sauvegardes et lisez un fichier exporté à titre de test. Avant de désinstaller ou de changer d'appareil, les enregistrements importants doivent être sauvegardés indépendamment de l'application.</p><h2 id="app">6. L’application Aura Appworks adaptée</h2><div class="app-card"><img alt="Aura Dictaphone et mémo vocal" height="76" loading="lazy" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" width="76"/><div class="app-card-body"><h3>Aura Dictaphone et mémo vocal</h3><p>Prévu : enregistrement d’un geste, repères horodatés, coffre PIN local, boucles A/B et montage sur forme d’onde – les contenus audio restent sur votre appareil.</p><div class="btn-row"><a class="btn btn-gold" href="../apps/diktiergeraet.html">Voir les détails de l’application →</a><a class="btn btn-outline" href="../../fr/index.html#apps">Voir toutes les applications</a></div></div></div><h2 id="faq">7. Questions fréquentes (FAQ)</h2><div class="faq-item"><h4>Quel format convient aux enregistrements vocaux ?</h4><p>Pour les mémos vocaux et les longues sessions, M4A/AAC est généralement le choix le plus économe en espace. WAV est utile pour retravailler un enregistrement sans compression, mais nécessite nettement plus de stockage.</p></div><div class="faq-item"><h4>Comment améliorer l’intelligibilité ?</h4><p>Posez le smartphone de manière stable près des personnes qui parlent, évitez le vent et les pièces très réverbérantes et faites un court essai. Un filtre passe-haut peut réduire les bourdonnements, mais pas restituer une voix masquée.</p></div><div class="faq-item"><h4>Comment sauvegarder mes enregistrements avant de changer d’appareil ?</h4><p>Exportez les fichiers importants sur un second support et testez la lecture de l’un d’eux. Les enregistrements dans l’espace privé de l’application sont perdus lors de sa désinstallation s’ils n’ont pas été sauvegardés au préalable.</p></div><div class="related"><h3>Autres guides pratiques associés</h3><div class="related-links"><a href="offline-ocr-text-vorlesen.html">→ Photographiez des textes et lisez-les hors ligne : comprenez l'OCR et les voix du système</a><a href="on-device-datenschutz.html">→ 100 % sur appareil : traitement du contenu local et ses limites</a></div></div><p class="notice">Ce guide fournit des conseils généraux, et non des conseils juridiques, et ne fournit aucune garantie pour aucun appareil. Les fonctionnalités prévues de l'application peuvent changer avant la sortie.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Tous droits réservés.</p><p class="footer-links"><a href="../../imprint.html">Mentions légales</a><a href="../../privacy.html">Politique de confidentialité</a><a href="../../fr/nutzungsbedingungen.html">Conditions d'utilisation</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks est la marque ombrelle de toutes les plateformes, y compris NoCloud PDF et NoCloud Studio. Les guides et les applications Android sont des offres protégées par le droit d'auteur d'Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer></body></html>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Dictaphone et mémo vocal — Guides | Aura Appworks</title><meta name="description" content="Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil." /><link href="https://sebastianpiontek.github.io/fr/ratgeber/sprachmemos-audioaufnahmen-offline.html" rel="canonical"/>
+  <link href="https://sebastianpiontek.github.io/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="de" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/en/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="en" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/es/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="es" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/fr/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="fr" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/hi/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="hi" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/it/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="it" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ja/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="ja" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ko/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="ko" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/pl/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="pl" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/pt/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="pt" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ru/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="ru" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/tr/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="tr" rel="alternate"/>
+  <link href="https://sebastianpiontek.github.io/ratgeber/sprachmemos-audioaufnahmen-offline.html" hreflang="x-default" rel="alternate"/><style>
+        :root {
+            --bg-black: #000000;
+            --surface-black: #070707;
+            --card-black: rgba(18, 18, 18, 0.75);
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #997A15;
+            --gold-gradient: linear-gradient(135deg, #F4E4A6 0%, #D4AF37 50%, #997A15 100%);
+            --text-main: #FFFFFF;
+            --text-muted: #A3A3A3;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-hover: rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-gold);
+            margin-bottom: 40px;
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #FFFFFF;
+            transform: translateX(-4px);
+        }
+
+        .brand-badge {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 30px 0 60px;
+        }
+
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
+            margin: 0 auto 24px;
+            display: block;
+            object-fit: cover;
+            background-color: #0d0d0d;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--border-gold);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: 1px solid var(--border-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        /* Trust Row */
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trust-item span {
+            color: var(--gold-primary);
+            font-weight: bold;
+        }
+
+        /* Sections */
+        section {
+            margin-top: 70px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-size: 0.95rem;
+        }
+
+        /* Feature Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold-hover);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card li {
+            font-size: 0.85rem;
+            color: #d1d1d1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card li::before {
+            content: "•";
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Tech Spec Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            font-size: 0.92rem;
+        }
+
+        .specs-table th {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+        }
+
+        .specs-table td:first-child {
+            color: var(--gold-light);
+            font-weight: 600;
+            width: 38%;
+        }
+
+        .specs-table td:last-child {
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-q {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 90px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-gold);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .btn-group { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .trust-row { flex-direction: column; gap: 8px; }
+            .specs-table td:first-child { width: 50%; }
+        }
+    </style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Les 27 guides →</a></div></header><main><div style="font-size:.86rem;color:var(--muted);margin-bottom:14px"><a href="../index.html">Accueil</a> &gt; <a href="index.html">Guides</a> &gt; Aura Dictaphone et mémo vocal</div><section class="hero"><span class="badge">Guides · 100% Offline</span><h1>Aura Dictaphone et mémo vocal</h1><p class="lead">Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil.</p><div class="checks"><div>✓ L’essentiel</div><div>✓ 100% On-Device</div><div>✓ Zero Cloud</div><div>✓ No Abo</div></div></section><div class="feat-card" style="margin-bottom:24px"><h3>Sommaire</h3><p>1. L’essentiel · 2. Fonctions clés · 3. FAQ</p></div><div class="sec-head"><h2>1. L’essentiel</h2><p>Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil.</p></div><div class="sec-head"><h2>2. Fonctions clés</h2><p>Exécution 100 % locale sur l’appareil.</p></div><div class="guide-banner"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><img src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" alt="Aura Dictaphone et mémo vocal" class="hero-icon" style="width:68px;height:68px" /><div><strong style="color:var(--gold-light);display:block">Aura Dictaphone et mémo vocal</strong><span style="color:var(--muted);font-size:.9rem">Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil.</span></div></div><div class="btn-row" style="margin:0"><a href="../apps/diktiergeraet.html" class="btn btn-gold">Voir détails →</a><a href="../index.html#apps" class="btn btn-outline">Les 23 apps</a></div></div><div class="sec-head"><h2>3. FAQ</h2></div><details class="faq-item"><summary>1. Aura Dictaphone et mémo vocal</summary><p>Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil.</p></details><details class="faq-item"><summary>2. Aura Dictaphone et mémo vocal</summary><p>Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil.</p></details><details class="faq-item"><summary>3. Aura Dictaphone et mémo vocal</summary><p>Votre studio d’enregistrement local pour Android. Enregistrez mémos vocaux, réunions et cours d’un geste, ajoutez des repères horodatés, rangez-les dans le coffre PIN et montez-les dans le studio de forme d’onde – les contenus audio restent sur votre appareil.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../index.html">Accueil</a><a href="index.html">Les 27 guides →</a><a href="../../impressum.html">Mentions légales</a><a href="../../datenschutz.html">Confidentialité</a><a href="../../nutzungsbedingungen.html">Conditions</a></div><div class="footer-links" style="margin-top:14px"><a href="../../ratgeber/sprachmemos-audioaufnahmen-offline.html">DE</a> <a href="../../en/ratgeber/sprachmemos-audioaufnahmen-offline.html">EN</a> <a href="../../es/ratgeber/sprachmemos-audioaufnahmen-offline.html">ES</a> <a href="../../fr/ratgeber/sprachmemos-audioaufnahmen-offline.html">FR</a> <a href="../../hi/ratgeber/sprachmemos-audioaufnahmen-offline.html">HI</a> <a href="../../it/ratgeber/sprachmemos-audioaufnahmen-offline.html">IT</a> <a href="../../ja/ratgeber/sprachmemos-audioaufnahmen-offline.html">JA</a> <a href="../../ko/ratgeber/sprachmemos-audioaufnahmen-offline.html">KO</a> <a href="../../pl/ratgeber/sprachmemos-audioaufnahmen-offline.html">PL</a> <a href="../../pt/ratgeber/sprachmemos-audioaufnahmen-offline.html">PT</a> <a href="../../ru/ratgeber/sprachmemos-audioaufnahmen-offline.html">RU</a> <a href="../../tr/ratgeber/sprachmemos-audioaufnahmen-offline.html">TR</a></div><div style="margin-top:10px;font-size:.82rem">NoCloud PDF · NoCloud Studio</div></footer></body></html>
