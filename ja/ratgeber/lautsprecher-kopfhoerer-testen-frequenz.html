@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Precision Audio Pro — 実用ガイド | Aura Appworks</title><meta name="description" content="1Hz〜22kHz周波数ジェネレーター、WAV出力、ステレオ位相チェック、165Hz水抜き機能。" /><link href="https://sebastianpiontek.github.io/ja/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>スピーカーとヘッドフォンのテスト: 周波数範囲、位相チェック、水の排出 | Aura アプリワークスガイド</title>
+<meta content="So prüfst du Kopfhörer und Lautsprecher mit Sinus-Tönen (20 Hz bis 20 kHz), erkennst verpolte Stereo-Kanäle, wirfst Wasser mit 165 Hz aus und nutzt Binaural Beats." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Lautsprecher & Kopfhörer testen: Frequenzbereiche, Phasen-Check & Wasser-Auswurf",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">全27件のガイド →</a></div></header><main><div class="crumb"><a href="../index.html">ホーム</a> › <a href="index.html">実用ガイド</a> › Aura Precision Audio Pro</div><span class="badge">実用ガイド · 100% Offline</span><h1>Aura Precision Audio Pro</h1><div class="box"><h3>重要ポイント</h3><ul><li>1Hz〜22kHz周波数ジェネレーター、WAV出力、ステレオ位相チェック、165Hz水抜き機能。</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>目次</h3><ul><li><a href="#s1">1. 重要ポイント</a></li><li><a href="#faq">2. よくある質問</a></li></ul></div><h2 id="s1">1. 重要ポイント</h2><p>1Hz〜22kHz周波数ジェネレーター、WAV出力、ステレオ位相チェック、165Hz水抜き機能。</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp" alt="Aura Precision Audio Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Precision Audio Pro</strong><p style="color:#a1a1aa;font-size:.9rem">1Hz〜22kHz周波数ジェネレーター、WAV出力、ステレオ位相チェック、165Hz水抜き機能。</p></div></div><div class="btn-row"><a href="../apps/precision-audio.html" class="btn btn-gold">アプリを見る →</a><a href="../index.html#apps" class="btn btn-outline">全アプリ</a></div></div><h2 id="faq">2. よくある質問</h2><details><summary>1. Aura Precision Audio Pro</summary><p>1Hz〜22kHz周波数ジェネレーター、WAV出力、ステレオ位相チェック、165Hz水抜き機能。</p></details><details><summary>2. Aura Precision Audio Pro</summary><p>1Hz〜22kHz周波数ジェネレーター、WAV出力、ステレオ位相チェック、165Hz水抜き機能。</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">DE</a> <a href="../../en/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">EN</a> <a href="../../es/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">ES</a> <a href="../../fr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">FR</a> <a href="../../hi/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">HI</a> <a href="../../it/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">IT</a> <a href="../../ja/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">JA</a> <a href="../../ko/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">KO</a> <a href="../../pl/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">PL</a> <a href="../../pt/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">PT</a> <a href="../../ru/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">RU</a> <a href="../../tr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">アプリ</a>
+<a href="../index.html">← ホームページへ</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">ホームページ</a>><a href="index.html">ガイド</a>> スピーカーとヘッドフォンをテストする</div>
+<span class="badge">音響&オーディオ · ガイド</span>
+<h1>スピーカーとヘッドフォンのテスト: 周波数範囲、位相チェック、水の排出</h1>
+<div class="meta">から<strong>セバスチャン・ピオンテック</strong>（Aura Appworks） • 現時点：2026 年 11 月 29 日 • 読了時間：約 30 分5分</div>
+<div class="box">
+<h3>最も重要なことは次のとおりです。</h3>
+<ul>
+<li><strong>客観的なハードウェア テスト:</strong>純粋なサイントーンと周波数スイープにより、<strong>20Hz～20,000Hz</strong>ヘッドフォンやスピーカーが歪んでいたり、ガタガタしていたり、低音が弱かったりしていないか、すぐにわかります。</li>
+<li><strong>ステレオの左/右と逆極性を確認します。</strong>位相チェック (位相が 0° 対 180° ずれている) により、ステレオ スピーカーが誤って配線されていることが数秒以内に判明します。</li>
+<li><strong>165 Hz の振動と消音されたスマートフォン スピーカー:</strong>雨や水しぶきの後、ターゲットを絞った低周波共鳴波がスピーカー グリルから細かい水滴を放出します。</li>
+<li><strong>ボリュームの保護に注意してください。</strong>周波数テストは常にヘッドフォンを使用して小さな音量で開始し、突然のレベルの急上昇から聴覚を保護してください。</li>
+</ul>
+</div>
+<div class="toc">
+<h4>目次</h4>
+<ol>
+<li><a href="#frequenzen">1. 20 Hz ～ 20 kHz の可聴スペクトル: どの範囲に聞こえますか?</a></li>
+<li><a href="#stereo">2. ステレオチャンネルと位相位置 (180° チェック) を正しくテストします。</a></li>
+<li><a href="#wasser">3. 携帯電話のスピーカーは鈍いですか? 165 Hzの共振波がどのように役立つか</a></li>
+<li><a href="#binaural">4. リラックスと集中のためのノイズジェネレーターとバイノーラルビート</a></li>
+<li><a href="#app">5. 解決策: 高精度周波数発生器、スピーカークリーナー、聴力検査</a></li>
+<li><a href="#faq">6. よくある質問（FAQ）</a></li>
+</ol>
+</div>
+<h2 id="frequenzen">1. 20 Hz ～ 20 kHz の可聴スペクトル: どの範囲に聞こえますか?</h2>
+<p>理想的には、人間の聴覚は音波を拾います。<strong>20ヘルツ(Hz)</strong>そして<strong>20,000ヘルツ(20kHz)</strong>真実。正確な正弦波発生器を使用すると、ヘッドフォンや Hi-Fi システムのあらゆる部分が清潔かどうかを具体的にチェックできます。</p>
+<table>
+<thead>
+<tr>
+<th>周波数範囲</th>
+<th>サウンドキャラクター</th>
+<th>テストで分かること</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>20Hz～60Hz（サブバス）</strong></td><td>深いゴロゴロと顕著な圧力</td><td>サブウーファーとオーバーイヤー ヘッドフォンのどちらが本物の重低音を再現するかを示します。</td></tr>
+<tr><td><strong>60Hz～250Hz（低音）</strong></td><td>暖かさ、キックドラム、基礎</td><td>キャビネットのブーイング振動やスピーカー膜の緩みが発生します。</td></tr>
+<tr><td><strong>440 Hz & 1,000 Hz (中音域)</strong></td><td>コンサートピッチA4とボーカル明瞭度</td><td>楽器のチューニングやチャンネルバランスの確認に使用する基準音。</td></tr>
+<tr><td><strong>10kHz～20kHz（高音域）</strong></td><td>上質な空気感と輝き</td><td>ツイーターをチェックし、個々の聴力の上限を表示します。</td></tr>
+</tbody>
+</table>
+<h2 id="stereo">2. ステレオチャンネルと位相位置 (180° チェック) を正しくテストします。</h2>
+<p>特にブックシェルフスピーカーやフロアスタンディングスピーカーを新たに接続した場合、スピーカーのプラス極とマイナス極が入れ替わってしまうことがよくあります。 1つで<strong>同相信号(0°)</strong>サウンドは両方のスピーカー間で集中して強力に聞こえます。 1つで<strong>逆相信号 (180°)</strong>一方、サウンドは拡散して空虚で低音が欠けているように見えますが、これは極性が逆であることの確かな兆候です。</p>
+<h2 id="wasser">3. 携帯電話のスピーカーは鈍いですか? 165 Hzの共振波がどのように役立つか</h2>
+<p>スマートフォンがシンクに落ちたり、雨に濡れたりすると、小さな水滴がスピーカー膜の前に垂れ下がるため、音楽や通話がこもりがちになります。ターゲットを絞ったもの<strong>165Hz共鳴音</strong>強い空気振動が発生し、開口部から湿気や細かいほこりの粒子が外に排出される可能性があります (必ず事前にヘッドフォンを取り外してください)。</p>
+<h2 id="binaural">4. リラックスと集中のためのノイズジェネレーターとバイノーラルビート</h2>
+<p>技術的なハードウェア テストに加えて、音響的な音色は仕事中や入眠時にも役立ちます。<strong>ピンクノイズ (1/f)</strong>そして<strong>ブラウンノイズ (1/f²)</strong>邪魔な周囲の騒音を均一にカバーします<strong>バイノーラルビート</strong>（左右のヘッドフォンでわずかにオフセットされた 2 つの周波数）と 4-7-8 の呼吸リズムにより、静かな集中またはリラックスの時間を確保します。</p>
+<h2 id="app">5. 解決策: 高精度周波数発生器、スピーカークリーナー、聴力検査</h2>
+<p>クラウドを使用せず、測定時に煩わしい広告を表示せずに正確なオーディオ テストを行うには、<strong>Aura プレシジョン オーディオ プロ</strong>開発 - 発振器 (1 Hz ～ 22 kHz)、リアルタイム オシロスコープ、スピーカー クリーナー、ノイズ ジェネレーター、リスニング セルフテストを備えています。</p>
+<div class="app-card">
+<img alt="Aura Precision Audio Pro Icon" src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp"/>
+<div class="app-card-body">
+<h3>Aura Precision Audio Pro – 周波数ジェネレーターとオーディオ</h3>
+<p>スイープ付き正弦波、方形波、三角波、ノコギリ波発生器 (1 Hz ～ 22 kHz)、リアルタイム オシロスコープ、WAV エクスポート、ステレオ位相チェック、165 Hz スピーカー水エジェクター、ノイズ発生器 (白/ピンク/茶色)、および PDF オージオグラムによる聴取セルフテスト。 100%オフライン。</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/precision-audio.html">アプリの詳細を見る→</a>
+<a class="btn btn-outline" href="../index.html#apps">すべてのアプリを表示</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. よくある質問（FAQ）</h2>
+<div class="faq-item">
+<h4>スマホのスピーカーについた水を取り除くのに最適な頻度はどれくらいですか？</h4>
+<p>周囲の深い共鳴周波数<strong>165Hz</strong>スピーカーの膜を特に強く前後に動かすと、閉じ込められた水滴が外側に押し出されます。事前に必ずヘッドフォンを外してください。</p>
+</div>
+<div class="faq-item">
+<h4>ホワイト、ピンク、ブラウン ノイズの違いは何ですか?</h4>
+<p><strong>ホワイトノイズ</strong>すべての周波数を均等に分配します (テレビのノイズのように聞こえます)。<strong>ピンクノイズ</strong>そして<strong>ブラウンノイズ</strong>低い周波数がより強調されるため、穏やかな滝や海の音に似た温かみのあるサウンドになります。</p>
+</div>
+<div class="faq-item">
+<h4>スマートフォンの聴力検査は耳鼻咽喉科の受診に代わるものですか?</h4>
+<p>いいえ、スマートフォンの聴力セルフテストは、日常生活におけるおおよその聴力曲線に関する有益なガイドとしてのみ機能し、耳鼻咽喉科医や聴覚ケア専門家による医学的診断に代わるものではありません。</p>
+</div>
+<div class="related">
+<h3>さらに適切な実践ガイド</h3>
+<div class="related-links">
+<a href="laermbelaestigung-dezibel.html">→ 借家法における騒音迷惑行為：制限値、デシベル表、騒音報告書</a>
+<a href="gebrauchtes-smartphone.html">→ 中古スマホを買う10のチェックリスト</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek。無断転載を禁じます。</p><p class="footer-links"><a href="../../impressum.html">インプリント</a><a href="../../datenschutz.html">データ保護</a><a href="../../nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks は、NoCloud PDF や NoCloud Studio を含むすべてのプラットフォームの包括的なブランドです。ガイドと Android アプリケーションは、Aura Appworks が著作権で保護した製品です。</p><p class="footer-network-names">NoCloud PDF・NoCloud スタジオ</p></div></footer>
+</body>
+</html>

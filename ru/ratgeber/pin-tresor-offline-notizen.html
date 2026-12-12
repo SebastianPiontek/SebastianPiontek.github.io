@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Заметки Pro — Руководства | Aura Appworks</title><meta name="description" content="Безлимитные офлайн-заметки, Math-Notes, список покупок и сейф AES-256 с отпечатком пальца." /><link href="https://sebastianpiontek.github.io/ru/ratgeber/pin-tresor-offline-notizen.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Защитите ПИН-коды, идеи и контрольные списки локально: почему автономные сейфы безопаснее | Руководство по работе с приложениями Aura</title>
+<meta content="So schützt du sensible Notizen, PINs, WLAN-Codes und Einkaufslisten mit AES-256-Verschlüsselung direkt auf deinem Smartphone – 100 % lokal ohne Cloud-Konto." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "PINs, Ideen & Checklisten lokal schützen: Warum Offline-Tresore sicherer sind",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/pin-tresor-offline-notizen.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/pin-tresor-offline-notizen.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/pin-tresor-offline-notizen.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/pin-tresor-offline-notizen.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,104 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/pin-tresor-offline-notizen.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/pin-tresor-offline-notizen.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/pin-tresor-offline-notizen.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/pin-tresor-offline-notizen.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Все 27 руководств →</a></div></header><main><div class="crumb"><a href="../index.html">Главная</a> › <a href="index.html">Руководства</a> › Aura Заметки Pro</div><span class="badge">Руководства · 100% Offline</span><h1>Aura Заметки Pro</h1><div class="box"><h3>Главное кратко</h3><ul><li>Безлимитные офлайн-заметки, Math-Notes, список покупок и сейф AES-256 с отпечатком пальца.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Содержание</h3><ul><li><a href="#s1">1. Главное кратко</a></li><li><a href="#faq">2. Частые вопросы</a></li></ul></div><h2 id="s1">1. Главное кратко</h2><p>Безлимитные офлайн-заметки, Math-Notes, список покупок и сейф AES-256 с отпечатком пальца.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Note%20Pro.webp" alt="Aura Заметки Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Заметки Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Безлимитные офлайн-заметки, Math-Notes, список покупок и сейф AES-256 с отпечатком пальца.</p></div></div><div class="btn-row"><a href="../apps/note-pro.html" class="btn btn-gold">Открыть приложение →</a><a href="../index.html#apps" class="btn btn-outline">Все приложения</a></div></div><h2 id="faq">2. Частые вопросы</h2><details><summary>1. Aura Заметки Pro</summary><p>Безлимитные офлайн-заметки, Math-Notes, список покупок и сейф AES-256 с отпечатком пальца.</p></details><details><summary>2. Aura Заметки Pro</summary><p>Безлимитные офлайн-заметки, Math-Notes, список покупок и сейф AES-256 с отпечатком пальца.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/pin-tresor-offline-notizen.html">DE</a> <a href="../../en/ratgeber/pin-tresor-offline-notizen.html">EN</a> <a href="../../es/ratgeber/pin-tresor-offline-notizen.html">ES</a> <a href="../../fr/ratgeber/pin-tresor-offline-notizen.html">FR</a> <a href="../../hi/ratgeber/pin-tresor-offline-notizen.html">HI</a> <a href="../../it/ratgeber/pin-tresor-offline-notizen.html">IT</a> <a href="../../ja/ratgeber/pin-tresor-offline-notizen.html">JA</a> <a href="../../ko/ratgeber/pin-tresor-offline-notizen.html">KO</a> <a href="../../pl/ratgeber/pin-tresor-offline-notizen.html">PL</a> <a href="../../pt/ratgeber/pin-tresor-offline-notizen.html">PT</a> <a href="../../ru/ratgeber/pin-tresor-offline-notizen.html">RU</a> <a href="../../tr/ratgeber/pin-tresor-offline-notizen.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/pin-tresor-offline-notizen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Приложения</a>
+<a href="../index.html">← На главную</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Домашняя страница</a>><a href="index.html">Руководство</a>> Защитите автономное хранилище и заметки</div>
+<span class="badge">Конфиденциальность и организация · Руководство</span>
+<h1>Защитите ПИН-коды, идеи и контрольные списки локально: почему автономные сейфы безопаснее</h1>
+<div class="meta">От<strong>Себастьян Пионтек</strong>(Aura Appworks) • По состоянию: 29 ноября 2026 г. • Время чтения: прибл. 5 минут</div>
+<div class="box">
+<h3>Краткий обзор самого важного:</h3>
+<ul>
+<li><strong>Незашифрованные заметки представляют собой риск:</strong>Любой, кто открыто сохраняет PIN-коды, коды замены или личные мысли в стандартных приложениях для заметок, рискует получить немедленный доступ к ним, если они будут потеряны или если кто-то их увидит.</li>
+<li><strong>Облачная учетная запись не требуется:</strong>Многие современные приложения для заметок заставляют вас регистрироваться и загружать тексты на внешние серверы — в локальном автономном хранилище все хранится на вашем смартфоне.</li>
+<li><strong>Настоящее шифрование AES-256 и автоматическая блокировка:</strong>Отдельный сейф с PIN-кодом и отпечатками пальцев автоматически блокирует конфиденциальные записи после короткого периода бездействия.</li>
+<li><strong>Собственные резервные копии вместо зависимости:</strong>Вы всегда сохраняете полный контроль над своими данными с помощью зашифрованных резервных копий JSON или экспорта Markdown ZIP.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Оглавление</h4>
+<ol>
+<li><a href="#cloud">1. Cloud Notes или Local-First: где на самом деле находятся ваши данные?</a></li>
+<li><a href="#tresor">2. Что делает безопасным офлайн-режим на вашем смартфоне</a></li>
+<li><a href="#alltag">3. Структура в повседневной жизни: конспекты по математике, вики-ссылки и списки покупок.</a></li>
+<li><a href="#backup">4. Резервное копирование данных без подписки: зашифрованные резервные копии и экспорт Markdown.</a></li>
+<li><a href="#app">5. Решение: блокнот, планировщик покупок и сейф AES-256 в одном приложении.</a></li>
+<li><a href="#faq">6. Часто задаваемые вопросы (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="cloud">1. Cloud Notes или Local-First: где на самом деле находятся ваши данные?</h2>
+<p>Многие известные приложения для заметок теперь работают только с учетной записью пользователя и постоянным подключением к Интернету. Даже банальные списки покупок, дневниковые записи или конфиденциальные заметки синхронизируются на сторонних серверах — и если сервер выйдет из строя или ваш аккаунт заблокируют, вы больше не сможете получить доступ к собственным текстам.</p>
+<table>
+<thead>
+<tr>
+<th>особенность</th>
+<th>Классические облачные приложения для заметок</th>
+<th>100 % офлайн-заметки, ориентированные на местных жителей</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Расположение</strong></td><td>Внешние серверы провайдера</td><td>Только локально на вашем смартфоне</td></tr>
+<tr><td><strong>Регистрация и подписка</strong></td><td>В основном учитываются обязательные и ежемесячные расходы</td><td>Нет аккаунта, нет отслеживания, нет текущих затрат</td></tr>
+<tr><td><strong>Наличие в мертвой зоне</strong></td><td>Часто ограничено или задерживается</td><td>Мгновенная доступность за 0 мс в любой точке мира</td></tr>
+<tr><td><strong>Безопасность PIN-кодов</strong></td><td>Часто в незашифрованном виде в обычной папке заметок.</td><td>Отдельный сейф AES-256 с биометрией и автозамком.</td></tr>
+</tbody>
+</table>
+<h2 id="tresor">2. Что делает безопасным офлайн-режим на вашем смартфоне</h2>
+<p>Если вы храните важные коды доступа, ключи Wi-Fi или аварийные PIN-коды на своем смартфоне, простого экрана конфиденциальности недостаточно. Обратите внимание на эти три уровня безопасности:</p>
+<p><strong>1. Истинная криптография (256-битный AES-GCM):</strong>Ваш PIN-код обрабатывается локально с использованием процесса криптографического ключа (PBKDF2), поэтому данные шифруются в памяти и становятся нечитаемыми.<br/>
+<strong>2. Биометрия и автоматическая блокировка:</strong>Вы можете открыть сейф за одну секунду с помощью отпечатка пальца — если вы уберете свой мобильный телефон, сейф снова автоматически заблокируется через 60 секунд бездействия.<br/>
+<strong>3. Принцип нулевого разглашения:</strong>Никто, кроме вас, не знает ваш PIN-код. Вот почему локальная зашифрованная резервная копия особенно важна.</p>
+<h2 id="alltag">3. Структура в повседневной жизни: конспекты по математике, вики-ссылки и списки покупок.</h2>
+<p>Хорошие инструменты для заметок экономят время в повседневной жизни, не усложняя их:<strong>Математические заметки</strong>вы рассчитываете расходы прямо в строке (напр.<code>15 * 4 = 60</code>), связать связанные проекты через<code>[[Название заметки]]</code>и использует контрольный список с активной защитой экрана и сканером чеков при совершении покупок.</p>
+<h2 id="backup">4. Резервное копирование данных без подписки: зашифрованные резервные копии и экспорт Markdown.</h2>
+<p>Распространенная проблема чисто офлайн-приложений — смена смартфонов. Убедитесь, что ваше приложение открывает ваши заметки<strong>ZIP-архив Markdown</strong>(включая вложения с фотографиями), а также ваш сейф<strong>зашифрованный файл резервной копии</strong>можно экспортировать - так что вы никогда не будете привязаны к одному провайдеру.</p>
+<h2 id="app">5. Решение: блокнот, планировщик покупок и сейф AES-256 в одном приложении.</h2>
+<p>У нас есть именно это для этой защищенной повседневной жизни<strong>Аура Заметки Про</strong>- с неограниченным количеством автономных заметок, списками покупок и настоящим 256-битным хранилищем безопасности.</p>
+<div class="app-card">
+<img alt="Aura Notizen Pro Icon" src="../../Bilder-Fotos/Aura%20Note%20Pro.webp"/>
+<div class="app-card-body">
+<h3>Aura Notes Pro – безопасно и локально</h3>
+<p>Неограниченное количество текстовых заметок с математическими заметками, вики-ссылки и голосовые заметки, списки покупок со сканером квитанций и хранилище AES-256 без рекламы, с отпечатками пальцев и автоматической блокировкой 60-х годов. Полностью без облачного аккаунта.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/note-pro.html">Посмотреть подробную информацию о приложении →</a>
+<a class="btn btn-outline" href="../index.html#apps">Просмотреть все приложения</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Часто задаваемые вопросы (FAQ)</h2>
+<div class="faq-item">
+<h4>Может ли разработчик приложения видеть мои сохраненные заметки или PIN-коды хранилища?</h4>
+<p>Нет. Поскольку здесь нет серверов и облачных учетных записей, ваши заметки и данные хранилища никогда не покинут ваш смартфон. Все шифрование происходит исключительно локально на вашем устройстве.</p>
+</div>
+<div class="faq-item">
+<h4>Что произойдет с моими заметками, если я куплю новый смартфон?</h4>
+<p>Вы экспортируете все свои заметки, включая изображения, в виде ZIP-архива (Markdown) и свое хранилище в виде зашифрованного файла резервной копии, а затем снова импортируете их на новое устройство.</p>
+</div>
+<div class="faq-item">
+<h4>Работают ли голосовые и математические заметки в режиме полета?</h4>
+<p>Да, и расчет прямо в тексте, и все ваши заметки, чек-листы и PIN-сейф работают на 100% без подключения к интернету.</p>
+</div>
+<div class="related">
+<h3>Дополнительные подходящие практические руководства</h3>
+<div class="related-links">
+<a href="vertraege-als-pdf-scannen.html">→ Сканируйте контракты и сертификаты в формате PDF с помощью вашего смартфона.</a>
+<a href="quishing-schutz-qr-codes.html">→ Защита от блокировки: обнаруживайте опасные QR-коды и безопасно делитесь Wi-Fi.</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Себастьян Пионтек. Все права защищены.</p><p class="footer-links"><a href="../../impressum.html">Выходные данные</a><a href="../../datenschutz.html">Защита данных</a><a href="../../nutzungsbedingungen.html">Условия использования</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks — это зонтичный бренд для всех платформ, включая NoCloud PDF и NoCloud Studio. Руководства и приложения для Android являются продуктами Aura Appworks, защищенными авторским правом.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

@@ -1,4 +1,159 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro — व्यावहारिक गाइड | Aura Appworks</title><meta name="description" content="डिस्प्ले Hz, OLED टेस्ट, टच ग्रिड, बैटरी, सेंसर, Widevine DRM और PDF निरीक्षण रिपोर्ट।" /><link href="https://sebastianpiontek.github.io/hi/ratgeber/gebrauchtes-smartphone.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>इस्तेमाल किया हुआ स्मार्टफोन ख़रीदना: 10 सूत्री चेकलिस्ट | ऑरा ऐपवर्क्स गाइड</title>
+<meta content="Gebrauchtes Android-Smartphone sicher prüfen: Akku-Zustand, Display-Hz, Touchscreen, Sensoren, Kameras &amp; Sperren testen – die komplette 10-Punkte-Checkliste." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/gebrauchtes-smartphone.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/gebrauchtes-smartphone.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/gebrauchtes-smartphone.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/gebrauchtes-smartphone.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +166,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/gebrauchtes-smartphone.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/gebrauchtes-smartphone.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/gebrauchtes-smartphone.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/gebrauchtes-smartphone.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">सभी 27 गाइड →</a></div></header><main><div class="crumb"><a href="../index.html">होम</a> › <a href="index.html">व्यावहारिक गाइड</a> › Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro</div><span class="badge">व्यावहारिक गाइड · 100% Offline</span><h1>Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro</h1><div class="box"><h3>मुख्य बातें</h3><ul><li>डिस्प्ले Hz, OLED टेस्ट, टच ग्रिड, बैटरी, सेंसर, Widevine DRM और PDF निरीक्षण रिपोर्ट।</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>विषय सूची</h3><ul><li><a href="#s1">1. मुख्य बातें</a></li><li><a href="#faq">2. अक्सर पूछे जाने वाले प्रश्न</a></li></ul></div><h2 id="s1">1. मुख्य बातें</h2><p>डिस्प्ले Hz, OLED टेस्ट, टच ग्रिड, बैटरी, सेंसर, Widevine DRM और PDF निरीक्षण रिपोर्ट।</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp" alt="Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro</strong><p style="color:#a1a1aa;font-size:.9rem">डिस्प्ले Hz, OLED टेस्ट, टच ग्रिड, बैटरी, सेंसर, Widevine DRM और PDF निरीक्षण रिपोर्ट।</p></div></div><div class="btn-row"><a href="../apps/device-info.html" class="btn btn-gold">ऐप देखें →</a><a href="../index.html#apps" class="btn btn-outline">सभी ऐप्स</a></div></div><h2 id="faq">2. अक्सर पूछे जाने वाले प्रश्न</h2><details><summary>1. Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro</summary><p>डिस्प्ले Hz, OLED टेस्ट, टच ग्रिड, बैटरी, सेंसर, Widevine DRM और PDF निरीक्षण रिपोर्ट।</p></details><details><summary>2. Aura डिवाइस इन्फ़ो और फ़ोन चेक Pro</summary><p>डिस्प्ले Hz, OLED टेस्ट, टच ग्रिड, बैटरी, सेंसर, Widevine DRM और PDF निरीक्षण रिपोर्ट।</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/gebrauchtes-smartphone.html">DE</a> <a href="../../en/ratgeber/gebrauchtes-smartphone.html">EN</a> <a href="../../es/ratgeber/gebrauchtes-smartphone.html">ES</a> <a href="../../fr/ratgeber/gebrauchtes-smartphone.html">FR</a> <a href="../../hi/ratgeber/gebrauchtes-smartphone.html">HI</a> <a href="../../it/ratgeber/gebrauchtes-smartphone.html">IT</a> <a href="../../ja/ratgeber/gebrauchtes-smartphone.html">JA</a> <a href="../../ko/ratgeber/gebrauchtes-smartphone.html">KO</a> <a href="../../pl/ratgeber/gebrauchtes-smartphone.html">PL</a> <a href="../../pt/ratgeber/gebrauchtes-smartphone.html">PT</a> <a href="../../ru/ratgeber/gebrauchtes-smartphone.html">RU</a> <a href="../../tr/ratgeber/gebrauchtes-smartphone.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/gebrauchtes-smartphone.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">ऐप्स</a>
+<a href="../index.html">← मुखपृष्ठ पर</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">होम पेज</a>><a href="index.html">मार्गदर्शक</a>> इस्तेमाल किया हुआ स्मार्टफोन खरीदें</div>
+<span class="badge">हार्डवेयर और क्रय सलाह · गाइड</span>
+<h1>इस्तेमाल किया हुआ स्मार्टफोन खरीदना: महंगी, खराब खरीदारी से बचने के लिए 10-सूत्रीय चेकलिस्ट</h1>
+<div class="meta">से<strong>सेबस्टियन पियोनटेक</strong>(ऑरा ऐपवर्क्स) • दिनांक: 29 नवंबर, 2026 • पढ़ने का समय: लगभग। 5 मिनट</div>
+<div class="box">
+<h3>एक नज़र में सबसे महत्वपूर्ण बातें:</h3>
+<ul>
+<li><strong>केवल आवास को न देखें:</strong>चमकदार डिस्प्ले खराब बैटरी या ख़राब सेंसर के बारे में कुछ नहीं कहता।</li>
+<li><strong>डिस्प्ले और टचस्क्रीन जांचें:</strong>सफ़ेद/ग्रे सतहों पर OLED बर्न-इन की जाँच करें और टचस्क्रीन के प्रत्येक कोने को छीलने के लिए अपनी उंगली का उपयोग करें।</li>
+<li><strong>तुरंत प्रतिबंध हटाएँ:</strong>भुगतान करने से पहले जांच लें कि कहीं गूगल अकाउंट बैन (एफआरपी), सिम लॉक तो नहीं या चोरी हुआ आईएमईआई तो नहीं है।</li>
+<li><strong>साइट पर वस्तुनिष्ठ हार्डवेयर परीक्षण:</strong>स्थानीय डायग्नोस्टिक ऐप से आप दो मिनट के अंदर सभी सेंसर, स्पीकर और कैमरे की जांच कर सकते हैं।</li>
+</ul>
+</div>
+<div class="toc">
+<h4>सामग्री तालिका</h4>
+<ol>
+<li><a href="#sperren">1. अकाउंट लॉकआउट (एफआरपी), आईएमईआई और स्वामित्व का प्रमाण</a></li>
+<li><a href="#display">2. प्रदर्शन गुणवत्ता, हर्ट्ज़ संख्या और टचस्क्रीन परीक्षण</a></li>
+<li><a href="#akku">3. बैटरी की स्थिति और चार्जिंग सॉकेट की जांच करें</a></li>
+<li><a href="#checkliste">4. संपूर्ण 10 सूत्रीय हैंडओवर चेकलिस्ट</a></li>
+<li><a href="#app">5. समाधान: साइट पर हार्डवेयर निदान और पीडीएफ परीक्षण रिपोर्ट</a></li>
+<li><a href="#faq">6. अक्सर पूछे जाने वाले प्रश्न (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="sperren">1. अकाउंट लॉकआउट (एफआरपी), आईएमईआई और स्वामित्व का प्रमाण</h2>
+<p>पुराना स्मार्टफोन खरीदते समय सबसे महंगी गलती वह स्मार्टफोन है जो अभी भी पिछले मालिक के Google खाते से जुड़ा हुआ है। यदि डिवाइस को बाद में रीसेट किया जाता है, तो यह प्रभावी होता है<strong>फ़ैक्टरी रीसेट सुरक्षा (FRP)</strong>- पुराने पासवर्ड के बिना अब स्मार्टफोन को सेटअप नहीं किया जा सकेगा।</p>
+<p><strong>महत्वपूर्ण:</strong>जब आप इसे सौंपते हैं, तो विक्रेता की उपस्थिति में डिवाइस को फ़ैक्टरी सेटिंग्स पर पूरी तरह से रीसेट कर दें और स्टार्ट असिस्टेंट में जांच लें कि क्या आपका अपना WLAN बिना खाता क्वेरी के कनेक्ट किया जा सकता है। साथ ही टाइप करें<code>*#06#</code>फ़ोन ऐप में जाएं और प्रदर्शित ऐप की तुलना करें<strong>IMEI नंबर</strong>पैकेजिंग या चालान के साथ.</p>
+<h2 id="display">2. प्रदर्शन गुणवत्ता, हर्ट्ज़ संख्या और टचस्क्रीन परीक्षण</h2>
+<p>OLED स्क्रीन अत्यधिक उच्च-विपरीत होती हैं, लेकिन पुराने उपकरणों पर इन्हें तथाकथित कहा जा सकता है<em>जलना</em>स्टेटस बार या कीबोर्ड क्षेत्र में। छाया छवियों को तुरंत पहचानने के लिए पूर्ण चमक पर एक शुद्ध सफेद और एक गहरे भूरे रंग की परीक्षण छवि खोलें।</p>
+<p>इसके अलावा, गैर-पेशेवर डिस्प्ले मरम्मत के बाद, सस्ते नकली पैनल अक्सर स्थापित किए जाते हैं जो 120 हर्ट्ज के बजाय केवल 60 हर्ट्ज का प्रबंधन करते हैं या किनारे पर छूने पर आसानी से प्रतिक्रिया नहीं करते हैं।</p>
+<h2 id="akku">3. बैटरी की स्थिति और चार्जिंग सॉकेट की जांच करें</h2>
+<p>स्मार्टफोन की बैटरी 500 से 800 चार्जिंग चक्रों के बाद अपनी क्षमता खो देती है। साइट पर अपने स्वयं के चार्जिंग केबल या पावर बैंक को संक्षेप में प्लग करें: यदि यूएसबी-सी प्लग डगमगाता है या आपके थोड़ा हिलने पर चार्जिंग प्रक्रिया रुक जाती है, तो चार्जिंग सॉकेट गंदा या खराब हो गया है।</p>
+<h2 id="checkliste">4. संपूर्ण 10 सूत्रीय हैंडओवर चेकलिस्ट</h2>
+<table>
+<thead>
+<tr>
+<th>नहीं.</th>
+<th>चेकप्वाइंट</th>
+<th>आपको किन बातों पर ध्यान देने की जरूरत है</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>IMEI और बिल</td><td>सच है<code>*#06#</code>खरीद रसीद से मेल खाता है?</td></tr>
+<tr><td><strong>2</strong></td><td>खाता लॉकआउट (FRP)</td><td>साइट पर सभी Google/निर्माता खाते लॉग आउट हो गए?</td></tr>
+<tr><td><strong>3</strong></td><td>ओएलईडी डिस्प्ले</td><td>कोई पिक्सेल दोष, मलिनकिरण या जलन दिखाई नहीं दे रही है?</td></tr>
+<tr><td><strong>4</strong></td><td>टचस्क्रीन ग्रिड</td><td>क्या डिस्प्ले चारों कोनों पर निर्बाध रूप से प्रतिक्रिया करता है?</td></tr>
+<tr><td><strong>5</strong></td><td>बैटरी और तापमान</td><td>क्या डिवाइस अत्यधिक गर्मी पैदा किए बिना स्थिर रूप से चार्ज होता है?</td></tr>
+<tr><td><strong>6</strong></td><td>मुख्य एवं फ्रंट कैमरा</td><td>क्या ऑटोफोकस फोकस करता है? क्या लेंस खरोंच रहित हैं?</td></tr>
+<tr><td><strong>7</strong></td><td>स्पीकर और माइक्रोफ़ोन</td><td>क्या संगीत और वॉयस रिकॉर्डिंग बिना खरोंचे स्पष्ट सुनाई देती है?</td></tr>
+<tr><td><strong>8</strong></td><td>सेंसर और फ़िंगरप्रिंट</td><td>क्या जाइरोस्कोप, प्रॉक्सिमिटी सेंसर और बायोमेट्रिक्स काम करते हैं?</td></tr>
+<tr><td><strong>9</strong></td><td>वाईफाई, ब्लूटूथ और जीपीएस</td><td>क्या डिवाइस तुरंत उपग्रह और वाईफाई नेटवर्क ढूंढ लेता है?</td></tr>
+<tr><td><strong>10</strong></td><td>भौतिक बटन</td><td>क्या पावर और वॉल्यूम बटन में स्पष्ट दबाव बिंदु होता है?</td></tr>
+</tbody>
+</table>
+<h2 id="app">5. समाधान: साइट पर हार्डवेयर निदान और पीडीएफ परीक्षण रिपोर्ट</h2>
+<p>विक्रेता के सामने दस अलग-अलग मेनू को खोजने में मेहनत करने के बजाय, आप एक ही स्थानीय ऐप में सभी सेंसर, टचस्क्रीन, डिस्प्ले फ़्रीक्वेंसी और बैटरी की स्थिति देख सकते हैं - बिना इंटरनेट कनेक्शन के।</p>
+<div class="app-card">
+<img alt="Aura Geräte-Info &amp; Hardware-Check Pro Icon" src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp"/>
+<div class="app-card-body">
+<h3>ऑरा डिवाइस जानकारी और हार्डवेयर चेक प्रो</h3>
+<p>आपके एंड्रॉइड स्मार्टफोन के लिए व्यापक हार्डवेयर डायग्नोस्टिक्स। डिस्प्ले हर्ट्ज़, बैटरी स्थिति, सभी सेंसर, टचस्क्रीन ज़ोन और वाइडवाइन स्तर की जाँच करें - जिसमें पीडीएफ निर्यात के रूप में प्रयुक्त खरीद परीक्षण रिपोर्ट भी शामिल है। बादल के बिना 100% स्थानीय।</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/device-info.html">ऐप विवरण देखें →</a>
+<a class="btn btn-outline" href="../index.html#apps">सभी ऐप्स देखें</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+<div class="faq-item">
+<h4>इस्तेमाल किए गए स्मार्टफोन में कितनी बैटरी क्षमता रहनी चाहिए?</h4>
+<p>एक से दो साल पुराने स्मार्टफोन के लिए, 85% से 92% शेष क्षमता एक अच्छा मूल्य है। यदि क्षमता 80% से काफी कम है, तो आपको बैटरी बदलने की लागत को खरीद मूल्य से घटा देना चाहिए।</p>
+</div>
+<div class="faq-item">
+<h4>इस्तेमाल किया हुआ सामान खरीदते समय मैं पानी से होने वाले नुकसान को कैसे पहचान सकता हूँ?</h4>
+<p>सिम कार्ड ट्रे को बाहर निकालें और उसमें टॉर्च जलाएं। कई निर्माता वहां एक छोटा सफेद नमी संकेतक स्थापित करते हैं - यदि यह लाल या गुलाबी हो जाता है, तो उपकरण तरल के संपर्क में आ गया है।</p>
+</div>
+<div class="faq-item">
+<h4>वाइडवाइन स्तर क्यों महत्वपूर्ण है?</h4>
+<p>स्ट्रीमिंग सेवाएं केवल स्मार्टफोन पर फुल एचडी या 4K में फिल्में दिखाती हैं<strong>वाइडवाइन L1</strong>समर्थित. कुछ आयातित उपकरणों या गलत सिस्टम अपडेट के लिए, केवल वाइडवाइन L3 उपलब्ध है।</p>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 ऑरा ऐपवर्क्स · सेबेस्टियन पियोनटेक। सर्वाधिकार सुरक्षित।</p><p class="footer-links"><a href="../../impressum.html">छाप</a><a href="../../datenschutz.html">डेटा सुरक्षा</a><a href="../../nutzungsbedingungen.html">उपयोग की शर्तें</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">ऑरा ऐपवर्क्स NoCloud PDF और NoCloud Studio सहित सभी प्लेटफार्मों के लिए छत्र ब्रांड है। गाइड और एंड्रॉइड एप्लिकेशन ऑरा ऐपवर्क्स की कॉपीराइट पेशकश हैं।</p><p class="footer-network-names">नोक्लाउड पीडीएफ · नोक्लाउड स्टूडियो</p></div></footer>
+</body>
+</html>

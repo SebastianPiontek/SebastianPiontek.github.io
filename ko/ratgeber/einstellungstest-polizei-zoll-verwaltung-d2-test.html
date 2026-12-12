@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 적성검사 트레이너 — 실전 가이드 | Aura Appworks</title><meta name="description" content="경찰·세관·공무원 시험 대비 시뮬레이터. 60초 타이머, d2 집중력 테스트 및 오답 반복 학습." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>경찰, 세관, 행정 채용 시험: d2 집중력 시험, 받아쓰기 및 시험 팁 | Aura 앱웍스 가이드</title>
+<meta content="So bereitest du dich gezielt auf den Einstellungstest bei Polizei, Bundeswehr, Zoll, Feuerwehr und Verwaltung vor: d2-Konzentrationstest, 60s-Zeitdruck, Diktat und Auswahlgespräch." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Einstellungstest Polizei, Zoll & Verwaltung: d2-Konzentrationstest, Diktat & Prüfungstipps",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,102 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura 적성검사 트레이너</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura 적성검사 트레이너</h1><div class="box"><h3>핵심 요약</h3><ul><li>경찰·세관·공무원 시험 대비 시뮬레이터. 60초 타이머, d2 집중력 테스트 및 오답 반복 학습.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>경찰·세관·공무원 시험 대비 시뮬레이터. 60초 타이머, d2 집중력 테스트 및 오답 반복 학습.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-Einstellungs-Trainer.webp" alt="Aura 적성검사 트레이너" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura 적성검사 트레이너</strong><p style="color:#a1a1aa;font-size:.9rem">경찰·세관·공무원 시험 대비 시뮬레이터. 60초 타이머, d2 집중력 테스트 및 오답 반복 학습.</p></div></div><div class="btn-row"><a href="../apps/einstellungstrainer.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura 적성검사 트레이너</summary><p>경찰·세관·공무원 시험 대비 시뮬레이터. 60초 타이머, d2 집중력 테스트 및 오답 반복 학습.</p></details><details><summary>2. Aura 적성검사 트레이너</summary><p>경찰·세관·공무원 시험 대비 시뮬레이터. 60초 타이머, d2 집중력 테스트 및 오답 반복 학습.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">DE</a> <a href="../../en/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">EN</a> <a href="../../es/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">ES</a> <a href="../../fr/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">FR</a> <a href="../../hi/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">HI</a> <a href="../../it/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">IT</a> <a href="../../ja/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">JA</a> <a href="../../ko/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">KO</a> <a href="../../pl/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">PL</a> <a href="../../pt/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">PT</a> <a href="../../ru/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">RU</a> <a href="../../tr/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/einstellungstest-polizei-zoll-verwaltung-d2-test.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">앱</a>
+<a href="../index.html">← 홈페이지로</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">홈페이지</a>><a href="index.html">가이드</a>> 경찰, 관세청, 행정 채용 시험</div>
+<span class="badge">채용 및 시험 · 안내</span>
+<h1>경찰, 관세청 및 행정 채용 시험: d2 집중 시험 및 시험 요령</h1>
+<div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 11월 29일 • 읽는 시간: 약. 6분</div>
+<div class="box">
+<h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3>
+<ul>
+<li><strong>훈련 현실적인 시간 압박:</strong>적성검사에서는 정확한 결과만이 중요한 것이 아니라 무엇보다도 속도가 중요합니다. 고위직에서는 이것이 유일한 선택인 경우가 많습니다.<strong>작업당 60초</strong>.</li>
+<li><strong>클래식 d2 농도 테스트:</strong>문자를 일치시킬 때(예:<code>디</code>정확히 두 줄로 인식) 너무 열성적으로 클릭하면 부주의한 실수로 인해 실패하는 경우가 많습니다.</li>
+<li><strong>녹아웃 트랩 철자법 및 공백 받아쓰기:</strong>특히 경찰, 사법부, 행정부에서는 오류 없는 받아쓰기가 고정된 최소 장애물인 경우가 많습니다.</li>
+<li><strong>전체적인 준비:</strong>기술적 지식(수학, 논리, 언어, 정부 및 법률)을 스포츠 테스트 체크리스트 및 선발 인터뷰를 위한 구조화된 답변과 결합합니다.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>목차</h4>
+<ol>
+<li><a href="#ablauf">1. 선발 과정의 구조: 중급 및 고급 서비스</a></li>
+<li><a href="#d2test">2. d2 집중력 테스트: 부주의한 실수를 피하는 방법</a></li>
+<li><a href="#fächer">3. 가장 중요한 시험과목 4가지와 대표적인 녹아웃 장애물</a></li>
+<li><a href="#gespraech">4. 스포츠 테스트와 선발 면접을 자신있게 마스터하세요</a></li>
+<li><a href="#app">5. 솔루션: 오프라인 시험 시뮬레이터, d2 트레이너 및 오류 반복</a></li>
+<li><a href="#faq">6. 자주 묻는 질문(FAQ)</a></li>
+</ol>
+</div>
+<h2 id="ablauf">1. 선발 과정의 구조: 중급 및 고급 서비스</h2>
+<p>주 또는 연방 경찰, 세관, 연방군, 전문 소방대, 교도소 시스템 또는 일반 행정 기관에서 서면 선발 프로세스는 실시간 압력 하에서 지원자가 얼마나 탄력적이고 구조화되어 있는지 테스트합니다.</p>
+<table>
+<thead>
+<tr>
+<th>경력</th>
+<th>일반적인 시험 범위</th>
+<th>특별한 도전</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>훈련/중간 서비스</strong></td><td>대략. 45분 동안 35문제</td><td>독일어에 대한 탄탄한 기본 지식, 3의 법칙, 백분율 계산 및 일반 지식.</td></tr>
+<tr><td><strong>이중학업/노인복무</strong></td><td>대략. 45분 안에 45문제 + 개별 타이머</td><td>추가<strong>개별 질문당 60초 타이머</strong>그리고 더 복잡한 논리/법칙 문제.</td></tr>
+</tbody>
+</table>
+<h2 id="d2test">2. d2 집중력 테스트: 부주의한 실수를 피하는 방법</h2>
+<p>거의 모든 적성 테스트에 이 변형이 나타납니다.<strong>d2 농도 테스트</strong>on: 60초 이내에 일련의 유사한 문자 중에서 선택해야 합니다(<code>디</code>그리고<code>피</code>상단/하단에 한두 줄로 표시) 다음을 포함하는 모든 문자를 빠르게 표시합니다.<strong><code>디</code>정확히 두 줄로</strong>쇼. 가장 중요한 팁: 꾸준한 리듬을 유지하세요. 부주의한 실수는 약간 느린 속도보다 평가에서 더 많은 점수를 요구하는 경우가 많습니다.</p>
+<h2 id="fächer">3. 가장 중요한 시험과목 4가지와 대표적인 녹아웃 장애물</h2>
+<p><strong>1. 수학 및 계산:</strong>3의 법칙, 백분율 및 이자 계산, 분수 계산 및 표 평가(계산기 없이 - 추가 계산을 위한 스크래치 시트가 엄청나게 도움이 됩니다).<br/>
+<strong>2. 인지 및 논리:</strong>숫자 계열, 유추, 삼단논법 및 공간적 상상력.<br/>
+<strong>3. 언어 능력 및 갭 받아쓰기:</strong>쉼표 배치, 대문자 사용 및 귀로 받아쓰기.<br/>
+<strong>4. 일반 지식 및 기억력 테스트:</strong>기본법, 국가구조, 권력분립, 우선순위화(우편물 바구니) 및 단기 암기.</p>
+<h2 id="gespraech">4. 스포츠 테스트와 선발 면접을 자신있게 마스터하세요</h2>
+<p>필기시험 이후에는 경찰, 소방대, 세관, 독일연방군이 진행됩니다.<strong>스포츠 테스트</strong>(협응력, 지구력, 팔굽혀펴기/진자달리기) 뿐만 아니라 구조화된<strong>선발 면접</strong>. 귀하의 동기, 강점/약점, 해당 기관에 대한 지식에 관한 질문에 명확하고 정직한 답변을 준비하십시오.</p>
+<h2 id="app">5. 솔루션: 오프라인 시험 시뮬레이터, d2 트레이너 및 오류 반복</h2>
+<p>인터넷을 사용하지 않고(예: 기차 안이나 휴식 시간 중) 목표로 삼은 교육을 위해 우리는<strong>아우라 적성검사 트레이너</strong>개발 – 9개 전문 분야와 두 직업 모두에 맞게 맞춤화되었습니다.</p>
+<div class="app-card">
+<img alt="Aura Einstellungstest-Trainer Icon" src="../../Bilder-Fotos/Aura-Einstellungs-Trainer.webp"/>
+<div class="app-card-body">
+<h3>아우라 적성검사 트레이너</h3>
+<p>60년대 개별 질문 타이머, d2 집중력 테스트, 갭 받아쓰기, 스마트 오류 트레이너, 기회 레이더, 스포츠 테스트 및 인터뷰 가이드를 포함한 9개 전문 분야(경찰, 군대, 관세, 소방대, 사법, 행정, 세무서, 철도 및 산업)에 대한 시험 시뮬레이터입니다. 100% 오프라인입니다.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/einstellungstrainer.html">앱 세부정보 보기 →</a>
+<a class="btn btn-outline" href="../index.html#apps">모든 앱 보기</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. 자주 묻는 질문(FAQ)</h2>
+<div class="faq-item">
+<h4>적성검사 공부는 언제부터 시작해야 하나요?</h4>
+<p>이상적이다<strong>4~8주</strong>마지막 주말에 모든 것을 벼락치기하는 대신 시험 날짜 전에 짧은 일일 교육 단위(예: 매일 10문제 도전 + 잘못 대답한 과제의 목표 반복)로 진행하세요.</p>
+</div>
+<div class="faq-item">
+<h4>적성검사에서 계산기를 사용할 수 있나요?</h4>
+<p>대부분의 경찰, 소방대, 행정부 선발 과정에서는 개인 계산기를 소지하는 것이 허용되지 않습니다. 일반적으로 추가 계산을 작성하기 위한 빈 스크래치 시트만 허용됩니다.</p>
+</div>
+<div class="faq-item">
+<h4>연습 시험에서 좋은 점수를 받으면 실제 시험에 합격하는 것이 보장되나요?</h4>
+<p>아니요. 모든 시뮬레이션, 성적 및 기회 분석은 최적의 준비를 위한 현실적인 교육 방향으로 작용하지만 해당 기관의 공식 선발 과정을 대체하지는 않습니다.</p>
+</div>
+<div class="related">
+<h3>추가로 적합한 실무 가이드</h3>
+<div class="related-links">
+<a href="logisches-denken-muster-matrizen-zahlenreihen.html">→ 논리적 사고 훈련: 패턴 행렬, 숫자 행 및 큐브 네트워크 해결</a>
+<a href="rabatte-mehrwertsteuer-berechnen.html">→ 매장에서 할인, 팁, VAT를 빠르게 계산하세요</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer>
+</body>
+</html>

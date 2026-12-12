@@ -1,4 +1,147 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>AMOLED et or : lisibilité, contraste et design conscient — Guides pratiques | Aura Appworks</title><meta name="description" content="AMOLED et or : lisibilité, contraste et design conscient" /><link href="https://sebastianpiontek.github.io/fr/ratgeber/amoled-gold-design.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>AMOLED et or : lisibilité, contraste et design conscient | Applications Aura</title><meta content="Warum Echtschwarz sinnvoll sein kann und welche Einstellungen für gut lesbare Oberflächen wichtiger sind." name="description"/><meta content="AMOLED und Gold: Lesbarkeit, Kontrast und bewusste Gestaltung | Aura Appworks" name="twitter:title"/><meta content="Warum Echtschwarz sinnvoll sein kann und welche Einstellungen für gut lesbare Oberflächen wichtiger sind." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="AMOLED und Gold: Lesbarkeit, Kontrast und bewusste Gestaltung | Aura Appworks" property="og:title"/><meta content="Warum Echtschwarz sinnvoll sein kann und welche Einstellungen für gut lesbare Oberflächen wichtiger sind." property="og:description"/><meta content="https://sebastianpiontek.github.io/ratgeber/amoled-gold-design.html" property="og:url"/><meta content="article" property="og:type"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+h1,h2,p,li{overflow-wrap:anywhere}.app-card img{object-fit:contain}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.network{max-width:880px;margin:18px auto 0}
+</style><link href="https://sebastianpiontek.github.io/fr/ratgeber/amoled-gold-design.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/amoled-gold-design.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/amoled-gold-design.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/es/ratgeber/amoled-gold-design.html" hreflang="es" rel="alternate"/>
@@ -11,4 +154,5 @@
 <link href="https://sebastianpiontek.github.io/pt/ratgeber/amoled-gold-design.html" hreflang="pt" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/amoled-gold-design.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/tr/ratgeber/amoled-gold-design.html" hreflang="tr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/amoled-gold-design.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Les 27 guides →</a></div></header><main><div class="crumb"><a href="../index.html">Accueil</a> › <a href="index.html">Guides pratiques</a> › AMOLED et or : lisibilité, contraste et design conscient</div><span class="badge">Guides pratiques · 100% Offline</span><h1>AMOLED et or : lisibilité, contraste et design conscient</h1><div class="box"><h3>L’essentiel</h3><ul><li>AMOLED et or : lisibilité, contraste et design conscient</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Sommaire</h3><ul><li><a href="#s1">1. L’essentiel</a></li><li><a href="#faq">2. Questions fréquentes</a></li></ul></div><h2 id="s1">1. L’essentiel</h2><p>AMOLED et or : lisibilité, contraste et design conscient</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-Appworks.webp" alt="AMOLED et or : lisibilité, contraste et design conscient" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">AMOLED et or : lisibilité, contraste et design conscient</strong><p style="color:#a1a1aa;font-size:.9rem">AMOLED et or : lisibilité, contraste et design conscient</p></div></div><div class="btn-row"><a href="../index.html#apps" class="btn btn-outline">Toutes les apps</a></div></div><h2 id="faq">2. Questions fréquentes</h2><details><summary>1. AMOLED et or : lisibilité, contraste et design conscient</summary><p>AMOLED et or : lisibilité, contraste et design conscient</p></details><details><summary>2. AMOLED et or : lisibilité, contraste et design conscient</summary><p>AMOLED et or : lisibilité, contraste et design conscient</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/amoled-gold-design.html">DE</a> <a href="../../en/ratgeber/amoled-gold-design.html">EN</a> <a href="../../es/ratgeber/amoled-gold-design.html">ES</a> <a href="../../fr/ratgeber/amoled-gold-design.html">FR</a> <a href="../../hi/ratgeber/amoled-gold-design.html">HI</a> <a href="../../it/ratgeber/amoled-gold-design.html">IT</a> <a href="../../ja/ratgeber/amoled-gold-design.html">JA</a> <a href="../../ko/ratgeber/amoled-gold-design.html">KO</a> <a href="../../pl/ratgeber/amoled-gold-design.html">PL</a> <a href="../../pt/ratgeber/amoled-gold-design.html">PT</a> <a href="../../ru/ratgeber/amoled-gold-design.html">RU</a> <a href="../../tr/ratgeber/amoled-gold-design.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/amoled-gold-design.html" hreflang="x-default" rel="alternate"/>
+</head><body><header><div class="nav-wrap"><a class="brand" href="../index.html">AURA APPWORKS</a><div class="nav-links"><a href="../index.html#apps">Applications</a><a href="../index.html">← Vers la page d'accueil</a></div></div></header><main><div class="breadcrumb"><a href="../index.html">Page d'accueil</a>><a href="index.html">Guider</a>> AMOLED et or</div><span class="badge">Principe de l'aura · Conception</span><h1>AMOLED et or : lisibilité, contraste et design conscient</h1><div class="meta">De<strong>Sébastien Piontek</strong>(Aura Appworks) • Au : 11 décembre 2026 • Temps de lecture : env. 4 minutes</div><p class="lead">Pourquoi le vrai noir peut être utile et quels paramètres sont les plus importants pour des surfaces faciles à lire.</p><div class="box"><h3>Les choses les plus importantes en un coup d'œil :</h3><ul><li><strong>Le vrai noir fonctionne sur OLED :</strong>Les pixels noirs peuvent nécessiter moins d'énergie – ce n'est pas une garantie de batterie.</li><li><strong>Contraste avant décoration :</strong>Les étiquettes lisibles sont plus importantes que l’éclat et l’or.</li><li><strong>Régler individuellement :</strong>Ajustez la taille de la police et la luminosité en fonction de la lumière et de vos propres préférences.</li><li><strong>La convivialité compte :</strong>De grandes surfaces tactiles et des animations silencieuses aident au quotidien.</li></ul></div><div class="toc"><h4>Table des matières</h4><ol style="list-style:none;padding-left:0"><li><a href="#abschnitt-1">1. Du vrai noir sur OLED</a></li><li><a href="#abschnitt-2">2. Contraste avant décoration</a></li><li><a href="#abschnitt-3">3. Ajustez la lecture individuellement</a></li><li><a href="#abschnitt-4">4. Mouvement et fonctionnement</a></li><li><a href="#abschnitt-5">5. Aura au quotidien</a></li><li><a href="#app">6. La bonne application d'Aura Appworks</a></li><li><a href="#faq">7. Questions fréquemment posées (FAQ)</a></li></ol></div><h2 id="abschnitt-1">1. Du vrai noir sur OLED</h2><p>Sur les écrans OLED, les zones d’image noires peuvent nécessiter moins de lumière et d’énergie que les zones lumineuses. L'effet global dépend de l'affichage, de la luminosité et du contenu. Avec l'écran LCD, le rétroéclairage fonctionne différemment ; Un design noir n’y entraîne pas automatiquement les mêmes économies. Une apparence sombre est donc une idée de conception et non une garantie générale sur la batterie.</p><h2 id="abschnitt-2">2. Contraste avant décoration</h2><p>Les accents dorés peuvent mettre en évidence des contrôles importants, mais ne doivent pas contenir la seule information. Les étiquettes et les états clairement identifiables restent cruciaux. Une très petite police grise sur fond noir est difficile à lire, même dans un design élégant. Vérifiez les menus et les instructions à une distance normale et dans différentes conditions d'éclairage, pas seulement sur une grande capture d'écran.</p><h2 id="abschnitt-3">3. Ajustez la lecture individuellement</h2><p>Ajustez la taille et la luminosité de la police en fonction de vos besoins. Plus de luminosité peut être nécessaire en cas de plein soleil ; Le soir, un cadre plus calme peut paraître plus agréable. Certaines personnes préfèrent les surfaces claires, d’autres sombres. Une conception ne remplace pas un avis médical et ne garantit pas un soulagement oculaire. Les phases de lecture plus longues bénéficient également de pauses et d’une bonne posture assise.</p><h2 id="abschnitt-4">4. Mouvement et fonctionnement</h2><p>Des animations subtiles doivent fournir une orientation sans être distrayantes. Si vous préférez moins de mouvement, vous devriez pouvoir utiliser les paramètres appropriés. Les surfaces tactiles doivent rester suffisamment grandes, même si les symboles sont petits. Vérifiez l'application avec une police système plus grande et, si nécessaire, un lecteur d'écran. La couleur, la brillance et l’animation ne doivent pas occulter les actions importantes.</p><h2 id="abschnitt-5">5. Aura au quotidien</h2><p>Aura Appworks combine des surfaces sombres avec des accents de champagne et d'or. L’interface utilisable reste cruciale : des textes lisibles, des actions compréhensibles et une navigation fluide. Comparez les smartphones et les tablettes, vérifiez les textes longs et utilisez les options d'affichage disponibles. Jugez le confort en fonction de votre propre utilisation, et non en vous basant sur des allégations non fondées concernant les économies d'énergie ou la santé.</p><h2 id="app">6. La bonne application d'Aura Appworks</h2><div class="app-card"><img alt="Aura Appworks – Android-Apps aus einer Hand" height="76" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Appworks.webp" width="76"/><div class="app-card-body"><h3>Aura Appworks – Applications Android d'une seule source</h3><p>Des outils élégants au design AMOLED Gold : traitement local de votre contenu, sans compte ni abonnement.</p><div class="btn-row"><a class="btn btn-gold" href="../index.html#apps">Afficher toutes les applications</a></div></div></div><h2 id="faq">7. Questions fréquemment posées (FAQ)</h2><div class="faq-item"><h4>Un design noir économise-t-il toujours la batterie ?</h4><p>Ce n'est que sur les écrans OLED que les zones noires nécessitent moins d'énergie, et là aussi l'effet dépend de la luminosité et du contenu. Cela ne s’applique pas de la même manière aux écrans LCD.</p></div><div class="faq-item"><h4>Un thème sombre est-il meilleur pour les yeux ?</h4><p>C'est individuel. Certaines personnes lisent plus confortablement sur des surfaces sombres, d’autres sur des surfaces claires. Un design ne remplace pas un avis médical ; Les pauses et une luminosité adaptée restent importantes.</p></div><div class="faq-item"><h4>Pourquoi Aura Appworks s'appuie-t-il sur des accents dorés ?</h4><p>L'or met clairement en évidence les contrôles importants sur le noir. Il reste crucial que les textes soient lisibles et que les actions soient clairement étiquetées.</p></div><div class="related"><h3>Autres guides pratiques adaptés</h3><div class="related-links"><a href="blitzschnell-leichte-android-apps.html">→ Rapide et légère comme l'éclair : ce qui rend une application Android mince</a><a href="google-play-sicher-installieren.html">→ Obtenez des applications Android via Google Play : vérifiez attentivement l'installation et les achats</a></div></div><p class="notice">Ce guide fournit des conseils généraux, et non des conseils juridiques, et ne fournit aucune garantie pour aucun appareil. Les fonctionnalités prévues de l'application peuvent changer avant la sortie.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sébastien Piontek. Tous droits réservés.</p><p class="footer-links"><a href="../../impressum.html">Mentions légales</a><a href="../../datenschutz.html">Protection des données</a><a href="../../nutzungsbedingungen.html">Conditions d'utilisation</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks est la marque ombrelle de toutes les plateformes, y compris NoCloud PDF et NoCloud Studio. Les guides et les applications Android sont des offres protégées par le droit d'auteur d'Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer></body></html>

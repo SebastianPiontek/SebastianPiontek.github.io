@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Calculadora Pro — Guias práticos | Aura Appworks</title><meta name="description" content="Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades." /><link href="https://sebastianpiontek.github.io/pt/ratgeber/rabatte-mehrwertsteuer-berechnen.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="pt">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calcule descontos, gorjetas e IVA rapidamente na loja | Guia do Aura AppWorks</title>
+<meta content="So berechnest du Preisnachlässe, Brutto-Netto-Mehrwertsteuer (19 % &amp; 7 %), Trinkgeld-Aufteilung und Zinseszins blitzschnell und fehlerfrei direkt auf dem Smartphone." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Rabatte, Trinkgeld & Mehrwertsteuer blitzschnell im Laden berechnen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/pt/ratgeber/rabatte-mehrwertsteuer-berechnen.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,100 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Todos os 27 guias →</a></div></header><main><div class="crumb"><a href="../index.html">Início</a> › <a href="index.html">Guias práticos</a> › Aura Calculadora Pro</div><span class="badge">Guias práticos · 100% Offline</span><h1>Aura Calculadora Pro</h1><div class="box"><h3>Resumo rápido</h3><ul><li>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Índice</h3><ul><li><a href="#s1">1. Resumo rápido</a></li><li><a href="#faq">2. Perguntas frequentes</a></li></ul></div><h2 id="s1">1. Resumo rápido</h2><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Rechner%20Pro.webp" alt="Aura Calculadora Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Calculadora Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></div></div><div class="btn-row"><a href="../apps/rechner-pro.html" class="btn btn-gold">Ver app →</a><a href="../index.html#apps" class="btn btn-outline">Todos os apps</a></div></div><h2 id="faq">2. Perguntas frequentes</h2><details><summary>1. Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details><details><summary>2. Aura Calculadora Pro</summary><p>Calculadora comercial e científica com fita de histórico PDF/CSV, impostos, gorjetas e unidades.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/rabatte-mehrwertsteuer-berechnen.html">DE</a> <a href="../../en/ratgeber/rabatte-mehrwertsteuer-berechnen.html">EN</a> <a href="../../es/ratgeber/rabatte-mehrwertsteuer-berechnen.html">ES</a> <a href="../../fr/ratgeber/rabatte-mehrwertsteuer-berechnen.html">FR</a> <a href="../../hi/ratgeber/rabatte-mehrwertsteuer-berechnen.html">HI</a> <a href="../../it/ratgeber/rabatte-mehrwertsteuer-berechnen.html">IT</a> <a href="../../ja/ratgeber/rabatte-mehrwertsteuer-berechnen.html">JA</a> <a href="../../ko/ratgeber/rabatte-mehrwertsteuer-berechnen.html">KO</a> <a href="../../pl/ratgeber/rabatte-mehrwertsteuer-berechnen.html">PL</a> <a href="../../pt/ratgeber/rabatte-mehrwertsteuer-berechnen.html">PT</a> <a href="../../ru/ratgeber/rabatte-mehrwertsteuer-berechnen.html">RU</a> <a href="../../tr/ratgeber/rabatte-mehrwertsteuer-berechnen.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Aplicativos</a>
+<a href="../index.html">← Para a página inicial</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Página inicial</a>><a href="index.html">Guia</a>> Calcular descontos e IVA</div>
+<span class="badge">Vida cotidiana e finanças · Guia</span>
+<h1>Calcule descontos, gorjetas e IVA rapidamente na loja</h1>
+<div class="meta">De<strong>Sebastian Piontec</strong>(Aura Appworks) • A partir de: 29 de novembro de 2026 • Tempo de leitura: aprox. 4 minutos</div>
+<div class="box">
+<h3>As coisas mais importantes em resumo:</h3>
+<ul>
+<li><strong>O erro percentual mais comum:</strong>Qualquer pessoa que queira calcular o preço líquido a partir de um preço bruto (incluindo 19% de IVA) pode fazê-lo<strong>Não basta subtrair 19%</strong>– caso contrário ocorrerá um erro de cálculo.</li>
+<li><strong>Calcule descontos duplos corretamente:</strong>“20% + 10% de desconto extra” não resulta em 30%, mas sim em 28% de economia total porque o segundo desconto é deduzido do preço já reduzido.</li>
+<li><strong>Histórico de rolagem de dinheiro em vez de papelada:</strong>Com um histórico de cálculos salvo, você pode ficar de olho em cada etapa intermediária ao fazer compras ou fazer contas domésticas.</li>
+<li><strong>Tudo em uma ferramenta:</strong>De calculadoras de descontos e gorjetas a conversores de unidades, calculadoras de frações e calculadoras de planos de poupança.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Índice</h4>
+<ol>
+<li><a href="#mwst">1. Bruto e Líquido: Por que você não pode simplesmente deduzir 19% de IVA</a></li>
+<li><a href="#rabatt">2. Confira descontos e promoções duplas nas vendas imediatamente</a></li>
+<li><a href="#trinkgeld">3. Divida as gorjetas e as contas do grupo no restaurante de forma justa</a></li>
+<li><a href="#kassenrolle">4. Por que o histórico da caixa registradora é tão prático no dia a dia</a></li>
+<li><a href="#app">5. A solução: calculadora comercial com pacote financeiro e de unidades</a></li>
+<li><a href="#faq">6. Perguntas frequentes (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="mwst">1. Bruto e Líquido: Por que você não pode simplesmente deduzir 19% de IVA</h2>
+<p>Um dos erros de cálculo mais comuns no dia a dia ocorre quando se trata de IVA: o custo de um aparelho<strong>119,00€ brutos</strong>(incluindo 19% de IVA), o preço líquido é exatamente<strong>100,00 €</strong>. Se deduzir incorretamente 19% de 119,00€, receberá os 96,39€ errados.</p>
+<table>
+<thead>
+<tr>
+<th>Meta de cálculo</th>
+<th>Fórmula (taxa padrão de 19%)</th>
+<th>Fórmula (7% de desconto)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Do líquido ao bruto</strong></td><td><code>Líquido × 1,19</code></td><td><code>Líquido × 1,07</code></td></tr>
+<tr><td><strong>Do bruto para o líquido</strong></td><td><code>Bruto ÷ 1,19</code></td><td><code>Bruto ÷ 1,07</code></td></tr>
+<tr><td><strong>Calcular IVA incluído</strong></td><td><code>Bruto - (Bruto ÷ 1,19)</code></td><td><code>Bruto - (Bruto ÷ 1,07)</code></td></tr>
+</tbody>
+</table>
+<h2 id="rabatt">2. Confira descontos e promoções duplas nas vendas imediatamente</h2>
+<p>Localizado em um artigo<em>“79,90€ menos 25%”</em>, uma calculadora comercial ajuda, onde você pode diretamente<code>79,90 - 25%</code>você pode digitar e ver imediatamente o preço final<strong>59,93 €</strong>bem como ver suas economias. No caso de descontos escalonados (por exemplo, primeiros 20% e outros 10% no checkout), o segundo desconto é sempre calculado sobre o valor já reduzido.</p>
+<h2 id="trinkgeld">3. Divida as gorjetas e as contas do grupo no restaurante de forma justa</h2>
+<p>Se um grupo se reúne num restaurante, a conta total pode ser calculada com um cálculo integrado<strong>Calculadora de divisão de gorjetas e pessoas</strong>Divida em segundos: basta inserir o valor da conta, o percentual de gorjeta desejado (por exemplo, 10%) e o número de pessoas - é determinada a proporção exata por pessoa.</p>
+<h2 id="kassenrolle">4. Por que o histórico da caixa registradora é tão prático no dia a dia</h2>
+<p>É fácil cometer erros ao somar receitas, custos adicionais ou despesas de férias. Um digital<strong>Histórico de rolagem da caixa registradora</strong>registra cada linha de cálculo localmente em seu dispositivo, para que você possa transferir resultados provisórios anteriores de volta para seu cálculo atual com um toque ou exportá-los como PDF/CSV.</p>
+<h2 id="app">5. A solução: calculadora comercial com pacote financeiro e de unidades</h2>
+<p>Temos exatamente essas tarefas diárias de cálculo<strong>Calculadora de Aura Pro</strong>desenvolvido - com lógica de porcentagem comercial, histórico de rolagem de dinheiro, ferramentas financeiras e modo de chave sênior grande.</p>
+<div class="app-card">
+<img alt="Aura Rechner Pro Icon" src="../../Bilder-Fotos/Aura%20Rechner%20Pro.webp"/>
+<div class="app-card-body">
+<h3>Aura Calculator Pro – Calculadoras e Finanças</h3>
+<p>Calculadora comercial diária e científica (SCI) com histórico de caixa, calculadora de gorjetas e descontos, calculadora de juros compostos e plano de poupança, calculadora de unidades e frações, bem como modo de programador (HEX/BIN/OCT). 100% off-line.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/rechner-pro.html">Ver detalhes do aplicativo →</a>
+<a class="btn btn-outline" href="../index.html#apps">Ver todos os aplicativos</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Perguntas frequentes (FAQ)</h2>
+<div class="faq-item">
+<h4>Qual é a maneira mais rápida de calcular o preço líquido a partir de um preço bruto?</h4>
+<p>Basta dividir o preço bruto com IVA de 19%<strong>1,19</strong>(e com 7% de IVA<strong>1,07</strong>). Desta forma, você receberá imediatamente o valor líquido exato, sem erros de arredondamento.</p>
+</div>
+<div class="faq-item">
+<h4>O que significa cálculo de porcentagem comercial em uma calculadora?</h4>
+<p>Se você<code>100 + 19%</code>Quando você digita, a calculadora adiciona automaticamente 19% de 100 e mostra isso diretamente<strong>119</strong>- em vez de apenas gerar `100.19` como nas calculadoras padrão simples.</p>
+</div>
+<div class="faq-item">
+<h4>Posso salvar o histórico de cálculos fiscais ou contábeis?</h4>
+<p>Sim. O histórico de rolagem da caixa registradora salva seus cálculos localmente e pode ser exportado como uma tabela CSV clara ou PDF pronto para impressão, se necessário.</p>
+</div>
+<div class="related">
+<h3>Outros guias práticos adequados</h3>
+<div class="related-links">
+<a href="urlaubskasse-wechselkurse-offline.html">→ Orçamento de férias no exterior: evite armadilhas cambiais e converta offline</a>
+<a href="pin-tresor-offline-notizen.html">→ Proteja PINs, ideias e listas de verificação localmente: Por que os cofres offline são mais seguros</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Todos os direitos reservados.</p><p class="footer-links"><a href="../../impressum.html">Impressão</a><a href="../../datenschutz.html">Proteção de dados</a><a href="../../nutzungsbedingungen.html">Termos de Uso</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks é a marca guarda-chuva para todas as plataformas, incluindo NoCloud PDF e NoCloud Studio. Guias e aplicativos Android são ofertas protegidas por direitos autorais da Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

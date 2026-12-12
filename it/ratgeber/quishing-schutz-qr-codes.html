@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Scanner QR & Codici a Barre Pro — Guide pratiche | Aura Appworks</title><meta name="description" content="Legge 17 formati, protezione anti-quishing a 5 punti, QR Wi-Fi e semaforo additivi E." /><link href="https://sebastianpiontek.github.io/it/ratgeber/quishing-schutz-qr-codes.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Protezione interrotta: rileva codici QR pericolosi e condividi il WiFi in modo sicuro | Guida Aura Appworks</title>
+<meta content="So schützt du dich vor gefälschten QR-Codes (Quishing) an Parkautomaten und Ladesäulen, teilst dein WLAN sicher per QR-Code und prüfst Lebensmittel-E-Nummern." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Quishing-Schutz: Gefährliche QR-Codes erkennen & WLAN sicher teilen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/it/ratgeber/quishing-schutz-qr-codes.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/quishing-schutz-qr-codes.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/quishing-schutz-qr-codes.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/quishing-schutz-qr-codes.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,103 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/quishing-schutz-qr-codes.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/quishing-schutz-qr-codes.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/quishing-schutz-qr-codes.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/quishing-schutz-qr-codes.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Tutte le 27 guide →</a></div></header><main><div class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Guide pratiche</a> › Aura Scanner QR & Codici a Barre Pro</div><span class="badge">Guide pratiche · 100% Offline</span><h1>Aura Scanner QR & Codici a Barre Pro</h1><div class="box"><h3>In breve</h3><ul><li>Legge 17 formati, protezione anti-quishing a 5 punti, QR Wi-Fi e semaforo additivi E.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Indice</h3><ul><li><a href="#s1">1. In breve</a></li><li><a href="#faq">2. Domande frequenti</a></li></ul></div><h2 id="s1">1. In breve</h2><p>Legge 17 formati, protezione anti-quishing a 5 punti, QR Wi-Fi e semaforo additivi E.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp" alt="Aura Scanner QR & Codici a Barre Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Scanner QR & Codici a Barre Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Legge 17 formati, protezione anti-quishing a 5 punti, QR Wi-Fi e semaforo additivi E.</p></div></div><div class="btn-row"><a href="../apps/qr-scanner.html" class="btn btn-gold">Vedi app →</a><a href="../index.html#apps" class="btn btn-outline">Tutte le app</a></div></div><h2 id="faq">2. Domande frequenti</h2><details><summary>1. Aura Scanner QR & Codici a Barre Pro</summary><p>Legge 17 formati, protezione anti-quishing a 5 punti, QR Wi-Fi e semaforo additivi E.</p></details><details><summary>2. Aura Scanner QR & Codici a Barre Pro</summary><p>Legge 17 formati, protezione anti-quishing a 5 punti, QR Wi-Fi e semaforo additivi E.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/quishing-schutz-qr-codes.html">DE</a> <a href="../../en/ratgeber/quishing-schutz-qr-codes.html">EN</a> <a href="../../es/ratgeber/quishing-schutz-qr-codes.html">ES</a> <a href="../../fr/ratgeber/quishing-schutz-qr-codes.html">FR</a> <a href="../../hi/ratgeber/quishing-schutz-qr-codes.html">HI</a> <a href="../../it/ratgeber/quishing-schutz-qr-codes.html">IT</a> <a href="../../ja/ratgeber/quishing-schutz-qr-codes.html">JA</a> <a href="../../ko/ratgeber/quishing-schutz-qr-codes.html">KO</a> <a href="../../pl/ratgeber/quishing-schutz-qr-codes.html">PL</a> <a href="../../pt/ratgeber/quishing-schutz-qr-codes.html">PT</a> <a href="../../ru/ratgeber/quishing-schutz-qr-codes.html">RU</a> <a href="../../tr/ratgeber/quishing-schutz-qr-codes.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/quishing-schutz-qr-codes.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">App</a>
+<a href="../index.html">← Alla home page</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Pagina iniziale</a>><a href="index.html">Guida</a>> Protezione Quishing e codici QR</div>
+<span class="badge">Sicurezza e vita quotidiana · Guida</span>
+<h1>Protezione interrotta: rileva codici QR pericolosi e condividi il WiFi in modo sicuro tramite codice</h1>
+<div class="meta">Da<strong>Sebastiano Piontek</strong>(Aura Appworks) • A partire dal: 29 novembre 2026 • Tempo di lettura: ca. 5 minuti</div>
+<div class="box">
+<h3>Le cose più importanti in breve:</h3>
+<ul>
+<li><strong>Cos'è il Quishing?</strong>I truffatori coprono i codici QR reali presenti sui parchimetri, sulle stazioni di ricarica elettroniche o sui biglietti del parcheggio con adesivi falsi che portano a siti di phishing.</li>
+<li><strong>Non aprire mai alla cieca:</strong>Un buon scanner QR ti mostra il vero indirizzo di destinazione e verifica la presenza di trucchi di domini sospetti prima che il browser si apra.</li>
+<li><strong>Condividi il WiFi comodamente:</strong>Con un codice QR Wi-Fi gli ospiti si connettono con una sola scansione, senza che tu debba dettare la password.</li>
+<li><strong>Molto più che semplici collegamenti web:</strong>I moderni scanner riconoscono anche gli additivi alimentari (numeri E), le schede di contatto e le scadenze dei voucher.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Sommario</h4>
+<ol>
+<li><a href="#quishing">1. Quishing: come i truffatori manipolano i codici QR</a></li>
+<li><a href="#warnsignale">2. I 5 segnali di avvertimento più importanti con collegamenti QR</a></li>
+<li><a href="#wlan">3. Condividi la password WiFi in modo sicuro con gli ospiti tramite il codice QR</a></li>
+<li><a href="#barcodes">4. Controlla i codici a barre e i numeri E della spesa durante gli acquisti</a></li>
+<li><a href="#app">5. La soluzione: scanner QR con Link Guard e semaforo E-number</a></li>
+<li><a href="#faq">6. Domande frequenti (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="quishing">1. Quishing: come i truffatori manipolano i codici QR</h2>
+<p>La parola<strong>Quishing</strong>si espone<em>Codice QR</em>e<em>Phish</em>insieme. Dato che l'occhio umano non riesce a leggere i quadrati neri di un codice QR, i truffatori approfittano di questa cecità: incollano adesivi con codici QR falsi sui codici ufficiali sui distributori automatici di biglietti, sugli scooter elettrici, sugli avvisi di pacchi o sui tavoli dei ristoranti.</p>
+<p>Se la fotocamera standard dello smartphone apre il collegamento direttamente nel browser senza preavviso, si finisce su una pagina di pagamento che sembra ingannevolmente reale.</p>
+<h2 id="warnsignale">2. I 5 segnali di avvertimento più importanti con collegamenti QR</h2>
+<table>
+<thead>
+<tr>
+<th>Punto di controllo</th>
+<th>Segnale di pericolo pericoloso</th>
+<th>Cosa dovresti fare</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Controllo adesivo</strong></td><td>Codice QR incollato storto su un cartello stampato</td><td>Non eseguire la scansione: avvia il processo di pagamento direttamente sulla macchina.</td></tr>
+<tr><td><strong>Indirizzo IP invece del nome</strong></td><td>Il collegamento inizia con numeri come<code>http://185.23...</code></td><td>Annulla immediatamente: i fornitori affidabili utilizzano domini reali.</td></tr>
+<tr><td><strong>Segno del doppelgänger</strong></td><td>Caratteri speciali nascosti (ad es. cirillico “а” invece di “a”)</td><td>Prestare attenzione all'avviso IDN di Link-Guard.</td></tr>
+<tr><td><strong>Finale insolito</strong></td><td><code>.xyz</code>, <code>.in alto</code>o<code>.clic</code>invece<code>.de</code> / <code>.com</code></td><td>Prestare particolare attenzione quando vengono richiesti i dettagli del pagamento.</td></tr>
+<tr><td><strong>URL brevi</strong></td><td>Reindirizzamenti offuscati senza destinazione apparente</td><td>Controlla attentamente l'URL di destinazione prima di aprirlo.</td></tr>
+</tbody>
+</table>
+<h2 id="wlan">3. Condividi la password WiFi in modo sicuro con gli ospiti tramite il codice QR</h2>
+<p>Quando i visitatori chiedono la password Wi-Fi, dettare lunghe stringhe di caratteri è noioso. Uno generato localmente<strong>Codice QR Wi-Fi</strong>(per WPA/WPA2/WPA3) collega gli smartphone dei tuoi ospiti con una sola scansione, completamente senza connessione Internet e senza che la tua password passi attraverso siti Web di terzi.</p>
+<p><strong>Consiglio pratico:</strong>Se possibile, inseriscine uno separato per i visitatori<em>WiFi ospite</em>nel router e stampa il codice QR o salvalo come immagine sul tuo smartphone.</p>
+<h2 id="barcodes">4. Controlla i codici a barre e i numeri E della spesa durante gli acquisti</h2>
+<p>I classici codici a barre del supermercato (EAN-13 / EAN-8) contengono oltre ai codici QR bidimensionali informazioni preziose: dalle prime cifre è possibile riconoscere il paese del produttore (ad es. 400-440 per la Germania) e uno integrato<strong>Banca dati dei numeri E</strong>Puoi controllare immediatamente gli additivi nell'elenco degli ingredienti per informazioni sulla compatibilità e sulle allergie.</p>
+<h2 id="app">5. La soluzione: scanner QR con Link Guard e semaforo E-number</h2>
+<p>Abbiamo per la scansione sicura nella vita di tutti i giorni<strong>Aura QR e scanner di codici a barre Pro</strong>sviluppato - con protezione locale dal phishing a 5 punti, semaforo elettronico gratuito e generatore QR integrato per WLAN, contatti e appuntamenti.</p>
+<div class="app-card">
+<img alt="Aura QR- &amp; Barcode-Scanner Pro Icon" src="../../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp"/>
+<div class="app-card-body">
+<h3>Aura QR e scanner di codici a barre Pro</h3>
+<p>Legge 17 formati di codice inclusa la scansione della galleria. Con protezione del collegamento a 5 punti (anti-quishing), semaforo con numero elettronico gratuito, WiFi e generatore di biglietti da visita e data di scadenza del coupon nella cronologia locale. 100% offline senza cloud.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/qr-scanner.html">Visualizza i dettagli dell'app →</a>
+<a class="btn btn-outline" href="../index.html#apps">Visualizza tutte le app</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Domande frequenti (FAQ)</h2>
+<div class="faq-item">
+<h4>Un codice QR può installare un virus semplicemente scansionandolo?</h4>
+<p>No. La scansione pura legge solo il testo o l'indirizzo web. Diventa pericoloso solo quando viene aperto un collegamento manipolato e lì vengono scaricate password, dati di carte di credito o file dubbi.</p>
+</div>
+<div class="faq-item">
+<h4>Come funziona un codice QR WiFi senza una connessione Internet?</h4>
+<p>Il codice QR contiene il nome della rete (SSID), il tipo di crittografia (ad es. WPA2) e la password direttamente come testo strutturato. Il tuo smartphone legge questi dati localmente e accede direttamente al router.</p>
+</div>
+<div class="faq-item">
+<h4>Posso scansionare i codici QR anche da uno screenshot o una foto?</h4>
+<p>Sì. Utilizzando la funzione di scansione della galleria, selezioni un'immagine salvata e leggi direttamente il codice QR o il codice a barre incluso senza una seconda fotocamera.</p>
+</div>
+<div class="related">
+<h3>Ulteriori guide pratiche idonee</h3>
+<div class="related-links">
+<a href="gps-daten-loeschen.html">→ Elimina i dati GPS dalle foto e comprimi le immagini inferiori a 200 KB</a>
+<a href="gebrauchtes-smartphone.html">→ Acquistare uno smartphone usato: la checklist in 10 punti</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Tutti i diritti riservati.</p><p class="footer-links"><a href="../../impressum.html">Impronta</a><a href="../../datenschutz.html">Protezione dei dati</a><a href="../../nutzungsbedingungen.html">Condizioni d'uso</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks è il marchio ombrello per tutte le piattaforme, inclusi NoCloud PDF e NoCloud Studio. Le guide e le applicazioni Android sono offerte protette da copyright di Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

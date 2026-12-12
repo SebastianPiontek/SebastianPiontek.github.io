@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 나침반 Pro — 실전 가이드 | Aura Appworks</title><meta name="description" content="360° 방위 나침반, 듀얼 수평계, 오프라인 GPS 웨이포인트, 키블라 나침반 및 SOS 키트." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>인터넷 없이 방향 설정: 자기 나침반 및 수준기를 올바르게 교정 | Aura 앱웍스 가이드</title>
+<meta content="So kalibrierst du den Smartphone-Kompass per Acht-Figur, vermeidest Magnet-Störfelder, richtest Regale mit der Sensor-Wasserwaage aus und speicherst Offline-GPS-Wegpunkte." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Orientierung ohne Internet: Magnet-Kompass & Wasserwaage richtig kalibrieren",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,100 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura 나침반 Pro</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura 나침반 Pro</h1><div class="box"><h3>핵심 요약</h3><ul><li>360° 방위 나침반, 듀얼 수평계, 오프라인 GPS 웨이포인트, 키블라 나침반 및 SOS 키트.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>360° 방위 나침반, 듀얼 수평계, 오프라인 GPS 웨이포인트, 키블라 나침반 및 SOS 키트.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Kommpass.webp" alt="Aura 나침반 Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura 나침반 Pro</strong><p style="color:#a1a1aa;font-size:.9rem">360° 방위 나침반, 듀얼 수평계, 오프라인 GPS 웨이포인트, 키블라 나침반 및 SOS 키트.</p></div></div><div class="btn-row"><a href="../apps/kompass-pro.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura 나침반 Pro</summary><p>360° 방위 나침반, 듀얼 수평계, 오프라인 GPS 웨이포인트, 키블라 나침반 및 SOS 키트.</p></details><details><summary>2. Aura 나침반 Pro</summary><p>360° 방위 나침반, 듀얼 수평계, 오프라인 GPS 웨이포인트, 키블라 나침반 및 SOS 키트.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/kompass-wasserwaage-kalibrieren-offline.html">DE</a> <a href="../../en/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">EN</a> <a href="../../es/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">ES</a> <a href="../../fr/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">FR</a> <a href="../../hi/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">HI</a> <a href="../../it/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">IT</a> <a href="../../ja/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">JA</a> <a href="../../ko/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">KO</a> <a href="../../pl/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">PL</a> <a href="../../pt/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">PT</a> <a href="../../ru/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">RU</a> <a href="../../tr/ratgeber/kompass-wasserwaage-kalibrieren-offline.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/kompass-wasserwaage-kalibrieren-offline.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">앱</a>
+<a href="../index.html">← 홈페이지로</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">홈페이지</a>><a href="index.html">가이드</a>> 나침반 및 기포 수준기 교정</div>
+<span class="badge">야외 및 공예 · 가이드</span>
+<h1>인터넷 없이 방향 조정: 자기 나침반과 수준기를 적절하게 교정</h1>
+<div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 11월 29일 • 읽는 시간: 약. 5분</div>
+<div class="box">
+<h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3>
+<ul>
+<li><strong>데드 스팟(Dead Spot)에서도 작동합니다.</strong>자기 나침반과 디지털 수준기, 위성 GPS가 모두 작동합니다.<strong>모바일 네트워크 없이 100%</strong>.</li>
+<li><strong>간섭 필드에 대한 8자릿수:</strong>자기 케이스, 확성기 또는 강철 지지대는 지구 자기장을 왜곡합니다. 공중에서 8자 모양으로 천천히 움직이면 센서가 즉시 재보정됩니다.</li>
+<li><strong>수평을 유지하고 용기 용기 사용:</strong>나침반은 수평으로만 정확하게 측정합니다. 용기 무게 측정 기능은 경사진 표면과 지붕 경사면의 기포 수준을 높이는 데 도움이 됩니다.</li>
+<li><strong>웨이포인트 및 비상 신호:</strong>숲속의 자동차나 캠프 위치를 저장하고, 긴급상황 발생 시 SOS 점멸등이나 3kHz 호루라기를 사용하세요.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>목차</h4>
+<ol>
+<li><a href="#stoerfelder">1. 스마트폰 나침반이 가끔 잘못 표시되는 이유(간섭장 및 편각)</a></li>
+<li><a href="#kalibrieren">2. 단계별: 5초 안에 센서 교정</a></li>
+<li><a href="#wasserwaage">3. DIY할 때 디지털 수준기와 경사계를 사용하세요.</a></li>
+<li><a href="#gps">4. 데드존 하이킹 시 오프라인 GPS 및 웨이포인트 제공</a></li>
+<li><a href="#app">5. 솔루션: 베어링 나침반, 듀얼 기포 수준기, GPS 멀티툴을 하나의 앱에 담았습니다.</a></li>
+<li><a href="#faq">6. 자주 묻는 질문(FAQ)</a></li>
+</ol>
+</div>
+<h2 id="stoerfelder">1. 스마트폰 나침반이 가끔 잘못 표시되는 이유(간섭장 및 편각)</h2>
+<p>지구 자기장은 일반적으로 약<strong>25~65마이크로테슬라(μT)</strong>. 스마트폰이 자기 플립 케이스, 보조 배터리, 자동차 지붕 또는 철근 콘크리트 옆에 있는 경우 측정된 전계 강도가 65μT 이상으로 올라가고 바늘이 편향됩니다.</p>
+<p>또한, 다음과 같은 구분이 이루어집니다.<strong>자북</strong>(나침반 바늘이 가리키는 곳)<strong>지리적으로 북쪽</strong>(지도에서). 좋은 나침반 앱은 이 위치 편차(WGS84 편각)를 자동으로 계산합니다.</p>
+<h2 id="kalibrieren">2. 단계별: 5초 안에 센서 교정</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>손잡이</th>
+<th>센서에 미치는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>1. 거리를 유지하세요</strong></td><td>자석 커버를 제거하고 금속/전자제품으로부터 1m 거리를 유지하세요.</td><td>외부 간섭 필드를 즉시 제거합니다.</td></tr>
+<tr><td><strong>2. 8자리를 돌립니다.</strong></td><td>스마트폰을 가로 숫자 8(무한대) 모양으로 공중에서 천천히 3번 흔듭니다.</td><td>세 개의 공간 축(X, Y, Z)을 모두 다시 측정합니다.</td></tr>
+<tr><td><strong>3. 가로 정렬</strong></td><td>볼 레벨이 중앙에 올 때까지 장치를 평평하게 잡습니다.</td><td>각도 판독 시 기울임 오류를 방지합니다.</td></tr>
+</tbody>
+</table>
+<h2 id="wasserwaage">3. DIY할 때 디지털 수준기와 경사계를 사용하세요.</h2>
+<p>사진을 걸거나, 선반을 정렬하거나, 테라스와 캠핑카의 경사를 확인할 때 스마트폰 센서가 기존 수준기를 대체합니다. 하나는 특히 실용적입니다.<strong>듀얼 튜브 레벨</strong>(가로와 세로를 동시에 확인), 하나<strong>표면 원형 레벨</strong>테이블과 세탁기뿐만 아니라<strong>용기 버튼</strong>, 어떤 각도에서도 볼 수 있습니다.<code>0.0°</code>제로 할 수 있습니다.</p>
+<h2 id="gps">4. 데드존 하이킹 시 오프라인 GPS 및 웨이포인트 제공</h2>
+<p>많은 등산객들이 모바일 인터넷과 GPS를 혼동합니다. 스마트폰의 GPS 수신기는 위성에서 직접 신호를 수신합니다. 완전 무료이며 휴대폰 수신도 필요하지 않습니다. 숲속 주차장이나 산장에서 구입하시는 경우<strong>경유지 저장</strong>, 거리 정보가 포함된 방향 화살표가 지도 없이도 안전하게 돌아올 수 있도록 안내해 드립니다.</p>
+<h2 id="app">5. 솔루션: 베어링 나침반, 듀얼 기포 수준기, GPS 멀티툴을 하나의 앱에 담았습니다.</h2>
+<p>우리는 이동 중에도 야외 투어, 공예품 및 안전을 위해 정확하게 준비했습니다.<strong>아우라 컴퍼스 프로</strong>개발 - 360° 베어링 나침반, 카메라 베어링, 이중 기포 수준기, 오프라인 GPS 및 비상 제품군을 갖추고 있습니다.</p>
+<div class="app-card">
+<img alt="Aura Kompass Pro Icon" src="../../Bilder-Fotos/Aura%20Kommpass.webp"/>
+<div class="app-card-body">
+<h3>Aura Compass Pro - 나침반 및 수준기</h3>
+<p>6400밀 스케일의 정밀 베어링 나침반, 카메라 베어링, 8자형 교정, 용기 무게 측정 기능이 있는 듀얼 및 캔 수준기, 웨이포인트가 있는 오프라인 GPS, Qibla 나침반, GPX/KML/PDF 내보내기 및 SOS 비상 제품군. 100% 오프라인입니다.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/kompass-pro.html">앱 세부정보 보기 →</a>
+<a class="btn btn-outline" href="../index.html#apps">모든 앱 보기</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. 자주 묻는 질문(FAQ)</h2>
+<div class="faq-item">
+<h4>나침반과 GPS는 인터넷과 SIM 카드 없이도 완전히 작동합니까?</h4>
+<p>그렇습니다. 자력계 센서, 수준기 및 GPS 위성 수신기는 모바일 네트워크와 완전히 독립적으로 작동합니다. 비행기 모드에서도 모든 기능을 사용할 수 있습니다.</p>
+</div>
+<div class="faq-item">
+<h4>자동차나 노트북 근처에서 나침반이 잘못 읽히는 이유는 무엇입니까?</h4>
+<p>금속 차체, 스피커 자석 및 전기 모터는 지구 자기장보다 강한 자체 자기장을 생성합니다. 차량에서 2~3걸음 떨어져서 8자 동작을 잠시 수행합니다.</p>
+</div>
+<div class="faq-item">
+<h4>DIY할 때 스마트폰 기포 수준기는 얼마나 정확합니까?</h4>
+<p>최신 가속도 센서는 0.1°의 정확도로 기울기를 측정합니다. 유일한 중요한 점은 스마트폰을 비스듬히 배치하는 돌출된 카메라 렌즈가 없다는 것입니다. 의심스러운 경우 하우징의 측면 가장자리를 사용하십시오.</p>
+</div>
+<div class="related">
+<h3>추가로 적합한 실무 가이드</h3>
+<div class="related-links">
+<a href="urlaubskasse-wechselkurse-offline.html">→ 해외휴가예산 : 환율함정 피하고 오프라인으로 전환</a>
+<a href="gebrauchtes-smartphone.html">→ 중고 스마트폰 구입 10가지 체크리스트</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer>
+</body>
+</html>

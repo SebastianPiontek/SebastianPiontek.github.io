@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura NetSpeed Pro — Guías prácticas | Aura Appworks</title><meta name="description" content="Test de velocidad (descarga, subida, ping, jitter y Bufferbloat) con monitor Wi-Fi en vivo." /><link href="https://sebastianpiontek.github.io/es/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Descarga, Ping, Jitter y Bufferbloat: Cómo saber si tu WiFi es realmente estable | Guía de Aura Appworks</title>
+<meta content="Was Ping, Jitter, Paketverlust und Bufferbloat beim WLAN-Speedtest bedeuten, wie du Funklöcher in der Wohnung aufspürst und deinen Internet-Tarif objektiv prüfst." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Download, Ping, Jitter & Bufferbloat: So erkennst du, ob dein WLAN wirklich stabil ist",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/es/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,105 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Las 27 guías →</a></div></header><main><div class="crumb"><a href="../index.html">Inicio</a> › <a href="index.html">Guías prácticas</a> › Aura NetSpeed Pro</div><span class="badge">Guías prácticas · 100% Offline</span><h1>Aura NetSpeed Pro</h1><div class="box"><h3>Lo más importante</h3><ul><li>Test de velocidad (descarga, subida, ping, jitter y Bufferbloat) con monitor Wi-Fi en vivo.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Índice</h3><ul><li><a href="#s1">1. Lo más importante</a></li><li><a href="#faq">2. Preguntas frecuentes</a></li></ul></div><h2 id="s1">1. Lo más importante</h2><p>Test de velocidad (descarga, subida, ping, jitter y Bufferbloat) con monitor Wi-Fi en vivo.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Netspeed%20pro.webp" alt="Aura NetSpeed Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura NetSpeed Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Test de velocidad (descarga, subida, ping, jitter y Bufferbloat) con monitor Wi-Fi en vivo.</p></div></div><div class="btn-row"><a href="../apps/net-speed.html" class="btn btn-gold">Ver app →</a><a href="../index.html#apps" class="btn btn-outline">Todas las apps</a></div></div><h2 id="faq">2. Preguntas frecuentes</h2><details><summary>1. Aura NetSpeed Pro</summary><p>Test de velocidad (descarga, subida, ping, jitter y Bufferbloat) con monitor Wi-Fi en vivo.</p></details><details><summary>2. Aura NetSpeed Pro</summary><p>Test de velocidad (descarga, subida, ping, jitter y Bufferbloat) con monitor Wi-Fi en vivo.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">DE</a> <a href="../../en/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">EN</a> <a href="../../es/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">ES</a> <a href="../../fr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">FR</a> <a href="../../hi/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">HI</a> <a href="../../it/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">IT</a> <a href="../../ja/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">JA</a> <a href="../../ko/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">KO</a> <a href="../../pl/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">PL</a> <a href="../../pt/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">PT</a> <a href="../../ru/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">RU</a> <a href="../../tr/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/wlan-geschwindigkeit-ping-bufferbloat.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Aplicaciones</a>
+<a href="../index.html">← A la página de inicio</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">pagina de inicio</a>><a href="index.html">Guía</a>> Prueba de velocidad WLAN, ping y bufferbloat</div>
+<span class="badge">Red y WLAN · Guía</span>
+<h1>Descarga, Ping, Jitter y Bufferbloat: así es como puedes saber si tu WiFi es realmente estable</h1>
+<div class="meta">De<strong>Sebastián Piontek</strong>(Aura Appworks) • A partir del: 29 de noviembre de 2026 • Tiempo de lectura: aprox. 5 minutos</div>
+<div class="box">
+<h3>Lo más importante de un vistazo:</h3>
+<ul>
+<li><strong>El ancho de banda por sí solo no es suficiente:</strong>Incluso una línea de 250 Mbit tartamudea durante videollamadas o juegos en línea<strong>nerviosismo</strong>o<strong>Inflación de buffer</strong>dispararse bajo carga.</li>
+<li><strong>Separe la red doméstica frente al proveedor de Internet:</strong>Antes de ponerse en contacto con su proveedor, compruebe primero si la conexión WLAN entre el smartphone y el router se ralentiza (por ejemplo, debido al hormigón armado o a canales de radio llenos).</li>
+<li><strong>Detectar puntos muertos específicamente:</strong>Con un monitor de senderismo en vivo y un contador Geiger de señal acústica, podrá ver inmediatamente dónde tiene sentido un repetidor mientras camina por el apartamento.</li>
+<li><strong>Comparación de tarifas y documentación:</strong>Compare sus valores de medición con la tarifa que reservó y registre cualquier desviación claramente en el registro de mediciones local.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Tabla de contenidos</h4>
+<ol>
+<li><a href="#werte">1. Descarga, carga, ping, jitter y bufferbloat explicados claramente</a></li>
+<li><a href="#richtwerte">2. Directrices: ¿Qué velocidades necesitas en la vida diaria?</a></li>
+<li><a href="#engpass">3. Encuentre cuellos de botella de WiFi: 2,4 GHz frente a 5 GHz, DNS y canales de radio</a></li>
+<li><a href="#tarif">4. Verifique su tarifa de Internet y documente adecuadamente cualquier desviación</a></li>
+<li><a href="#app">5. La solución: prueba de velocidad, monitor de senderismo, prueba de DNS y detector de trampas</a></li>
+<li><a href="#faq">6. Preguntas frecuentes (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="werte">1. Descarga, carga, ping, jitter y bufferbloat explicados claramente</h2>
+<p>Muchas pruebas de velocidad solo muestran dos números grandes: son los tiempos de respuesta los que determinan qué tan fluida se siente Internet:</p>
+<p><strong>Descarga y carga (Mbps):</strong>Determine qué tan rápido se cargan las películas, las actualizaciones y las copias de seguridad en la nube.<br/>
+<strong>Ping (latencia en ms):</strong>El tiempo de respuesta de una solicitud (menos de 25 ms es muy bueno para juegos y videoconferencias).<br/>
+<strong>Jitter (ms):</strong>Fluctuaciones del tiempo de ping. La alta fluctuación provoca voces entrecortadas en las videollamadas.<br/>
+<strong>Bufferbloat (latencia de trabajo):</strong>Si el ping aumenta bruscamente cuando alguien en el hogar inicia una descarga grande al mismo tiempo, el búfer del enrutador está sobrecargado.</p>
+<h2 id="richtwerte">2. Directrices: ¿Qué velocidades necesitas en la vida diaria?</h2>
+<table>
+<thead>
+<tr>
+<th>Solicitud</th>
+<th>Descarga recomendada</th>
+<th>Subida recomendada</th>
+<th>Ping máximo</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Transmisión en 4K Ultra HD</strong></td><td>de 25-50 Mbit/s</td><td>desde 5 Mbit/s</td><td>menos de 60 ms</td></tr>
+<tr><td><strong>Oficina en casa y videollamadas en HD</strong></td><td>desde 25 Mbit/s</td><td>desde 10 Mbit/s</td><td>menos de 35 ms (jitter < 10 ms)</td></tr>
+<tr><td><strong>Juegos en línea (tiradores/carreras)</strong></td><td>desde 16 Mbit/s</td><td>desde 5 Mbit/s</td><td>menos de 25 ms (sin pérdida de paquetes)</td></tr>
+<tr><td><strong>Hogar multipersonal (paralelo)</strong></td><td>de 100-250 Mbit/s</td><td>de 20-40 Mbit/s</td><td>menos de 30 ms</td></tr>
+</tbody>
+</table>
+<h2 id="engpass">3. Encuentre cuellos de botella de WiFi: 2,4 GHz frente a 5 GHz, DNS y canales de radio</h2>
+<p>Si Internet en el salón es lento, suele ser la red doméstica: esta<strong>Wi-Fi de 5 GHz</strong>Es significativamente más rápido, pero pierde alcance más rápido que detrás de paredes gruesas.<strong>banda de 2,4 GHz</strong>(donde los canales 1, 6 y 11 que no se superponen son ideales). También vale la pena hacer una comparación directa de la latencia de los servidores DNS (por ejemplo, Cloudflare<code>1.1.1.1</code>, Google<code>8.8.8.8</code>o Quad9<code>9.9.9.9</code>).</p>
+<h2 id="tarif">4. Verifique su tarifa de Internet y documente adecuadamente cualquier desviación</h2>
+<p>Si la velocidad es consistentemente significativamente más baja que la acordada contractualmente, incluso justo al lado del enrutador, puede ayudar<strong>Comparación de tarifas (detector de trampas)</strong>con historial de mediciones registrado.<em>Nota importante:</em>Las mediciones con teléfonos inteligentes se utilizan para orientación y documentación privadas; para un procedimiento de verificación oficial según el artículo 57 de la TKG, también se requiere la medición oficial de escritorio de la Agencia Federal de Redes en el cable LAN.</p>
+<h2 id="app">5. La solución: prueba de velocidad, monitor de senderismo, prueba de DNS y detector de trampas</h2>
+<p>Para un análisis de red preciso sin seguimiento en la nube, tenemos<strong>Aura NetSpeed Pro</strong>desarrollado - con prueba de velocidad Trias, nota bufferbloat, monitor de caminata en vivo, contador Geiger y comparación de tarifas.</p>
+<div class="app-card">
+<img alt="Aura NetSpeed Pro Icon" src="../../Bilder-Fotos/Aura%20Netspeed%20pro.webp"/>
+<div class="app-card-body">
+<h3>Aura NetSpeed Pro: prueba de velocidad y análisis de WLAN</h3>
+<p>Velocímetro inteligente con clasificación de descarga, carga, ping, jitter, pérdida de paquetes y bufferbloat (A+ a F). Incluye monitor de caminata en vivo, contador Geiger de audio, comparación de velocidad DNS, asesor de canales, detector de trampas de tarifas y protocolo PDF/CSV.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/net-speed.html">Ver detalles de la aplicación →</a>
+<a class="btn btn-outline" href="../index.html#apps">Ver todas las aplicaciones</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Preguntas frecuentes (FAQ)</h2>
+<div class="faq-item">
+<h4>¿Por qué mi prueba de velocidad en el teléfono inteligente es más lenta que en la PC con un cable LAN?</h4>
+<p>El Wi-Fi se ve ralentizado por las paredes, la distancia, los enrutadores vecinos y las frecuencias más antiguas de 2,4 GHz. Una prueba de 3 pasos (dispositivo ➔ enrutador ➔ Internet) le muestra inmediatamente si el cuello de botella está en su propia WLAN o en el proveedor de Internet.</p>
+</div>
+<div class="faq-item">
+<h4>¿Qué significa bufferbloat (latencia de trabajo) en la prueba de velocidad?</h4>
+<p>Bufferbloat mide cuánto aumenta el tiempo de ping con una carga de carga o descarga completa. Una buena calificación (A o B) significa que las videollamadas se mantienen estables incluso si alguien descarga archivos grandes al mismo tiempo.</p>
+</div>
+<div class="faq-item">
+<h4>¿Qué canal WiFi es mejor en la banda de 2,4 GHz?</h4>
+<p>En la banda de 2,4 GHz, los canales adyacentes se superponen. Si es posible, elija uno de los tres canales que no se superpongan<strong>1, 6 u 11</strong>, que es el menos ocupado de tu barrio.</p>
+</div>
+<div class="related">
+<h3>Otras guías prácticas adecuadas</h3>
+<div class="related-links">
+<a href="quishing-schutz-qr-codes.html">→ Protección Quishing: detecta códigos QR peligrosos y comparte WiFi de forma segura</a>
+<a href="gebrauchtes-smartphone.html">→ Comprar un teléfono inteligente usado: la lista de verificación de 10 puntos</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastián Piontek. Reservados todos los derechos.</p><p class="footer-links"><a href="../../impressum.html">Pie de imprenta</a><a href="../../datenschutz.html">Protección de datos</a><a href="../../nutzungsbedingungen.html">Términos de uso</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks es la marca general para todas las plataformas, incluidas NoCloud PDF y NoCloud Studio. Las guías y las aplicaciones de Android son ofertas protegidas por derechos de autor de Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Estudio</p></div></footer>
+</body>
+</html>

@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Precision Audio Pro — Guides pratiques | Aura Appworks</title><meta name="description" content="Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux." /><link href="https://sebastianpiontek.github.io/fr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Test des haut-parleurs et des écouteurs : plages de fréquences, contrôle de phase et éjection d'eau | Guide des applications Aura</title>
+<meta content="So prüfst du Kopfhörer und Lautsprecher mit Sinus-Tönen (20 Hz bis 20 kHz), erkennst verpolte Stereo-Kanäle, wirfst Wasser mit 165 Hz aus und nutzt Binaural Beats." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Lautsprecher & Kopfhörer testen: Frequenzbereiche, Phasen-Check & Wasser-Auswurf",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Les 27 guides →</a></div></header><main><div class="crumb"><a href="../index.html">Accueil</a> › <a href="index.html">Guides pratiques</a> › Aura Precision Audio Pro</div><span class="badge">Guides pratiques · 100% Offline</span><h1>Aura Precision Audio Pro</h1><div class="box"><h3>L’essentiel</h3><ul><li>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Sommaire</h3><ul><li><a href="#s1">1. L’essentiel</a></li><li><a href="#faq">2. Questions fréquentes</a></li></ul></div><h2 id="s1">1. L’essentiel</h2><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp" alt="Aura Precision Audio Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Precision Audio Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></div></div><div class="btn-row"><a href="../apps/precision-audio.html" class="btn btn-gold">Voir l’app →</a><a href="../index.html#apps" class="btn btn-outline">Toutes les apps</a></div></div><h2 id="faq">2. Questions fréquentes</h2><details><summary>1. Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details><details><summary>2. Aura Precision Audio Pro</summary><p>Générateur 1 Hz–22 kHz, export WAV, test de phase stéréo, éjection d'eau 165 Hz et sons binauraux.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">DE</a> <a href="../../en/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">EN</a> <a href="../../es/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">ES</a> <a href="../../fr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">FR</a> <a href="../../hi/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">HI</a> <a href="../../it/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">IT</a> <a href="../../ja/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">JA</a> <a href="../../ko/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">KO</a> <a href="../../pl/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">PL</a> <a href="../../pt/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">PT</a> <a href="../../ru/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">RU</a> <a href="../../tr/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/lautsprecher-kopfhoerer-testen-frequenz.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Applications</a>
+<a href="../index.html">← Vers la page d'accueil</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Page d'accueil</a>><a href="index.html">Guider</a>> Testez les haut-parleurs et les écouteurs</div>
+<span class="badge">Acoustique et audio · Guide</span>
+<h1>Test des haut-parleurs et des écouteurs : plages de fréquences, vérification de phase et éjection d'eau</h1>
+<div class="meta">De<strong>Sébastien Piontek</strong>(Aura Appworks) • Au : 29 novembre 2026 • Temps de lecture : env. 5 minutes</div>
+<div class="box">
+<h3>Les choses les plus importantes en un coup d'œil :</h3>
+<ul>
+<li><strong>Test matériel objectif :</strong>Avec des tonalités sinusoïdales pures et un balayage de fréquence de<strong>20 Hz à 20 000 Hz</strong>Vous pouvez immédiatement savoir si les écouteurs ou les haut-parleurs se déforment, vibrent ou ont des basses faibles.</li>
+<li><strong>Vérifiez la polarité stéréo gauche/droite et inversée :</strong>Une vérification de phase (0° contre 180° déphasé) révèle des haut-parleurs stéréo mal câblés en quelques secondes.</li>
+<li><strong>Vibration 165 Hz avec haut-parleurs de smartphone étouffés :</strong>Après la pluie ou les éclaboussures d'eau, une onde de résonance ciblée à basse fréquence aide à libérer de fines gouttes d'eau de la grille du haut-parleur.</li>
+<li><strong>Faites attention à la protection du volume :</strong>Commencez toujours les tests de fréquence avec des écouteurs à faible volume et protégez votre audition des sauts soudains de niveau.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Table des matières</h4>
+<ol>
+<li><a href="#frequenzen">1. Le spectre auditif de 20 Hz à 20 kHz : à quelle plage ressemble-t-il ?</a></li>
+<li><a href="#stereo">2. Testez correctement les canaux stéréo et la position de phase (vérification à 180°)</a></li>
+<li><a href="#wasser">3. Haut-parleur de téléphone portable terne ? C'est ainsi que l'onde de résonance de 165 Hz aide</a></li>
+<li><a href="#binaural">4. Générateur de bruit et battements binauraux pour la relaxation et la concentration</a></li>
+<li><a href="#app">5. La solution : générateur de fréquence de précision, nettoyeur de haut-parleurs et audiométrie</a></li>
+<li><a href="#faq">6. Questions fréquemment posées (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="frequenzen">1. Le spectre auditif de 20 Hz à 20 kHz : à quelle plage ressemble-t-il ?</h2>
+<p>Idéalement, l’audition humaine capte les ondes sonores<strong>20 Hertz (Hz)</strong>et<strong>20 000 Hertz (20 kHz)</strong>vrai. Avec un générateur d'onde sinusoïdale précis, vous pouvez vérifier spécifiquement la propreté de chaque partie de votre casque ou de votre chaîne hi-fi :</p>
+<table>
+<thead>
+<tr>
+<th>Gamme de fréquence</th>
+<th>caractère sonore</th>
+<th>Ce que vous voyez dans le test</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>20 Hz – 60 Hz (subbasses)</strong></td><td>Grondement profond et pression perceptible</td><td>Indique si les caissons de basses ou les écouteurs supra-auriculaires reproduisent de véritables basses profondes.</td></tr>
+<tr><td><strong>60 Hz – 250 Hz (basse)</strong></td><td>Chaleur, grosse caisse et fondation</td><td>Expose des vibrations de l'enceinte en plein essor ou des membranes de haut-parleurs desserrées.</td></tr>
+<tr><td><strong>440 Hz et 1 000 Hz (médium)</strong></td><td>Pitch de concert A4 & intelligibilité vocale</td><td>Tonalité de référence pour régler les instruments et vérifier l'équilibre des canaux.</td></tr>
+<tr><td><strong>10 kHz – 20 kHz (aigus)</strong></td><td>Fine légèreté et brillance</td><td>Vérifie les tweeters et affiche la limite auditive supérieure individuelle.</td></tr>
+</tbody>
+</table>
+<h2 id="stereo">2. Testez correctement les canaux stéréo et la position de phase (vérification à 180°)</h2>
+<p>Surtout lorsque vous avez récemment connecté des enceintes de bibliothèque ou des enceintes sur pied, il peut facilement arriver que les pôles plus et moins d'une enceinte soient inversés. À une<strong>Signal en phase (0°)</strong>Le son est centré et puissant entre les deux enceintes. À une<strong>Signal déphasé (180°)</strong>Le son, en revanche, semble diffus, creux et dépourvu de basses – signe certain d’une polarité inversée.</p>
+<h2 id="wasser">3. Haut-parleur de téléphone portable terne ? C'est ainsi que l'onde de résonance de 165 Hz aide</h2>
+<p>Si le smartphone est tombé dans l'évier ou a été mouillé sous la pluie, la musique et les appels sont souvent étouffés car de minuscules gouttes d'eau pendent devant la membrane du haut-parleur. Un ciblé<strong>Tonalité résonnante de 165 Hz</strong>crée de fortes vibrations dans l'air qui peuvent chasser l'humidité et les fines particules de poussière de l'ouverture (assurez-vous de retirer vos écouteurs au préalable !).</p>
+<h2 id="binaural">4. Générateur de bruit et battements binauraux pour la relaxation et la concentration</h2>
+<p>En plus des tests techniques du matériel, les timbres acoustiques aident également au travail et à l'endormissement :<strong>Bruit rose (1/f)</strong>et<strong>Bruit brun (1/f²)</strong>masquer uniformément les bruits ambiants gênants<strong>Battements binauraux</strong>(deux fréquences légèrement décalées sur les écouteurs gauche et droit) ainsi qu'un rythme respiratoire 4-7-8 assurent des périodes calmes de concentration ou de relaxation.</p>
+<h2 id="app">5. La solution : générateur de fréquence de précision, nettoyeur de haut-parleurs et audiométrie</h2>
+<p>Pour des tests audio précis sans cloud et sans publicité gênante lors de la mesure, nous avons<strong>Aura Précision Audio Pro</strong>développé - avec oscillateur (1 Hz à 22 kHz), oscilloscope en temps réel, nettoyeur de haut-parleur, générateur de bruit et autotest d'écoute.</p>
+<div class="app-card">
+<img alt="Aura Precision Audio Pro Icon" src="../../Bilder-Fotos/Aura%20Precision%20Audio.webp"/>
+<div class="app-card-body">
+<h3>Aura Precision Audio Pro – Générateur de fréquence et audio</h3>
+<p>Générateur de sinus, carrés, triangles et dents de scie (1 Hz - 22 kHz) avec balayage, oscilloscope en temps réel, exportation WAV, vérification de phase stéréo, éjecteur d'eau pour haut-parleur 165 Hz, générateur de bruit (blanc/rose/marron) et auto-test d'écoute avec audiogramme PDF. 100% hors ligne.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/precision-audio.html">Afficher les détails de l'application →</a>
+<a class="btn btn-outline" href="../index.html#apps">Afficher toutes les applications</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Questions fréquemment posées (FAQ)</h2>
+<div class="faq-item">
+<h4>Quelle fréquence est la meilleure pour retirer l’eau du haut-parleur du smartphone ?</h4>
+<p>Fréquences de résonance profondes dans la zone autour<strong>165Hz</strong>déplacez la membrane du haut-parleur d'avant en arrière avec une force particulière, poussant ainsi les gouttelettes d'eau piégées vers l'extérieur. Assurez-vous d'enlever vos écouteurs au préalable.</p>
+</div>
+<div class="faq-item">
+<h4>Quelle est la différence entre le bruit blanc, rose et marron ?</h4>
+<p><strong>Bruit blanc</strong>répartit toutes les fréquences uniformément (cela ressemble à du bruit de télévision).<strong>Bruit rose</strong>et<strong>Bruit brun</strong>accentuez davantage les basses fréquences et obtenez donc un son plus chaud, semblable à une douce cascade ou au bruit de la mer.</p>
+</div>
+<div class="faq-item">
+<h4>Un test auditif sur smartphone remplace-t-il une visite chez le médecin ORL ?</h4>
+<p>Non. Un autotest auditif sur smartphone sert exclusivement de guide informatif sur votre courbe auditive approximative au quotidien et ne remplace pas un diagnostic médical d'un médecin ORL ou d'un audioprothésiste.</p>
+</div>
+<div class="related">
+<h3>Autres guides pratiques adaptés</h3>
+<div class="related-links">
+<a href="laermbelaestigung-dezibel.html">→ Nuisances sonores en droit du bail : valeurs limites, table de décibels & rapport de bruit</a>
+<a href="gebrauchtes-smartphone.html">→ Acheter un smartphone d'occasion : La checklist en 10 points</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sébastien Piontek. Tous droits réservés.</p><p class="footer-links"><a href="../../impressum.html">Mentions légales</a><a href="../../datenschutz.html">Protection des données</a><a href="../../nutzungsbedingungen.html">Conditions d'utilisation</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks est la marque ombrelle de toutes les plateformes, y compris NoCloud PDF et NoCloud Studio. Les guides et les applications Android sont des offres protégées par le droit d'auteur d'Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura IQ Testi ve Mantık Eğitmeni Pro — Rehberler | Aura Appworks</title><meta name="description" content="5 disiplinde yaşa göre normlanmış bilişsel testler, nöro radar ve Gauss sertifikası." /><link href="https://sebastianpiontek.github.io/tr/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mantıksal düşünmeyi eğitin: desen matrislerini, sayı satırlarını ve küp ağlarını çözün | Aura Appworks Kılavuzu</title>
+<meta content="Mit welchen Lösungsstrategien du Muster-Matrizen, Zahlenreihen, Würfelnetze und Analogien systematisch durchschaust und wie die Gaußsche IQ-Normalverteilung funktioniert." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Logisches Denken trainieren: Muster-Matrizen, Zahlenreihen & Würfelnetze lösen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,103 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">27 rehberin tamamı →</a></div></header><main><div class="crumb"><a href="../index.html">Ana sayfa</a> › <a href="index.html">Rehberler</a> › Aura IQ Testi ve Mantık Eğitmeni Pro</div><span class="badge">Rehberler · 100% Offline</span><h1>Aura IQ Testi ve Mantık Eğitmeni Pro</h1><div class="box"><h3>Özet bilgiler</h3><ul><li>5 disiplinde yaşa göre normlanmış bilişsel testler, nöro radar ve Gauss sertifikası.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>İçindekiler</h3><ul><li><a href="#s1">1. Özet bilgiler</a></li><li><a href="#faq">2. Sıkça sorulan sorular</a></li></ul></div><h2 id="s1">1. Özet bilgiler</h2><p>5 disiplinde yaşa göre normlanmış bilişsel testler, nöro radar ve Gauss sertifikası.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-IQ-Test_.webp" alt="Aura IQ Testi ve Mantık Eğitmeni Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura IQ Testi ve Mantık Eğitmeni Pro</strong><p style="color:#a1a1aa;font-size:.9rem">5 disiplinde yaşa göre normlanmış bilişsel testler, nöro radar ve Gauss sertifikası.</p></div></div><div class="btn-row"><a href="../apps/iq-test.html" class="btn btn-gold">Uygulamayı gör →</a><a href="../index.html#apps" class="btn btn-outline">Tüm uygulamalar</a></div></div><h2 id="faq">2. Sıkça sorulan sorular</h2><details><summary>1. Aura IQ Testi ve Mantık Eğitmeni Pro</summary><p>5 disiplinde yaşa göre normlanmış bilişsel testler, nöro radar ve Gauss sertifikası.</p></details><details><summary>2. Aura IQ Testi ve Mantık Eğitmeni Pro</summary><p>5 disiplinde yaşa göre normlanmış bilişsel testler, nöro radar ve Gauss sertifikası.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">DE</a> <a href="../../en/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">EN</a> <a href="../../es/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">ES</a> <a href="../../fr/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">FR</a> <a href="../../hi/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">HI</a> <a href="../../it/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">IT</a> <a href="../../ja/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">JA</a> <a href="../../ko/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">KO</a> <a href="../../pl/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">PL</a> <a href="../../pt/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">PT</a> <a href="../../ru/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">RU</a> <a href="../../tr/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/logisches-denken-muster-matrizen-zahlenreihen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Uygulamalar</a>
+<a href="../index.html">← Ana sayfaya</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Ana sayfa</a>><a href="index.html">Rehber</a>> Mantıksal düşünme ve kalıp matrisleri</div>
+<span class="badge">Biliş ve Mantık · Kılavuz</span>
+<h1>Mantıksal düşünmeyi eğitin: desen matrislerini, sayı satırlarını ve küp ağlarını çözün</h1>
+<div class="meta">Gönderen<strong>Sebastián Piontek</strong>(Aura Appworks) • 29 Kasım 2026 itibarıyla • Okuma süresi: yakl. 5 dakika</div>
+<div class="box">
+<h3>Bir bakışta en önemli şeyler:</h3>
+<ul>
+<li><strong>Taksit yerine sistem:</strong>Hemen hemen tüm mantık görevleri yinelenen temel kurallara (döndürme, üst üste bindirme, alternatif adım veya zıt yüzeyler) uyar.</li>
+<li><strong>5 temel disiplin:</strong>Modern bilişsel testler dilden bağımsız akıl yürütmeyi test eder<strong>Desen matrisleri</strong>, <strong>Küp ağları</strong>, <strong>Sayı serisi</strong>, <strong>Nokta hafızası</strong>ve<strong>Kavramsal analojiler</strong>.</li>
+<li><strong>Yaş normu ve çan eğrisi:</strong>IQ değeri her zaman kişinin kendi performansını ilgili yaş grubunun performansıyla karşılaştırır (ortalama değer 100, standart sapma 15).</li>
+<li><strong>Kısa günlük eğitim çalışmaları:</strong>Adım adım çözümlerle günde yalnızca 3 hedefli görev, desen tanıma ve işleme hızını artırır.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>İçindekiler</h4>
+<ol>
+<li><a href="#matrizen">1. Örnek matrislere (3×3 alanlar) 3 adımda bakın</a></li>
+<li><a href="#zahlenreihen">2. Sayı satırları ve küp ağları: En yaygın hesaplama ve bölme kuralları</a></li>
+<li><a href="#glockenkurve">3. Gauss Normal Dağılım: IQ puanı gerçekte ne anlama gelir?</a></li>
+<li><a href="#training">4. Günlük yaşamda çalışma belleğinizi bu şekilde etkili bir şekilde eğitirsiniz</a></li>
+<li><a href="#app">5. Çözüm: Biliş Denetimi, Nöro-Radar ve Günlük Beyin Güçlendirme Eğitmeni</a></li>
+<li><a href="#faq">6. Sık sorulan sorular (SSS)</a></li>
+</ol>
+</div>
+<h2 id="matrizen">1. Örnek matrislere (3×3 alanlar) 3 adımda bakın</h2>
+<p>3×3’lük bir matriste sağ altta dokuzuncu alan eksik. Tüm öğelere aynı anda bakmak yerine, matrisi teker teker üç basit soruya bölün:</p>
+<p><strong>1. Satır satır okuyun (soldan sağa):</strong>Bir şekil adım başına 45° veya 90° daha mı dönüyor? Bir nokta köşeden köşeye hareket ediyor mu?<br/>
+<strong>2. Sütun sütun karşı kontrol (yukarıdan aşağıya):</strong>Aynı kural dikeyde de geçerli mi? Cevabınız evet ise, kesinlikle modeli kırdınız.<br/>
+<strong>3. Kaplamayı kontrol edin (XOR kuralı):</strong>Bazen alan 1 ve alan 2 bir araya getirildiğinde alan 3'ü oluşturur; yinelenen satırlar birbirini iptal eder.</p>
+<h2 id="zahlenreihen">2. Sayı satırları ve küp ağları: En yaygın hesaplama ve bölme kuralları</h2>
+<table>
+<thead>
+<tr>
+<th>Görev türü</th>
+<th>Tipik desen</th>
+<th>Çözüm için hızlı hile</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Sayı serisi</strong></td><td><code>3, 6, 8, 16, 18, ?</code></td><td>Her zaman önce iki komşu sayı arasındaki farkları veya faktörleri not edin (burada:<code>×2, +2, ×2, +2 ➔ 36</code>).</td></tr>
+<tr><td><strong>Küp ağları</strong></td><td>Açılmış 6 yüzlü haç</td><td>Bitmiş küpte, birbirinden tam olarak bir alan uzakta olan yüzeyler birbirinin karşısında yer alır ve asla birbirine değmez.</td></tr>
+<tr><td><strong>Kavramsal analojiler</strong></td><td><em>“Kulak ne ise, göz de görmek içindir…?”</em></td><td>Tam ilişkiyi bir cümle olarak formüle edin (“Organ duyusal algı ➔ işitmeye hizmet eder”).</td></tr>
+<tr><td><strong>Nokta hafızası</strong></td><td>Kısaca görüntülenen nokta deseni</td><td>Noktaları zihinsel olarak tanıdık şekillere gruplayın (üçgen, L şekli, küp görüntüsü).</td></tr>
+</tbody>
+</table>
+<h2 id="glockenkurve">3. Gauss Normal Dağılım: IQ puanı gerçekte ne anlama gelir?</h2>
+<p>Zeka bölümü okul notu değil, aynı yaş grubu içindeki istatistiksel karşılaştırma değeridir. Sonra<strong>Gauss normal dağılımı</strong>tam olarak ortalama<strong>100</strong>; İnsanların yaklaşık %68'i 85 ila 115 arasında değerlere ulaşıyor; 120'den itibaren ortalamanın çok üzerinde bir yetenekten söz ediliyor ve 130'dan itibaren ise yüksek düzeyde yetenekli olduğu söyleniyor.</p>
+<h2 id="training">4. Günlük yaşamda çalışma belleğinizi bu şekilde etkili bir şekilde eğitirsiniz</h2>
+<p>Ölçülebilir ilerleme için önemli olan saatlerce ders çalışmak değil, daha ziyade kısa, yoğun bir eğitim (örneğin günde 3 görev) ve ayrıntılı eğitimdir.<strong>3 adımlı çözümler</strong>, böylece her görevden sonra belirli bir kuralın *neden* geçerli olduğunu anlarsınız.</p>
+<h2 id="app">5. Çözüm: Biliş Denetimi, Nöro-Radar ve Günlük Beyin Güçlendirme Eğitmeni</h2>
+<p>Bulut hesabı olmadan yapılandırılmış beyin eğitimi ve derinlemesine biliş kontrolleri için şunları yaptık:<strong>Aura IQ Testi ve Logic Trainer (Aura IQ Testi ve Logic Pro)</strong>geliştirildi.</p>
+<div class="app-card">
+<img alt="Aura IQ-Test &amp; Logik-Trainer Icon" src="../../Bilder-Fotos/Aura-IQ-Test_.webp"/>
+<div class="app-card-body">
+<h3>Aura IQ testi ve mantık eğitmeni</h3>
+<p>5 disiplinde yaşa uygun biliş testleri (Ekspres Kontrol ve Büyük 36 Görev Denetimi), 40 Hz gama odak dalgası, 3 adımlı çözümlerle Günlük Beyin Desteği, 5 eksenli nöro-radar, Gauss sertifikası (PNG/PDF) ve çoklu profiller. %100 çevrimdışı.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/iq-test.html">Uygulama ayrıntılarını görüntüle →</a>
+<a class="btn btn-outline" href="../index.html#apps">Tüm uygulamaları görüntüle</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Sık sorulan sorular (SSS)</h2>
+<div class="faq-item">
+<h4>Mantık ve IQ testlerindeki performansınızı eğitim yoluyla geliştirebilir misiniz?</h4>
+<p>Evet. Desen matrislerinin, sayı satırlarının ve zar ağlarının tipik kurallarını bilen ve düzenli olarak pratik yapan herkes, testte önemli ölçüde daha sakin, daha yapılandırılmış ve daha hızlı çalışacaktır.</p>
+</div>
+<div class="faq-item">
+<h4>Uygulama testi klinik psikolojik muayenenin yerine geçer mi?</h4>
+<p>Hayır. Tüm sonuçlar, kişisel yönelim ve beyin eğitimi için bağlayıcı olmayan, yaşa göre standardize edilmiş model tahminlerini temsil eder ve klinik teşhisin yerini almaz.</p>
+</div>
+<div class="faq-item">
+<h4>Değerlendirme sırasında neden tam yaş soruluyor?</h4>
+<p>Çünkü işlem hızı ve hafıza süresi yaşam boyunca değişmektedir. Yaş standardizasyonu, sonucunuzun kendi yaş grubunuzla adil bir şekilde karşılaştırılması anlamına gelir.</p>
+</div>
+<div class="related">
+<h3>Diğer uygun pratik kılavuzlar</h3>
+<div class="related-links">
+<a href="lautsprecher-kopfhoerer-testen-frequenz.html">→ Hoparlörleri ve kulaklıkları test edin: frekans aralıkları, faz kontrolü ve çift sesli vuruşlar</a>
+<a href="pin-tresor-offline-notizen.html">→ PIN'leri, fikirleri ve kontrol listelerini yerel olarak koruyun: Çevrimdışı kasalar neden daha güvenlidir</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Her hakkı saklıdır.</p><p class="footer-links"><a href="../../impressum.html">Baskı</a><a href="../../datenschutz.html">Veri koruma</a><a href="../../nutzungsbedingungen.html">Kullanım Koşulları</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks, NoCloud PDF ve NoCloud Studio dahil tüm platformların şemsiye markasıdır. Kılavuzlar ve Android uygulamaları, Aura Appworks'ün telif hakkıyla korunan teklifleridir.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

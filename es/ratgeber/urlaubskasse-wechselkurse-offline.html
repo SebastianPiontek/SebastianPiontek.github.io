@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Conversor de Divisas Pro — Guías prácticas | Aura Appworks</title><meta name="description" content="Más de 150 monedas, oro y cripto sin conexión, pantalla dividida de regateo y bóveda de viaje." /><link href="https://sebastianpiontek.github.io/es/ratgeber/urlaubskasse-wechselkurse-offline.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Presupuesto de vacaciones en el extranjero: evite las trampas del tipo de cambio y convierta fuera de línea | Guía de Aura Appworks</title>
+<meta content="So vermeidest du teure Wechselkurs-Fallen (DCC) am Geldautomaten im Ausland, verhandelst souverän auf Märkten und rechnest 150+ Währungen ohne Roaming-Gebühren offline um." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden & offline umrechnen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/es/ratgeber/urlaubskasse-wechselkurse-offline.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Las 27 guías →</a></div></header><main><div class="crumb"><a href="../index.html">Inicio</a> › <a href="index.html">Guías prácticas</a> › Aura Conversor de Divisas Pro</div><span class="badge">Guías prácticas · 100% Offline</span><h1>Aura Conversor de Divisas Pro</h1><div class="box"><h3>Lo más importante</h3><ul><li>Más de 150 monedas, oro y cripto sin conexión, pantalla dividida de regateo y bóveda de viaje.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Índice</h3><ul><li><a href="#s1">1. Lo más importante</a></li><li><a href="#faq">2. Preguntas frecuentes</a></li></ul></div><h2 id="s1">1. Lo más importante</h2><p>Más de 150 monedas, oro y cripto sin conexión, pantalla dividida de regateo y bóveda de viaje.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp" alt="Aura Conversor de Divisas Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Conversor de Divisas Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Más de 150 monedas, oro y cripto sin conexión, pantalla dividida de regateo y bóveda de viaje.</p></div></div><div class="btn-row"><a href="../apps/waehrungsrechner.html" class="btn btn-gold">Ver app →</a><a href="../index.html#apps" class="btn btn-outline">Todas las apps</a></div></div><h2 id="faq">2. Preguntas frecuentes</h2><details><summary>1. Aura Conversor de Divisas Pro</summary><p>Más de 150 monedas, oro y cripto sin conexión, pantalla dividida de regateo y bóveda de viaje.</p></details><details><summary>2. Aura Conversor de Divisas Pro</summary><p>Más de 150 monedas, oro y cripto sin conexión, pantalla dividida de regateo y bóveda de viaje.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/urlaubskasse-wechselkurse-offline.html">DE</a> <a href="../../en/ratgeber/urlaubskasse-wechselkurse-offline.html">EN</a> <a href="../../es/ratgeber/urlaubskasse-wechselkurse-offline.html">ES</a> <a href="../../fr/ratgeber/urlaubskasse-wechselkurse-offline.html">FR</a> <a href="../../hi/ratgeber/urlaubskasse-wechselkurse-offline.html">HI</a> <a href="../../it/ratgeber/urlaubskasse-wechselkurse-offline.html">IT</a> <a href="../../ja/ratgeber/urlaubskasse-wechselkurse-offline.html">JA</a> <a href="../../ko/ratgeber/urlaubskasse-wechselkurse-offline.html">KO</a> <a href="../../pl/ratgeber/urlaubskasse-wechselkurse-offline.html">PL</a> <a href="../../pt/ratgeber/urlaubskasse-wechselkurse-offline.html">PT</a> <a href="../../ru/ratgeber/urlaubskasse-wechselkurse-offline.html">RU</a> <a href="../../tr/ratgeber/urlaubskasse-wechselkurse-offline.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Aplicaciones</a>
+<a href="../index.html">← A la página de inicio</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">pagina de inicio</a>><a href="index.html">Guía</a>> Fondo de vacaciones y tipos de cambio</div>
+<span class="badge">Viajes y finanzas · Guía</span>
+<h1>Presupuesto de vacaciones en el extranjero: evite las trampas del tipo de cambio y convierta fuera de línea</h1>
+<div class="meta">De<strong>Sebastián Piontek</strong>(Aura Appworks) • A partir del: 29 de noviembre de 2026 • Tiempo de lectura: aprox. 5 minutos</div>
+<div class="box">
+<h3>Lo más importante de un vistazo:</h3>
+<ul>
+<li><strong>Pague siempre en moneda local:</strong>Nunca optes por facturar en euros (“Conversión Dinámica de Moneda”) en cajeros automáticos o terminales de tarjetas en países no pertenecientes a la zona euro, ya que suelen cobrar un recargo del 5% al 12%.</li>
+<li><strong>Los cursos sin conexión protegen contra los costos de roaming:</strong>Fuera de la UE (por ejemplo, Suiza, Turquía, EE. UU., Tailandia), los datos móviles son caros: ahorre los tipos de cambio actuales localmente en el WiFi del hotel.</li>
+<li><strong>Piense en las comisiones bancarias y las propinas:</strong>Al realizar la conversión, tenga en cuenta posibles cargos extranjeros en su tarjeta de crédito, así como las propinas habituales en el país.</li>
+<li><strong>Resumen del dinero restante y del presupuesto:</strong>Una caja fuerte de viaje local le ayuda a realizar un seguimiento de los gastos en moneda extranjera.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Tabla de contenidos</h4>
+<ol>
+<li><a href="#dcc">1. La mayor trampa navideña: “¿Liquidación en euros?” en la maquina</a></li>
+<li><a href="#roaming">2. Por qué una calculadora de moneda fuera de línea es esencial durante las vacaciones</a></li>
+<li><a href="#feilschen">3. Negociar con confianza en mercados y bazares</a></li>
+<li><a href="#reisetipps">4. Lista de verificación: cómo planificar su viaje en efectivo sin perder dinero</a></li>
+<li><a href="#app">5. La solución: calculadora de moneda sin conexión con modo bazar y bóveda de viaje</a></li>
+<li><a href="#faq">6. Preguntas frecuentes (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="dcc">1. La mayor trampa navideña: “¿Liquidación en euros?” en la maquina</h2>
+<p>Cualquiera que retire dinero fuera de la zona euro o pague con tarjeta en un restaurante verá a menudo en la pantalla una selección tentadora:<em>“Liquidar directamente en EUR (tipo garantizado)”</em>o<em>“Billete en moneda local”</em>. Este procedimiento se llama<strong>Conversión dinámica de moneda (DCC)</strong>– y cuesta millones a los turistas cada año.</p>
+<table>
+<thead>
+<tr>
+<th>Selección en la terminal</th>
+<th>¿Qué está pasando en el fondo?</th>
+<th>Recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Facturación en moneda local</strong>(por ejemplo, CHF, TRY, USD, THB)</td><td>Su propio banco realiza la conversión al tipo de cambio diario justo y oficial.</td><td><strong>¡Elige siempre!</strong></td></tr>
+<tr><td><strong>Facturación inmediata en euros (EUR)</strong></td><td>El operador de la máquina fija su propia tarifa, mucho peor, más un recargo de hasta el 12 %.</td><td><strong>¡Rechaza siempre!</strong></td></tr>
+</tbody>
+</table>
+<h2 id="roaming">2. Por qué una calculadora de moneda fuera de línea es esencial durante las vacaciones</h2>
+<p>En países fuera del área de roaming de la UE, como Suiza, Gran Bretaña, Turquía, EE.UU. o Asia, muchos viajeros desconectan los datos móviles. Los motores de búsqueda online ya no funcionarán en el mercado ni en un taxi. uno bueno<strong>Calculadora de moneda sin conexión</strong>guarda las últimas tasas del BCE localmente en la memoria del dispositivo y las convierte en segundos, incluso en modo avión.</p>
+<h2 id="feilschen">3. Negociar con confianza en mercados y bazares</h2>
+<p>El regateo forma parte de la vida cotidiana en los mercados y bazares tradicionales. Para no perder de vista los ceros grandes (como la lira turca, el yen japonés o el baht tailandés), un uno dividido ayuda<strong>Pantalla de negociación del bazar</strong>: Escribe tu oferta a continuación y el distribuidor verá inmediatamente el importe al revés en su página.</p>
+<h2 id="reisetipps">4. Lista de verificación: cómo planificar su viaje en efectivo sin perder dinero</h2>
+<p><strong>1. Cursos de actualización sobre WiFi:</strong>Abra su conversor de divisas poco antes de la salida o en el WiFi del hotel por la mañana.<br/>
+<strong>2. Permitir un margen de tarifas:</strong>Si su tarjeta cobra una tarifa de moneda extranjera del 1,5% al 2%, tenga en cuenta este porcentaje en su compra.<br/>
+<strong>3. Registre el dinero restante:</strong>Después de un viaje, anota varios billetes y monedas en una carpeta de billetes para que no se olvide nada en los cajones.</p>
+<h2 id="app">5. La solución: calculadora de moneda sin conexión con modo bazar y bóveda de viaje</h2>
+<p>Tenemos exactamente lo que necesita para viajes relajados al extranjero.<strong>Conversor de divisas Aura Pro</strong>desarrollado: con copia de seguridad automática fuera de línea de los cursos, modo de regateo de bazar, caja fuerte para viajes y radar fronterizo.</p>
+<div class="app-card">
+<img alt="Aura Währungsrechner Pro Icon" src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp"/>
+<div class="app-card-body">
+<h3>Conversor de divisas Aura Pro</h3>
+<p>Convierta más de 150 monedas mundiales más oro, plata, BTC y ETH en segundos. Con protección de roaming 100 % fuera de línea, modo de regateo de bazar, calculadora de comisiones y propinas bancarias, bóveda de efectivo para viajes y radar fronterizo fuera de línea.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/waehrungsrechner.html">Ver detalles de la aplicación →</a>
+<a class="btn btn-outline" href="../index.html#apps">Ver todas las aplicaciones</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Preguntas frecuentes (FAQ)</h2>
+<div class="faq-item">
+<h4>¿El conversor de moneda funciona completamente sin Internet en el extranjero?</h4>
+<p>Sí. Una vez cargados los cursos, la aplicación los guarda localmente en su teléfono inteligente. Puedes seguir convirtiendo en cualquier momento en modo avión o sin roaming.</p>
+</div>
+<div class="faq-item">
+<h4>¿Por qué debería elegir siempre “sin conversión” en cajeros automáticos en el extranjero?</h4>
+<p>Porque de lo contrario, el operador del cajero automático utiliza su propio tipo de cambio, a menudo muy caro. Si elige la moneda local, su banco realizará la conversión al tipo de referencia mucho más justo.</p>
+</div>
+<div class="faq-item">
+<h4>¿Puedo convertir también metales preciosos como oro y plata?</h4>
+<p>Sí, además de las monedas nacionales clásicas, también se integran oro fino (XAU), plata fina (XAG), así como Bitcoin (BTC) y Ethereum (ETH).</p>
+</div>
+<div class="related">
+<h3>Otras guías prácticas adecuadas</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ Proteja PIN, ideas y listas de verificación localmente: por qué las cajas fuertes fuera de línea son más seguras</a>
+<a href="gebrauchtes-smartphone.html">→ Comprar un teléfono inteligente usado: la lista de verificación de 10 puntos</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastián Piontek. Reservados todos los derechos.</p><p class="footer-links"><a href="../../impressum.html">Pie de imprenta</a><a href="../../datenschutz.html">Protección de datos</a><a href="../../nutzungsbedingungen.html">Términos de uso</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks es la marca general para todas las plataformas, incluidas NoCloud PDF y NoCloud Studio. Las guías y las aplicaciones de Android son ofertas protegidas por derechos de autor de Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Estudio</p></div></footer>
+</body>
+</html>

@@ -1,4 +1,627 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura डेसिबल Pro — व्यावहारिक गाइड | Aura Appworks</title><meta name="description" content="सटीक dB(A)/dB(C) साउंड मीटर, FFT स्पेक्ट्रम, माइक कैलिब्रेशन और PDF नॉइज़ लॉग।" /><link href="https://sebastianpiontek.github.io/hi/ratgeber/laermbelaestigung-dezibel.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>किरायेदारी कानून में शोर उपद्रव: सीमा मान, डेसीबल तालिका और कानूनी रूप से अनुपालन शोर प्रोटोकॉल | ऑरा ऐपवर्क्स गाइड</title>
+<meta content="Wie viel Lärm musst du ertragen? Gesetzliche Ruhezeiten, Dezibel-Grenzwerte bei Tag und Nacht, Mietminderung nach BGB § 536 und Anleitung für ein lückenloses Lärmprotokoll samt Messung." name="description"/>
+<meta content="Lärmbelästigung Mietrecht, Lärmprotokoll Vorlage, Dezibel Tabelle Lautstärke, Ruhestörung Nachbarn, Zimmerlautstärke dB, Mietminderung Lärm, Aura Dezibel Pro, Schallpegelmesser" name="keywords"/>
+<meta content="Aura Appworks · Sebastian Piontek" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph für Social Media & Suchmaschinen -->
+<meta content="Lärmbelästigung im Mietrecht: Grenzwerte, Dezibel-Tabelle &amp; rechtssicheres Lärmprotokoll" property="og:title"/>
+<meta content="Gesetzliche Ruhezeiten, Dezibel-Grenzwerte bei Tag und Nacht und wie du ein gerichtsfestes Lärmprotokoll führst." property="og:description"/>
+<meta content="../Bilder-Fotos/Aura%20Dezibel.webp" property="og:image"/>
+<meta content="article" property="og:type"/>
+<meta content="https://sebastianpiontek.github.io/ratgeber/laermbelaestigung-dezibel.html" property="og:url"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Strukturierte Daten für Google (Schema.org) -->
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Startseite",
+              "item": "https://sebastianpiontek.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Ratgeber",
+              "item": "https://sebastianpiontek.github.io/ratgeber/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Lärmbelästigung im Mietrecht",
+              "item": "https://sebastianpiontek.github.io/ratgeber/laermbelaestigung-dezibel.html"
+            }
+          ]
+        },
+        {
+          "@type": "Article",
+          "headline": "Lärmbelästigung im Mietrecht: Grenzwerte, Dezibel-Tabelle & rechtssicheres Lärmprotokoll",
+          "description": "Ein fundierter Leitfaden zu Lärmpegeln, Ruhezeiten, Mietminderung und der Dokumentation per Lärmprotokoll.",
+          "author": {
+            "@type": "Person",
+            "name": "Sebastian Piontek",
+            "jobTitle": "Inhaber & Chefentwickler Aura Appworks"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Aura Appworks",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://sebastianpiontek.github.io/Bilder-Fotos/Aura-Appworks.webp"
+            }
+          },
+          "datePublished": "2026-11-18",
+          "dateModified": "2026-11-18",
+          "mainEntityOfPage": "https://sebastianpiontek.github.io/ratgeber/laermbelaestigung-dezibel.html"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Ab wie viel Dezibel gilt Lärm in der Wohnung als Ruhestörung?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tagsüber liegt die Grenze für Zimmerlautstärke bei etwa 35 bis 40 dB(A). Nachts (zwischen 22:00 und 06:00 Uhr) dürfen Geräusche in benachbarten Schlafräumen 25 bis 30 dB(A) nicht überschreiten."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Reicht ein normales Smartphone für ein Lärmprotokoll aus?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ja. Für die Dokumentation gegenüber dem Vermieter oder der Hausverwaltung liefert eine professionell kalibrierte Dezibel-App verlässliche Orientierungs- und Spitzenwerte. Wichtig ist die lückenlose Erfassung mit Datum, Uhrzeit, Art des Geräuschs und Zeugen."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Muss Kinderlärm im Mietshaus geduldet werden?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nach § 22 Abs. 1a Bundes-Immissionsschutzgesetz (BImSchG) ist üblicher Kinderlärm (Spielen, Lachen, Weinen von Babys) sozialadäquat und von Nachbarn grundsätzlich hinzunehmen. Regelmäßiges Trampeln zu Ruhezeiten sollte dennoch vermieden werden."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Wie viel Mietminderung steht mir bei dauerhafter Lärmbelästigung zu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Je nach Schwere des Mangels entscheiden Gerichte über Minderungsquoten zwischen 5 % (gelegentlicher Ruhestörung) bis zu 30 % oder mehr (massiver, unerträglicher Baulärm oder nächtlicher Clubbetrieb). Voraussetzung ist immer eine schriftliche Mängelanzeige samt Lärmprotokoll."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+<style>
+        :root {
+            --bg-black: #000000;
+            --surface-black: #070707;
+            --card-black: rgba(18, 18, 18, 0.75);
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #997A15;
+            --gold-gradient: linear-gradient(135deg, #F4E4A6 0%, #D4AF37 50%, #997A15 100%);
+            --text-main: #FFFFFF;
+            --text-body: #E0E0E0;
+            --text-muted: #A3A3A3;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-hover: rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-body);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gold-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-btn {
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold-primary);
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .breadcrumbs a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Article Header */
+        header.article-header {
+            margin-bottom: 40px;
+        }
+
+        .badge-category {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text-main);
+            margin-bottom: 18px;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Key Takeaways Box */
+        .summary-box {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 18, 0.7) 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 40px;
+        }
+
+        .summary-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .summary-box li {
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-body);
+        }
+
+        .summary-box li::before {
+            content: "✓";
+            color: var(--gold-primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Inhaltsverzeichnis */
+        .toc-card {
+            background: var(--surface-black);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 44px;
+        }
+
+        .toc-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .toc-list a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s, padding-left 0.2s;
+        }
+
+        .toc-list a:hover {
+            color: var(--gold-light);
+            padding-left: 4px;
+        }
+
+        /* Typography & Content Sections */
+        article section {
+            margin-bottom: 48px;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 36px 0 16px 0;
+            position: relative;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin: 24px 0 12px 0;
+        }
+
+        p {
+            margin-bottom: 16px;
+            color: var(--text-body);
+        }
+
+        strong {
+            color: var(--text-main);
+        }
+
+        /* Dezibel Tabelle */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 24px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            background: var(--surface-black);
+        }
+
+        table.decibel-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        table.decibel-table th {
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--gold-light);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        table.decibel-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table.decibel-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .db-badge {
+            display: inline-block;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .db-green {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .db-yellow {
+            background: rgba(241, 196, 15, 0.15);
+            color: #f1c40f;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+        }
+
+        .db-red {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        /* Callout / Hinweis Boxen */
+        .callout-box {
+            background: var(--card-black);
+            border-left: 3px solid var(--gold-primary);
+            padding: 18px 22px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+        }
+
+        .callout-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Muster-Lärmprotokoll */
+        .sample-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            margin: 16px 0;
+        }
+
+        .sample-table th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sample-table td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        /* Große App-Empfehlungsbox (Aura Dezibel Pro) */
+        .app-highlight-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(8, 8, 8, 0.95) 100%);
+            border: 1px solid var(--gold-primary);
+            border-radius: 14px;
+            padding: 28px;
+            margin: 48px 0;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .app-highlight-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            flex-shrink: 0;
+        }
+
+        .app-highlight-content {
+            flex: 1;
+        }
+
+        .app-highlight-content h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            color: var(--text-main);
+        }
+
+        .app-highlight-content p {
+            font-size: 0.92rem;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000000;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: background 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* FAQ Bereich */
+        .faq-card {
+            background: var(--surface-black);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .faq-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-card p {
+            margin-bottom: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--gold-primary);
+        }
+
+        @media (max-width: 720px) {
+            h1 {
+                font-size: 1.85rem;
+            }
+            .app-highlight-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .app-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</link></link></link><style>.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.network{max-width:880px;margin:18px auto 0}</style><link href="https://sebastianpiontek.github.io/hi/ratgeber/laermbelaestigung-dezibel.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/laermbelaestigung-dezibel.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/laermbelaestigung-dezibel.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/laermbelaestigung-dezibel.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +634,241 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/laermbelaestigung-dezibel.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/laermbelaestigung-dezibel.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/laermbelaestigung-dezibel.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/laermbelaestigung-dezibel.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">सभी 27 गाइड →</a></div></header><main><div class="crumb"><a href="../index.html">होम</a> › <a href="index.html">व्यावहारिक गाइड</a> › Aura डेसिबल Pro</div><span class="badge">व्यावहारिक गाइड · 100% Offline</span><h1>Aura डेसिबल Pro</h1><div class="box"><h3>मुख्य बातें</h3><ul><li>सटीक dB(A)/dB(C) साउंड मीटर, FFT स्पेक्ट्रम, माइक कैलिब्रेशन और PDF नॉइज़ लॉग।</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>विषय सूची</h3><ul><li><a href="#s1">1. मुख्य बातें</a></li><li><a href="#faq">2. अक्सर पूछे जाने वाले प्रश्न</a></li></ul></div><h2 id="s1">1. मुख्य बातें</h2><p>सटीक dB(A)/dB(C) साउंड मीटर, FFT स्पेक्ट्रम, माइक कैलिब्रेशन और PDF नॉइज़ लॉग।</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Dezibel.webp" alt="Aura डेसिबल Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura डेसिबल Pro</strong><p style="color:#a1a1aa;font-size:.9rem">सटीक dB(A)/dB(C) साउंड मीटर, FFT स्पेक्ट्रम, माइक कैलिब्रेशन और PDF नॉइज़ लॉग।</p></div></div><div class="btn-row"><a href="../apps/dezibel-pro.html" class="btn btn-gold">ऐप देखें →</a><a href="../index.html#apps" class="btn btn-outline">सभी ऐप्स</a></div></div><h2 id="faq">2. अक्सर पूछे जाने वाले प्रश्न</h2><details><summary>1. Aura डेसिबल Pro</summary><p>सटीक dB(A)/dB(C) साउंड मीटर, FFT स्पेक्ट्रम, माइक कैलिब्रेशन और PDF नॉइज़ लॉग।</p></details><details><summary>2. Aura डेसिबल Pro</summary><p>सटीक dB(A)/dB(C) साउंड मीटर, FFT स्पेक्ट्रम, माइक कैलिब्रेशन और PDF नॉइज़ लॉग।</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/laermbelaestigung-dezibel.html">DE</a> <a href="../../en/ratgeber/laermbelaestigung-dezibel.html">EN</a> <a href="../../es/ratgeber/laermbelaestigung-dezibel.html">ES</a> <a href="../../fr/ratgeber/laermbelaestigung-dezibel.html">FR</a> <a href="../../hi/ratgeber/laermbelaestigung-dezibel.html">HI</a> <a href="../../it/ratgeber/laermbelaestigung-dezibel.html">IT</a> <a href="../../ja/ratgeber/laermbelaestigung-dezibel.html">JA</a> <a href="../../ko/ratgeber/laermbelaestigung-dezibel.html">KO</a> <a href="../../pl/ratgeber/laermbelaestigung-dezibel.html">PL</a> <a href="../../pt/ratgeber/laermbelaestigung-dezibel.html">PT</a> <a href="../../ru/ratgeber/laermbelaestigung-dezibel.html">RU</a> <a href="../../tr/ratgeber/laermbelaestigung-dezibel.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/laermbelaestigung-dezibel.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<div class="container">
+<!-- Navigation -->
+<nav>
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span>AURA APPWORKS</span>
+</a>
+<div class="nav-links">
+<a class="nav-link" href="../index.html#apps">ऐप्स</a>
+<a class="nav-btn" href="../index.html">← मुखपृष्ठ पर</a>
+</div>
+</div>
+</nav>
+<!-- Breadcrumbs -->
+<div class="breadcrumbs">
+<a href="../index.html">होम पेज</a>><span>मार्गदर्शक</span>><span style="color: var(--gold-primary);">ध्वनि प्रदूषण एवं डेसीबल</span>
+</div>
+<!-- Artikel Kopf -->
+<header class="article-header">
+<span class="badge-category">किरायेदारी कानून और ध्वनिकी · गाइड</span>
+<h1>किरायेदारी कानून में शोर उपद्रव:<span class="gold-text">सीमा मान, डेसीबल तालिका और कानूनी रूप से अनुपालन शोर प्रोटोकॉल</span></h1>
+<div class="article-meta">
+<span>से<strong>सेबस्टियन पियोनटेक</strong>(ऑरा ऐपवर्क्स)</span>
+<span>•</span>
+<span>18 नवंबर, 2026 तक</span>
+<span>•</span>
+<span>पढ़ने का समय: लगभग. 6 मिनट</span>
+</div>
+</header>
+<!-- Key Takeaways Zusammenfassung -->
+<div class="summary-box">
+<h3>एक नज़र में सबसे महत्वपूर्ण बातें:</h3>
+<ul>
+<li><strong>कमरे की मात्रा:</strong>दिन के दौरान रहने वाले स्थानों में लगभग 35 से 40 डीबी(ए) और रात में अधिकतम 30 डीबी(ए) एक दिशानिर्देश के रूप में लागू होता है।</li>
+<li><strong>रात्रि विश्राम कानून द्वारा संरक्षित है:</strong>रात 10 बजे से रात 10 बजे के बीच शोर के ऐसे स्रोत शांत होने चाहिए जिनसे बचा जा सके। और सुबह 6 बजे</li>
+<li><strong>विश्वसनीयता मायने रखती है:</strong>जैसे शुद्ध कथन<em>"यह कल फिर से जोर से था"</em>अदालत में या मकान मालिक के पास पर्याप्त नहीं हैं।</li>
+<li><strong>एक संपूर्ण शोर लॉग</strong>चेतावनियों और किराए में कटौती के लिए तारीख, समय, माप और गवाहों के साथ एक अनिवार्य आवश्यकता है।</li>
+</ul>
+</div>
+<!-- Inhaltsverzeichnis -->
+<div class="toc-card">
+<h4>सामग्री तालिका</h4>
+<div class="toc-list">
+<a href="#definition">1. क़ानूनी तौर पर शांति भंग करना किसे माना जाता है?</a>
+<a href="#tabelle">2. आधिकारिक डेसीबल तालिका: कितनी तेज़ है?</a>
+<a href="#ruhezeiten">3. वैधानिक विश्राम समय (दिन, रात एवं सार्वजनिक अवकाश)</a>
+<a href="#dulden">4. आपको क्या सहन करना होगा - और क्या नहीं?</a>
+<a href="#protokoll">5. चरण-दर-चरण: कोर्ट-प्रूफ शोर लॉग कैसे रखें</a>
+<a href="#mietminderung">6. किराया कटौती का दावा करें (§ 536 बीजीबी)</a>
+<a href="#app-loesung">7. समाधान: स्मार्टफोन और पीडीएफ निर्यात के माध्यम से ध्वनिक माप</a>
+<a href="#faq">8. अक्सर पूछे जाने वाले प्रश्न (FAQ)</a>
+</div>
+</div>
+<!-- Hauptinhalt -->
+<article>
+<!-- Sektion 1 -->
+<section id="definition">
+<h2>1. क़ानूनी तौर पर शांति भंग करना किसे माना जाता है?</h2>
+<p>जर्मन किरायेदारी कानून के तहत मकान मालिकों को इसका अनुपालन करना आवश्यक है<strong>§ 535 नागरिक संहिता (बीजीबी)</strong>किरायेदार को अनुबंध के अनुसार उपयोग के लिए उपयुक्त स्थिति में अपार्टमेंट प्रदान करना और उसका रखरखाव करना। लगातार, अनुचित शोर एक महत्वपूर्ण दोष का प्रतिनिधित्व करता है।</p>
+<p>रोजमर्रा के कानूनी जीवन में, लगभग हर चीज की अवधारणा के इर्द-गिर्द घूमती है<strong>कमरे का आयतन</strong>. कमरे की मात्रा का मतलब पूर्ण शांति नहीं है, बल्कि यह है कि आपके अपने अपार्टमेंट के बाहर (ऊपर, नीचे या अगले दरवाजे से पड़ोसी का) शोर शायद ही या केवल नगण्य रूप से ध्यान देने योग्य होना चाहिए।</p>
+<div class="callout-box">
+<p><strong>जानकर अच्छा लगा:</strong>द<em>शोर से सुरक्षा के लिए तकनीकी निर्देश (टीए शोर)</em>अक्सर अदालतों के लिए एक दिशानिर्देश के रूप में कार्य करता है। सामान्य आवासीय क्षेत्रों में, दिन के दौरान बाहरी सीमा मान लागू होते हैं<strong>50डीबी(ए)</strong>और रात से<strong>35डीबी(ए)</strong>. पड़ोसी अपार्टमेंट के इंटीरियर में, सीमा मान काफ़ी कम हैं।</p>
+</div>
+</section>
+<!-- Sektion 2: Dezibel-Tabelle -->
+<section id="tabelle">
+<h2>2. आधिकारिक डेसीबल तालिका: कितनी तेज़ है?</h2>
+<p>चूँकि मानव कान आयतन को रैखिक रूप से नहीं, बल्कि लघुगणकीय रूप से अनुभव करता है, इसका अर्थ है वृद्धि<strong>10 डीबी पहले से ही ऐसा लगता है जैसे वॉल्यूम दोगुना हो गया है</strong>. यह अवलोकन मापे गए मानों को सही ढंग से वर्गीकृत करने में मदद करता है:</p>
+<div class="table-wrapper">
+<table class="decibel-table">
+<thead>
+<tr>
+<th>ध्वनि स्तर</th>
+<th>वर्गीकरण</th>
+<th>रोजमर्रा की जिंदगी में शोर का विशिष्ट स्रोत</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="db-badge db-green">10 - 20 डीबी(ए)</span></td>
+<td>बमुश्किल सुनाई देता है</td>
+<td>जंगल में पत्तों की सरसराहट, इंसान की सांसें, कलाई घड़ी की टिक-टिक</td>
+</tr>
+<tr>
+<td><span class="db-badge db-green">30 - 40 डीबी(ए)</span></td>
+<td>बहुत शांत</td>
+<td>रात में फुसफुसाती, शांत आवासीय सड़क,<strong>कानूनी कक्ष की मात्रा</strong></td>
+</tr>
+<tr>
+<td><span class="db-badge db-green">50 - 60 डीबी(ए)</span></td>
+<td>मध्यम तेज़</td>
+<td>सामान्य बातचीत, शांत पृष्ठभूमि संगीत, रेफ्रिजरेटर की गुनगुनाहट</td>
+</tr>
+<tr>
+<td><span class="db-badge db-yellow">70 - 80 डीबी(ए)</span></td>
+<td>तनावपूर्ण</td>
+<td>वैक्यूम क्लीनर 1 मीटर दूर, तेज़ टीवी, भारी ट्रैफ़िक</td>
+</tr>
+<tr>
+<td><span class="db-badge db-red">85डीबी(ए)</span></td>
+<td>गंभीर सीमा</td>
+<td><strong>कार्यस्थल में कानूनी सुनवाई सुरक्षा सीमाएँ</strong>(स्थायी क्षति का जोखिम)</td>
+</tr>
+<tr>
+<td><span class="db-badge db-red">90 - 100 डीबी(ए)</span></td>
+<td>स्वास्थ्य के लिए हानिकारक</td>
+<td>पेट्रोल लॉन घास काटने की मशीन, प्रभाव ड्रिल, पूर्ण लोड पर स्टीरियो सिस्टम</td>
+</tr>
+<tr>
+<td><span class="db-badge db-red">110 - 130 डीबी(ए)</span></td>
+<td>तीव्र दर्द की सीमा</td>
+<td>जैकहैमर, पास में सायरन, जेट विमान</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Sektion 3: Ruhezeiten -->
+<section id="ruhezeiten">
+<h2>3. वैधानिक विश्राम समय (दिन, रात एवं सार्वजनिक अवकाश)</h2>
+<p>जर्मनी में, आराम की अवधि संघीय और राज्य प्रदूषण नियंत्रण कानूनों के साथ-साथ नगरपालिका अध्यादेशों और किराये के समझौतों द्वारा निर्धारित की जाती है:</p>
+<p><strong>वैधानिक शांत समय (रात 10 बजे से सुबह 6 बजे तक):</strong><br/>इस दौरान कमरे का वॉल्यूम कम रखने का सख्त नियम है। ड्रिलिंग, हथौड़ा मारना, तेज संगीत या तेज आवाज में वॉशिंग मशीन स्पिन चक्र जैसी गतिविधियों की अनुमति नहीं है (प्रशासनिक अपराध अधिनियम - ओडब्ल्यूआईजी की धारा 117)।</p>
+<p><strong>रविवार और सार्वजनिक अवकाश:</strong><br/>रविवार और सार्वजनिक छुट्टियाँ पूरे दिन सुरक्षित रहती हैं। इन दिनों विशिष्ट बागवानी और DIY कार्य (लॉनमोवर, सर्कुलर आरी, लीफ वैक्यूम) सख्त वर्जित हैं।</p>
+<p><strong>दोपहर के भोजन का समय (आमतौर पर दोपहर 1:00 बजे से 3:00 बजे तक):</strong><br/>अब राष्ट्रव्यापी वैधानिक लंच ब्रेक नहीं है। हालाँकि, यह लगभग सभी में है<strong>मकान किराये के अनुबंध के लिए नियम</strong>मजबूती से जुड़ा हुआ है और इसलिए घर के सभी निवासियों के लिए बाध्यकारी है।</p>
+</section>
+<!-- Sektion 4: Was dulden / was nicht -->
+<section id="dulden">
+<h2>4. आपको क्या सहन करना होगा - और क्या नहीं?</h2>
+<p>परेशान करने वाला हर शोर कानूनी तौर पर शिकायत का कारण नहीं है। मामला कानून स्पष्ट भेद करता है:</p>
+<h3>आपको आमतौर पर इसे स्वीकार करना होगा:</h3>
+<ul>
+<li><strong>बच्चों का शोर:</strong>धारा 22 पैराग्राफ 1ए बीआईएमएससीएचजी के अनुसार, शिशुओं और छोटे बच्चों का रोना, हंसना और सामान्य खेलना सामाजिक रूप से उचित माना जाता है न कि पर्यावरणीय प्रभाव।</li>
+<li><strong>रोजमर्रा की जिंदगी का शोर:</strong>रात 10 बजे के बाद भी कभी-कभी नहाना या स्नान करना। (लगभग 30 मिनट तक), चुपचाप चलना, दरवाजे बंद करना।</li>
+<li><strong>अस्थायी नवीनीकरण कार्य:</strong>दिन के दौरान शिल्प कार्य को समय पर नोटिस देकर सहन किया जाना चाहिए (लेकिन इससे आपको किराए में अस्थायी कटौती का अधिकार मिल सकता है)।</li>
+</ul>
+<h3>आपको इसे किसी भी हालत में बर्दाश्त नहीं करना है:</h3>
+<ul>
+<li>रात 10 बजे के बाद नियमित तेज़ आवाज़ वाली पार्टियाँ और बास।</li>
+<li>उचित समय के अलावा दिन में कई घंटों तक संगीत बजाना या वाद्ययंत्रों का अभ्यास करना।</li>
+<li>लगातार, लगातार कुत्ते का भौंकना (एक बार में 10-15 मिनट से अधिक या प्रति दिन 30 मिनट से अधिक)।</li>
+<li>आधी रात या रविवार को DIY शोर।</li>
+</ul>
+</section>
+<!-- Sektion 5: Lärmprotokoll führen -->
+<section id="protokoll">
+<h2>5. चरण-दर-चरण: कोर्ट-प्रूफ शोर लॉग कैसे रखें</h2>
+<p>यदि पड़ोसी के साथ बातचीत असफल हो तो a<strong>सटीक शोर लॉग</strong>सबसे महत्वपूर्ण कुंजी. न्यायालयों को कम से कम विस्तृत और समझने योग्य दस्तावेज़ीकरण की आवश्यकता होती है<strong>दो से चार सप्ताह</strong>.</p>
+<p>एक पूर्ण प्रोटोकॉल में निम्नलिखित जानकारी होनी चाहिए:</p>
+<div class="table-wrapper">
+<table class="sample-table">
+<thead>
+<tr>
+<th>दिनांक</th>
+<th>समय (से - तक)</th>
+<th>सटीक प्रकार का शोर</th>
+<th>मापा गया डीबी मान</th>
+<th>गवाह/सबूत</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14.11.2026</td>
+<td>रात्रि 11:15 बजे - 1:45 पूर्वाह्न</td>
+<td>तेज़ बास और तेज़ संगीत (दाईं ओर तीसरी मंजिल)</td>
+<td>58 डीबी(ए) शिखर / 48 डीबी(ए) कट</td>
+<td>सुश्री एम. (पड़ोसी), पीडीएफ माप रिपोर्ट</td>
+</tr>
+<tr>
+<td>16.11.2026</td>
+<td>02:20 – 03:00</td>
+<td>सीढ़ियों पर पीटना और चीखना</td>
+<td>64 डीबी(ए) शिखर</td>
+<td>समय के साथ जीवनसाथी का फोटो स्टाम्प</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="callout-box">
+<p><strong>व्यावहारिक युक्ति:</strong>इन्हें भी हमेशा लिख लें<em>व्यक्तिपरक हानि</em>(उदाहरण के लिए "नींद से जागना", "गृह कार्यालय में केंद्रित कार्य असंभव")। प्रभाव जितना अधिक ठोस होगा, कानूनी मूल्यांकन में प्रोटोकॉल का महत्व उतना ही अधिक होगा।</p>
+</div>
+</section>
+<!-- Sektion 6: Mietminderung -->
+<section id="mietminderung">
+<h2>6. किराया कटौती का दावा करें (§ 536 बीजीबी)</h2>
+<p>यदि महत्वपूर्ण शोर उपद्रव है, तो किरायेदार को इसका अनुपालन करना होगा<strong>§ 536 बीजीबी</strong>किराया कम करने का अधिकार. हमेशा संरचित तरीके से आगे बढ़ें:</p>
+<ol style="padding-left: 20px; margin-bottom: 16px;">
+<li style="margin-bottom: 8px;"><strong>समय सीमा के साथ दोषों की अधिसूचना:</strong>शोर के बारे में अपने मकान मालिक को लिखित रूप में सूचित करें, अपनी शोर रिपोर्ट संलग्न करें और उन्मूलन के लिए एक उचित समय सीमा निर्धारित करें (उदाहरण के लिए 10 से 14 दिन)।</li>
+<li style="margin-bottom: 8px;"><strong>किराए का भुगतान इस शर्त पर करें:</strong>घोषणा करें कि आप केवल भविष्य का किराया अदा करेंगे<em>"आंशिक पुनर्भुगतान के अधीन"</em>हस्तांतरित. इस तरह आप भुगतान में चूक नहीं करेंगे.</li>
+<li><strong>कमी दर निर्धारित करें:</strong>मात्रा अलग-अलग मामले पर निर्भर करती है (कभी-कभी शोर लगभग 5-10%, भारी निरंतर शोर या नींद की कमी 20-30%)। यदि संदेह हो, तो किरायेदार संघ या विशेषज्ञ वकील से परामर्श लें।</li>
+</ol>
+</section>
+<!-- Sektion 7: App-Lösung -->
+<section id="app-loesung">
+<h2>7. समाधान: स्मार्टफोन और पीडीएफ निर्यात के माध्यम से ध्वनिक माप</h2>
+<p>शोर-शराबे से जुड़े विवादों में सबसे बड़ी समस्या अक्सर संदेह की होती है:<em>"क्या यह सचमुच इतना तेज़ था या आप इसकी केवल कल्पना कर रहे हैं?"</em>मापे गए मूल्यों के बिना, एक कथन तुरंत एक दूसरे के विरुद्ध खड़ा हो जाता है।</p>
+<p>एक आधुनिक एंड्रॉइड स्मार्टफोन और पेशेवर रूप से कैलिब्रेटेड ध्वनि स्तर ऐप के साथ, आप निष्पक्ष रूप से स्तर साबित कर सकते हैं। हमारे पास बिल्कुल यही है<strong>ऑरा डेसिबल प्रो</strong>विकसित.</p>
+<!-- App Highlight Box -->
+<div class="app-highlight-card">
+<img alt="Aura Dezibel Pro App Icon" class="app-highlight-icon" src="../../Bilder-Fotos/Aura%20Dezibel.webp"/>
+<div class="app-highlight-content">
+<h3>ऑरा डेसिबल प्रो - आपके स्मार्टफोन के लिए ध्वनि स्तर मीटर</h3>
+<p>डीबी(ए) मानक के अनुसार 20 से 130 डीबी तक सटीक शोर माप। 60-सेकंड लेवल कर्व के साथ, अपरिवर्तनीय जीपीएस और टाइम स्टैम्प सहित फोटो साक्ष्य के साथ-साथ जमींदारों और संपत्ति प्रबंधन कंपनियों के लिए आधिकारिक पीडीएफ निर्यात के साथ एक एकीकृत शोर डायरी। बिना किसी ऑडियो रिकॉर्डिंग के 100% स्थानीय।</p>
+<div class="app-buttons">
+<a class="btn-gold" href="../apps/dezibel-pro.html">ऐप विवरण देखें →</a>
+<a class="btn-outline" href="https://play.google.com/store/apps/details?id=de.auraappworks.dezibel" rel="noopener noreferrer" target="_blank">Google Play Store में खोलें ↗</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Sektion 8: FAQ -->
+<section id="faq">
+<h2>8. अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+<div class="faq-card">
+<h4>अपार्टमेंट में किस डेसिबल स्तर के शोर को शांति में बाधा माना जाता है?</h4>
+<p>दिन के दौरान, कमरे के शोर की सीमा लगभग 35 से 40 डीबी(ए) है। रात में (रात 10 बजे से सुबह 6 बजे के बीच) पड़ोसी शयनकक्ष में शोर 25 से 30 डीबी (ए) से अधिक नहीं होना चाहिए।</p>
+</div>
+<div class="faq-card">
+<h4>क्या एक सामान्य स्मार्टफोन शोर रिपोर्ट के लिए पर्याप्त है?</h4>
+<p>हाँ. एक पेशेवर रूप से कैलिब्रेटेड डेसीबल ऐप मकान मालिक या संपत्ति प्रबंधन के लिए दस्तावेज़ीकरण के लिए विश्वसनीय अभिविन्यास और चरम मूल्य प्रदान करता है। तारीख, समय, शोर के प्रकार और गवाहों का पूरा रिकॉर्ड होना जरूरी है।</p>
+</div>
+<div class="faq-card">
+<h4>क्या किसी अपार्टमेंट बिल्डिंग में बच्चों का शोर सहन करना पड़ता है?</h4>
+<p>संघीय उत्सर्जन नियंत्रण अधिनियम (बीआईएमएसएचजी) की धारा 22 पैराग्राफ 1ए के अनुसार, सामान्य बच्चों का शोर (बच्चों का खेलना, हंसना, रोना) सामाजिक रूप से उचित है और पड़ोसियों के लिए आम तौर पर स्वीकार्य है। हालाँकि, आराम के समय नियमित रूप से रौंदने से बचना चाहिए।</p>
+</div>
+<div class="faq-card">
+<h4>यदि लगातार ध्वनि प्रदूषण हो तो मैं किराए में कितनी कटौती का हकदार हूं?</h4>
+<p>दोष की गंभीरता के आधार पर, अदालतें 5% (कभी-कभार शांति भंग होने) से लेकर 30% या अधिक (बड़े पैमाने पर, असहनीय निर्माण शोर या रात के समय क्लब गतिविधि) तक की कटौती दरों पर निर्णय लेती हैं। एक शर्त हमेशा शोर रिपोर्ट सहित दोषों की एक लिखित रिपोर्ट होती है।</p>
+</div>
+</section>
+</article>
+<!-- Footer -->
+<footer><div class="footer-bottom-bar"><p>© 2027 ऑरा ऐपवर्क्स · सेबेस्टियन पियोनटेक। सर्वाधिकार सुरक्षित।</p><p class="footer-links"><a href="../../impressum.html">छाप</a><a href="../../datenschutz.html">डेटा सुरक्षा</a><a href="../../nutzungsbedingungen.html">उपयोग की शर्तें</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">ऑरा ऐपवर्क्स NoCloud PDF और NoCloud Studio सहित सभी प्लेटफार्मों के लिए छत्र ब्रांड है। गाइड और एंड्रॉइड एप्लिकेशन ऑरा ऐपवर्क्स की कॉपीराइट पेशकश हैं।</p><p class="footer-network-names">नोक्लाउड पीडीएफ · नोक्लाउड स्टूडियो</p></div></footer>
+</div>
+</body>
+</html>

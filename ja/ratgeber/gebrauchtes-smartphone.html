@@ -1,4 +1,159 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 端末情報＆ハードウェア診断 Pro — 実用ガイド | Aura Appworks</title><meta name="description" content="画面Hz・OLED焼き付き・タッチパネル・バッテリー・各種センサー・Widevine DRMを徹底診断。" /><link href="https://sebastianpiontek.github.io/ja/ratgeber/gebrauchtes-smartphone.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>中古スマホ購入の10項目チェックリスト | Aura アプリワークスガイド</title>
+<meta content="Gebrauchtes Android-Smartphone sicher prüfen: Akku-Zustand, Display-Hz, Touchscreen, Sensoren, Kameras &amp; Sperren testen – die komplette 10-Punkte-Checkliste." name="description"/>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ja/ratgeber/gebrauchtes-smartphone.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/gebrauchtes-smartphone.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/gebrauchtes-smartphone.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/gebrauchtes-smartphone.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +166,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/gebrauchtes-smartphone.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/gebrauchtes-smartphone.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/gebrauchtes-smartphone.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/gebrauchtes-smartphone.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">全27件のガイド →</a></div></header><main><div class="crumb"><a href="../index.html">ホーム</a> › <a href="index.html">実用ガイド</a> › Aura 端末情報＆ハードウェア診断 Pro</div><span class="badge">実用ガイド · 100% Offline</span><h1>Aura 端末情報＆ハードウェア診断 Pro</h1><div class="box"><h3>重要ポイント</h3><ul><li>画面Hz・OLED焼き付き・タッチパネル・バッテリー・各種センサー・Widevine DRMを徹底診断。</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>目次</h3><ul><li><a href="#s1">1. 重要ポイント</a></li><li><a href="#faq">2. よくある質問</a></li></ul></div><h2 id="s1">1. 重要ポイント</h2><p>画面Hz・OLED焼き付き・タッチパネル・バッテリー・各種センサー・Widevine DRMを徹底診断。</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp" alt="Aura 端末情報＆ハードウェア診断 Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura 端末情報＆ハードウェア診断 Pro</strong><p style="color:#a1a1aa;font-size:.9rem">画面Hz・OLED焼き付き・タッチパネル・バッテリー・各種センサー・Widevine DRMを徹底診断。</p></div></div><div class="btn-row"><a href="../apps/device-info.html" class="btn btn-gold">アプリを見る →</a><a href="../index.html#apps" class="btn btn-outline">全アプリ</a></div></div><h2 id="faq">2. よくある質問</h2><details><summary>1. Aura 端末情報＆ハードウェア診断 Pro</summary><p>画面Hz・OLED焼き付き・タッチパネル・バッテリー・各種センサー・Widevine DRMを徹底診断。</p></details><details><summary>2. Aura 端末情報＆ハードウェア診断 Pro</summary><p>画面Hz・OLED焼き付き・タッチパネル・バッテリー・各種センサー・Widevine DRMを徹底診断。</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/gebrauchtes-smartphone.html">DE</a> <a href="../../en/ratgeber/gebrauchtes-smartphone.html">EN</a> <a href="../../es/ratgeber/gebrauchtes-smartphone.html">ES</a> <a href="../../fr/ratgeber/gebrauchtes-smartphone.html">FR</a> <a href="../../hi/ratgeber/gebrauchtes-smartphone.html">HI</a> <a href="../../it/ratgeber/gebrauchtes-smartphone.html">IT</a> <a href="../../ja/ratgeber/gebrauchtes-smartphone.html">JA</a> <a href="../../ko/ratgeber/gebrauchtes-smartphone.html">KO</a> <a href="../../pl/ratgeber/gebrauchtes-smartphone.html">PL</a> <a href="../../pt/ratgeber/gebrauchtes-smartphone.html">PT</a> <a href="../../ru/ratgeber/gebrauchtes-smartphone.html">RU</a> <a href="../../tr/ratgeber/gebrauchtes-smartphone.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/gebrauchtes-smartphone.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">アプリ</a>
+<a href="../index.html">← ホームページへ</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">ホームページ</a>><a href="index.html">ガイド</a>> 中古スマホを買う</div>
+<span class="badge">ハードウェアと購入に関するアドバイス・ガイド</span>
+<h1>中古スマートフォンの購入: 高価で悪質な購入を避けるための 10 のチェックリスト</h1>
+<div class="meta">から<strong>セバスチャン・ピオンテック</strong>（Aura Appworks） • 現時点：2026 年 11 月 29 日 • 読了時間：約 30 分5分</div>
+<div class="box">
+<h3>最も重要なことは次のとおりです。</h3>
+<ul>
+<li><strong>ハウジングだけを見るのではなく、</strong>光沢のあるディスプレイは、消耗したバッテリーや欠陥のあるセンサーについては何も言いません。</li>
+<li><strong>ディスプレイとタッチスクリーンを確認してください:</strong>白/グレーの表面に OLED の焼き付きがないか確認し、指を使ってタッチスクリーンの各隅を剥がします。</li>
+<li><strong>禁止を直ちに除外します。</strong>お支払い前に、Google アカウント禁止 (FRP)、SIM ロック、または IMEI の盗難がないか確認してください。</li>
+<li><strong>現場での客観的なハードウェアテスト:</strong>ローカル診断アプリを使用すると、すべてのセンサー、スピーカー、カメラを 2 分以内にチェックできます。</li>
+</ul>
+</div>
+<div class="toc">
+<h4>目次</h4>
+<ol>
+<li><a href="#sperren">1. アカウント ロックアウト (FRP)、IMEI、所有権の証明</a></li>
+<li><a href="#display">2. ディスプレイ品質、ヘルツ数、タッチスクリーンテスト</a></li>
+<li><a href="#akku">3. バッテリーの状態と充電ソケットを確認します</a></li>
+<li><a href="#checkliste">4. 10 項目の完全な引き継ぎチェックリスト</a></li>
+<li><a href="#app">5. 解決策: 現場でのハードウェア診断と PDF テスト レポート</a></li>
+<li><a href="#faq">6. よくある質問（FAQ）</a></li>
+</ol>
+</div>
+<h2 id="sperren">1. アカウント ロックアウト (FRP)、IMEI、所有権の証明</h2>
+<p>中古品を購入する際に最も高価な間違いは、前の所有者の Google アカウントにまだリンクされているスマートフォンです。後でデバイスをリセットすると、これが有効になります<strong>ファクトリーリセット保護 (FRP)</strong>– 古いパスワードがないとスマートフォンをセットアップできなくなります。</p>
+<p><strong>重要:</strong>引き渡すときは、販売者の立会いの下でデバイスを工場出荷時の設定に完全にリセットしてもらい、アカウントの問い合わせなしで自分の WLAN が接続できるかどうかをスタート アシスタントで確認してください。また、次のように入力します<code>*#06#</code>電話アプリに入力し、表示されたものを比較します<strong>IMEI番号</strong>パッケージまたは請求書と一緒に。</p>
+<h2 id="display">2. ディスプレイ品質、ヘルツ数、タッチスクリーンテスト</h2>
+<p>OLED スクリーンは非常にコントラストが高いですが、古いデバイスではいわゆる<em>焼き付き</em>ステータスバーまたはキーボード領域。真っ白と濃いグレーのテスト画像を最大の明るさで開き、影の画像を即座に識別します。</p>
+<p>さらに、専門家以外のディスプレイ修理後には、120 Hz ではなく 60 Hz しか処理できない、または端のタッチにスムーズに反応しない安価な模造パネルが取り付けられることがよくあります。</p>
+<h2 id="akku">3. バッテリーの状態と充電ソケットを確認します</h2>
+<p>スマートフォンのバッテリーは、500 ～ 800 回の充電サイクル後に著しく容量が減少します。現場で自分の充電ケーブルまたはモバイルバッテリーを簡単に接続します。USB-C プラグがぐらついたり、少し動くと充電プロセスが停止したりする場合は、充電ソケットが汚れているか磨耗しています。</p>
+<h2 id="checkliste">4. 10 項目の完全な引き継ぎチェックリスト</h2>
+<table>
+<thead>
+<tr>
+<th>いいえ。</th>
+<th>チェックポイント</th>
+<th>注意すべきこと</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>IMEIとビル</td><td>本当<code>*#06#</code>購入時のレシートと一致しますか？</td></tr>
+<tr><td><strong>2</strong></td><td>アカウント ロックアウト (FRP)</td><td>すべての Google/メーカー アカウントがサイトからログアウトされましたか?</td></tr>
+<tr><td><strong>3</strong></td><td>OLEDディスプレイ</td><td>ピクセル欠陥、変色、焼き付きは見られませんか?</td></tr>
+<tr><td><strong>4</strong></td><td>タッチスクリーングリッド</td><td>ディスプレイは四隅すべてにシームレスに反応しますか?</td></tr>
+<tr><td><strong>5</strong></td><td>バッテリーと温度</td><td>デバイスは過度の熱を発生させることなく安定して充電されていますか?</td></tr>
+<tr><td><strong>6</strong></td><td>メイン＆フロントカメラ</td><td>オートフォーカスでピントが合いますか？レンズに傷はありませんか？</td></tr>
+<tr><td><strong>7</strong></td><td>スピーカーとマイク</td><td>音楽や音声録音は傷がなくクリアに聞こえますか?</td></tr>
+<tr><td><strong>8</strong></td><td>センサーと指紋</td><td>ジャイロスコープ、近接センサー、生体認証は機能しますか?</td></tr>
+<tr><td><strong>9</strong></td><td>WiFi、Bluetooth、GPS</td><td>デバイスは衛星と WiFi ネットワークをすぐに見つけますか?</td></tr>
+<tr><td><strong>10</strong></td><td>物理ボタン</td><td>電源ボタンと音量ボタンには明確な圧力ポイントがありますか?</td></tr>
+</tbody>
+</table>
+<h2 id="app">5. 解決策: 現場でのハードウェア診断と PDF テスト レポート</h2>
+<p>販売員の前で 10 種類のメニューを苦労して検索する代わりに、インターネット接続なしで、単一のローカル アプリですべてのセンサー、タッチスクリーン、表示周波数、バッテリーの状態を確認できます。</p>
+<div class="app-card">
+<img alt="Aura Geräte-Info &amp; Hardware-Check Pro Icon" src="../../Bilder-Fotos/AURA-DEVICE-INFO-PHONECHECK.webp"/>
+<div class="app-card-body">
+<h3>Aura デバイス情報 & ハードウェア チェック プロ</h3>
+<p>Android スマートフォンの包括的なハードウェア診断。ディスプレイの周波数、バッテリーの状態、すべてのセンサー、タッチスクリーン ゾーン、および Widevine レベルを確認します。これには、PDF エクスポートとしての中古購入テスト レポートが含まれます。クラウドなしの 100% ローカル。</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/device-info.html">アプリの詳細を見る→</a>
+<a class="btn btn-outline" href="../index.html#apps">すべてのアプリを表示</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. よくある質問（FAQ）</h2>
+<div class="faq-item">
+<h4>中古スマートフォンのバッテリー残量はどのくらいあるべきですか?</h4>
+<p>1 ～ 2 年前のスマートフォンの場合、残容量が 85% ～ 92% あるのが適切な値です。容量が 80% を大幅に下回っている場合は、バッテリーの交換費用を購入価格から差し引く必要があります。</p>
+</div>
+<div class="faq-item">
+<h4>中古品を購入する場合、水による損傷をどのように認識すればよいですか?</h4>
+<p>SIM カード トレイを引き出し、懐中電灯で照らします。多くのメーカーはそこに小さな白い水分インジケーターを取り付けています - それが赤またはピンク色に変わった場合、デバイスは液体と接触しました。</p>
+</div>
+<div class="faq-item">
+<h4>Widevine レベルが重要なのはなぜですか?</h4>
+<p>スマートフォンの場合、ストリーミング サービスではフル HD または 4K の映画のみが表示されます。<strong>ワイドバイン L1</strong>サポートされました。一部のインポート デバイスまたは不正なシステム アップデートの場合は、 Widevine L3 のみが利用可能です。</p>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek。無断転載を禁じます。</p><p class="footer-links"><a href="../../impressum.html">インプリント</a><a href="../../datenschutz.html">データ保護</a><a href="../../nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks は、NoCloud PDF や NoCloud Studio を含むすべてのプラットフォームの包括的なブランドです。ガイドと Android アプリケーションは、Aura Appworks が著作権で保護した製品です。</p><p class="footer-network-names">NoCloud PDF・NoCloud スタジオ</p></div></footer>
+</body>
+</html>

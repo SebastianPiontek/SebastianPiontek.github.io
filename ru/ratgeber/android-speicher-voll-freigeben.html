@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Clean & Space — Руководства | Aura Appworks</title><meta name="description" content="Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото." /><link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Память Android заполнена? Находите спрятанные пожиратели места и безопасно дублируйте фотографии | Руководство по работе с приложениями Aura</title>
+<meta content="Warum sogenannte RAM-Booster oft schaden und wie du auf Android echte Speicherfresser (Messenger-Videos, alte APKs, Downloads &amp; Foto-Duplikate) sicher und offline freigibst." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Android-Speicher voll? Versteckte Platzfresser & doppelte Fotos sicher finden",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/android-speicher-voll-freigeben.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/android-speicher-voll-freigeben.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,103 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/android-speicher-voll-freigeben.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/android-speicher-voll-freigeben.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/android-speicher-voll-freigeben.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Все 27 руководств →</a></div></header><main><div class="crumb"><a href="../index.html">Главная</a> › <a href="index.html">Руководства</a> › Aura Clean & Space</div><span class="badge">Руководства · 100% Offline</span><h1>Aura Clean & Space</h1><div class="box"><h3>Главное кратко</h3><ul><li>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Содержание</h3><ul><li><a href="#s1">1. Главное кратко</a></li><li><a href="#faq">2. Частые вопросы</a></li></ul></div><h2 id="s1">1. Главное кратко</h2><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Clean%20und%20Space.webp" alt="Aura Clean & Space" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Clean & Space</strong><p style="color:#a1a1aa;font-size:.9rem">Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></div></div><div class="btn-row"><a href="../apps/clean-space.html" class="btn btn-gold">Открыть приложение →</a><a href="../index.html#apps" class="btn btn-outline">Все приложения</a></div></div><h2 id="faq">2. Частые вопросы</h2><details><summary>1. Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details><details><summary>2. Aura Clean & Space</summary><p>Честная очистка памяти с картой Treemap, поиском дубликатов и свайп-галереей фото.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/android-speicher-voll-freigeben.html">DE</a> <a href="../../en/ratgeber/android-speicher-voll-freigeben.html">EN</a> <a href="../../es/ratgeber/android-speicher-voll-freigeben.html">ES</a> <a href="../../fr/ratgeber/android-speicher-voll-freigeben.html">FR</a> <a href="../../hi/ratgeber/android-speicher-voll-freigeben.html">HI</a> <a href="../../it/ratgeber/android-speicher-voll-freigeben.html">IT</a> <a href="../../ja/ratgeber/android-speicher-voll-freigeben.html">JA</a> <a href="../../ko/ratgeber/android-speicher-voll-freigeben.html">KO</a> <a href="../../pl/ratgeber/android-speicher-voll-freigeben.html">PL</a> <a href="../../pt/ratgeber/android-speicher-voll-freigeben.html">PT</a> <a href="../../ru/ratgeber/android-speicher-voll-freigeben.html">RU</a> <a href="../../tr/ratgeber/android-speicher-voll-freigeben.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/android-speicher-voll-freigeben.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Приложения</a>
+<a href="../index.html">← На главную</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Домашняя страница</a>><a href="index.html">Руководство</a>> Освободите хранилище Android</div>
+<span class="badge">Система и хранилище · Руководство</span>
+<h1>Память Android заполнена? Находите скрытые мусорщики и безопасно дублируйте фотографии</h1>
+<div class="meta">От<strong>Себастьян Пионтек</strong>(Aura Appworks) • По состоянию: 29 ноября 2026 г. • Время чтения: прибл. 5 минут</div>
+<div class="box">
+<h3>Краткий обзор самого важного:</h3>
+<ul>
+<li><strong>Держитесь подальше от «усилителей оперативной памяти»:</strong>Приложения, которые предположительно опустошают оперативную память или охлаждают процессор, на самом деле расходуют заряд батареи и нарушают управление памятью Android.</li>
+<li><strong>Настоящие пожиратели памяти:</strong>Большую часть времени пересылаемые видео в мессенджерах блокируют старые<code>.apk</code>-Установочные файлы, забытые загрузки и взрывные фотографии объемом в десятки гигабайт.</li>
+<li><strong>Удалить визуально, а не вслепую:</strong>Карта тайлов хранилища (деревовидная карта) и сравнение дубликатов сразу покажут вам, какие файлы действительно занимают место.</li>
+<li><strong>100% локально, без загрузки в облако:</strong>Пока вы убираете, ваши фотографии, голосовые сообщения и документы остаются на вашем смартфоне полностью конфиденциальными.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Оглавление</h4>
+<ol>
+<li><a href="#mythos">1. Почему «Turbo Cleaner» и RAM Booster вредят Android</a></li>
+<li><a href="#platzfresser">2. 5 самых больших затрат памяти на смартфонах Android</a></li>
+<li><a href="#duplikate">3. Отсортируйте повторяющиеся фотографии и серии фотографий с помощью жеста смахивания.</a></li>
+<li><a href="#sicherheit">4. Безопасная очистка: что можно безопасно удалить</a></li>
+<li><a href="#app">5. Решение: хранение спидометра, древовидной карты, дублированного радара и галереи.</a></li>
+<li><a href="#faq">6. Часто задаваемые вопросы (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="mythos">1. Почему «Turbo Cleaner» и RAM Booster вредят Android</h2>
+<p>Многие старые приложения для очистки обещают «больше оперативной памяти» или «охлаждение процессора» одним нажатием кнопки. Технически это контрпродуктивно на современных устройствах Android: Android самостоятельно управляет оперативной памятью и поддерживает часто используемые приложения наготове, чтобы они запускались с молниеносной скоростью. Если они завершены принудительно, их придется перезагружать при следующем открытии - это стоит денег<strong>больше батареи и времени</strong>.</p>
+<p>Вы можете получить реальное место для хранения только...<strong>занимает физическое пространство в памяти устройства</strong> (<code>Скачать/</code>, <code>Фотографии/</code>, <code>DCIM/</code>, <code>Документы/</code>) вы специально выслеживаете и решаете сами, что может идти.</p>
+<h2 id="platzfresser">2. 5 самых больших затрат памяти на смартфонах Android</h2>
+<table>
+<thead>
+<tr>
+<th>Тип файла</th>
+<th>Типичное расположение</th>
+<th>Почему он накапливается незаметно</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Видео в Messenger и голосовые заметки</strong></td><td>Папки мультимедиа и аудио</td><td>Групповые видео и голосовые сообщения (<code>.opus</code> / <code>.m4a</code>) часто сохраняются несколько раз.</td></tr>
+<tr><td><strong>Изображения и скриншоты серии</strong></td><td><code>DCIM/</code>&<code>Фотографии/</code></td><td>Часто одного и того же объекта делается от 5 до 10 практически одинаковых фотографий.</td></tr>
+<tr><td><strong>Большие файлы (>100 МБ)</strong></td><td><code>Скачать/</code>&<code>фильмы/</code></td><td>Старые офлайн-карты, записи экрана или ZIP-архивы забываются.</td></tr>
+<tr><td><strong>Устаревшие APK-файлы</strong></td><td><code>Скачать/</code></td><td>Установочные пакеты остаются бесполезными после установки приложения.</td></tr>
+<tr><td><strong>Скачать фрагменты</strong></td><td><code>Скачать/</code></td><td>Прерванные загрузки (<code>.часть</code>, <code>.crdownload</code>, <code>.tmp</code>) занимают ненужное место.</td></tr>
+</tbody>
+</table>
+<h2 id="duplikate">3. Отсортируйте повторяющиеся фотографии и серии фотографий с помощью жеста смахивания.</h2>
+<p>Если вам придется нажимать и удалять тысячи изображений одно за другим в галерее, вы быстро потеряете интерес. Разбираться с помощью одного гораздо спокойнее<strong>Пролистнуть галерею</strong>: смахивание влево отправляет размытые снимки в корзину, смахивание вправо сохраняет лучшее изображение, а в конце вы можете еще раз проверить все отмеченные фотографии в обзоре, прежде чем они будут окончательно удалены.</p>
+<h2 id="sicherheit">4. Безопасная очистка: что можно безопасно удалить</h2>
+<p><strong>Безопасное снятие:</strong>Загрузка остатков прервана (<code>.tmp</code>, <code>.часть</code>), устаревший<code>.apk</code>-Установочные файлы, пустые папки и уникальные фотокопии.<br/>
+<strong>Предварительно проверьте кратко:</strong>Старые голосовые сообщения (здесь пригодится быстрый прямой проигрыватель для предварительного просмотра), а также большие PDF-документы и архивы.</p>
+<h2 id="app">5. Решение: хранение спидометра, древовидной карты, дублированного радара и галереи.</h2>
+<p>Для честного и прозрачного обслуживания хранилища без переноса в облако и без автоматического удаления в фоновом режиме у нас есть<strong>Aura Clean & Space (Очиститель памяти Aura Pro)</strong>разработано.</p>
+<div class="app-card">
+<img alt="Aura Clean &amp; Space Icon" src="../../Bilder-Fotos/Aura%20Clean%20und%20Space.webp"/>
+<div class="app-card-body">
+<h3>Aura Clean & Space – Очиститель памяти Pro</h3>
+<p>Интерактивный спидометр для хранения, глубокая очистка через защищенный доступ к папкам (SAF), карта тайлов визуального хранилища (деревовидная карта), дублирующийся радар с оригинальным обнаружением, проигрыватель голосовых сообщений и пролистывание фотогалереи. 100% локально без облака.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/clean-space.html">Посмотреть подробную информацию о приложении →</a>
+<a class="btn btn-outline" href="../index.html#apps">Просмотреть все приложения</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Часто задаваемые вопросы (FAQ)</h2>
+<div class="faq-item">
+<h4>Будут ли мои фотографии или документы автоматически удалены во время глубокой очистки?</h4>
+<p>Нет. Ничто не будет удалено без вашего явного подтверждения. Все найденные файлы и пролистываемая галерея показывают подробный обзор перед окончательным удалением.</p>
+</div>
+<div class="faq-item">
+<h4>Почему мне не стоит использовать приложения с «полным доступом ко всем системным файлам»?</h4>
+<p>Приложения, которым требуется полный доступ к системе, рискуют случайно повредить важные данные приложения. Используя официальную платформу доступа к хранилищу Android (SAF), вы специально выбираете только те папки, которые хотите очистить.</p>
+</div>
+<div class="faq-item">
+<h4>Что показывает карта зрительной памяти (деревовидная карта)?</h4>
+<p>На древовидной карте ваши файлы отображаются в виде плиток разного размера: чем больше плитка, тем больше места занимает файл. Таким образом, вы сможете с первого взгляда обнаружить огромных пожирателей пространства.</p>
+</div>
+<div class="related">
+<h3>Дополнительные подходящие практические руководства</h3>
+<div class="related-links">
+<a href="gps-daten-loeschen.html">→ Удалить данные GPS из фотографий и сжать изображения размером менее 200 КБ.</a>
+<a href="gebrauchtes-smartphone.html">→ Купите подержанный смартфон: контрольный список из 10 пунктов</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Себастьян Пионтек. Все права защищены.</p><p class="footer-links"><a href="../../impressum.html">Выходные данные</a><a href="../../datenschutz.html">Защита данных</a><a href="../../nutzungsbedingungen.html">Условия использования</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks — это зонтичный бренд для всех платформ, включая NoCloud PDF и NoCloud Studio. Руководства и приложения для Android являются продуктами Aura Appworks, защищенными авторским правом.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

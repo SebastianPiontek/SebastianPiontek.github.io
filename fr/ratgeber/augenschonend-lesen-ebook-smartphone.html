@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Lecteur E-Book Pro — Guides pratiques | Aura Appworks</title><meta name="description" content="Lecteur hors-ligne EPUB, PDF, CBZ et TXT avec modes Sépia/AMOLED et synthèse vocale TTS." /><link href="https://sebastianpiontek.github.io/fr/ratgeber/augenschonend-lesen-ebook-smartphone.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lire sur votre smartphone est agréable pour les yeux : mode sépia, AMOLED noir et fonction lecture | Guide des applications Aura</title>
+<meta content="So liest du E-Books im EPUB-, PDF-, CBZ- und TXT-Format entspannt auf dem Smartphone: Sepia-Hintergrund, Nacht-Dimmer, Schriftwahl, Lesejournal und Offline-Vorlesefunktion." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Augenschonend lesen auf dem Smartphone: Sepia-Modus, AMOLED-Schwarz & Vorlesefunktion",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/fr/ratgeber/augenschonend-lesen-ebook-smartphone.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,100 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Les 27 guides →</a></div></header><main><div class="crumb"><a href="../index.html">Accueil</a> › <a href="index.html">Guides pratiques</a> › Aura Lecteur E-Book Pro</div><span class="badge">Guides pratiques · 100% Offline</span><h1>Aura Lecteur E-Book Pro</h1><div class="box"><h3>L’essentiel</h3><ul><li>Lecteur hors-ligne EPUB, PDF, CBZ et TXT avec modes Sépia/AMOLED et synthèse vocale TTS.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Sommaire</h3><ul><li><a href="#s1">1. L’essentiel</a></li><li><a href="#faq">2. Questions fréquentes</a></li></ul></div><h2 id="s1">1. L’essentiel</h2><p>Lecteur hors-ligne EPUB, PDF, CBZ et TXT avec modes Sépia/AMOLED et synthèse vocale TTS.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/AURA-E-BOOK-PRO.webp" alt="Aura Lecteur E-Book Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Lecteur E-Book Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Lecteur hors-ligne EPUB, PDF, CBZ et TXT avec modes Sépia/AMOLED et synthèse vocale TTS.</p></div></div><div class="btn-row"><a href="../apps/ebook-pro.html" class="btn btn-gold">Voir l’app →</a><a href="../index.html#apps" class="btn btn-outline">Toutes les apps</a></div></div><h2 id="faq">2. Questions fréquentes</h2><details><summary>1. Aura Lecteur E-Book Pro</summary><p>Lecteur hors-ligne EPUB, PDF, CBZ et TXT avec modes Sépia/AMOLED et synthèse vocale TTS.</p></details><details><summary>2. Aura Lecteur E-Book Pro</summary><p>Lecteur hors-ligne EPUB, PDF, CBZ et TXT avec modes Sépia/AMOLED et synthèse vocale TTS.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/augenschonend-lesen-ebook-smartphone.html">DE</a> <a href="../../en/ratgeber/augenschonend-lesen-ebook-smartphone.html">EN</a> <a href="../../es/ratgeber/augenschonend-lesen-ebook-smartphone.html">ES</a> <a href="../../fr/ratgeber/augenschonend-lesen-ebook-smartphone.html">FR</a> <a href="../../hi/ratgeber/augenschonend-lesen-ebook-smartphone.html">HI</a> <a href="../../it/ratgeber/augenschonend-lesen-ebook-smartphone.html">IT</a> <a href="../../ja/ratgeber/augenschonend-lesen-ebook-smartphone.html">JA</a> <a href="../../ko/ratgeber/augenschonend-lesen-ebook-smartphone.html">KO</a> <a href="../../pl/ratgeber/augenschonend-lesen-ebook-smartphone.html">PL</a> <a href="../../pt/ratgeber/augenschonend-lesen-ebook-smartphone.html">PT</a> <a href="../../ru/ratgeber/augenschonend-lesen-ebook-smartphone.html">RU</a> <a href="../../tr/ratgeber/augenschonend-lesen-ebook-smartphone.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/augenschonend-lesen-ebook-smartphone.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Applications</a>
+<a href="../index.html">← Vers la page d'accueil</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Page d'accueil</a>><a href="index.html">Guider</a>> Lire sur votre smartphone est agréable pour les yeux</div>
+<span class="badge">Lecture et connaissances · Guide</span>
+<h1>Lire sur votre smartphone est agréable pour les yeux : mode sépia, AMOLED noir et fonction lecture</h1>
+<div class="meta">De<strong>Sébastien Piontek</strong>(Aura Appworks) • Au : 29 novembre 2026 • Temps de lecture : env. 5 minutes</div>
+<div class="box">
+<h3>Les choses les plus importantes en un coup d'œil :</h3>
+<ul>
+<li><strong>Pas de blanc éclatant le soir :</strong>Un écran blanc pur éblouit les yeux - chaleureux<strong>Tons sépia</strong>pendant la journée et<strong>vrai AMOLED noir</strong>Le soir, les yeux sont sensiblement soulagés.</li>
+<li><strong>Personnaliser la police :</strong>Avec le bon mélange de polices serif, un interligne généreux (1,6 à 1,95) et des zones de frappe confortables, le smartphone se lit presque comme du vrai papier de livre.</li>
+<li><strong>Commodité des livres audio en déplacement :</strong>Grâce à la fonction de lecture hors ligne (TTS) intégrée, vous pouvez continuer à écouter vos propres livres EPUB et TXT tout en conduisant, en marchant ou en cuisinant.</li>
+<li><strong>Propre bibliothèque sans avoir besoin du cloud :</strong>Vos livres électroniques, signets et citations sans DRM restent stockés localement sur votre appareil - y compris un accès gratuit aux catalogues classiques gratuits.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Table des matières</h4>
+<ol>
+<li><a href="#hintergrund">1. Sépia, gris foncé ou noir AMOLED : quel fond convient quand ?</a></li>
+<li><a href="#typografie">2. Définissez la police, l'espacement des lignes et les zones de saisie de manière optimale</a></li>
+<li><a href="#formate">3. EPUB, PDF, CBZ & TXT : les formats de livres électroniques les plus importants expliqués</a></li>
+<li><a href="#vorlesen">4. Utilisez la fonction de lecture hors ligne et le journal de lecture pour les citations</a></li>
+<li><a href="#app">5. La solution : Lecteur de livres électroniques local avec variateur de nuit et lecteur de lecture</a></li>
+<li><a href="#faq">6. Questions fréquemment posées (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="hintergrund">1. Sépia, gris foncé ou noir AMOLED : quel fond convient quand ?</h2>
+<p>De nombreuses personnes ont les yeux fatigués lorsqu'elles lisent sur leur smartphone, car les applications standard utilisent des arrière-plans d'un blanc éclatant. L'affichage s'adapte parfaitement à tout moment de la journée grâce à trois modes de couleur éprouvés :</p>
+<table>
+<thead>
+<tr>
+<th>Mode lecture</th>
+<th>Meilleur moment de la journée</th>
+<th>Avantage pour les yeux et la batterie</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Sépia chaud</strong></td><td>Pendant la journée et à la lumière du jour</td><td>Imite le papier de livre naturel et réduit les contrastes durs.</td></tr>
+<tr><td><strong>Gris foncé doux</strong></td><td>Le soir dans la salle éclairée</td><td>Contraste agréable sans blanc aveuglant.</td></tr>
+<tr><td><strong>Vrai noir (AMOLED)</strong></td><td>La nuit dans la chambre sombre</td><td>Éteint complètement les pixels individuels - n'éblouit pas et économise considérablement la batterie.</td></tr>
+</tbody>
+</table>
+<h2 id="typografie">2. Définissez la police, l'espacement des lignes et les zones de saisie de manière optimale</h2>
+<p>Un classique convient aux romans plus longs et aux livres de non-fiction<strong>Police Serif</strong>avec un espace entre les lignes<strong>1,6 et 1,95</strong>, afin que l'œil ne glisse pas lors du changement de ligne. Pratique<strong>Zones de pourboire</strong>(faites défiler vers l'avant à droite, faites défiler vers l'arrière à gauche, au milieu pour le menu) et en continu<strong>Gradateur de nuit</strong>sur le bord gauche de l'écran rendent la lecture d'une seule main particulièrement relaxante.</p>
+<h2 id="formate">3. EPUB, PDF, CBZ & TXT : les formats de livres électroniques les plus importants expliqués</h2>
+<p><strong>EPUB</strong>est le format idéal pour les livres électroniques car la taille de la police et les sauts de ligne s'adaptent automatiquement à n'importe quel smartphone ou tablette.<strong>PDF</strong>convient aux livres spécialisés à mise en page fixe,<strong>CBZ</strong>pour les bandes dessinées et mangas numériques et<strong>SMS</strong>pour les documents texte fins. À propos d'ouvrir<strong>Catalogues OPDS</strong>comme<em>Projet Gutenberg</em>ou<em>Ebooks standards</em>Vous pouvez également télécharger gratuitement des milliers de classiques mondiaux sans licence.</p>
+<h2 id="vorlesen">4. Utilisez la fonction de lecture hors ligne et le journal de lecture pour les citations</h2>
+<p>Lorsque vos yeux ont besoin d'une pause ou que vous êtes en mouvement, un intégré se transforme<strong>Lecteur de synthèse vocale (TTS)</strong>vos livres dans un livre audio hors ligne avec une vitesse de lecture réglable (0,8 × à 1,5 ×). Vous pouvez enregistrer des passages de texte particulièrement précieux dans le vôtre avec une seule astuce<strong>Journal de lecture</strong>et exportez plus tard votre collection de citations sous forme de document en texte clair ou PDF.</p>
+<h2 id="app">5. La solution : Lecteur de livres électroniques local avec variateur de nuit et lecteur de lecture</h2>
+<p>Nous avons exactement ce dont vous avez besoin pour une lecture détendue et sans distraction, sans abonnement.<strong>Aura Lecteur de livres électroniques Pro</strong>développé – pour vos propres livres sans DRM aux formats EPUB, PDF, CBZ et TXT.</p>
+<div class="app-card">
+<img alt="Aura E-Book Reader Pro Icon" src="../../Bilder-Fotos/AURA-E-BOOK-PRO.webp"/>
+<div class="app-card-body">
+<h3>Aura Lecteur de livres électroniques Pro</h3>
+<p>Lit les EPUB, PDF, CBZ et TXT 100 % hors ligne. Avec modes sépia, gris foncé et AMOLED, variateur de nuit par balayage, zones de conseils Kindle, journal de lecture (exportation TXT/PDF), catalogues OPDS et lecteur de lecture hors ligne (TTS).</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/ebook-pro.html">Afficher les détails de l'application →</a>
+<a class="btn btn-outline" href="../index.html#apps">Afficher toutes les applications</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Questions fréquemment posées (FAQ)</h2>
+<div class="faq-item">
+<h4>Quels formats de livres électroniques puis-je lire sur mon smartphone ?</h4>
+<p>Avec un lecteur hors ligne polyvalent, vous pouvez lire les formats courants sans DRM tels que<strong>EPUB</strong>, <strong>PDF</strong>, <strong>CBZ</strong>(bandes dessinées) et<strong>SMS</strong>directement depuis le stockage de votre appareil – sans connexion Internet.</p>
+</div>
+<div class="faq-item">
+<h4>La fonction de lecture fonctionne-t-elle également sans Internet ?</h4>
+<p>Oui. L'application utilise la sortie vocale native de votre smartphone Android directement sur l'appareil et lit vos livres à voix haute à une vitesse réglable, même en mode avion.</p>
+</div>
+<div class="faq-item">
+<h4>Où puis-je obtenir des livres électroniques gratuits et légaux ?</h4>
+<p>À propos des bibliothèques gratuites et des catalogues OPDS comme<em>Projet Gutenberg</em>ou<em>Ebooks standards</em>Des dizaines de milliers de romans classiques, de livres de non-fiction et de volumes de poésie sont à votre disposition gratuitement et légalement.</p>
+</div>
+<div class="related">
+<h3>Autres guides pratiques adaptés</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ Protégez les codes PIN, les idées et les listes de contrôle localement : pourquoi les coffres-forts hors ligne sont plus sûrs</a>
+<a href="vertraege-als-pdf-scannen.html">→ Numérisez, signez et noircissez les contrats, les cartes d'identité et les certificats au format PDF</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sébastien Piontek. Tous droits réservés.</p><p class="footer-links"><a href="../../impressum.html">Mentions légales</a><a href="../../datenschutz.html">Protection des données</a><a href="../../nutzungsbedingungen.html">Conditions d'utilisation</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks est la marque ombrelle de toutes les plateformes, y compris NoCloud PDF et NoCloud Studio. Les guides et les applications Android sont des offres protégées par le droit d'auteur d'Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

@@ -1,4 +1,147 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 텍스트 리더 &amp; OCR Pro — 실전 가이드 | Aura Appworks</title><meta name="description" content="Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/offline-ocr-text-vorlesen.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>텍스트 사진을 찍어 오프라인에서 읽기: OCR 및 시스템 음성 이해 | 아우라 앱웍스</title><meta content="Praktische Schritte für gute Texterkennung, passende Offline-Stimmen und einen angenehmen Lesefluss." name="description"/><meta content="Texte fotografieren und offline vorlesen: OCR und Systemstimmen verstehen | Aura Appworks" name="twitter:title"/><meta content="Praktische Schritte für gute Texterkennung, passende Offline-Stimmen und einen angenehmen Lesefluss." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Texte fotografieren und offline vorlesen: OCR und Systemstimmen verstehen | Aura Appworks" property="og:title"/><meta content="Praktische Schritte für gute Texterkennung, passende Offline-Stimmen und einen angenehmen Lesefluss." property="og:description"/><meta content="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" property="og:url"/><meta content="article" property="og:type"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+h1,h2,p,li{overflow-wrap:anywhere}.app-card img{object-fit:contain}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.network{max-width:880px;margin:18px auto 0}
+</style><link href="https://sebastianpiontek.github.io/ko/ratgeber/offline-ocr-text-vorlesen.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/offline-ocr-text-vorlesen.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/es/ratgeber/offline-ocr-text-vorlesen.html" hreflang="es" rel="alternate"/>
@@ -11,4 +154,5 @@
 <link href="https://sebastianpiontek.github.io/pt/ratgeber/offline-ocr-text-vorlesen.html" hreflang="pt" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/offline-ocr-text-vorlesen.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/tr/ratgeber/offline-ocr-text-vorlesen.html" hreflang="tr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura 텍스트 리더 &amp; OCR Pro</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura 텍스트 리더 &amp; OCR Pro</h1><div class="box"><h3>핵심 요약</h3><ul><li>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" alt="Aura 텍스트 리더 &amp; OCR Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura 텍스트 리더 &amp; OCR Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></div></div><div class="btn-row"><a href="../apps/textvorleser-ocr.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details><details><summary>2. Aura 텍스트 리더 &amp; OCR Pro</summary><p>Android용 나만의 텍스트 읽어주기 앱입니다. 직접 작성한 글, 클립보드, TXT 파일을 문장 강조, 읽기 자, 바이오닉 표시와 함께 듣고 따라 읽습니다. Lifetime Pass를 사용하면 카메라 문자 인식과 PDF 및 EPUB 가져오기도 이용할 수 있습니다.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/offline-ocr-text-vorlesen.html">DE</a> <a href="../../en/ratgeber/offline-ocr-text-vorlesen.html">EN</a> <a href="../../es/ratgeber/offline-ocr-text-vorlesen.html">ES</a> <a href="../../fr/ratgeber/offline-ocr-text-vorlesen.html">FR</a> <a href="../../hi/ratgeber/offline-ocr-text-vorlesen.html">HI</a> <a href="../../it/ratgeber/offline-ocr-text-vorlesen.html">IT</a> <a href="../../ja/ratgeber/offline-ocr-text-vorlesen.html">JA</a> <a href="../../ko/ratgeber/offline-ocr-text-vorlesen.html">KO</a> <a href="../../pl/ratgeber/offline-ocr-text-vorlesen.html">PL</a> <a href="../../pt/ratgeber/offline-ocr-text-vorlesen.html">PT</a> <a href="../../ru/ratgeber/offline-ocr-text-vorlesen.html">RU</a> <a href="../../tr/ratgeber/offline-ocr-text-vorlesen.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/offline-ocr-text-vorlesen.html" hreflang="x-default" rel="alternate"/>
+</head><body><header><div class="nav-wrap"><a class="brand" href="../index.html">AURA APPWORKS</a><div class="nav-links"><a href="../index.html#apps">앱</a><a href="../index.html">← 홈페이지로</a></div></div></header><main><div class="breadcrumb"><a href="../index.html">홈페이지</a>><a href="index.html">가이드</a>> 텍스트 사진을 찍어 오프라인으로 읽습니다.</div><span class="badge">Office 및 OCR · Aura 텍스트 리더 및 OCR Pro</span><h1>텍스트 사진을 찍어 오프라인에서 읽기: OCR 및 시스템 음성 이해</h1><div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 12월 11일 • 읽는 시간: 약. 5분</div><p class="lead">좋은 텍스트 인식, 적합한 오프라인 음성 및 즐거운 독서 흐름을 위한 실용적인 단계입니다.</p><div class="box"><h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3><ul><li><strong>좋은 사진, 좋은 글:</strong>선명하고 직선적이며 조명이 균일한 페이지는 최상의 결과를 제공합니다.</li><li><strong>언어 준비:</strong>인터넷 없이 사용하려면 OCR 패키지와 오프라인 음성이 장치에 있어야 합니다.</li><li><strong>모든 PDF가 동일한 것은 아닙니다.</strong>텍스트 레이어가 있는 문서는 직접 읽을 수 있습니다. 스캔에는 텍스트 인식이 필요합니다.</li><li><strong>항상 교정하세요:</strong>숫자, 이름, 중요한 설명을 원본과 비교하세요.</li></ul></div><div class="toc"><h4>목차</h4><ol style="list-style:none;padding-left:0"><li><a href="#abschnitt-1">1. OCR이 실제로 하는 일</a></li><li><a href="#abschnitt-2">2. 언어를 제대로 준비하라</a></li><li><a href="#abschnitt-3">3. PDF, EPUB, 사진 구별</a></li><li><a href="#abschnitt-4">4. 편안하게 듣고 읽으세요</a></li><li><a href="#abschnitt-5">5. 검토, 저장 및 보호</a></li><li><a href="#app">6. Aura Appworks의 적합한 앱</a></li><li><a href="#faq">7. 자주 묻는 질문(FAQ)</a></li></ol></div><h2 id="abschnitt-1">1. OCR이 실제로 하는 일</h2><p>OCR은 이미지의 문자를 인식하여 편집 가능한 텍스트로 변환합니다. 그녀는 모든 내용을 자동으로 올바르게 이해하지 못합니다. 조명이 고르고 선명하고 직선으로 촬영된 페이지는 일반적으로 비뚤어지거나 흐릿한 이미지보다 더 나은 결과를 생성합니다. 반사와 잘린 가장자리를 피하십시오. 손글씨, 표, 열 및 특이한 글꼴은 명확하게 인쇄된 본문 텍스트보다 더 까다롭습니다.</p><h2 id="abschnitt-2">2. 언어를 제대로 준비하라</h2><p>오프라인 OCR의 경우 적절한 인식 데이터가 장치에 있어야 합니다. Aura Text Reader 및 OCR Pro는 처음에 독일어와 영어를 제공합니다. 12개의 메뉴 언어는 이와 무관합니다. 음성 출력에는 적합한 Android 음성도 필요합니다. 여행 전에 오프라인 전용 음성을 다운로드하고 중요한 파일을 삭제하지 않고 비행기 모드에서 재생을 테스트해 보세요.</p><h2 id="abschnitt-3">3. PDF, EPUB, 사진 구별</h2><p>텍스트 레이어가 있는 PDF는 종종 직접 읽을 수 있습니다. 스캔한 PDF에는 텍스트 인식이 필요합니다. EPUB에는 대부분 텍스트가 포함되어 있지만 형식이 복잡할 수 있습니다. 가져온 후 제목, 순서, 특수문자를 확인하세요. 계획된 Pro 가져오기에서는 큰 파일이 RAM에 부담을 덜 주도록 책이 섹션별로 처리됩니다. 카메라 및 갤러리 OCR은 Pro 기능이며, 자신만의 텍스트와 TXT 가져오기가 기본의 일부입니다.</p><h2 id="abschnitt-4">4. 편안하게 듣고 읽으세요</h2><p>일반적인 속도로 시작하고 내용을 계속 이해하면서 속도를 높이세요. 문장 표시, 판독 눈금자 및 생체공학 표현은 자유롭게 사용할 수 있는 판독 보조 도구로 계획되었습니다. 개인의 선호도를 지원할 수는 있지만 학습 성공을 보장하지는 않습니다. 기술 용어와 고유 명칭이 잘못 발음될 수 있습니다. 발음 사전은 제공된 Pro 영역에 자체 대체 단어를 저장할 수 있습니다.</p><h2 id="abschnitt-5">5. 검토, 저장 및 보호</h2><p>원본과 대조하여 인식된 숫자, 이름 및 중요한 설명을 읽어보세요. 의료, 법률 또는 금융 정보의 경우 선택하지 않은 OCR로는 충분하지 않습니다. 원본과 수정된 텍스트를 별도로 저장하세요. 로컬 처리는 장치 손실이 아닌 자동 콘텐츠 업로드로부터 보호합니다. 광고 및 구매 서비스는 계속해서 온라인으로 운영될 수 있습니다. 최종 기능 가용성은 출시된 제품에서 확인해야 합니다.</p><h2 id="app">6. Aura Appworks의 적합한 앱</h2><div class="app-card"><img alt="Aura Text Vorleser &amp; OCR Pro" height="76" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" width="76"/><div class="app-card-body"><h3>Aura 텍스트 리더 및 OCR Pro</h3><p>계획: Android 시스템 음성, 문장 표시 및 읽기 눈금자를 사용하여 큰 소리로 읽기; Lifetime Pass 카메라 OCR은 물론 PDF 및 EPUB 가져오기도 가능하며 로컬에서 처리됩니다.</p><div class="btn-row"><a class="btn btn-gold" href="../apps/textvorleser-ocr.html">앱 세부정보 보기 →</a><a class="btn btn-outline" href="../index.html#apps">모든 앱 보기</a></div></div></div><h2 id="faq">7. 자주 묻는 질문(FAQ)</h2><div class="faq-item"><h4>OCR이 일부 페이지를 제대로 인식하지 못하는 이유는 무엇입니까?</h4><p>흐릿하거나 구부러진 사진, 반사, 손글씨, 표 및 여러 열로 구성된 레이아웃으로 인해 인식이 어렵습니다. 가장자리가 잘리지 않고 균일한 조명에서 페이지를 똑바로 사진을 찍습니다.</p></div><div class="faq-item"><h4>소리내어 읽으려면 인터넷 연결이 필요합니까?</h4><p>오프라인에서 사용할 수 있는 안드로이드 보이스가 설치되어 있는 경우에는 해당되지 않습니다. 여행 중에 의지하기 전에 비행기 모드에서 이를 확인하는 것이 가장 좋습니다.</p></div><div class="faq-item"><h4>중요한 문서를 OCR에 의존할 수 있나요?</h4><p>선택 해제되지 않았습니다. 의료, 법률 또는 금융 정보의 경우 인식된 텍스트를 원본과 주의 깊게 비교해야 합니다.</p></div><div class="related"><h3>추가로 적합한 실무 가이드</h3><div class="related-links"><a href="sprachmemos-audioaufnahmen-offline.html">→ 클라우드 없는 음성메모: 일상생활 속 녹음, 보호, 편집</a><a href="on-device-datenschutz.html">→ 100% On-Device: 로컬 콘텐츠 처리 및 그 한계</a></div></div><p class="notice">이 가이드는 법적 조언이 아닌 일반적인 지침을 제공하며 모든 장치에 대한 보증을 제공하지 않습니다. 계획된 앱 기능은 출시 전에 변경될 수 있습니다.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer></body></html>

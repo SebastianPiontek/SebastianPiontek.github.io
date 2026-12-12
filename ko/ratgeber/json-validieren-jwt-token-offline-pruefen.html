@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura JSON & Base64 Pro — 실전 가이드 | Aura Appworks</title><meta name="description" content="Base64/Hex 변환기, 오프라인 JWT 디코더, JSON/XML 탐색기 및 SHA-256 해시 생성기." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JSON 유효성 검사, Base64 디코딩 및 JWT 토큰 오프라인 확인 | Aura 앱웍스 가이드</title>
+<meta content="Warum Entwickler API-Daten, JWT-Tokens und SHA-256-Hashes niemals in öffentliche Online-Tools kopieren sollten und wie Offline-Analyse auf Android funktioniert." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "JSON validieren, Base64 dekodieren & JWT-Token offline prüfen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura JSON & Base64 Pro</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura JSON & Base64 Pro</h1><div class="box"><h3>핵심 요약</h3><ul><li>Base64/Hex 변환기, 오프라인 JWT 디코더, JSON/XML 탐색기 및 SHA-256 해시 생성기.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>Base64/Hex 변환기, 오프라인 JWT 디코더, JSON/XML 탐색기 및 SHA-256 해시 생성기.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20JSON%20Base64.webp" alt="Aura JSON & Base64 Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura JSON & Base64 Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Base64/Hex 변환기, 오프라인 JWT 디코더, JSON/XML 탐색기 및 SHA-256 해시 생성기.</p></div></div><div class="btn-row"><a href="../apps/json-base64.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura JSON & Base64 Pro</summary><p>Base64/Hex 변환기, 오프라인 JWT 디코더, JSON/XML 탐색기 및 SHA-256 해시 생성기.</p></details><details><summary>2. Aura JSON & Base64 Pro</summary><p>Base64/Hex 변환기, 오프라인 JWT 디코더, JSON/XML 탐색기 및 SHA-256 해시 생성기.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/json-validieren-jwt-token-offline-pruefen.html">DE</a> <a href="../../en/ratgeber/json-validieren-jwt-token-offline-pruefen.html">EN</a> <a href="../../es/ratgeber/json-validieren-jwt-token-offline-pruefen.html">ES</a> <a href="../../fr/ratgeber/json-validieren-jwt-token-offline-pruefen.html">FR</a> <a href="../../hi/ratgeber/json-validieren-jwt-token-offline-pruefen.html">HI</a> <a href="../../it/ratgeber/json-validieren-jwt-token-offline-pruefen.html">IT</a> <a href="../../ja/ratgeber/json-validieren-jwt-token-offline-pruefen.html">JA</a> <a href="../../ko/ratgeber/json-validieren-jwt-token-offline-pruefen.html">KO</a> <a href="../../pl/ratgeber/json-validieren-jwt-token-offline-pruefen.html">PL</a> <a href="../../pt/ratgeber/json-validieren-jwt-token-offline-pruefen.html">PT</a> <a href="../../ru/ratgeber/json-validieren-jwt-token-offline-pruefen.html">RU</a> <a href="../../tr/ratgeber/json-validieren-jwt-token-offline-pruefen.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/json-validieren-jwt-token-offline-pruefen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">앱</a>
+<a href="../index.html">← 홈페이지로</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">홈페이지</a>><a href="index.html">가이드</a>> JSON, Base64 및 JWT를 오프라인으로 확인하세요.</div>
+<span class="badge">개발 및 보안 · 가이드</span>
+<h1>JSON 유효성 검사, Base64 디코딩 및 JWT 토큰 오프라인 확인</h1>
+<div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 11월 29일 • 읽는 시간: 약. 5분</div>
+<div class="box">
+<h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3>
+<ul>
+<li><strong>보안 위험 온라인 포맷터:</strong>생산적인 JSON 페이로드, API 키 또는 JWT 세션 토큰을 공개 웹 도구에 복사하는 사람은 누구나 서버 로그를 통해 원치 않는 데이터가 유출될 위험이 있습니다.</li>
+<li><strong>JWT 토큰은 암호화되지 않고 인코딩만 됩니다.</strong>헤더 및 페이로드 1<code>안녕...</code>-토큰은 만료 시간을 줄이기 위해 메모리에서 로컬로 디코딩될 수 있습니다(<code>특급</code>) 즉시 권한을 확인하세요.</li>
+<li><strong>JSON 오류 및 차이점을 즉시 감지합니다.</strong>후행 쉼표, 누락된 따옴표 또는 변경된 API 답변은 자동 복구 및 차이점 보기를 사용하여 오프라인으로 해결할 수 있습니다.</li>
+<li><strong>100% 온디바이스 개발자 도구:</strong>Base64, JSON/XML, SHA-256/512 해시, 데이터 URI, RegEx 및 cron 표현식은 스마트폰에서 완전히 로컬로 실행됩니다.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>목차</h4>
+<ol>
+<li><a href="#risiko">1. 개발자가 민감한 페이로드를 온라인 웹사이트에 복사하면 안 되는 이유</a></li>
+<li><a href="#jwt">2. 로컬에서 JWT 토큰(JSON 웹 토큰)을 디코딩하고 만료 시간을 확인합니다.</a></li>
+<li><a href="#json">3. JSON 검증, 복구, JSONPath 복사 및 차이점 비교</a></li>
+<li><a href="#tools">4. 일상 생활에서 Base64, SHA-256 해시, 데이터 URI, RegEx 및 Cron 작업</a></li>
+<li><a href="#app">5. 솔루션: Android용 온디바이스 개발자 스튜디오 완성</a></li>
+<li><a href="#faq">6. 자주 묻는 질문(FAQ)</a></li>
+</ol>
+</div>
+<h2 id="risiko">1. 개발자가 민감한 페이로드를 온라인 웹사이트에 복사하면 안 되는 이유</h2>
+<p>일상적인 개발 및 지원에서는 JSON 문자열 형식을 빠르게 지정하고 Base64 블록을 디코딩하거나 JWT 토큰을 확인해야 합니다. 많은 사람들이 반사적으로 브라우저에서 무료 웹사이트를 방문합니다. 하지만 일부 사이트에서는 입력 내용을 서버에 보내고, 입력 내용을 액세스 로그에 저장하거나, 제3자 스크립트에서 읽을 수 있도록 허용한다는 사실을 간과합니다. 고객 데이터, API 토큰 또는 내부 구성의 경우<strong>100% 로컬 오프라인 도구</strong>따라서 필수입니다.</p>
+<h2 id="jwt">2. 로컬에서 JWT 토큰(JSON 웹 토큰)을 디코딩하고 만료 시간을 확인합니다.</h2>
+<p>JSON 웹 토큰은 Base64URL로 인코딩된 세 부분(<code>헤더.페이로드.서명</code>) 일반적으로 다음으로 시작합니다.<code>안녕...</code>. 헤더와 페이로드만 인코딩되므로 JWT를 RAM에서 로컬로 분해하여 알고리즘(<code>알그</code>), 전시자 (<code>먹다</code>) 그리고 무엇보다도 정확한 만료 타임스탬프(<code>특급</code>)는 네트워크 요청 없이 두 번째로 확인됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>디버깅에서의 일반적인 사용</th>
+<th>오프라인 실행의 장점</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>JWT 디코더 및 카운트다운</strong></td><td><code>특급</code>- 인증 토큰의 타임스탬프와 청구 확인</td><td>어떤 토큰도 장치 밖으로 나가지 않습니다. 세션 하이재킹의 위험이 없습니다.</td></tr>
+<tr><td><strong>JSON 탐색기 및 차이점</strong></td><td>중첩된 API 응답 검색 및 비교</td><td>고객 데이터와 생산 페이로드는 엄격하게 로컬로 유지됩니다.</td></tr>
+<tr><td><strong>SHA-256 / SHA-512 해시</strong></td><td>파일 체크섬 및 API 서명 확인</td><td>60초 자동 삭제 및 기록 보존이 전혀 없습니다.</td></tr>
+<tr><td><strong>Base64 및 데이터 URI</strong></td><td>이미지 및 바이너리 데이터 인코딩 또는 미리보기</td><td>업로드 없이 즉시 이미지 미리보기(PNG, JPEG, SVG, WebP).</td></tr>
+</tbody>
+</table>
+<h2 id="json">3. JSON 검증, 복구, JSONPath 복사 및 차이점 비교</h2>
+<p>중괄호 앞에 불필요한 쉼표 하나나 큰따옴표 대신 작은따옴표가 있으면 JSON 파서가 실패하게 됩니다. 하나<strong>자동 복구 기능</strong>접이식 트리 탐색기는 이러한 구문 오류를 즉시 정리합니다.<strong>JSONPath 복사기</strong> (<code>$.items[0].id</code>) 그리고<strong>양방향 비교</strong>대규모 API 응답 작업 속도가 크게 향상됩니다.</p>
+<h2 id="tools">4. 일상 생활에서 Base64, SHA-256 해시, 데이터 URI, RegEx 및 Cron 작업</h2>
+<p>노트북 없이 이동 중이라면 빠르게 구입할 수 있습니다.<strong>UUID v4</strong>창조하다, 하나<strong>UNIX 타임스탬프</strong>개종하다, 하나<strong>정규 표현식</strong>테스트 또는 5자리<strong>크론 작업</strong>텍스트를 이해하기 쉬운 일반 텍스트로 번역해야 하는 경우 번들로 제공되는 오프라인 도구 상자를 사용하면 귀중한 시간을 절약할 수 있습니다.</p>
+<h2 id="app">5. 솔루션: Android용 온디바이스 개발자 스튜디오 완성</h2>
+<p>이것이 바로 광고 없는 안전한 개발자의 일상을 위한 것입니다.<strong>아우라 JSON 및 Base64 Pro</strong>개발 – 클라우드 종속성 없이 장치에서 100% 로컬로 개발됩니다.</p>
+<div class="app-card">
+<img alt="Aura JSON &amp; Base64 Pro Icon" src="../../Bilder-Fotos/Aura%20JSON%20Base64.webp"/>
+<div class="app-card-body">
+<h3>아우라 JSON 및 Base64 Pro</h3>
+<p>실시간 4방향 변환기(텍스트, Base64, Hex, 바이너리), 라이브 카운트다운 기능이 있는 오프라인 JWT 디코더, 자동 복구 기능이 있는 JSON/XML 탐색기, JSONPath 및 Diff, SHA-256/512 및 MD5 해시, 데이터 URI 생성기, RegEx 테스터, UUID v4 및 Cron 변환기. 기기에서는 100%입니다.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/json-base64.html">앱 세부정보 보기 →</a>
+<a class="btn btn-outline" href="../index.html#apps">모든 앱 보기</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. 자주 묻는 질문(FAQ)</h2>
+<div class="faq-item">
+<h4>삽입된 JSON 데이터 또는 JWT 토큰이 어딘가에 저장되거나 전송됩니까?</h4>
+<p>아니요. 모든 변환, JWT 디코딩 및 해시 계산은 스마트폰의 RAM에서 로컬로만 수행됩니다. 해시 도구에서 항목은 의도적으로 기록에 저장되지 않으며 60초 후에 자동으로 비워집니다.</p>
+</div>
+<div class="faq-item">
+<h4>앱을 사용하여 손상된 JSON을 자동으로 복구할 수 있나요?</h4>
+<p>그렇습니다. 통합된 자동 복구 기능은 괄호를 닫기 전에 불필요한 쉼표를 제거하고, 작은따옴표를 큰따옴표로 바꾸고, 주석을 정리합니다.</p>
+</div>
+<div class="faq-item">
+<h4>로컬에서 지원되는 해싱 방법은 무엇입니까?</h4>
+<p>앱이 계산합니다<strong>SHA-256</strong>, <strong>SHA-512</strong>, <strong>SHA-1</strong>(네이티브 Web Crypto API를 통해)<strong>MD5</strong>장치에서 직접 – 목표/실제 체크섬 비교를 포함합니다.</p>
+</div>
+<div class="related">
+<h3>추가로 적합한 실무 가이드</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ PIN, 아이디어 및 체크리스트를 로컬로 보호: 오프라인 금고가 더 안전한 이유</a>
+<a href="zip-rar-7z-android-oeffnen-verschluesseln.html">→ Android에서 ZIP, RAR, 7Z를 열고 AES-256으로 파일을 암호화하세요.</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer>
+</body>
+</html>

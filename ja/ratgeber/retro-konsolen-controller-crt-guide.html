@@ -1,4 +1,49 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Retro Emulator — 実用ガイド | Aura Appworks</title><meta name="description" content="24 classic home console, arcade, and home computer profiles in one sleek AMOLED app. Features a pop-up mini keyboard, 60 FPS WebAssembly multi-cores, Bluetooth controller support, CRT scanlines, and 100% ad-free gameplay." /><link href="https://sebastianpiontek.github.io/ja/ratgeber/retro-konsolen-controller-crt-guide.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>Android 上のレトロ コンソール: コントローラー、CRT シェーダー、セーブのセットアップ | Aura アプリワークスガイド</title>
+<meta content="Tipps für verzögerungsfreie Bluetooth-Controller, optimale Bildschärfe und saubere Ordnerstrukturen auf dem Smartphone." name="description"/>
+<style>:root{--bg:#050505;--surface:#111;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.72}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);border-bottom:1px solid var(--border);padding:14px 20px}
+.nav-wrap{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:34px 20px 68px}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.badge{display:inline-block;font-size:.78rem;color:var(--gold);border:1px solid var(--border);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{color:#fff;font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.25;margin-bottom:12px}
+.meta{font-size:.86rem;color:var(--muted);margin-bottom:24px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:22px 0}
+.box h3{color:var(--gold-light);margin-bottom:10px;font-size:1.1rem}
+ul,ol{padding-left:22px;color:#e4e4e7} li{margin-bottom:8px}
+h2{color:var(--gold-light);margin:34px 0 14px;font-size:1.42rem}
+p{color:#d4d4d8;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:.92rem}
+th{color:var(--gold-light);background:rgba(212,175,55,.08)}
+.app-card{background:linear-gradient(145deg,#151515,#0b0b0b);border:1px solid var(--gold);border-radius:18px;padding:24px;margin:28px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.app-card img{width:80px;height:80px;border-radius:18px;border:1px solid var(--gold);object-fit:cover}
+.btn{display:inline-block;padding:11px 18px;border-radius:11px;font-weight:600;background:var(--gold);color:#111;margin-top:8px;margin-right:10px}
+.btn-o{display:inline-block;padding:11px 18px;border-radius:11px;border:1px solid var(--border);color:#fff;margin-top:8px}
+.faq{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
+.faq h4{color:var(--gold-light);margin-bottom:6px;font-size:1.02rem}
+footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.88rem}</style> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.network{max-width:880px;margin:18px auto 0}</style><link href="https://sebastianpiontek.github.io/ja/ratgeber/retro-konsolen-controller-crt-guide.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +56,31 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">全27件のガイド →</a></div></header><main><div class="crumb"><a href="../index.html">ホーム</a> › <a href="index.html">実用ガイド</a> › Aura Retro Emulator</div><span class="badge">実用ガイド · 100% Offline</span><h1>Aura Retro Emulator</h1><div class="box"><h3>重要ポイント</h3><ul><li>24 classic home console, arcade, and home computer profiles in one sleek AMOLED app. Features a pop-up mini keyboard, 60 FPS WebAssembly multi-cores, Bluetooth controller support, CRT scanlines, and 100% ad-free gameplay.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>目次</h3><ul><li><a href="#s1">1. 重要ポイント</a></li><li><a href="#faq">2. よくある質問</a></li></ul></div><h2 id="s1">1. 重要ポイント</h2><p>24 classic home console, arcade, and home computer profiles in one sleek AMOLED app. Features a pop-up mini keyboard, 60 FPS WebAssembly multi-cores, Bluetooth controller support, CRT scanlines, and 100% ad-free gameplay.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/retro-emulator.webp" alt="Aura Retro Emulator" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Retro Emulator</strong><p style="color:#a1a1aa;font-size:.9rem">24 classic home console, arcade, and home computer profiles in one sleek AMOLED app. Features a pop-up mini keyboard, 60 FPS WebAssembly multi-cores, Bluetooth controller support, CRT scanlines, and 100% ad-free gameplay.</p></div></div><div class="btn-row"><a href="../apps/retro-emulator.html" class="btn btn-gold">アプリを見る →</a><a href="../index.html#apps" class="btn btn-outline">全アプリ</a></div></div><h2 id="faq">2. よくある質問</h2><details><summary>1. Aura Retro Emulator</summary><p>24 classic home console, arcade, and home computer profiles in one sleek AMOLED app. Features a pop-up mini keyboard, 60 FPS WebAssembly multi-cores, Bluetooth controller support, CRT scanlines, and 100% ad-free gameplay.</p></details><details><summary>2. Aura Retro Emulator</summary><p>24 classic home console, arcade, and home computer profiles in one sleek AMOLED app. Features a pop-up mini keyboard, 60 FPS WebAssembly multi-cores, Bluetooth controller support, CRT scanlines, and 100% ad-free gameplay.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/retro-konsolen-controller-crt-guide.html">DE</a> <a href="../../en/ratgeber/retro-konsolen-controller-crt-guide.html">EN</a> <a href="../../es/ratgeber/retro-konsolen-controller-crt-guide.html">ES</a> <a href="../../fr/ratgeber/retro-konsolen-controller-crt-guide.html">FR</a> <a href="../../hi/ratgeber/retro-konsolen-controller-crt-guide.html">HI</a> <a href="../../it/ratgeber/retro-konsolen-controller-crt-guide.html">IT</a> <a href="../../ja/ratgeber/retro-konsolen-controller-crt-guide.html">JA</a> <a href="../../ko/ratgeber/retro-konsolen-controller-crt-guide.html">KO</a> <a href="../../pl/ratgeber/retro-konsolen-controller-crt-guide.html">PL</a> <a href="../../pt/ratgeber/retro-konsolen-controller-crt-guide.html">PT</a> <a href="../../ru/ratgeber/retro-konsolen-controller-crt-guide.html">RU</a> <a href="../../tr/ratgeber/retro-konsolen-controller-crt-guide.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/retro-konsolen-controller-crt-guide.html" hreflang="x-default" rel="alternate"/>
+</head><body>
+<header><div class="nav-wrap"><a class="brand" href="../index.html">AURA APPWORKS</a><div><a href="../index.html#apps" style="margin-right:16px">アプリ</a><a href="index.html">← 全 22 ガイド</a></div></div></header>
+<main>
+<div class="crumb">ホーム > ガイド > Android 上のレトロ コンソール: コントローラー、CRT シェーダー、およびステートの保存のセットアップ</div>
+<span class="badge">ゲーム＆レトロ・実用ガイド</span>
+<h1>Android 上のレトロ コンソール: コントローラー、CRT シェーダーのセットアップ、ステートの保存</h1>
+<div class="meta">から<strong>セバスチャン・ピオンテック</strong>（Aura Appworks） • 現時点：2026 年 12 月 3 日 • 読了時間：約 30 分5分</div>
+<div class="box"><h3>最も重要なことは次のとおりです。</h3><ul><li><strong>24 のコンソール、アーケード、コンピューターのプロファイル</strong></li><li><strong>家庭用折りたたみ式キーボード</strong></li><li><strong>複数の状態保存、巻き戻し、8 倍ターボ</strong></li><li><strong>Bluetooth コントローラーと CRT シェーダー</strong></li></ul></div>
+<div class="box"><h3>目次</h3><ol>
+<li><a href="#sec1">1. Bluetooth および USB コントローラーによるラグのない制御</a></li>
+<li><a href="#sec2">2. CRT スキャンラインと xBRZ ピクセル スムージング: どちらの表現が正しいでしょうか?</a></li>
+<li><a href="#sec3">3. 物理キーボードなしで従来の家庭用コンピュータを簡単に起動できる</a></li>
+<li><a href="#sec4">4. 解決策: Aura Retro Emulator の概要</a></li>
+<li><a href="#faq">5. よくある質問（FAQ）</a></li>
+</ol></div>
+<h2 id="sec1">1. Bluetooth および USB コントローラーによるラグのない制御</h2><p>特に高速アーケードや 16 ビット アクションのクラシックでは、1 ミリ秒が違いを生みます。開始する前に Bluetooth または USB-C コントローラーを接続します。ネイティブ ゲームパッド API を使用して、Surface はコントロール パッド、アナログ スティック、ショルダー ボタンを自動的に認識します。</p>
+<table><thead><tr><th>入力方法</th><th>に最適</th><th>実践的なヒント</th></tr></thead><tbody><tr><td><strong>オンスクリーンタッチゲームパッド</strong></td><td>RPG とプラットフォーマー</td><td>競技フィールドがはっきりと見えるように、不透明度を 50 ～ 70% に設定します。</td></tr><tr><td><strong>Bluetooth/USBコントローラー</strong></td><td>アクション&アーケード</td><td>ネイティブ ゲームパッド API 経由でアプリをマッピングしなくてもすぐに使用できます。</td></tr><tr><td><strong>折りたたみ式ミニキーボード</strong></td><td>8/16ビットコンピュータ</td><td>RETURN、SPACE、F1 ～ F8、RUN/STOP を競技フィールドの真上に提供します。</td></tr></tbody></table>
+<h2 id="sec2">2. CRT スキャンラインと xBRZ ピクセル スムージング: どちらの表現が正しいでしょうか?</h2><p>80 年代と 90 年代のブラウン管テレビは、ハードなピクセルのエッジを柔らかい全体的な画像に統合しました。最新の OLED ディスプレイでは、フィルタリングされていないピクセルが角張って見えることがよくあります。 CRT スキャンライン シェーダを使用すると、チューブ ルック バックを取得できます。xBRZ スムージングは​​描画されたスプライトを滑らかにします。</p>
+<h2 id="sec3">3. 物理キーボードなしで従来の家庭用コンピュータを簡単に起動できる</h2><p>従来の家庭用コンピュータの多くは、起動時に RETURN、SPACE、ファンクション キー (F1 ～ F8) などのコマンドでフロッピー ディスク メニューをロードすることを想定しています。折りたたみ式ミニキーボードのおかげで、家庭用コンピュータの複雑なタイトルでもタッチスクリーンで簡単に操作できます。</p>
+<h2 id="sec4">4. 解決策: Aura Retro Emulator の概要</h2><p>24 のクラシックな家庭用コンソール、アーケード、家庭用コンピューターのプロファイルが 1 つの洗練された AMOLED アプリに含まれています。折りたたみ式コンピューター ミニ キーボード、60 FPS WebAssembly マルチコア、Bluetooth コントローラー サポート、CRT スキャンライン、100% 広告なしのゲームプレイを備えています。</p>
+<div class="app-card"><img alt="Aura Retro Emulator" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/retro-emulator.webp"/><div style="flex:1;min-width:230px"><h3 style="color:var(--gold-light);margin-bottom:6px">オーラ レトロ エミュレーター</h3><p style="margin-bottom:10px;font-size:.93rem">8 ビットおよび 16 ビットの家庭用コンソール、アーケード ボード、クラシックな 8/16 ビットの家庭用コンピュータを 1 つのスリムなアプリ パッケージでカバーします。コンパクトなゴールドブラックのミニキーボード (RETURN、F1 ～ F8、RUN/STOP) を自宅のコンピュータのプロファイルでいつでも表示できます。</p><a class="btn" href="../apps/retro-emulator.html">アプリの詳細を見る→</a><a class="btn-o" href="../index.html#apps">すべてのアプリを表示</a></div></div>
+<h2 id="faq">5. よくある質問（FAQ）</h2>
+<div class="faq"><h4>Aura Retro Emulator はどのシステムをサポートしていますか?</h4><p style="margin:0">このアプリは、モジュラー家庭用コンソール、クラシックなアーケード ボード、8/16 ビット家庭用コンピューター用の 24 のプロファイルを提供します。ポータブル ハンドヘルド、CD システム、PC DOS ゲームは、当社の専用姉妹アプリにバンドルされています。</p></div><div class="faq"><h4>実際のキーボードなしで従来の家庭用コンピュータを使用するにはどうすればよいですか?</h4><p style="margin:0">すべてのホーム コンピュータ プロファイル (8 ビット ブレッドボックスや 16/32 ビット ホーム コンピュータなど) で、ボタンを押すだけで RETURN、SPACE、F1 ～ F8 およびゲーム内の数字を備えたコンパクトなミニ キーボードを表示できます。</p></div><div class="faq"><h4>エミュレータは Bluetooth コントローラで動作しますか?</h4><p style="margin:0">はい。ネイティブ ゲームパッド API を使用して、アプリは外部 Bluetooth および USB コントローラーを即座に自動的に検出します。</p></div>
+<div class="box"><h3>さらに適切な実践ガイド</h3><p style="margin-bottom:6px"><a href="retro-handheld-spielstaende-sichern.html">→ レトロなハンドヘルドのバックアップを管理し、Android に安全に保存</a></p><p style="margin:0"><a href="chd-cd-images-multi-disc-guide.html">→ クラシック CD をアーカイブしてスペースを節約: .chd フォーマット、.m3u プレイリスト、BIOS チェック</a></p></div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek。無断転載を禁じます。</p><p class="footer-links"><a href="../../impressum.html">インプリント</a><a href="../../datenschutz.html">データ保護</a><a href="../../nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks は、NoCloud PDF や NoCloud Studio を含むすべてのプラットフォームの包括的なブランドです。ガイドと Android アプリケーションは、Aura Appworks が著作権で保護した製品です。</p><p class="footer-network-names">NoCloud PDF・NoCloud スタジオ</p></div></footer>
+</body></html>

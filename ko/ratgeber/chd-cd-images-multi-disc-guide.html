@@ -1,4 +1,49 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura CD Emulator Pro — 실전 가이드 | Aura Appworks</title><meta name="description" content="Specialized for 90s CD console classics: 5 powerful 16-bit &amp; 32-bit CD core profiles, lossless .chd block streaming without RAM crashes, built-in MD5 BIOS checker, multi-disc hot-swap (.m3u), and 2x/4x HD upscaling." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/chd-cd-images-multi-disc-guide.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>공간 절약을 위한 클래식 CD 보관: .chd 형식, .m3u 재생 목록 및 BIOS 확인 | Aura 앱웍스 가이드</title>
+<meta content="So verwaltest du große CD-Backups sauber auf Android, sparst Speicherplatz mit .chd und richtest Multi-Disc-Spiele ein." name="description"/>
+<style>:root{--bg:#050505;--surface:#111;--border:rgba(212,175,55,.25);--gold:#d4af37;--gold-light:#f3e5ab;--text:#f4f4f5;--muted:#a1a1aa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.72}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.92);border-bottom:1px solid var(--border);padding:14px 20px}
+.nav-wrap{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--gold)}
+main{max-width:860px;margin:0 auto;padding:34px 20px 68px}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.badge{display:inline-block;font-size:.78rem;color:var(--gold);border:1px solid var(--border);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{color:#fff;font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.25;margin-bottom:12px}
+.meta{font-size:.86rem;color:var(--muted);margin-bottom:24px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin:22px 0}
+.box h3{color:var(--gold-light);margin-bottom:10px;font-size:1.1rem}
+ul,ol{padding-left:22px;color:#e4e4e7} li{margin-bottom:8px}
+h2{color:var(--gold-light);margin:34px 0 14px;font-size:1.42rem}
+p{color:#d4d4d8;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:.92rem}
+th{color:var(--gold-light);background:rgba(212,175,55,.08)}
+.app-card{background:linear-gradient(145deg,#151515,#0b0b0b);border:1px solid var(--gold);border-radius:18px;padding:24px;margin:28px 0;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.app-card img{width:80px;height:80px;border-radius:18px;border:1px solid var(--gold);object-fit:cover}
+.btn{display:inline-block;padding:11px 18px;border-radius:11px;font-weight:600;background:var(--gold);color:#111;margin-top:8px;margin-right:10px}
+.btn-o{display:inline-block;padding:11px 18px;border-radius:11px;border:1px solid var(--border);color:#fff;margin-top:8px}
+.faq{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px}
+.faq h4{color:var(--gold-light);margin-bottom:6px;font-size:1.02rem}
+footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.88rem}</style> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:10px}.network{max-width:880px;margin:18px auto 0}</style><link href="https://sebastianpiontek.github.io/ko/ratgeber/chd-cd-images-multi-disc-guide.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +56,31 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura CD Emulator Pro</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura CD Emulator Pro</h1><div class="box"><h3>핵심 요약</h3><ul><li>Specialized for 90s CD console classics: 5 powerful 16-bit &amp; 32-bit CD core profiles, lossless .chd block streaming without RAM crashes, built-in MD5 BIOS checker, multi-disc hot-swap (.m3u), and 2x/4x HD upscaling.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>Specialized for 90s CD console classics: 5 powerful 16-bit &amp; 32-bit CD core profiles, lossless .chd block streaming without RAM crashes, built-in MD5 BIOS checker, multi-disc hot-swap (.m3u), and 2x/4x HD upscaling.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/cd-emulator-pro.webp" alt="Aura CD Emulator Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura CD Emulator Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Specialized for 90s CD console classics: 5 powerful 16-bit &amp; 32-bit CD core profiles, lossless .chd block streaming without RAM crashes, built-in MD5 BIOS checker, multi-disc hot-swap (.m3u), and 2x/4x HD upscaling.</p></div></div><div class="btn-row"><a href="../apps/cd-emulator-pro.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura CD Emulator Pro</summary><p>Specialized for 90s CD console classics: 5 powerful 16-bit &amp; 32-bit CD core profiles, lossless .chd block streaming without RAM crashes, built-in MD5 BIOS checker, multi-disc hot-swap (.m3u), and 2x/4x HD upscaling.</p></details><details><summary>2. Aura CD Emulator Pro</summary><p>Specialized for 90s CD console classics: 5 powerful 16-bit &amp; 32-bit CD core profiles, lossless .chd block streaming without RAM crashes, built-in MD5 BIOS checker, multi-disc hot-swap (.m3u), and 2x/4x HD upscaling.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/chd-cd-images-multi-disc-guide.html">DE</a> <a href="../../en/ratgeber/chd-cd-images-multi-disc-guide.html">EN</a> <a href="../../es/ratgeber/chd-cd-images-multi-disc-guide.html">ES</a> <a href="../../fr/ratgeber/chd-cd-images-multi-disc-guide.html">FR</a> <a href="../../hi/ratgeber/chd-cd-images-multi-disc-guide.html">HI</a> <a href="../../it/ratgeber/chd-cd-images-multi-disc-guide.html">IT</a> <a href="../../ja/ratgeber/chd-cd-images-multi-disc-guide.html">JA</a> <a href="../../ko/ratgeber/chd-cd-images-multi-disc-guide.html">KO</a> <a href="../../pl/ratgeber/chd-cd-images-multi-disc-guide.html">PL</a> <a href="../../pt/ratgeber/chd-cd-images-multi-disc-guide.html">PT</a> <a href="../../ru/ratgeber/chd-cd-images-multi-disc-guide.html">RU</a> <a href="../../tr/ratgeber/chd-cd-images-multi-disc-guide.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/chd-cd-images-multi-disc-guide.html" hreflang="x-default" rel="alternate"/>
+</head><body>
+<header><div class="nav-wrap"><a class="brand" href="../index.html">AURA APPWORKS</a><div><a href="../index.html#apps" style="margin-right:16px">앱</a><a href="index.html">← 총 22개 가이드</a></div></div></header>
+<main>
+<div class="crumb">홈 > 안내서 > 클래식 CD를 보관하여 공간 절약: .chd 형식, .m3u 재생 목록 및 BIOS 확인</div>
+<span class="badge">게임 및 레트로 · 실용 가이드</span>
+<h1>공간 절약을 위한 클래식 CD 보관: .chd 형식, .m3u 재생 목록 및 BIOS 확인</h1>
+<div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 12월 3일 • 읽는 시간: 약. 5분</div>
+<div class="box"><h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3><ul><li><strong>5개의 CD 콘솔 프로필(16 및 32비트)</strong></li><li><strong>.chd 블록 스트리밍 및 .m3u 디스크 스왑</strong></li><li><strong>로컬 MD5 BIOS 해시 검사기</strong></li><li><strong>2x/4x HD 업스케일링 및 16:9 와이드스크린</strong></li></ul></div>
+<div class="box"><h3>목차</h3><ol>
+<li><a href="#sec1">1. 클래식 CD에 .chd 형식이 탁월한 이유</a></li>
+<li><a href="#sec2">2. .m3u 재생 목록으로 멀티 CD 게임을 원활하게 전환하세요</a></li>
+<li><a href="#sec3">3. MD5 체크섬을 사용하여 로컬에서 시스템 BIOS 파일을 확인합니다.</a></li>
+<li><a href="#sec4">4. 솔루션: Aura CD Emulator Pro 개요</a></li>
+<li><a href="#faq">5. 자주 묻는 질문(FAQ)</a></li>
+</ol></div>
+<h2 id="sec1">1. 클래식 CD에 .chd 형식이 탁월한 이유</h2><p>클래식 CD-ROM 게임은 .cue 제어 파일과 수십 개의 .bin 오디오 트랙으로 구성되는 경우가 많습니다. 이는 게임당 700MB를 빠르게 차지합니다. 개방형 .chd 표준을 사용하면 모든 트랙을 블록 단위로 스트리밍되는 압축 파일에 손실 없이 압축할 수 있습니다.</p>
+<table><thead><tr><th>CD 이미지 형식</th><th>메모리 요구 사항</th><th>안드로이드에 대한 권장 사항</th></tr></thead><tbody><tr><td><strong>.cue + .bin 트랙</strong></td><td>약 650-700MB</td><td>많은 오디오 트랙으로 인해 혼란스럽습니다. 더 높은 공간 요구 사항.</td></tr><tr><td><strong>.chd(압축된 Hunk)</strong></td><td>대략. 300~420MB(-50%)</td><td>최적: 단일 파일, 무손실 압축 및 스트리밍 가능.</td></tr><tr><td><strong>.m3u 재생 목록 파일</strong></td><td>몇 바이트</td><td>게임 내 원활한 CD 전환을 위해 디스크 1, 2, 3을 연결합니다.</td></tr></tbody></table>
+<h2 id="sec2">2. .m3u 재생 목록으로 멀티 CD 게임을 원활하게 전환하세요</h2><p>광범위한 롤플레잉 게임과 모험은 종종 2~4장의 CD에 걸쳐 있습니다. 이러한 게임의 경우 확장자가 .m3u인 간단한 텍스트 파일을 생성합니다. 여기서 각 CD 파일은 하나씩 나열되고 게임 내 메뉴에서 디스크 2로 핫스왑됩니다.</p>
+<h2 id="sec3">3. MD5 체크섬을 사용하여 로컬에서 시스템 BIOS 파일을 확인합니다.</h2><p>32비트 CD 시스템을 안정적으로 시작하려면 합법적으로 읽은 BIOS 파일이 시스템 프로필과 정확히 일치해야 합니다. 로컬 MD5 해시 검사기는 RAM에서 직접 체크섬을 계산하고 호환성을 확인합니다.</p>
+<h2 id="sec4">4. 솔루션: Aura CD Emulator Pro 개요</h2><p>90년대 CD 콘솔 클래식에 특화됨: 5개의 강력한 16비트 및 32비트 CD 코어 프로필, RAM 과부하 없는 무손실 .chd 블록 스트리밍, 내장 MD5 BIOS 검사기, 멀티 디스크 체인저(.m3u) 및 2x/4x HD 해상도 업스케일링.</p>
+<div class="app-card"><img alt="Aura CD Emulator Pro" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/cd-emulator-pro.webp"/><div style="flex:1;min-width:230px"><h3 style="color:var(--gold-light);margin-bottom:6px">Aura CD 에뮬레이터 프로</h3><p style="margin-bottom:10px;font-size:.93rem">32비트 CD 홈 콘솔(고속 및 고정밀)은 물론 16비트 CD 추가 기능 및 아케이드 CD 시스템에 최적화되었습니다. RAM에 과부하가 걸리는 대신 Android SAF를 통해 대용량 700MB CD 이미지가 블록 단위로 스트리밍됩니다.</p><a class="btn" href="../apps/cd-emulator-pro.html">앱 세부정보 보기 →</a><a class="btn-o" href="../index.html#apps">모든 앱 보기</a></div></div>
+<h2 id="faq">5. 자주 묻는 질문(FAQ)</h2>
+<div class="faq"><h4>Aura CD Emulator Pro가 .chd 형식을 권장하는 이유는 무엇입니까?</h4><p style="margin:0">.chd 형식(압축된 데이터 덩어리)에서는 멀티 트랙 CD 이미지가 손실 없이 압축되어 저장 공간을 최대 50% 절약하고 메모리 카드에서 직접 블록 단위로 스트리밍할 수 있습니다.</p></div><div class="faq"><h4>MD5 BIOS 검사기는 어떻게 작동합니까?</h4><p style="margin:0">합법적으로 읽은 BIOS 파일을 직접 선택합니다. 앱은 RAM에서 로컬로 MD5 체크섬을 계산하고 파일이 완전하고 호환되는지 즉시 표시합니다.</p></div><div class="faq"><h4>멀티 CD 게임용 디스크를 어떻게 바꾸나요?</h4><p style="margin:0">관련 CD의 경우 작은 .m3u 재생 목록 파일을 만듭니다. 게임 내 빠른 메뉴에서 탭 한 번으로 언제든지 다음 디스크로 전환할 수 있습니다.</p></div>
+<div class="box"><h3>추가로 적합한 실무 가이드</h3><p style="margin-bottom:6px"><a href="retro-handheld-spielstaende-sichern.html">→ 레트로 휴대용 백업을 관리하고 Android에서 안전하게 저장하세요.</a></p><p style="margin:0"><a href="retro-konsolen-controller-crt-guide.html">→ Android의 레트로 콘솔: 컨트롤러, CRT 셰이더 설정 및 상태 저장</a></p></div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer>
+</body></html>

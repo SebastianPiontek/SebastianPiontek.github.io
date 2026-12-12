@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura QR & 바코드 스캐너 Pro — 실전 가이드 | Aura Appworks</title><meta name="description" content="17가지 코드 형식, 5단계 피싱 차단 링크 가드, Wi-Fi QR 생성 및 식품 첨가물 E번호 확인." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/quishing-schutz-qr-codes.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quishing 보호: 위험한 QR 코드 감지 및 WiFi를 안전하게 공유 | Aura 앱웍스 가이드</title>
+<meta content="So schützt du dich vor gefälschten QR-Codes (Quishing) an Parkautomaten und Ladesäulen, teilst dein WLAN sicher per QR-Code und prüfst Lebensmittel-E-Nummern." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Quishing-Schutz: Gefährliche QR-Codes erkennen & WLAN sicher teilen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/quishing-schutz-qr-codes.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/quishing-schutz-qr-codes.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/quishing-schutz-qr-codes.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/quishing-schutz-qr-codes.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,103 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/quishing-schutz-qr-codes.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/quishing-schutz-qr-codes.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/quishing-schutz-qr-codes.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/quishing-schutz-qr-codes.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura QR & 바코드 스캐너 Pro</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura QR & 바코드 스캐너 Pro</h1><div class="box"><h3>핵심 요약</h3><ul><li>17가지 코드 형식, 5단계 피싱 차단 링크 가드, Wi-Fi QR 생성 및 식품 첨가물 E번호 확인.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>17가지 코드 형식, 5단계 피싱 차단 링크 가드, Wi-Fi QR 생성 및 식품 첨가물 E번호 확인.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp" alt="Aura QR & 바코드 스캐너 Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura QR & 바코드 스캐너 Pro</strong><p style="color:#a1a1aa;font-size:.9rem">17가지 코드 형식, 5단계 피싱 차단 링크 가드, Wi-Fi QR 생성 및 식품 첨가물 E번호 확인.</p></div></div><div class="btn-row"><a href="../apps/qr-scanner.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura QR & 바코드 스캐너 Pro</summary><p>17가지 코드 형식, 5단계 피싱 차단 링크 가드, Wi-Fi QR 생성 및 식품 첨가물 E번호 확인.</p></details><details><summary>2. Aura QR & 바코드 스캐너 Pro</summary><p>17가지 코드 형식, 5단계 피싱 차단 링크 가드, Wi-Fi QR 생성 및 식품 첨가물 E번호 확인.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/quishing-schutz-qr-codes.html">DE</a> <a href="../../en/ratgeber/quishing-schutz-qr-codes.html">EN</a> <a href="../../es/ratgeber/quishing-schutz-qr-codes.html">ES</a> <a href="../../fr/ratgeber/quishing-schutz-qr-codes.html">FR</a> <a href="../../hi/ratgeber/quishing-schutz-qr-codes.html">HI</a> <a href="../../it/ratgeber/quishing-schutz-qr-codes.html">IT</a> <a href="../../ja/ratgeber/quishing-schutz-qr-codes.html">JA</a> <a href="../../ko/ratgeber/quishing-schutz-qr-codes.html">KO</a> <a href="../../pl/ratgeber/quishing-schutz-qr-codes.html">PL</a> <a href="../../pt/ratgeber/quishing-schutz-qr-codes.html">PT</a> <a href="../../ru/ratgeber/quishing-schutz-qr-codes.html">RU</a> <a href="../../tr/ratgeber/quishing-schutz-qr-codes.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/quishing-schutz-qr-codes.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">앱</a>
+<a href="../index.html">← 홈페이지로</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">홈페이지</a>><a href="index.html">가이드</a>> 퀴싱 보호 및 QR 코드</div>
+<span class="badge">안전 및 일상생활 · 안내</span>
+<h1>Quishing 보호: 위험한 QR 코드를 감지하고 코드를 통해 Wi-Fi를 안전하게 공유합니다.</h1>
+<div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 11월 29일 • 읽는 시간: 약. 5분</div>
+<div class="box">
+<h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3>
+<ul>
+<li><strong>퀴싱이란 무엇입니까?</strong>사기꾼은 피싱 사이트로 연결되는 가짜 스티커로 주차 미터기, 충전소, 주차권의 실제 QR 코드를 가립니다.</li>
+<li><strong>맹목적으로 열지 마십시오.</strong>좋은 QR 스캐너는 실제 대상 주소를 보여주고 브라우저가 열리기 전에 의심스러운 도메인 트릭을 확인합니다.</li>
+<li><strong>WiFi를 편리하게 공유하세요:</strong>Wi-Fi QR 코드를 사용하면 비밀번호를 입력할 필요 없이 스캔 한 번으로 손님이 연결할 수 있습니다.</li>
+<li><strong>단순한 웹 링크 그 이상:</strong>최신 스캐너는 식품 첨가물(E 번호), 연락처 카드 및 바우처 마감일도 인식합니다.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>목차</h4>
+<ol>
+<li><a href="#quishing">1. 퀴싱: 사기꾼이 QR 코드를 조작하는 방법</a></li>
+<li><a href="#warnsignale">2. QR 링크가 포함된 가장 중요한 5가지 경고 신호</a></li>
+<li><a href="#wlan">3. QR 코드를 통해 게스트와 WiFi 비밀번호를 안전하게 공유하세요.</a></li>
+<li><a href="#barcodes">4. 쇼핑할 때 식료품 바코드와 E-번호를 확인하세요.</a></li>
+<li><a href="#app">5. 솔루션: Link Guard 및 E-번호 신호등이 포함된 QR 스캐너</a></li>
+<li><a href="#faq">6. 자주 묻는 질문(FAQ)</a></li>
+</ol>
+</div>
+<h2 id="quishing">1. 퀴싱: 사기꾼이 QR 코드를 조작하는 방법</h2>
+<p>단어<strong>퀴싱</strong>자신을 드러낸다<em>QR 코드</em>그리고<em>피싱</em>함께. 인간의 눈은 QR 코드의 검은색 사각형을 읽을 수 없기 때문에 사기꾼은 이 맹점을 이용합니다. 즉, 주차 위반 딱지 기계, 전자 스쿠터, 소포 알림 또는 식당 테이블의 공식 코드 위에 가짜 QR 코드 스티커를 붙입니다.</p>
+<p>스마트폰의 표준 카메라가 경고 없이 브라우저에서 직접 링크를 열면, 믿을 수 없을 만큼 실제처럼 보이는 결제 페이지로 이동하게 됩니다.</p>
+<h2 id="warnsignale">2. QR 링크가 포함된 가장 중요한 5가지 경고 신호</h2>
+<table>
+<thead>
+<tr>
+<th>체크포인트</th>
+<th>위험한 경고 신호</th>
+<th>당신이해야 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>스티커 확인</strong></td><td>인쇄된 표지판 위에 QR 코드가 비뚤어지게 붙어 있음</td><td>스캔하지 마세요. 기계에서 직접 결제 프로세스를 시작하세요.</td></tr>
+<tr><td><strong>이름 대신 IP 주소</strong></td><td>링크는 다음과 같은 숫자로 시작됩니다.<code>http://185.23...</code></td><td>즉시 취소 – 평판이 좋은 공급자는 실제 도메인을 사용합니다.</td></tr>
+<tr><td><strong>도플갱어 징후</strong></td><td>숨겨진 특수 문자(예: "a" 대신 키릴 문자 "а")</td><td>Link-Guard의 IDN 경고에 주의하세요.</td></tr>
+<tr><td><strong>특이한 결말</strong></td><td><code>.xyz</code>, <code>.top</code>또는<code>.클릭</code>대신<code>.de</code> / <code>.com</code></td><td>결제 세부정보를 요청할 때는 특히 주의하세요.</td></tr>
+<tr><td><strong>짧은 URL</strong></td><td>명확한 대상이 없는 난독화된 리디렉션</td><td>열기 전에 대상 URL을 주의 깊게 확인하세요.</td></tr>
+</tbody>
+</table>
+<h2 id="wlan">3. QR 코드를 통해 게스트와 WiFi 비밀번호를 안전하게 공유하세요.</h2>
+<p>방문자가 Wi-Fi 비밀번호를 물을 때 긴 문자열을 받아쓰기하는 것은 지루한 작업입니다. 로컬에서 생성된 것<strong>WiFi QR 코드</strong>(WPA/WPA2/WPA3의 경우) 한 번의 스캔으로 손님의 스마트폰을 연결합니다. 인터넷 연결 없이, 제3자 웹사이트를 통한 비밀번호 실행 없이도 가능합니다.</p>
+<p><strong>실용적인 팁:</strong>가능하다면 방문자를 위해 별도의 공간을 마련하세요.<em>게스트 WiFi</em>라우터에서 QR 코드를 인쇄하거나 스마트폰에 이미지로 저장하세요.</p>
+<h2 id="barcodes">4. 쇼핑할 때 식료품 바코드와 E-번호를 확인하세요.</h2>
+<p>2차원 QR 코드 외에도 기존 슈퍼마켓 바코드(EAN-13 / EAN-8)에는 귀중한 정보가 포함되어 있습니다. 첫 번째 숫자(예: 독일의 경우 400-440)와 통합 숫자를 사용하여 제조업체 국가를 인식할 수 있습니다.<strong>전자번호 데이터베이스</strong>호환성 및 알레르기 정보는 성분 목록에서 첨가제를 즉시 확인할 수 있습니다.</p>
+<h2 id="app">5. 솔루션: Link Guard 및 E-번호 신호등이 포함된 QR 스캐너</h2>
+<p>일상생활 속 안전한 스캔을 위해<strong>Aura QR 및 바코드 스캐너 Pro</strong>개발됨 - 로컬 5포인트 피싱 방지, 무료 전자번호 신호등, WLAN, 연락처 및 약속용 통합 QR 생성기가 포함되어 있습니다.</p>
+<div class="app-card">
+<img alt="Aura QR- &amp; Barcode-Scanner Pro Icon" src="../../Bilder-Fotos/Aura%20Qr%20und%20Barcode%20Scanner.webp"/>
+<div class="app-card-body">
+<h3>Aura QR 및 바코드 스캐너 Pro</h3>
+<p>갤러리 스캔을 포함한 17가지 코드 형식을 읽습니다. 5포인트 링크 가드(퀴싱 방지), 무료 전자번호 신호등, WiFi 및 명함 생성기, 지역 내역 쿠폰 만료일이 포함되어 있습니다. 클라우드 없이 100% 오프라인입니다.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/qr-scanner.html">앱 세부정보 보기 →</a>
+<a class="btn btn-outline" href="../index.html#apps">모든 앱 보기</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. 자주 묻는 질문(FAQ)</h2>
+<div class="faq-item">
+<h4>QR코드는 스캔만으로 바이러스를 설치할 수 있나요?</h4>
+<p>아니요. 순수 스캐닝은 텍스트나 웹 주소만 읽습니다. 조작된 링크가 열리고 비밀번호, 신용 카드 정보 또는 의심스러운 파일이 다운로드되는 경우에만 위험해집니다.</p>
+</div>
+<div class="faq-item">
+<h4>인터넷 연결 없이 WiFi QR 코드는 어떻게 작동하나요?</h4>
+<p>QR 코드에는 네트워크 이름(SSID), 암호화 유형(예: WPA2) 및 비밀번호가 구조화된 텍스트로 직접 포함되어 있습니다. 스마트폰은 이 데이터를 로컬에서 읽고 라우터에 직접 로그인합니다.</p>
+</div>
+<div class="faq-item">
+<h4>스크린샷이나 사진의 QR 코드도 스캔할 수 있나요?</h4>
+<p>그렇습니다. 갤러리 스캔 기능을 사용하면 저장된 이미지를 선택하고 별도의 카메라 없이 포함된 QR 코드나 바코드를 직접 읽을 수 있습니다.</p>
+</div>
+<div class="related">
+<h3>추가로 적합한 실무 가이드</h3>
+<div class="related-links">
+<a href="gps-daten-loeschen.html">→ 사진에서 GPS 데이터를 삭제하고 200KB 미만의 이미지를 압축합니다.</a>
+<a href="gebrauchtes-smartphone.html">→ 중고 스마트폰 구입 10가지 체크리스트</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer>
+</body>
+</html>

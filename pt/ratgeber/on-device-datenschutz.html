@@ -1,4 +1,147 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>100 % On-Device: processamento local de conteúdos e os seus limites — Guias práticos | Aura Appworks</title><meta name="description" content="100 % On-Device: processamento local de conteúdos e os seus limites" /><link href="https://sebastianpiontek.github.io/pt/ratgeber/on-device-datenschutz.html" rel="canonical"/>
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>100% no dispositivo: processamento de conteúdo local e suas limitações | Aplicativos Aura</title><meta content="Was auf deinem Gerät bleibt, welche Dienste trotzdem online arbeiten und wie du sensible Dateien schützt." name="description"/><meta content="100 % On-Device: Lokale Inhaltsverarbeitung und ihre Grenzen | Aura Appworks" name="twitter:title"/><meta content="Was auf deinem Gerät bleibt, welche Dienste trotzdem online arbeiten und wie du sensible Dateien schützt." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="100 % On-Device: Lokale Inhaltsverarbeitung und ihre Grenzen | Aura Appworks" property="og:title"/><meta content="Was auf deinem Gerät bleibt, welche Dienste trotzdem online arbeiten und wie du sensible Dateien schützt." property="og:description"/><meta content="https://sebastianpiontek.github.io/ratgeber/on-device-datenschutz.html" property="og:url"/><meta content="article" property="og:type"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+h1,h2,p,li{overflow-wrap:anywhere}.app-card img{object-fit:contain}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.network{max-width:880px;margin:18px auto 0}
+</style><link href="https://sebastianpiontek.github.io/pt/ratgeber/on-device-datenschutz.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/on-device-datenschutz.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/on-device-datenschutz.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/es/ratgeber/on-device-datenschutz.html" hreflang="es" rel="alternate"/>
@@ -11,4 +154,5 @@
 <link href="https://sebastianpiontek.github.io/pt/ratgeber/on-device-datenschutz.html" hreflang="pt" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/on-device-datenschutz.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/tr/ratgeber/on-device-datenschutz.html" hreflang="tr" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/on-device-datenschutz.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Todos os 27 guias →</a></div></header><main><div class="crumb"><a href="../index.html">Início</a> › <a href="index.html">Guias práticos</a> › 100 % On-Device: processamento local de conteúdos e os seus limites</div><span class="badge">Guias práticos · 100% Offline</span><h1>100 % On-Device: processamento local de conteúdos e os seus limites</h1><div class="box"><h3>Resumo rápido</h3><ul><li>100 % On-Device: processamento local de conteúdos e os seus limites</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Índice</h3><ul><li><a href="#s1">1. Resumo rápido</a></li><li><a href="#faq">2. Perguntas frequentes</a></li></ul></div><h2 id="s1">1. Resumo rápido</h2><p>100 % On-Device: processamento local de conteúdos e os seus limites</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-Appworks.webp" alt="100 % On-Device: processamento local de conteúdos e os seus limites" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">100 % On-Device: processamento local de conteúdos e os seus limites</strong><p style="color:#a1a1aa;font-size:.9rem">100 % On-Device: processamento local de conteúdos e os seus limites</p></div></div><div class="btn-row"><a href="../index.html#apps" class="btn btn-outline">Todos os apps</a></div></div><h2 id="faq">2. Perguntas frequentes</h2><details><summary>1. 100 % On-Device: processamento local de conteúdos e os seus limites</summary><p>100 % On-Device: processamento local de conteúdos e os seus limites</p></details><details><summary>2. 100 % On-Device: processamento local de conteúdos e os seus limites</summary><p>100 % On-Device: processamento local de conteúdos e os seus limites</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/on-device-datenschutz.html">DE</a> <a href="../../en/ratgeber/on-device-datenschutz.html">EN</a> <a href="../../es/ratgeber/on-device-datenschutz.html">ES</a> <a href="../../fr/ratgeber/on-device-datenschutz.html">FR</a> <a href="../../hi/ratgeber/on-device-datenschutz.html">HI</a> <a href="../../it/ratgeber/on-device-datenschutz.html">IT</a> <a href="../../ja/ratgeber/on-device-datenschutz.html">JA</a> <a href="../../ko/ratgeber/on-device-datenschutz.html">KO</a> <a href="../../pl/ratgeber/on-device-datenschutz.html">PL</a> <a href="../../pt/ratgeber/on-device-datenschutz.html">PT</a> <a href="../../ru/ratgeber/on-device-datenschutz.html">RU</a> <a href="../../tr/ratgeber/on-device-datenschutz.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/on-device-datenschutz.html" hreflang="x-default" rel="alternate"/>
+</head><body><header><div class="nav-wrap"><a class="brand" href="../index.html">AURA APPWORKS</a><div class="nav-links"><a href="../index.html#apps">Aplicativos</a><a href="../index.html">← Para a página inicial</a></div></div></header><main><div class="breadcrumb"><a href="../index.html">Página inicial</a>><a href="index.html">Guia</a>> 100% no dispositivo</div><span class="badge">Princípio da Aura · Proteção de dados</span><h1>100% no dispositivo: processamento de conteúdo local e suas limitações</h1><div class="meta">De<strong>Sebastian Piontec</strong>(Aura Appworks) • A partir de: 11 de dezembro de 2026 • Tempo de leitura: aprox. 5 minutos</div><p class="lead">O que permanece no seu dispositivo, quais serviços ainda funcionam online e como você protege arquivos confidenciais.</p><div class="box"><h3>As coisas mais importantes em resumo:</h3><ul><li><strong>No dispositivo diz respeito ao conteúdo:</strong>Documentos, áudio e imagens são processados no dispositivo.</li><li><strong>Os serviços podem ser online:</strong>Publicidade, consentimento, atualizações e compras comunicam-se com fornecedores externos.</li><li><strong>A segurança do dispositivo continua obrigatória:</strong>O bloqueio de tela e o software atualizado protegem os dados locais.</li><li><strong>Verifique no modo avião:</strong>Desta forma você pode ver quais funções realmente funcionam sem conexão.</li></ul></div><div class="toc"><h4>Índice</h4><ol style="list-style:none;padding-left:0"><li><a href="#abschnitt-1">1. Desconecte conexões de conteúdo e serviço</a></li><li><a href="#abschnitt-2">2. Vantagens do processamento local</a></li><li><a href="#abschnitt-3">3. A segurança do dispositivo continua importante</a></li><li><a href="#abschnitt-4">4. Verifique praticamente o uso offline</a></li><li><a href="#abschnitt-5">5. Rotina segura</a></li><li><a href="#app">6. O aplicativo certo da Aura Appworks</a></li><li><a href="#faq">7. Perguntas frequentes (FAQ)</a></li></ol></div><h2 id="abschnitt-1">1. Desconecte conexões de conteúdo e serviço</h2><p>On-Device descreve onde documentos, áudio ou imagens são processados. Isso não significa automaticamente que um aplicativo não tenha nenhum tráfego de rede. Atualizações, publicidade, serviços de consentimento e compras podem comunicar com fornecedores externos. Portanto, verifique uma declaração de proteção de dados para saber quais dados são transferidos e para que finalidade, em vez de depender apenas de um selo offline.</p><h2 id="abschnitt-2">2. Vantagens do processamento local</h2><p>Sem upload de conteúdo, os arquivos pessoais não precisam ser enviados a um servidor de terceiros para edição. Isto é particularmente útil para documentos confidenciais ou mensagens de voz. As ferramentas locais podem permanecer utilizáveis ​​mesmo sem uma conexão estável. No entanto, a capacidade offline real depende se os modelos, vozes e pacotes de idiomas necessários já estão presentes no dispositivo.</p><h2 id="abschnitt-3">3. A segurança do dispositivo continua importante</h2><p>Os dados locais não são automaticamente seguros se forem perdidos ou acessados ​​sem autorização. Use um bloqueio de tela confiável, software atualizado e compartilhamento responsável. Um PIN de aplicativo pode dissuadir olhares indiscretos sem criptografar automaticamente todos os documentos armazenados. Verifique se os backups do sistema operacional transferem arquivos para uma nuvem; isso é diferente do processamento de conteúdo do aplicativo.</p><h2 id="abschnitt-4">4. Verifique praticamente o uso offline</h2><p>Prepare arquivos de teste e baixe vozes off-line ou pacotes de OCR necessários. Ative o modo avião e tente ler, editar e exportar. Não utilize originais confidenciais no primeiro teste. Os serviços de compras, recuperação e publicidade podem exigir uma conexão, enquanto os recursos locais já desbloqueados permanecem offline. A falta de conexão não deve ser confundida com consentimento à publicidade.</p><h2 id="abschnitt-5">5. Rotina segura</h2><p>Armazene originais importantes e controle as exportações. Compartilhe arquivos apenas com destinatários selecionados intencionalmente. Exclua cópias desnecessárias e proteja conteúdo insubstituível em um segundo meio de armazenamento adequado. Aura Appworks fornece processamento de conteúdo local; Isto não resulta numa garantia de segurança absoluta. A implementação publicada, as configurações do seu dispositivo e a verificação regular das informações de proteção de dados são cruciais.</p><h2 id="app">6. O aplicativo certo da Aura Appworks</h2><div class="app-card"><img alt="Aura Appworks – Android-Apps aus einer Hand" height="76" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Appworks.webp" width="76"/><div class="app-card-body"><h3>Aura Appworks – aplicativos Android de uma única fonte</h3><p>Ferramentas elegantes com design AMOLED Gold: processamento local do seu conteúdo, sem conta e sem assinatura.</p><div class="btn-row"><a class="btn btn-gold" href="../index.html#apps">Ver todos os aplicativos</a></div></div></div><h2 id="faq">7. Perguntas frequentes (FAQ)</h2><div class="faq-item"><h4>No dispositivo significa que um aplicativo nunca fica online?</h4><p>Não. O termo descreve onde seu conteúdo é processado. Publicidade, serviços de consentimento, atualizações e compras ainda podem criar conexões.</p></div><div class="faq-item"><h4>Os dados armazenados localmente são automaticamente seguros?</h4><p>Não. Em caso de perda do dispositivo ou acesso não autorizado, bloqueios de tela, softwares atualizados e autorização consciente são as principais opções de proteção. Um PIN de aplicativo não é criptografado automaticamente.</p></div><div class="faq-item"><h4>Os arquivos locais acabam na nuvem por meio de backups?</h4><p>Isso depende das configurações do seu sistema. Verifique quais pastas o backup do seu sistema operacional captura – isso independe do processamento de conteúdo do aplicativo.</p></div><div class="related"><h3>Outros guias práticos adequados</h3><div class="related-links"><a href="google-play-sicher-installieren.html">→ Obtenha aplicativos Android via Google Play: verifique cuidadosamente a instalação e as compras</a><a href="blitzschnell-leichte-android-apps.html">→ Muito rápido e leve: o que torna um aplicativo Android fino</a></div></div><p class="notice">Este guia fornece orientação geral, não aconselhamento jurídico, e não fornece garantia para nenhum dispositivo. Os recursos planejados do aplicativo podem mudar antes do lançamento.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Todos os direitos reservados.</p><p class="footer-links"><a href="../../impressum.html">Impressão</a><a href="../../datenschutz.html">Proteção de dados</a><a href="../../nutzungsbedingungen.html">Termos de Uso</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks é a marca guarda-chuva para todas as plataformas, incluindo NoCloud PDF e NoCloud Studio. Guias e aplicativos Android são ofertas protegidas por direitos autorais da Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer></body></html>

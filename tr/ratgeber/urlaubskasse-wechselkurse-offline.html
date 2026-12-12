@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Döviz Çevirici Pro — Rehberler | Aura Appworks</title><meta name="description" content="150'den fazla para birimi, altın ve kripto çevrimdışı, pazarlık ekranı ve seyahat kasası." /><link href="https://sebastianpiontek.github.io/tr/ratgeber/urlaubskasse-wechselkurse-offline.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yurtdışında tatil bütçesi: Döviz kuru tuzaklarından kaçının ve çevrimdışı dönüşüm yapın | Aura Appworks Kılavuzu</title>
+<meta content="So vermeidest du teure Wechselkurs-Fallen (DCC) am Geldautomaten im Ausland, verhandelst souverän auf Märkten und rechnest 150+ Währungen ohne Roaming-Gebühren offline um." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden & offline umrechnen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/tr/ratgeber/urlaubskasse-wechselkurse-offline.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">27 rehberin tamamı →</a></div></header><main><div class="crumb"><a href="../index.html">Ana sayfa</a> › <a href="index.html">Rehberler</a> › Aura Döviz Çevirici Pro</div><span class="badge">Rehberler · 100% Offline</span><h1>Aura Döviz Çevirici Pro</h1><div class="box"><h3>Özet bilgiler</h3><ul><li>150'den fazla para birimi, altın ve kripto çevrimdışı, pazarlık ekranı ve seyahat kasası.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>İçindekiler</h3><ul><li><a href="#s1">1. Özet bilgiler</a></li><li><a href="#faq">2. Sıkça sorulan sorular</a></li></ul></div><h2 id="s1">1. Özet bilgiler</h2><p>150'den fazla para birimi, altın ve kripto çevrimdışı, pazarlık ekranı ve seyahat kasası.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp" alt="Aura Döviz Çevirici Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Döviz Çevirici Pro</strong><p style="color:#a1a1aa;font-size:.9rem">150'den fazla para birimi, altın ve kripto çevrimdışı, pazarlık ekranı ve seyahat kasası.</p></div></div><div class="btn-row"><a href="../apps/waehrungsrechner.html" class="btn btn-gold">Uygulamayı gör →</a><a href="../index.html#apps" class="btn btn-outline">Tüm uygulamalar</a></div></div><h2 id="faq">2. Sıkça sorulan sorular</h2><details><summary>1. Aura Döviz Çevirici Pro</summary><p>150'den fazla para birimi, altın ve kripto çevrimdışı, pazarlık ekranı ve seyahat kasası.</p></details><details><summary>2. Aura Döviz Çevirici Pro</summary><p>150'den fazla para birimi, altın ve kripto çevrimdışı, pazarlık ekranı ve seyahat kasası.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/urlaubskasse-wechselkurse-offline.html">DE</a> <a href="../../en/ratgeber/urlaubskasse-wechselkurse-offline.html">EN</a> <a href="../../es/ratgeber/urlaubskasse-wechselkurse-offline.html">ES</a> <a href="../../fr/ratgeber/urlaubskasse-wechselkurse-offline.html">FR</a> <a href="../../hi/ratgeber/urlaubskasse-wechselkurse-offline.html">HI</a> <a href="../../it/ratgeber/urlaubskasse-wechselkurse-offline.html">IT</a> <a href="../../ja/ratgeber/urlaubskasse-wechselkurse-offline.html">JA</a> <a href="../../ko/ratgeber/urlaubskasse-wechselkurse-offline.html">KO</a> <a href="../../pl/ratgeber/urlaubskasse-wechselkurse-offline.html">PL</a> <a href="../../pt/ratgeber/urlaubskasse-wechselkurse-offline.html">PT</a> <a href="../../ru/ratgeber/urlaubskasse-wechselkurse-offline.html">RU</a> <a href="../../tr/ratgeber/urlaubskasse-wechselkurse-offline.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Uygulamalar</a>
+<a href="../index.html">← Ana sayfaya</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">Ana sayfa</a>><a href="index.html">Rehber</a>> Tatil fonu ve döviz kurları</div>
+<span class="badge">Seyahat ve Finans · Rehber</span>
+<h1>Yurtdışında tatil bütçesi: Döviz kuru tuzaklarından kaçının ve çevrimdışı dönüşüm yapın</h1>
+<div class="meta">Gönderen<strong>Sebastián Piontek</strong>(Aura Appworks) • 29 Kasım 2026 itibarıyla • Okuma süresi: yakl. 5 dakika</div>
+<div class="box">
+<h3>Bir bakışta en önemli şeyler:</h3>
+<ul>
+<li><strong>Her zaman yerel para biriminde ödeme yapın:</strong>Avro dışındaki ülkelerdeki ATM'lerde veya kart terminallerinde asla avro cinsinden faturalandırmayı ("Dinamik Para Birimi Dönüştürme") tercih etmeyin, çünkü genellikle %5 ile %12 arasında bir ek ücret talep ederler.</li>
+<li><strong>Çevrimdışı kurslar dolaşım maliyetlerine karşı koruma sağlar:</strong>AB dışında (örneğin İsviçre, Türkiye, ABD, Tayland) mobil veriler pahalıdır; mevcut döviz kurlarını otelin WiFi'sinde yerel olarak kaydedin.</li>
+<li><strong>Banka ücretlerini ve ipuçlarını düşünün:</strong>Dönüştürme sırasında, kredi kartınızdaki olası yabancı ücretlerin yanı sıra ülkedeki geleneksel bahşişleri de dikkate alın.</li>
+<li><strong>Kalan para ve bütçeye genel bakış:</strong>Yerel bir seyahat nakit kasası, yabancı para birimlerindeki harcamalarınızı takip etmenize yardımcı olur.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>İçindekiler</h4>
+<ol>
+<li><a href="#dcc">1. En büyük tatil tuzağı: “Euro ile ödeme mi?” makinede</a></li>
+<li><a href="#roaming">2. Tatilde çevrimdışı para birimi hesaplayıcı neden gereklidir?</a></li>
+<li><a href="#feilschen">3. Pazarlarda ve pazarlarda güvenle pazarlık yapın</a></li>
+<li><a href="#reisetipps">4. Kontrol Listesi: Para kaybetmeden seyahat paranızı nasıl planlayabilirsiniz?</a></li>
+<li><a href="#app">5. Çözüm: Çarşı modu ve seyahat kasasıyla çevrimdışı para hesaplayıcı</a></li>
+<li><a href="#faq">6. Sık sorulan sorular (SSS)</a></li>
+</ol>
+</div>
+<h2 id="dcc">1. En büyük tatil tuzağı: “Euro ile ödeme mi?” makinede</h2>
+<p>Avro bölgesi dışında para çeken veya bir restoranda kartla ödeme yapan herkes genellikle ekranda cazip bir seçim görür:<em>“Doğrudan EUR cinsinden ödeme yapın (garantili kur)”</em>veya<em>“Yerel para biriminde fatura”</em>. Bu prosedür denir<strong>Dinamik Para Birimi Dönüşümü (DCC)</strong>– ve tatilcilere her yıl milyonlara mal oluyor.</p>
+<table>
+<thead>
+<tr>
+<th>Terminalde seçim</th>
+<th>Arka planda neler oluyor</th>
+<th>Tavsiye</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Yerel para biriminde faturalandırma</strong>(örn. CHF, TRY, USD, THB)</td><td>Kendi bankanız adil, resmi günlük kur üzerinden dönüşüm sağlar.</td><td><strong>Her zaman seç!</strong></td></tr>
+<tr><td><strong>Euro (EUR) cinsinden anında faturalandırma</strong></td><td>Makine operatörü, çok daha düşük olan ücreti artı %12'ye varan ek ücreti kendisi belirler.</td><td><strong>Her zaman reddet!</strong></td></tr>
+</tbody>
+</table>
+<h2 id="roaming">2. Tatilde çevrimdışı para birimi hesaplayıcı neden gereklidir?</h2>
+<p>AB dolaşım alanı dışındaki ülkelerde (İsviçre, İngiltere, Türkiye, ABD veya Asya gibi) birçok gezgin mobil veriyi kapatıyor. Bu durumda çevrimiçi arama motorları artık marketlerde veya taksilerde çalışmayacak. İyi bir tane<strong>Çevrimdışı para hesaplayıcı</strong>En son ECB kurlarını yerel olarak cihaz hafızasına kaydeder ve bunları uçuş modunda bile saniyeler içinde dönüştürür.</p>
+<h2 id="feilschen">3. Pazarlarda ve pazarlarda güvenle pazarlık yapın</h2>
+<p>Geleneksel pazar ve çarşılarda pazarlık günlük yaşamın bir parçasıdır. Büyük sıfırların (Türk lirası, Japon yeni veya Tayland bahtı gibi) izini kaybetmemeniz için bölünmüş bir sıfır yardımcı olur<strong>Çarşı pazarlık ekranı</strong>: Teklifinizi aşağıya yazdığınızda krupiye hemen sayfasında tutarın baş aşağı olduğunu görecektir.</p>
+<h2 id="reisetipps">4. Kontrol Listesi: Para kaybetmeden seyahat paranızı nasıl planlayabilirsiniz?</h2>
+<p><strong>1. WiFi'deki kursları güncelleyin:</strong>Para birimi dönüştürücünüzü yola çıkmadan kısa bir süre önce veya sabah otelin WiFi bağlantısında açın.<br/>
+<strong>2. Ücret tamponuna izin verin:</strong>Kartınızdan %1,5 ila %2 oranında döviz ücreti alınıyorsa, bu yüzdeyi satın alma işleminize dahil edin.<br/>
+<strong>3. Kalan parayı kaydedin:</strong>Bir yolculuktan sonra, çekmecelerde hiçbir şeyin unutulmaması için çeşitli banknotları ve madeni paraları bir para klasörüne yazın.</p>
+<h2 id="app">5. Çözüm: Çarşı modu ve seyahat kasasıyla çevrimdışı para hesaplayıcı</h2>
+<p>Yurtdışında rahat geziler için tam olarak ihtiyacınız olan şeye sahibiz<strong>Aura Döviz Çevirici Pro</strong>geliştirildi - kursların otomatik çevrimdışı yedeklemesi, pazar pazarlık modu, seyahat nakit kasası ve sınır radarı ile.</p>
+<div class="app-card">
+<img alt="Aura Währungsrechner Pro Icon" src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp"/>
+<div class="app-card-body">
+<h3>Aura Döviz Çevirici Pro</h3>
+<p>150'den fazla dünya para biriminin yanı sıra altın, gümüş, BTC ve ETH'yi saniyeler içinde dönüştürün. %100 çevrimdışı dolaşım koruması, pazar pazarlık modu, banka ücretleri ve bahşiş hesaplayıcı, seyahat kasası ve çevrimdışı sınır radarı ile.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/waehrungsrechner.html">Uygulama ayrıntılarını görüntüle →</a>
+<a class="btn btn-outline" href="../index.html#apps">Tüm uygulamaları görüntüle</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Sık sorulan sorular (SSS)</h2>
+<div class="faq-item">
+<h4>Para birimi dönüştürücü yurtdışında internet olmadan tamamen çalışıyor mu?</h4>
+<p>Evet. Kurslar yüklendikten sonra uygulama bunları yerel olarak akıllı telefonunuza kaydeder. Uçuş modunda veya dolaşımda olmadan istediğiniz zaman dönüştürmeye devam edebilirsiniz.</p>
+</div>
+<div class="faq-item">
+<h4>Yurt dışındaki ATM'lerde neden sürekli “dönüştürme yok” seçeneğini seçmeliyim?</h4>
+<p>Çünkü aksi takdirde ATM operatörü kendi, genellikle oldukça yüksek fiyatlı döviz kurunu kullanır. Yerel para birimini seçerseniz bankanız dönüşümü çok daha adil referans kuru üzerinden yapacaktır.</p>
+</div>
+<div class="faq-item">
+<h4>Altın ve gümüş gibi değerli metalleri de dönüştürebilir miyim?</h4>
+<p>Evet, klasik ulusal para birimlerinin yanı sıra saf altın (XAU), saf gümüş (XAG), Bitcoin (BTC) ve Ethereum (ETH) de entegre edilmiştir.</p>
+</div>
+<div class="related">
+<h3>Diğer uygun pratik kılavuzlar</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ PIN'leri, fikirleri ve kontrol listelerini yerel olarak koruyun: Çevrimdışı kasalar neden daha güvenlidir</a>
+<a href="gebrauchtes-smartphone.html">→ Kullanılmış bir akıllı telefon satın alın: 10 maddelik kontrol listesi</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Her hakkı saklıdır.</p><p class="footer-links"><a href="../../impressum.html">Baskı</a><a href="../../datenschutz.html">Veri koruma</a><a href="../../nutzungsbedingungen.html">Kullanım Koşulları</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks, NoCloud PDF ve NoCloud Studio dahil tüm platformların şemsiye markasıdır. Kılavuzlar ve Android uygulamaları, Aura Appworks'ün telif hakkıyla korunan teklifleridir.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+</body>
+</html>

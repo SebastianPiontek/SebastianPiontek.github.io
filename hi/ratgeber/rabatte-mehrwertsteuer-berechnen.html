@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura कैलकुलेटर Pro — व्यावहारिक गाइड | Aura Appworks</title><meta name="description" content="PDF/CSV रसीद इतिहास, GST/वैट, डिस्काउंट, टिप स्प्लिट और यूनिट कन्वर्टर वाला कैलकुलेटर।" /><link href="https://sebastianpiontek.github.io/hi/ratgeber/rabatte-mehrwertsteuer-berechnen.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>स्टोर में छूट, टिप्स और वैट की तुरंत गणना करें | ऑरा ऐपवर्क्स गाइड</title>
+<meta content="So berechnest du Preisnachlässe, Brutto-Netto-Mehrwertsteuer (19 % &amp; 7 %), Trinkgeld-Aufteilung und Zinseszins blitzschnell und fehlerfrei direkt auf dem Smartphone." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Rabatte, Trinkgeld & Mehrwertsteuer blitzschnell im Laden berechnen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/hi/ratgeber/rabatte-mehrwertsteuer-berechnen.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,100 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">सभी 27 गाइड →</a></div></header><main><div class="crumb"><a href="../index.html">होम</a> › <a href="index.html">व्यावहारिक गाइड</a> › Aura कैलकुलेटर Pro</div><span class="badge">व्यावहारिक गाइड · 100% Offline</span><h1>Aura कैलकुलेटर Pro</h1><div class="box"><h3>मुख्य बातें</h3><ul><li>PDF/CSV रसीद इतिहास, GST/वैट, डिस्काउंट, टिप स्प्लिट और यूनिट कन्वर्टर वाला कैलकुलेटर।</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>विषय सूची</h3><ul><li><a href="#s1">1. मुख्य बातें</a></li><li><a href="#faq">2. अक्सर पूछे जाने वाले प्रश्न</a></li></ul></div><h2 id="s1">1. मुख्य बातें</h2><p>PDF/CSV रसीद इतिहास, GST/वैट, डिस्काउंट, टिप स्प्लिट और यूनिट कन्वर्टर वाला कैलकुलेटर।</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura%20Rechner%20Pro.webp" alt="Aura कैलकुलेटर Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura कैलकुलेटर Pro</strong><p style="color:#a1a1aa;font-size:.9rem">PDF/CSV रसीद इतिहास, GST/वैट, डिस्काउंट, टिप स्प्लिट और यूनिट कन्वर्टर वाला कैलकुलेटर।</p></div></div><div class="btn-row"><a href="../apps/rechner-pro.html" class="btn btn-gold">ऐप देखें →</a><a href="../index.html#apps" class="btn btn-outline">सभी ऐप्स</a></div></div><h2 id="faq">2. अक्सर पूछे जाने वाले प्रश्न</h2><details><summary>1. Aura कैलकुलेटर Pro</summary><p>PDF/CSV रसीद इतिहास, GST/वैट, डिस्काउंट, टिप स्प्लिट और यूनिट कन्वर्टर वाला कैलकुलेटर।</p></details><details><summary>2. Aura कैलकुलेटर Pro</summary><p>PDF/CSV रसीद इतिहास, GST/वैट, डिस्काउंट, टिप स्प्लिट और यूनिट कन्वर्टर वाला कैलकुलेटर।</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/rabatte-mehrwertsteuer-berechnen.html">DE</a> <a href="../../en/ratgeber/rabatte-mehrwertsteuer-berechnen.html">EN</a> <a href="../../es/ratgeber/rabatte-mehrwertsteuer-berechnen.html">ES</a> <a href="../../fr/ratgeber/rabatte-mehrwertsteuer-berechnen.html">FR</a> <a href="../../hi/ratgeber/rabatte-mehrwertsteuer-berechnen.html">HI</a> <a href="../../it/ratgeber/rabatte-mehrwertsteuer-berechnen.html">IT</a> <a href="../../ja/ratgeber/rabatte-mehrwertsteuer-berechnen.html">JA</a> <a href="../../ko/ratgeber/rabatte-mehrwertsteuer-berechnen.html">KO</a> <a href="../../pl/ratgeber/rabatte-mehrwertsteuer-berechnen.html">PL</a> <a href="../../pt/ratgeber/rabatte-mehrwertsteuer-berechnen.html">PT</a> <a href="../../ru/ratgeber/rabatte-mehrwertsteuer-berechnen.html">RU</a> <a href="../../tr/ratgeber/rabatte-mehrwertsteuer-berechnen.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/rabatte-mehrwertsteuer-berechnen.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">ऐप्स</a>
+<a href="../index.html">← मुखपृष्ठ पर</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">होम पेज</a>><a href="index.html">मार्गदर्शक</a>> छूट और वैट की गणना करें</div>
+<span class="badge">रोजमर्रा की जिंदगी और वित्त · मार्गदर्शक</span>
+<h1>स्टोर में छूट, टिप्स और वैट की तुरंत गणना करें</h1>
+<div class="meta">से<strong>सेबस्टियन पियोनटेक</strong>(ऑरा ऐपवर्क्स) • दिनांक: 29 नवंबर, 2026 • पढ़ने का समय: लगभग। 4 मिनट</div>
+<div class="box">
+<h3>एक नज़र में सबसे महत्वपूर्ण बातें:</h3>
+<ul>
+<li><strong>सबसे आम प्रतिशत त्रुटि:</strong>जो कोई भी सकल मूल्य (19% वैट सहित) से शुद्ध मूल्य की गणना करना चाहता है उसे ऐसा करने की अनुमति है<strong>केवल 19% मत घटाओ</strong>– अन्यथा गणना में त्रुटि उत्पन्न होगी.</li>
+<li><strong>दोगुनी छूट की सही गणना करें:</strong>"20% + 10% अतिरिक्त छूट" के परिणामस्वरूप 30% नहीं, बल्कि 28% की कुल बचत होती है क्योंकि दूसरी छूट पहले से ही कम कीमत से काट ली जाती है।</li>
+<li><strong>कागजी कार्रवाई के बजाय कैश रोल इतिहास:</strong>सहेजे गए गणना इतिहास के साथ, आप खरीदारी करते समय या घरेलू बिल करते समय हर मध्यवर्ती कदम पर नज़र रख सकते हैं।</li>
+<li><strong>सभी एक उपकरण में:</strong>डिस्काउंट और टिप कैलकुलेटर से लेकर यूनिट कन्वर्टर्स, अंश कैलकुलेटर और बचत योजना कैलकुलेटर तक।</li>
+</ul>
+</div>
+<div class="toc">
+<h4>सामग्री तालिका</h4>
+<ol>
+<li><a href="#mwst">1. सकल और शुद्ध: आप केवल 19% वैट क्यों नहीं काट सकते</a></li>
+<li><a href="#rabatt">2. बिक्री में छूट और डबल प्रमोशन तुरंत देखें</a></li>
+<li><a href="#trinkgeld">3. रेस्तरां में सुझावों और समूह बिलों को निष्पक्ष रूप से विभाजित करें</a></li>
+<li><a href="#kassenrolle">4. रोजमर्रा की जिंदगी में कैश रजिस्टर रोल इतिहास इतना व्यावहारिक क्यों है</a></li>
+<li><a href="#app">5. समाधान: वित्त और यूनिट सुइट के साथ वाणिज्यिक कैलकुलेटर</a></li>
+<li><a href="#faq">6. अक्सर पूछे जाने वाले प्रश्न (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="mwst">1. सकल और शुद्ध: आप केवल 19% वैट क्यों नहीं काट सकते</h2>
+<p>रोजमर्रा की जिंदगी में सबसे आम गणना त्रुटियों में से एक तब होती है जब वैट की बात आती है: एक उपकरण की लागत<strong>€119.00 सकल</strong>(19% वैट सहित), शुद्ध कीमत बिल्कुल सही है<strong>100,00 €</strong>. यदि आप €119.00 में से 19% गलत तरीके से घटाते हैं, तो आपको गलत €96.39 मिलता है।</p>
+<table>
+<thead>
+<tr>
+<th>गणना लक्ष्य</th>
+<th>फॉर्मूला (19% मानक दर)</th>
+<th>फॉर्मूला (7% छूट)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>नेट से ग्रॉस तक</strong></td><td><code>नेट × 1.19</code></td><td><code>नेट × 1.07</code></td></tr>
+<tr><td><strong>स्थूल से शुद्ध तक</strong></td><td><code>सकल ÷ 1.19</code></td><td><code>सकल ÷ 1.07</code></td></tr>
+<tr><td><strong>शामिल वैट की गणना करें</strong></td><td><code>सकल − (सकल ÷ 1.19)</code></td><td><code>सकल − (सकल ÷ 1.07)</code></td></tr>
+</tbody>
+</table>
+<h2 id="rabatt">2. बिक्री में छूट और डबल प्रमोशन तुरंत देखें</h2>
+<p>एक लेख पर स्थित है<em>“€79.90 घटा 25%”</em>, एक वाणिज्यिक कैलकुलेटर मदद करता है, जहां आप सीधे कर सकते हैं<code>79,90 - 25%</code>आप टाइप कर सकते हैं और तुरंत अंतिम कीमत देख सकते हैं<strong>59,93 €</strong>साथ ही अपनी बचत भी देखें। क्रमबद्ध छूट के मामले में (उदाहरण के लिए पहले 20% और चेकआउट पर अन्य 10%), दूसरी छूट की गणना हमेशा पहले से कम की गई राशि पर की जाती है।</p>
+<h2 id="trinkgeld">3. रेस्तरां में सुझावों और समूह बिलों को निष्पक्ष रूप से विभाजित करें</h2>
+<p>यदि कोई समूह किसी रेस्तरां में एक साथ बैठता है, तो कुल बिल की गणना एक एकीकृत के साथ की जा सकती है<strong>युक्ति और लोग विभाजन कैलकुलेटर</strong>सेकंड में विभाजित करें: बस बिल राशि, वांछित टिप प्रतिशत (जैसे 10%) और लोगों की संख्या दर्ज करें - प्रति व्यक्ति सटीक अनुपात निर्धारित किया जाता है।</p>
+<h2 id="kassenrolle">4. रोजमर्रा की जिंदगी में कैश रजिस्टर रोल इतिहास इतना व्यावहारिक क्यों है</h2>
+<p>रसीदें, अतिरिक्त लागत या अवकाश व्यय जोड़ते समय गलती करना आसान है। एक डिजिटल वाला<strong>कैश रजिस्टर रोल इतिहास</strong>आपके डिवाइस पर प्रत्येक गणना पंक्ति को स्थानीय रूप से लॉग करता है, ताकि आप पिछले अंतरिम परिणामों को एक टैप से अपनी वर्तमान गणना में वापस स्थानांतरित कर सकें या उन्हें पीडीएफ/सीएसवी के रूप में निर्यात कर सकें।</p>
+<h2 id="app">5. समाधान: वित्त और यूनिट सुइट के साथ वाणिज्यिक कैलकुलेटर</h2>
+<p>हमारे पास बिल्कुल ये दैनिक गणना कार्य हैं<strong>आभा कैलक्यूलेटर प्रो</strong>विकसित - वाणिज्यिक प्रतिशत तर्क, कैश रोल इतिहास, वित्तीय उपकरण और बड़े वरिष्ठ कुंजी मोड के साथ।</p>
+<div class="app-card">
+<img alt="Aura Rechner Pro Icon" src="../../Bilder-Fotos/Aura%20Rechner%20Pro.webp"/>
+<div class="app-card-body">
+<h3>ऑरा कैलकुलेटर प्रो - कैलकुलेटर और वित्त</h3>
+<p>कैश रोल हिस्ट्री, टिप और डिस्काउंट कैलकुलेटर, चक्रवृद्धि ब्याज और बचत योजना कैलकुलेटर, यूनिट और अंश कैलकुलेटर के साथ-साथ प्रोग्रामर मोड (HEX/BIN/OCT) के साथ वाणिज्यिक रोजमर्रा और वैज्ञानिक कैलकुलेटर (एससीआई)। 100% ऑफ़लाइन.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/rechner-pro.html">ऐप विवरण देखें →</a>
+<a class="btn btn-outline" href="../index.html#apps">सभी ऐप्स देखें</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
+<div class="faq-item">
+<h4>सकल मूल्य से शुद्ध मूल्य की गणना करने का सबसे तेज़ तरीका क्या है?</h4>
+<p>बस सकल मूल्य को 19% वैट पर विभाजित करें<strong>1,19</strong>(और 7% वैट पर<strong>1,07</strong>). इस तरह आपको बिना किसी पूर्णांकन त्रुटि के तुरंत सटीक शुद्ध राशि प्राप्त होगी।</p>
+</div>
+<div class="faq-item">
+<h4>कैलकुलेटर में वाणिज्यिक प्रतिशत गणना का क्या अर्थ है?</h4>
+<p>यदि आप<code>100 + 19%</code>जब आप टाइप करते हैं, तो कैलकुलेटर स्वचालित रूप से 100 में से 19% जोड़ देता है और इसे सीधे दिखाता है<strong>119</strong>- साधारण मानक कैलकुलेटर की तरह केवल `100.19` आउटपुट करने के बजाय।</p>
+</div>
+<div class="faq-item">
+<h4>क्या मैं कर या लेखांकन के लिए गणना इतिहास सहेज सकता हूँ?</h4>
+<p>हाँ. कैश रजिस्टर रोल इतिहास आपकी गणनाओं को स्थानीय रूप से सहेजता है और यदि आवश्यक हो तो इसे स्पष्ट सीएसवी तालिका या प्रिंट-तैयार पीडीएफ के रूप में निर्यात किया जा सकता है।</p>
+</div>
+<div class="related">
+<h3>आगे उपयुक्त व्यावहारिक मार्गदर्शिकाएँ</h3>
+<div class="related-links">
+<a href="urlaubskasse-wechselkurse-offline.html">→ विदेश में छुट्टियों का बजट: विनिमय दर के जाल से बचें और ऑफ़लाइन रूपांतरित करें</a>
+<a href="pin-tresor-offline-notizen.html">→ स्थानीय स्तर पर पिन, विचारों और चेकलिस्ट को सुरक्षित रखें: ऑफ़लाइन तिजोरियाँ अधिक सुरक्षित क्यों हैं</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 ऑरा ऐपवर्क्स · सेबेस्टियन पियोनटेक। सर्वाधिकार सुरक्षित।</p><p class="footer-links"><a href="../../impressum.html">छाप</a><a href="../../datenschutz.html">डेटा सुरक्षा</a><a href="../../nutzungsbedingungen.html">उपयोग की शर्तें</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">ऑरा ऐपवर्क्स NoCloud PDF और NoCloud Studio सहित सभी प्लेटफार्मों के लिए छत्र ब्रांड है। गाइड और एंड्रॉइड एप्लिकेशन ऑरा ऐपवर्क्स की कॉपीराइट पेशकश हैं।</p><p class="footer-network-names">नोक्लाउड पीडीएफ · नोक्लाउड स्टूडियो</p></div></footer>
+</body>
+</html>

@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 환율 계산기 Pro — 실전 가이드 | Aura Appworks</title><meta name="description" content="150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑." /><link href="https://sebastianpiontek.github.io/ko/ratgeber/urlaubskasse-wechselkurse-offline.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>해외 휴가 예산: 환율 함정을 피하고 오프라인으로 전환 | Aura 앱웍스 가이드</title>
+<meta content="So vermeidest du teure Wechselkurs-Fallen (DCC) am Geldautomaten im Ausland, verhandelst souverän auf Märkten und rechnest 150+ Währungen ohne Roaming-Gebühren offline um." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Urlaubskasse im Ausland: Wechselkurs-Fallen vermeiden & offline umrechnen",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/ko/ratgeber/urlaubskasse-wechselkurse-offline.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">전체 27개 가이드 →</a></div></header><main><div class="crumb"><a href="../index.html">홈</a> › <a href="index.html">실전 가이드</a> › Aura 환율 계산기 Pro</div><span class="badge">실전 가이드 · 100% Offline</span><h1>Aura 환율 계산기 Pro</h1><div class="box"><h3>핵심 요약</h3><ul><li>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>목차</h3><ul><li><a href="#s1">1. 핵심 요약</a></li><li><a href="#faq">2. 자주 묻는 질문</a></li></ul></div><h2 id="s1">1. 핵심 요약</h2><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp" alt="Aura 환율 계산기 Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura 환율 계산기 Pro</strong><p style="color:#a1a1aa;font-size:.9rem">150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></div></div><div class="btn-row"><a href="../apps/waehrungsrechner.html" class="btn btn-gold">앱 보기 →</a><a href="../index.html#apps" class="btn btn-outline">전체 앱</a></div></div><h2 id="faq">2. 자주 묻는 질문</h2><details><summary>1. Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details><details><summary>2. Aura 환율 계산기 Pro</summary><p>150개 이상의 통화, 금 및 암호화폐 오프라인 환산, 흥정용 분할 화면 및 여행 지갑.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/urlaubskasse-wechselkurse-offline.html">DE</a> <a href="../../en/ratgeber/urlaubskasse-wechselkurse-offline.html">EN</a> <a href="../../es/ratgeber/urlaubskasse-wechselkurse-offline.html">ES</a> <a href="../../fr/ratgeber/urlaubskasse-wechselkurse-offline.html">FR</a> <a href="../../hi/ratgeber/urlaubskasse-wechselkurse-offline.html">HI</a> <a href="../../it/ratgeber/urlaubskasse-wechselkurse-offline.html">IT</a> <a href="../../ja/ratgeber/urlaubskasse-wechselkurse-offline.html">JA</a> <a href="../../ko/ratgeber/urlaubskasse-wechselkurse-offline.html">KO</a> <a href="../../pl/ratgeber/urlaubskasse-wechselkurse-offline.html">PL</a> <a href="../../pt/ratgeber/urlaubskasse-wechselkurse-offline.html">PT</a> <a href="../../ru/ratgeber/urlaubskasse-wechselkurse-offline.html">RU</a> <a href="../../tr/ratgeber/urlaubskasse-wechselkurse-offline.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/urlaubskasse-wechselkurse-offline.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">앱</a>
+<a href="../index.html">← 홈페이지로</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">홈페이지</a>><a href="index.html">가이드</a>> 명절자금 및 환율</div>
+<span class="badge">여행 및 금융 · 가이드</span>
+<h1>해외 휴가 예산: 환율 함정을 피하고 오프라인으로 전환하세요</h1>
+<div class="meta">에서<strong>세바스티안 피온텍</strong>(Aura Appworks) • 현재: 2026년 11월 29일 • 읽는 시간: 약. 5분</div>
+<div class="box">
+<h3>가장 중요한 사항을 한 눈에 살펴보세요:</h3>
+<ul>
+<li><strong>항상 현지 통화로 결제하세요.</strong>유로화 이외의 국가에서는 ATM이나 카드 단말기에서 유로화("동적 통화 변환")로 청구하지 마십시오. 종종 5~12%의 추가 요금이 부과됩니다.</li>
+<li><strong>오프라인 강좌는 로밍 비용으로부터 보호합니다.</strong>EU 외부(예: 스위스, 터키, 미국, 태국) 모바일 데이터는 비용이 많이 듭니다. 현재 환율을 호텔 WiFi에 로컬로 저장하세요.</li>
+<li><strong>은행 수수료와 팁에 대해 생각해 보세요.</strong>환전 시 신용카드에 부과될 수 있는 해외 수수료와 해당 국가의 관례적인 팁을 고려하세요.</li>
+<li><strong>남은 돈 및 예산 개요:</strong>현지 여행용 현금 금고는 외화 지출을 추적하는 데 도움이 됩니다.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>목차</h4>
+<ol>
+<li><a href="#dcc">1. 연휴의 가장 큰 함정: “유로화로 결제?” 기계에서</a></li>
+<li><a href="#roaming">2. 휴가에 오프라인 환율 계산기가 필수적인 이유</a></li>
+<li><a href="#feilschen">3. 시장과 시장에서 자신 있게 협상하세요</a></li>
+<li><a href="#reisetipps">4. 체크리스트: 돈을 잃지 않고 여행 현금을 계획하는 방법</a></li>
+<li><a href="#app">5. 솔루션: 바자회 모드 및 여행 금고를 갖춘 오프라인 통화 계산기</a></li>
+<li><a href="#faq">6. 자주 묻는 질문(FAQ)</a></li>
+</ol>
+</div>
+<h2 id="dcc">1. 연휴의 가장 큰 함정: “유로화로 결제?” 기계에서</h2>
+<p>유로존 외부에서 돈을 인출하거나 레스토랑에서 카드로 결제하는 사람은 종종 디스플레이에서 유혹적인 선택을 보게 됩니다.<em>“EUR(보장금리)로 직접 정산”</em>또는<em>“현지 통화로 청구하세요”</em>. 이 절차를<strong>동적 통화 변환(DCC)</strong>– 매년 휴가객에게 수백만 달러의 비용이 발생합니다.</p>
+<table>
+<thead>
+<tr>
+<th>터미널에서 선택</th>
+<th>백그라운드에서 무슨 일이 일어나고 있나요?</th>
+<th>추천</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>현지 통화로 청구</strong>(예: CHF, TRY, USD, THB)</td><td>귀하의 은행은 공정하고 공식적인 일일 환율로 전환합니다.</td><td><strong>항상 선택하세요!</strong></td></tr>
+<tr><td><strong>유로(EUR)로 즉시 청구</strong></td><td>기계 운영자는 훨씬 더 나쁜 요율과 최대 12%의 추가 요금을 스스로 설정합니다.</td><td><strong>항상 거절하세요!</strong></td></tr>
+</tbody>
+</table>
+<h2 id="roaming">2. 휴가에 오프라인 환율 계산기가 필수적인 이유</h2>
+<p>스위스, 영국, 터키, 미국, 아시아 등 EU 로밍 지역 외부 국가에서는 많은 여행자가 모바일 데이터를 꺼둡니다. 그러면 온라인 검색 엔진은 더 이상 시장이나 택시에서 작동하지 않습니다. 좋은 것<strong>오프라인 환율 계산기</strong>최신 ECB 환율을 장치 메모리에 로컬로 저장하고 비행 모드에서도 몇 초 내에 변환합니다.</p>
+<h2 id="feilschen">3. 시장과 시장에서 자신 있게 협상하세요</h2>
+<p>전통시장과 바자회에서는 흥정이 일상이다. 큰 0(예: 터키 리라, 일본 엔, 태국 바트)을 잊어버리지 않도록 나누어서 사용하는 것이 도움이 됩니다.<strong>바자회 교섭 화면</strong>: 아래에 제안 내용을 입력하면 딜러는 즉시 자신의 페이지에 금액이 거꾸로 표시됩니다.</p>
+<h2 id="reisetipps">4. 체크리스트: 돈을 잃지 않고 여행 현금을 계획하는 방법</h2>
+<p><strong>1. WiFi 강좌 업데이트:</strong>출발 직전이나 아침에 호텔 WiFi에서 환율 계산기를 열어보세요.<br/>
+<strong>2. 수수료 버퍼를 허용합니다.</strong>카드에서 1.5%~2%의 외화 수수료를 부과하는 경우 구매 시 이 비율을 고려하세요.<br/>
+<strong>3. 남은 돈을 기록하세요:</strong>여행 후에는 서랍 속에 잊어버릴 것이 없도록 각종 지폐와 동전을 화폐 폴더에 적어두세요.</p>
+<h2 id="app">5. 솔루션: 바자회 모드 및 여행 금고를 갖춘 오프라인 통화 계산기</h2>
+<p>여유로운 해외 여행에 꼭 필요한 것이 준비되어 있습니다.<strong>Aura 통화 변환기 Pro</strong>개발 - 코스의 자동 오프라인 백업, 바자회 모드, 여행 현금 금고 및 국경 레이더 기능을 갖추고 있습니다.</p>
+<div class="app-card">
+<img alt="Aura Währungsrechner Pro Icon" src="../../Bilder-Fotos/Aura-W%C3%A4hrungsrechner.webp"/>
+<div class="app-card-body">
+<h3>Aura 통화 변환기 Pro</h3>
+<p>150개가 넘는 세계 통화와 금, 은, BTC, ETH를 단 몇 초 만에 변환하세요. 100% 오프라인 로밍 보호, 시장 흥정 모드, 은행 수수료 및 팁 계산기, 여행용 현금 금고 및 오프라인 국경 레이더를 갖추고 있습니다.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/waehrungsrechner.html">앱 세부정보 보기 →</a>
+<a class="btn btn-outline" href="../index.html#apps">모든 앱 보기</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. 자주 묻는 질문(FAQ)</h2>
+<div class="faq-item">
+<h4>통화 변환기는 해외에서 인터넷 없이도 완전히 작동합니까?</h4>
+<p>그렇습니다. 강좌가 로드되면 앱은 강좌를 스마트폰에 로컬로 저장합니다. 비행 모드에서나 로밍 없이 언제든지 변환을 계속할 수 있습니다.</p>
+</div>
+<div class="faq-item">
+<h4>해외 ATM에서는 왜 항상 "전환 없음"을 선택해야 합니까?</h4>
+<p>그렇지 않으면 ATM 운영자는 종종 매우 비싼 환율을 사용하기 때문입니다. 현지 통화를 선택하면 은행에서 훨씬 더 공정한 기준 환율로 변환을 수행합니다.</p>
+</div>
+<div class="faq-item">
+<h4>금, 은 등 귀금속도 변환할 수 있나요?</h4>
+<p>예, 기존 국가 통화 외에도 순금(XAU), 순은(XAG), 비트코인(BTC) 및 이더리움(ETH)도 통합됩니다.</p>
+</div>
+<div class="related">
+<h3>추가로 적합한 실무 가이드</h3>
+<div class="related-links">
+<a href="pin-tresor-offline-notizen.html">→ PIN, 아이디어 및 체크리스트를 로컬로 보호: 오프라인 금고가 더 안전한 이유</a>
+<a href="gebrauchtes-smartphone.html">→ 중고 스마트폰 구입 10가지 체크리스트</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../impressum.html">인쇄물</a><a href="../../datenschutz.html">데이터 보호</a><a href="../../nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF 및 NoCloud Studio를 포함한 모든 플랫폼을 포괄하는 브랜드입니다. 가이드 및 Android 애플리케이션은 Aura Appworks의 저작권 보호 제품입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud 스튜디오</p></div></footer>
+</body>
+</html>

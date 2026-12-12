@@ -1,4 +1,176 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura Extractor ZIP y Archivos Pro — Guías prácticas | Aura Appworks</title><meta name="description" content="Descomprime ZIP, RAR, 7Z y TAR.GZ sin conexión con cifrado AES-256 y vista previa rápida." /><link href="https://sebastianpiontek.github.io/es/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" rel="canonical"/>
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Abra ZIP, RAR y 7Z en Android y cifre archivos con AES-256 | Guía de Aura Appworks</title>
+<meta content="So öffnest du ZIP-, RAR-, 7Z- und TAR.GZ-Archive auf dem Android-Smartphone, prüfst Dateien per Quick-Peek ohne Entpacken und schützt vertrauliche Dokumente mit AES-256." name="description"/>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ZIP, RAR & 7Z auf Android öffnen und Dateien mit AES-256 verschlüsseln",
+    "author": { "@type": "Person", "name": "Sebastian Piontek" },
+    "publisher": { "@type": "Organization", "name": "Aura Appworks" },
+    "datePublished": "2026-11-29"
+  }
+  </script>
+<style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    .breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); line-height: 1.25; color: #fff; margin-bottom: 14px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 28px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .box h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.08rem; }
+    .box ul { padding-left: 20px; }
+    .box li { margin-bottom: 8px; }
+    .toc {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 34px;
+      font-size: 0.92rem;
+    }
+    .toc h4 { color: var(--gold); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; display: grid; gap: 6px; }
+    h2 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin: 38px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin-bottom: 16px; color: #e4e4e7; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); }
+    .app-card {
+      background: linear-gradient(145deg, #141414, #0c0c0c);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 32px 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .app-card img { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
+    .app-card-body { flex: 1; min-width: 240px; }
+    .app-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-item h4 { color: var(--gold-light); margin-bottom: 8px; }
+    .related {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .related h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 1.05rem; }
+    .related-links { display: grid; gap: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://sebastianpiontek.github.io/es/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" rel="canonical"/>
 <link href="https://sebastianpiontek.github.io/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="de" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/en/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="en" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/fr/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="fr" rel="alternate"/>
@@ -11,4 +183,101 @@
 <link href="https://sebastianpiontek.github.io/ru/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="ru" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/hi/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="hi" rel="alternate"/>
 <link href="https://sebastianpiontek.github.io/ko/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="ko" rel="alternate"/>
-<link href="https://sebastianpiontek.github.io/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="x-default" rel="alternate"/><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050505;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}a,a:visited,a:hover{color:#f3e5ab;text-decoration:none}header{border-bottom:1px solid rgba(212,175,55,.22);background:#080808}.nav-wrap{max-width:960px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{color:#d4af37;font-weight:700;letter-spacing:.14em;font-size:.9rem}main{max-width:960px;margin:0 auto;padding:38px 22px 68px}.crumb{font-size:.86rem;color:#a1a1aa;margin-bottom:18px}.badge{display:inline-block;padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.35);background:rgba(212,175,55,.08);color:#d4af37;font-size:.76rem;text-transform:uppercase;margin-bottom:12px}h1{color:#f3e5ab;font-size:clamp(1.65rem,3.4vw,2.25rem);line-height:1.25;margin-bottom:16px}h2{color:#f3e5ab;font-size:1.3rem;margin:30px 0 10px}.box{background:linear-gradient(155deg,#141414,#0b0b0b);border:1px solid rgba(212,175,55,.26);border-radius:18px;padding:22px 26px;margin:20px 0}.box h3{color:#d4af37;font-size:1rem;margin-bottom:10px}.box ul{padding-left:20px;color:#d4d4d8;display:flex;flex-direction:column;gap:6px}.box li::marker{color:#d4af37}.app-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.app-banner img{width:74px;height:74px;border-radius:18px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#111}.btn-row{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.9rem;border:1px solid rgba(212,175,55,.35)}.btn-gold{background:linear-gradient(135deg,#f3e5ab,#d4af37);color:#141108!important;border-color:#f3e5ab}.btn-outline{background:#111;color:#f3e5ab!important}details{background:#111;border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:15px 20px;margin-bottom:12px}summary{cursor:pointer;color:#f3e5ab;font-weight:600}details p{color:#d4d4d8;margin-top:8px;font-size:.93rem}footer{border-top:1px solid rgba(212,175,55,.2);padding:30px 22px;text-align:center;color:#a1a1aa;font-size:.88rem}.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}</style></head><body><header><div class="nav-wrap"><a href="../index.html" class="brand">AURA APPWORKS</a><a href="index.html">Las 27 guías →</a></div></header><main><div class="crumb"><a href="../index.html">Inicio</a> › <a href="index.html">Guías prácticas</a> › Aura Extractor ZIP y Archivos Pro</div><span class="badge">Guías prácticas · 100% Offline</span><h1>Aura Extractor ZIP y Archivos Pro</h1><div class="box"><h3>Lo más importante</h3><ul><li>Descomprime ZIP, RAR, 7Z y TAR.GZ sin conexión con cifrado AES-256 y vista previa rápida.</li><li>100% On-Device · Zero Cloud Upload</li><li>Android · AMOLED Gold UI</li></ul></div><div class="box"><h3>Índice</h3><ul><li><a href="#s1">1. Lo más importante</a></li><li><a href="#faq">2. Preguntas frecuentes</a></li></ul></div><h2 id="s1">1. Lo más importante</h2><p>Descomprime ZIP, RAR, 7Z y TAR.GZ sin conexión con cifrado AES-256 y vista previa rápida.</p><div class="box app-banner"><div style="display:flex;gap:14px;align-items:center"><img src="../../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp" alt="Aura Extractor ZIP y Archivos Pro" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" /><div><strong style="color:#f3e5ab">Aura Extractor ZIP y Archivos Pro</strong><p style="color:#a1a1aa;font-size:.9rem">Descomprime ZIP, RAR, 7Z y TAR.GZ sin conexión con cifrado AES-256 y vista previa rápida.</p></div></div><div class="btn-row"><a href="../apps/zip-extractor.html" class="btn btn-gold">Ver app →</a><a href="../index.html#apps" class="btn btn-outline">Todas las apps</a></div></div><h2 id="faq">2. Preguntas frecuentes</h2><details><summary>1. Aura Extractor ZIP y Archivos Pro</summary><p>Descomprime ZIP, RAR, 7Z y TAR.GZ sin conexión con cifrado AES-256 y vista previa rápida.</p></details><details><summary>2. Aura Extractor ZIP y Archivos Pro</summary><p>Descomprime ZIP, RAR, 7Z y TAR.GZ sin conexión con cifrado AES-256 y vista previa rápida.</p></details></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">DE</a> <a href="../../en/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">EN</a> <a href="../../es/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">ES</a> <a href="../../fr/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">FR</a> <a href="../../hi/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">HI</a> <a href="../../it/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">IT</a> <a href="../../ja/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">JA</a> <a href="../../ko/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">KO</a> <a href="../../pl/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">PL</a> <a href="../../pt/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">PT</a> <a href="../../ru/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">RU</a> <a href="../../tr/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
+<link href="https://sebastianpiontek.github.io/ratgeber/zip-rar-7z-android-oeffnen-verschluesseln.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<header>
+<div class="nav-wrap">
+<a class="brand" href="../index.html">AURA APPWORKS</a>
+<div class="nav-links">
+<a href="../index.html#apps">Aplicaciones</a>
+<a href="../index.html">← A la página de inicio</a>
+</div>
+</div>
+</header>
+<main>
+<div class="breadcrumb">
+<a href="../index.html">pagina de inicio</a>><a href="index.html">Guía</a>> Abrir y cifrar ZIP, RAR y 7Z</div>
+<span class="badge">Archivos y seguridad · Guía</span>
+<h1>Abra ZIP, RAR y 7Z en Android y cifre archivos con AES-256</h1>
+<div class="meta">De<strong>Sebastián Piontek</strong>(Aura Appworks) • A partir del: 29 de noviembre de 2026 • Tiempo de lectura: aprox. 5 minutos</div>
+<div class="box">
+<h3>Lo más importante de un vistazo:</h3>
+<ul>
+<li><strong>Todos los formatos directamente en tu smartphone:</strong>Si bien Android a menudo solo maneja archivos ZIP simples, un desempaquetador WebAssembly moderno también los abre.<code>.rar</code>, <code>.7z</code>, <code>.alquitrán</code>y<code>.tar.gz</code>completamente sin internet.</li>
+<li><strong>No utilice desempaquetadores en línea:</strong>Nunca cargue archivos ZIP o RAR confidenciales en sitios web de terceros para descomprimirlos en línea.</li>
+<li><strong>Proteger documentos confidenciales:</strong>Los contratos, documentos fiscales o copias de documentos de identidad se pueden enviar de forma segura con uno antes de enviarlos por correo electrónico.<strong>Cifrado de contraseña AES-256</strong>paquete.</li>
+<li><strong>Quick Peek ahorra espacio de almacenamiento:</strong>Vea imágenes, textos y archivos PDF directamente en el archivo sin tener que descomprimir primero el paquete completo.</li>
+</ul>
+</div>
+<div class="toc">
+<h4>Tabla de contenidos</h4>
+<ol>
+<li><a href="#formate">1. ZIP, RAR, 7Z y TAR.GZ: qué formato de archivo representa qué</a></li>
+<li><a href="#verschluesseln">2. Envíe documentos de forma segura por correo electrónico con contraseña AES-256</a></li>
+<li><a href="#quickpeek">3. Quick Peek & Split Archives: así es como se trabaja inteligentemente con paquetes grandes</a></li>
+<li><a href="#sicherheit">4. Control de seguridad: integridad CRC32 y protección contra convertidores en línea</a></li>
+<li><a href="#app">5. La solución: desempaquetador ZIP, RAR y 7Z 100% local con AES-256</a></li>
+<li><a href="#faq">6. Preguntas frecuentes (FAQ)</a></li>
+</ol>
+</div>
+<h2 id="formate">1. ZIP, RAR, 7Z y TAR.GZ: qué formato de archivo representa qué</h2>
+<p>Los archivos agrupan muchos archivos y carpetas individuales en un único paquete compacto, lo que ahorra un valioso espacio de almacenamiento:</p>
+<table>
+<thead>
+<tr>
+<th>formato</th>
+<th>Fuerza en la vida cotidiana.</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>.zip</strong></td><td>Estándar mundial, se abre en todos los PC y teléfonos inteligentes</td><td>Archivos adjuntos de correo electrónico, documentos de solicitud, paquetes de documentos.</td></tr>
+<tr><td><strong>.7z (7-Zip)</strong></td><td>Tasa de compresión particularmente alta (archivos muy pequeños)</td><td>Grandes copias de seguridad, paquetes de software y muchos archivos de texto/imagen.</td></tr>
+<tr><td><strong>.rar</strong></td><td>Ampliamente utilizado para descargas y archivos de varias partes.</td><td>Paquetes de carpetas anidadas de Internet o de colegas.</td></tr>
+<tr><td><strong>.tar / .tar.gz</strong></td><td>Conserva las estructuras de archivos y comprime de manera extremadamente eficiente</td><td>Copias de seguridad web, paquetes de Linux y archivos de desarrolladores.</td></tr>
+</tbody>
+</table>
+<h2 id="verschluesseln">2. Envíe documentos de forma segura por correo electrónico con contraseña AES-256</h2>
+<p>Los correos electrónicos normales a menudo pueden leerse como postales. Si envía documentos confidenciales como nóminas, contratos o referencias, empaquetelos con antelación<strong>Archivo ZIP cifrado AES-256</strong>con una contraseña aleatoria segura y compartir la contraseña por separado mediante otro método (por ejemplo, mediante SMS o llamada).</p>
+<h2 id="quickpeek">3. Quick Peek & Split Archives: así es como se trabaja inteligentemente con paquetes grandes</h2>
+<p>Si un archivo contiene 50 archivos pero solo desea leer un PDF, guarde uno<strong>Vista previa rápida</strong>mucho tiempo y espacio de almacenamiento: abres el documento directamente en el archivo sin descomprimirlo todo. Y si su proveedor de correo electrónico bloquea archivos adjuntos de más de 20 MB, simplemente divida los paquetes grandes en otros manejables.<strong>Archivos divididos en varios volúmenes</strong>(por ejemplo, 10 MB o 20 MB cada uno).</p>
+<h2 id="sicherheit">4. Control de seguridad: integridad CRC32 y protección contra convertidores en línea</h2>
+<p>Las descargas dañadas a menudo generan mensajes de error al descomprimirlas. Uno incorporado<strong>Verificación de integridad CRC32</strong>comprueba de antemano si el archivo se ha descargado sin errores, de forma completamente local en la memoria RAM de su teléfono inteligente, sin que ningún archivo llegue a servidores de terceros.</p>
+<h2 id="app">5. La solución: desempaquetador ZIP, RAR y 7Z 100% local con AES-256</h2>
+<p>Para empacar y desempacar rápidamente y sin publicidad en su teléfono inteligente, tenemos<strong>Aura ZIP y Descomprimidor de archivos (Aura ZIP Unzipper Pro)</strong>desarrollado - con motores WebAssembly incluidos para RAR y 7Z.</p>
+<div class="app-card">
+<img alt="Aura ZIP-Entpacker Pro Icon" src="../../Bilder-Fotos/AURA-ZIP-ARCHIVE-EXTRACTOR.webp"/>
+<div class="app-card-body">
+<h3>Aura ZIP y Archivo Unzipper Pro</h3>
+<p>Abre ZIP, RAR, 7Z, TAR y TAR.GZ 100% sin conexión a través de WebAssembly local. Crea archivos ZIP, TAR y TAR.GZ con cifrado AES-256, generador de contraseñas, archivos divididos, verificación CRC32 y vista previa rápida.</p>
+<div class="btn-row">
+<a class="btn btn-gold" href="../apps/zip-extractor.html">Ver detalles de la aplicación →</a>
+<a class="btn btn-outline" href="../index.html#apps">Ver todas las aplicaciones</a>
+</div>
+</div>
+</div>
+<h2 id="faq">6. Preguntas frecuentes (FAQ)</h2>
+<div class="faq-item">
+<h4>¿Puedo descomprimir archivos RAR y 7Z en Android completamente sin internet?</h4>
+<p>Sí. Debido a que los módulos de descompresión necesarios (WebAssembly) se almacenan directamente en la aplicación, la apertura funciona<code>.rar</code>-, <code>.7z</code>-, <code>.zip</code>- y<code>.tar.gz</code>-Archiva sin errores incluso en modo avión.</p>
+</div>
+<div class="faq-item">
+<h4>¿Qué tan seguro es el cifrado AES-256 para archivos ZIP?</h4>
+<p>AES-256 se considera el estándar de seguridad criptográfica para autoridades y bancos de todo el mundo. Con una contraseña suficientemente larga generada aleatoriamente, sus archivos estarán protegidos de forma fiable contra el acceso no autorizado.</p>
+</div>
+<div class="faq-item">
+<h4>¿Qué sucede al descomprimir archivos con muchas subcarpetas?</h4>
+<p>Todas las subcarpetas y nombres de archivos permanecen limpios; si lo desea, también puede seleccionar archivos específicos utilizando la selección individual específica.</p>
+</div>
+<div class="related">
+<h3>Otras guías prácticas adecuadas</h3>
+<div class="related-links">
+<a href="android-speicher-voll-freigeben.html">→ ¿Memoria de Android llena? Encuentra desperdicios de espacio ocultos y fotos duplicadas de forma segura</a>
+<a href="vertraege-als-pdf-scannen.html">→ Escanee, firme y tache contratos, documentos de identidad y certificados en formato PDF</a>
+</div>
+</div>
+</main>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastián Piontek. Reservados todos los derechos.</p><p class="footer-links"><a href="../../impressum.html">Pie de imprenta</a><a href="../../datenschutz.html">Protección de datos</a><a href="../../nutzungsbedingungen.html">Términos de uso</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks es la marca general para todas las plataformas, incluidas NoCloud PDF y NoCloud Studio. Las guías y las aplicaciones de Android son ofertas protegidas por derechos de autor de Aura Appworks.</p><p class="footer-network-names">NoCloud PDF · NoCloud Estudio</p></div></footer>
+</body>
+</html>
