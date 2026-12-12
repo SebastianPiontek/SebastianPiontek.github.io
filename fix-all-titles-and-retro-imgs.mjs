@@ -203,7 +203,7 @@ const beforeImg = html;
   html = html.split('"Bilder-Fotos/').join('"../Bilder-Fotos/').split('"/Bilder-Fotos/').join('"../Bilder-Fotos/');
 if (html !== beforeImg) imgFixed++;
 if (LANGS.includes(lang)) {
-html = html.replace(/<h3([^>])>([\s\S]?)</h3>/g, (m, attrs, text) => {
+    html = html.replace(new RegExp('<h3([^>]*)>([\\s\\S]*?)<\\x2fh3>', 'g'), (m, attrs, text) => {
 const clean = text.replace(/<[^>]+>/g, '').trim();
 for (const [key, rx] of MATCHERS) {
 if (rx.test(clean) && TITLES[key]?.[lang]) {
