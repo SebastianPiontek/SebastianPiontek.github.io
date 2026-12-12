@@ -1,154 +1,392 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Aura 음성 녹음기 &amp; 음성 메모 | Aura Appworks</title><meta content="Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다." name="description"/><meta content="Aura 음성 녹음기 &amp; 음성 메모 | Aura Appworks" name="twitter:title"/><meta content="Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura 음성 녹음기 &amp; 음성 메모 | Aura Appworks" property="og:title"/><meta content="Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다." property="og:description"/><meta content="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/diktiergeraet.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/diktiergeraet.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/diktiergeraet.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/diktiergeraet.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/diktiergeraet.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/diktiergeraet.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/diktiergeraet.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/diktiergeraet.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/diktiergeraet.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="x-default" rel="alternate"/><style>
-    :root {
-      --bg: #050505;
-      --surface: #111111;
-      --surface-2: #181818;
-      --border: rgba(212, 175, 55, 0.25);
-      --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-    }
-    a { color: var(--gold); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(5, 5, 5, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
-    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
-    .hero {
-      background: linear-gradient(145deg, #121212, #080808);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 32px;
-      margin-bottom: 44px;
-    }
-    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
-    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
-    .badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      background: rgba(212, 175, 55, 0.08);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
-    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
-    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-    .btn {
-      display: inline-block;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    .btn-gold { background: var(--gold); color: #111; }
-    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
-    .checks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      font-size: 0.92rem;
-      color: var(--gold-light);
-    }
-    .sec-head { margin: 44px 0 22px; }
-    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
-    .sec-head p { color: var(--muted); }
-    .grid-6 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-    .feat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
-    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
-    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
-    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
-    .feat-card li { margin-bottom: 5px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      font-size: 0.93rem;
-    }
-    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 14px;
-    }
-    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
-    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
-    .guide-banner {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      margin-top: 38px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-  
-.btn-soon{border:1px dashed rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold-light);cursor:default}
-.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
-.shots{max-width:340px;margin:0 auto;text-align:center}.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
-.shots-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;color:var(--muted);font-size:.9rem}
-.shots-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;cursor:pointer}
-.shots-bar button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.network{max-width:880px;margin:18px auto 0}
-table{table-layout:fixed}th,td{overflow-wrap:anywhere}.lead,.feat-card,.faq-item,.checks div{overflow-wrap:anywhere}
-@media(max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}.grid-6{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><header><div class="nav-wrap"><a href="../../ko/index.html#apps">← 목록으로 돌아가기</a><a class="brand" href="../../ko/index.html">AURA APPWORKS</a></div></header><main><section class="hero"><div class="hero-top"><img alt="Aura 음성 녹음기 &amp; 음성 메모" class="hero-icon" height="96" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" width="96"/><div><span class="badge">업무 &amp; 오디오 · 개발 중</span><h1>Aura 음성 녹음기 &amp; 음성 메모</h1></div></div><p class="lead">Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><div class="btn-row"><span class="btn btn-soon">Google Play Store에서 곧 출시</span><a class="btn btn-outline" href="../../ko/index.html#apps">🌐 메인 사이트에서 보기</a><a class="btn btn-outline" href="#funktionen">기능 살펴보기</a></div><div class="checks"><div>✓ 한 번의 탭으로 M4A, OGG, WAV 녹음</div><div>✓ 타임스탬프 표시 &amp; 카테고리</div><div>✓ PIN 보관함 &amp; A/B 구간 반복</div><div>✓ Lifetime Pass로 파형 편집</div></div></section><div class="sec-head" id="funktionen"><h2>클라우드와 구독 없이 녹음, 정리, 편집</h2><p>말로 전하는 내용을 안정적으로 기록하고 비공개로 관리하려는 학생, 직장인 등 모든 분을 위해 개발하고 있습니다.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">🎙️</div><h3>원탭 빠른 녹음</h3><p>한 번의 탭으로 녹음을 시작합니다. 작은 블록 단위로 저장하여 긴 녹음의 안정성을 높이도록 설계할 예정입니다.</p><ul><li>인위적인 시간제한 없음 – 저장 공간과 배터리에 따라 제한</li><li>하나의 녹음에서 일시 정지 및 재개</li><li>블록 단위 저장으로 메모리 사용량 절감</li><li>전화 수신 시 녹음 일시 정지</li></ul></article><article class="feat-card"><div class="feat-icon">🎚️</div><h3>상황별 프로필</h3><p>세부 수치를 직접 설정하는 대신 상황에 맞는 음질을 선택합니다.</p><ul><li>음성 메모: 간결하고 적은 용량</li><li>회의 &amp; 강의: 긴 녹음에 적합한 균형 잡힌 설정</li><li>Studio-HD 최대 48 kHz / 256 kbit/s (Pro)</li><li>기기에 따라 M4A/AAC, OGG, WAV 형식 지원</li></ul></article><article class="feat-card"><div class="feat-icon">🔖</div><h3>표시 &amp; 정리</h3><p>녹음 전체를 다시 듣지 않아도 중요한 부분을 찾습니다.</p><ul><li>녹음 중 타임스탬프가 있는 골드 북마크 추가</li><li>업무, 학업, 개인용 카테고리</li><li>이름 변경, 정렬, 검색</li><li>녹음별 재생 위치 저장</li></ul></article><article class="feat-card"><div class="feat-icon">🔒</div><h3>기기 내 PIN 보관함</h3><p>민감한 녹음을 앱 전용 저장 공간에 PIN으로 보호하여 보관합니다.</p><ul><li>기본 버전에서 녹음 2개 보호</li><li>Lifetime Pass로 보관함 항목 무제한</li><li>앱 전용 영역에 저장</li><li>안내: PIN 잠금은 파일 암호화가 아닙니다</li></ul></article><article class="feat-card"><div class="feat-icon">🎧</div><h3>학습 &amp; 받아쓰기용 플레이어</h3><p>필요한 구간을 원하는 속도로 원하는 만큼 반복해서 듣습니다.</p><ul><li>0.5배~2배 재생 속도</li><li>10초 앞으로 및 뒤로 이동</li><li>특정 구간 A/B 반복</li><li>긴 무음 구간 건너뛰기 (Pro)</li></ul></article><article class="feat-card"><div class="feat-icon">✂️</div><h3>파형 스튜디오 (Pro)</h3><p>파형을 보면서 녹음을 자르고 음성을 더 또렷하게 만듭니다.</p><ul><li>파형에서 직접 편집</li><li>페이드 인 및 페이드 아웃</li><li>Voice Clarity: 컴프레서가 결합된 하이패스 필터</li><li>VOX 음성 감지로 핸즈프리 녹음</li></ul></article></div><section hidden="" id="screenshots"><div class="sec-head"><h2>스크린샷</h2></div><div class="shots"><img alt="" height="680" loading="lazy" width="340"/><div class="shots-bar"><button aria-label="이전" type="button">‹</button><span data-count=""></span><button aria-label="다음" type="button">›</button></div></div></section><div class="sec-head"><h2>기술적 완성도</h2><p>예정된 주요 사양입니다. 긴 녹음, 차분한 조작 경험, 기기 내 저장을 위해 개발하고 있습니다.</p></div><table><tbody><tr><th>녹음 형식</th><td>M4A/AAC, OGG, WAV – 기기 지원 여부에 따라 다름</td></tr><tr><th>음질 단계</th><td>음성 메모, 회의 &amp; 강의, Studio-HD 최대 48 kHz / 256 kbit/s (Pro)</td></tr><tr><th>재생</th><td>0.5배~2배 속도, 10초 이동, A/B 구간 반복, 재생 위치 저장</td></tr><tr><th>보관함</th><td>앱 전용 저장 공간 내 PIN 보호 영역 (무료 2개, Pro 무제한)</td></tr><tr><th>편집 스튜디오</th><td>파형 편집, 페이드 인/아웃, Voice Clarity – 1회 처리당 최대 60분 (Pro)</td></tr><tr><th>권한</th><td>녹음용 마이크 권한, 진행 중인 녹음 표시용 알림 권한</td></tr><tr><th>개인정보 보호 &amp; 클라우드</th><td>오디오 콘텐츠는 기기에 보관 · 계정 불필요 · 광고와 구매에는 인터넷 필요</td></tr><tr><th>언어</th><td>12개 언어 (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr><tr><th>가격</th><td>광고 포함 기본 기능 무료 · Lifetime Pass 일회성 구매 €9.99 · 구독 없음</td></tr><tr><th>패키지 ID</th><td>de.auraappworks.voicerecorderpro</td></tr></tbody></table><div class="sec-head"><h2>자주 묻는 질문</h2><p>Aura 음성 녹음기 &amp; 음성 메모를 시작하기 전에 알아두면 좋은 내용을 확인합니다.</p></div><div class="faq-item"><h3>녹음이 클라우드에 업로드되나요?</h3><p>아닙니다. 오디오 콘텐츠는 기기 내에만 저장할 예정이며, 사용자 계정은 도입할 계획이 없습니다. 다만 광고, 광고 동의, Google Play를 통한 구매에는 인터넷 연결이 필요할 수 있습니다.</p></div><div class="faq-item"><h3>한 번에 얼마나 오래 녹음할 수 있나요?</h3><p>인위적인 시간제한은 두지 않을 예정입니다. 사용 가능한 저장 공간, 배터리, Android의 백그라운드 규칙에 따라 제한됩니다. 중요한 일정 전에 화면을 잠근 상태에서 장시간 녹음을 테스트하시기 바랍니다.</p></div><div class="faq-item"><h3>PIN 보관함의 녹음은 암호화되나요?</h3><p>PIN은 앱 내부의 접근을 보호하여 다른 사람이 내용을 들여다보지 못하게 합니다. 파일이 자동으로 암호화되는 것은 아닙니다. 스마트폰의 기기 잠금도 함께 사용하시기 바랍니다.</p></div><div class="faq-item"><h3>대화나 회의를 녹음해도 되나요?</h3><p>모든 참여자의 필요한 동의를 받은 경우에만 가능합니다. 무단 녹음은 법적 문제를 일으킬 수 있습니다. 녹음 전에 확인하시기 바랍니다. 앱은 법률 자문을 대신하지 않습니다.</p></div><div class="faq-item"><h3>구독이 있나요?</h3><p>없습니다. 기본 기능은 광고와 함께 무료로 사용할 수 있습니다. €9.99의 Lifetime Pass는 일회성 구매이며, 광고 제거와 Studio-HD, VOX, 무제한 보관함, 파형 편집을 제공할 예정입니다. 최종 가격은 Google Play Store에 표시됩니다.</p></div><div class="guide-banner"><div><strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 관련 실용 가이드</strong><span style="color: var(--muted); font-size: 0.92rem;">클라우드 없는 음성 메모: 일상 속 녹음, 보호, 편집</span></div><a class="btn btn-gold" href="../ratgeber/sprachmemos-audioaufnahmen-offline.html">가이드 읽기 →</a></div><p class="notice">예정된 기능입니다. 앱은 개발 중이며, 출시 전 일부 기능이 변경될 수 있습니다.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 모든 권리 보유.</p><p class="footer-links"><a href="../../imprint.html">사업자 법적 고지</a><a href="../../privacy.html">개인정보 보호</a><a href="../../ko/nutzungsbedingungen.html">이용약관</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks는 NoCloud PDF와 NoCloud Studio를 포함한 모든 플랫폼의 통합 브랜드입니다. 가이드와 Android 앱은 Aura Appworks의 저작권으로 보호되는 제공물입니다.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const box=document.getElementById('screenshots'),img=box.querySelector('img'),count=box.querySelector('[data-count]'),urls=[];
-for(let i=1;;i++){const src="../../"+'Bilder-Fotos/screens/'+"diktiergeraet"+'-'+i+'.webp';const ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src});if(!ok)break;urls.push(src)}
-if(!urls.length)return;let n=0;const show=()=>{img.src=urls[n];img.alt=document.querySelector('h1').textContent+' – '+(n+1)+' / '+urls.length;count.textContent=(n+1)+' / '+urls.length};
-box.querySelectorAll('button').forEach((b,k)=>{b.hidden=urls.length<2;b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()}});box.hidden=false;show()})();</script></body></html>
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Aura 음성 녹음기 &amp; 음성 메모 | Aura Appworks</title><meta name="description" content="Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다." /><link href="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" rel="canonical"/>
+<link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="de" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/en/apps/diktiergeraet.html" hreflang="en" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/es/apps/diktiergeraet.html" hreflang="es" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/fr/apps/diktiergeraet.html" hreflang="fr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/hi/apps/diktiergeraet.html" hreflang="hi" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/it/apps/diktiergeraet.html" hreflang="it" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" hreflang="ja" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" hreflang="ko" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pl/apps/diktiergeraet.html" hreflang="pl" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/pt/apps/diktiergeraet.html" hreflang="pt" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/ru/apps/diktiergeraet.html" hreflang="ru" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/tr/apps/diktiergeraet.html" hreflang="tr" rel="alternate"/>
+<link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="x-default" rel="alternate"/><style>
+        :root {
+            --bg-black: #000000;
+            --surface-black: #070707;
+            --card-black: rgba(18, 18, 18, 0.75);
+            --gold-primary: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #997A15;
+            --gold-gradient: linear-gradient(135deg, #F4E4A6 0%, #D4AF37 50%, #997A15 100%);
+            --text-main: #FFFFFF;
+            --text-muted: #A3A3A3;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-hover: rgba(212, 175, 55, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 24px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-gold);
+            margin-bottom: 40px;
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #FFFFFF;
+            transform: translateX(-4px);
+        }
+
+        .brand-badge {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 30px 0 60px;
+        }
+
+        .app-icon {
+            width: 128px;
+            height: 128px;
+            border-radius: 28px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
+            margin: 0 auto 24px;
+            display: block;
+            object-fit: cover;
+            background-color: #0d0d0d;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--border-gold);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: 1px solid var(--border-gold);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold-primary);
+            color: #FFFFFF;
+        }
+
+        /* Trust Row */
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            max-width: 860px;
+            margin: 0 auto;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trust-item span {
+            color: var(--gold-primary);
+            font-weight: bold;
+        }
+
+        /* Sections */
+        section {
+            margin-top: 70px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-light);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-desc {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-size: 0.95rem;
+        }
+
+        /* Feature Cards */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-gold-hover);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card li {
+            font-size: 0.85rem;
+            color: #d1d1d1;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card li::before {
+            content: "•";
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Tech Spec Table */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+            font-size: 0.92rem;
+        }
+
+        .specs-table th {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+        }
+
+        .specs-table td:first-child {
+            color: var(--gold-light);
+            font-weight: 600;
+            width: 38%;
+        }
+
+        .specs-table td:last-child {
+            color: var(--text-muted);
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--card-black);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+        }
+
+        .faq-q {
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .faq-a {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 90px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-gold);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #FFFFFF;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.1rem; }
+            .hero-subtitle { font-size: 1rem; }
+            .btn-group { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+            .trust-row { flex-direction: column; gap: 8px; }
+            .specs-table td:first-child { width: 50%; }
+        }
+    </style><style>.hero{text-align:center}.hero-icon{display:block;margin:0 auto 18px}.lead{margin:0 auto 22px}.btn-row{justify-content:center}.checks{max-width:760px;margin:0 auto;text-align:left}.sec-head{text-align:center}.sec-head p{margin:0 auto}</style></head><body><header><div class="nav-wrap"><a href="../index.html#apps">← 목록으로 돌아가기</a><a href="../index.html" class="brand">AURA APPWORKS</a></div></header><main><section class="hero"><img src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" alt="Aura 음성 녹음기 &amp; 음성 메모" class="hero-icon" /><div><span class="badge">업무 &amp; 오디오 · 개발 중</span><h1>Aura 음성 녹음기 &amp; 음성 메모</h1></div><p class="lead">Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><div class="btn-row"><span class="btn btn-gold btn-store-soon" data-i18n="new_soon">출시 예정</span><a href="../../apps/diktiergeraet.html" class="btn btn-outline">🌐 메인에서 보기</a><a href="#vorteile" class="btn btn-outline">기능 살펴보기</a></div><div class="checks"><div>✓ 기기 내 100% 로컬 처리</div><div>✓ 클라우드·회원가입 불필요</div><div>✓ AMOLED 블랙 & 골드 디자인</div><div>✓ 월간 구독 없음</div></div></section><div class="sec-head" id="vorteile"><h2>핵심 기능 및 장점</h2><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📷</div><h3>완전 오프라인 실행</h3><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🪪</div><h3>로컬 개인정보 보호</h3><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔍</div><h3>깔끔한 파일 내보내기</h3><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🛠</div><h3>12개 언어 기본 지원</h3><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🖨</div><h3>합리적인 일회성 결제</h3><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article><article class="feat-card"><div class="feat-icon">🔐</div><h3>Aura Appworks</h3><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p><ul><li>기기 내 100% 로컬 처리</li><li>클라우드·회원가입 불필요</li><li>AMOLED 블랙 & 골드 디자인</li><li>월간 구독 없음</li></ul></article></div><div class="sec-head"><h2>기술 사양</h2></div><table><tbody><tr><th>아키텍처</th><td>100% 온디바이스 처리</td></tr><tr><th>플랫폼</th><td>Android 스마트폰 및 태블릿</td></tr><tr><th>화면</th><td>AMOLED (#000000) & 골드 (#D4AF37)</td></tr><tr><th>지원 언어</th><td>DE, EN, ES, FR, HI, IT, JA, KO, PL, PT, RU, TR</td></tr><tr><th>라이선스</th><td>무료 기본 + Lifetime 패스</td></tr><tr><th>개인정보</th><td>클라우드 업로드 없음 · 독일 개발</td></tr></tbody></table><div class="sec-head"><h2>자주 묻는 질문</h2></div><details class="faq-item"><summary>완전 오프라인 실행 — Aura 음성 녹음기 &amp; 음성 메모</summary><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p></details><details class="faq-item"><summary>로컬 개인정보 보호 — Aura 음성 녹음기 &amp; 음성 메모</summary><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p></details><details class="faq-item"><summary>깔끔한 파일 내보내기 — Aura 음성 녹음기 &amp; 음성 메모</summary><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p></details><details class="faq-item"><summary>12개 언어 기본 지원 — Aura 음성 녹음기 &amp; 음성 메모</summary><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p></details><details class="faq-item"><summary>합리적인 일회성 결제 — Aura 음성 녹음기 &amp; 음성 메모</summary><p>Android 기기 안의 나만의 녹음 스튜디오입니다. 한 번의 탭으로 음성 메모, 회의, 강의를 녹음하고, 타임스탬프 표시를 추가하고, PIN 보관함에 저장하고, 파형 스튜디오에서 편집합니다. 오디오 콘텐츠는 기기에 보관됩니다.</p></details><div class="guide-banner"><strong>📖 Aura 음성 녹음기 &amp; 음성 메모</strong><a href="../ratgeber/sprachmemos-audioaufnahmen-offline.html" class="btn btn-gold">가이드 보기 →</a></div></main><footer><div>© 2027 Aura Appworks · Sebastian Piontek</div><div class="footer-links"><a href="../../apps/diktiergeraet.html">DE</a> <a href="../../en/apps/diktiergeraet.html">EN</a> <a href="../../es/apps/diktiergeraet.html">ES</a> <a href="../../fr/apps/diktiergeraet.html">FR</a> <a href="../../hi/apps/diktiergeraet.html">HI</a> <a href="../../it/apps/diktiergeraet.html">IT</a> <a href="../../ja/apps/diktiergeraet.html">JA</a> <a href="../../ko/apps/diktiergeraet.html">KO</a> <a href="../../pl/apps/diktiergeraet.html">PL</a> <a href="../../pt/apps/diktiergeraet.html">PT</a> <a href="../../ru/apps/diktiergeraet.html">RU</a> <a href="../../tr/apps/diktiergeraet.html">TR</a></div><div>NoCloud PDF · NoCloud Studio</div></footer></body></html>
