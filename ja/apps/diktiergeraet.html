@@ -1,6 +1,154 @@
 <!DOCTYPE html>
-
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><style>
-:root{--bg:#050505;--surface:#111;--gold:#D4AF37;--champagne:#F3E5AB;--text:#E0E0E0;--muted:#B0B0B0;--line:rgba(212,175,55,.3)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.75}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}header{border-bottom:1px solid var(--line);background:var(--bg);padding:18px 24px}.nav-wrap{max-width:1050px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}nav{display:flex;flex-wrap:wrap;gap:18px}.brand{font-weight:700;letter-spacing:.08em}main{max-width:980px;margin:auto;padding:42px 24px 70px}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;color:var(--champagne);margin:0 0 20px}h2{color:var(--champagne);line-height:1.4;font-size:1.35rem;margin:0 0 12px}h3{line-height:1.4}.lead{font-size:1.08rem;color:var(--muted);max-width:800px}.notice{border-left:3px solid var(--gold);padding:15px 20px;background:var(--surface);color:var(--muted);margin:24px 0}.article-section,.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px;margin:20px 0}.article-section p{margin:0}.article-section{max-width:820px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.grid .card{margin:0;display:flex;flex-direction:column;gap:10px}.card p{color:var(--muted);margin:0}.card a{margin-top:auto}.btn-soon{display:inline-block;color:var(--champagne);border:1px solid var(--line);border-radius:12px;padding:12px 18px}.footer-bottom-bar{max-width:1050px;margin:auto}footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--muted);font-size:.88rem}.footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.network{max-width:880px;margin:18px auto}.lang-select{background:var(--surface);color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:8px}.article-nav{display:flex;flex-wrap:wrap;gap:16px}.shots-gallery{max-width:400px}.shots-gallery img{width:100%;height:auto}.shots-gallery button{background:var(--surface);color:var(--gold);border:1px solid var(--line);padding:12px 20px;border-radius:8px}@media(max-width:767px){main{padding:28px 18px 50px}.article-section{padding:20px}header{padding:16px 18px}}
-</style><title>Aura Diktiergerät &amp; Sprachmemo | Aura Appworks</title><meta content="音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。" name="description"/><meta content="Aura Diktiergerät &amp; Sprachmemo | Aura Appworks" name="twitter:title"/><meta content="音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。" name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Diktiergerät &amp; Sprachmemo | Aura Appworks" property="og:title"/><meta content="音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。" property="og:description"/><meta content="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/diktiergeraet.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/diktiergeraet.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/diktiergeraet.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/diktiergeraet.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/diktiergeraet.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/diktiergeraet.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/diktiergeraet.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/diktiergeraet.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/diktiergeraet.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="x-default" rel="alternate"/></head><body><header><div class="nav-wrap"><a class="brand" href="../../ja/index.html">AURA APPWORKS</a><nav><a href="../../ja/index.html">ホーム</a><a href="../../ja/index.html#apps">アプリ</a><a href="../../ja/ratgeber/index.html">ガイド</a></nav></div></header><main><h1>Aura Diktiergerät &amp; Sprachmemo</h1><p class="lead">音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。</p><p class="notice">予定されている機能 — アプリは開発中です。以下はマスタープロンプトの内容を説明するもので、検証済みの製品特性ではありません。</p><span class="btn-soon">近日公開</span><section class="article-section"><h2>録音と形式</h2><p>基本録音には人為的な時間制限を設けない予定です。空き容量、バッテリー、Androidによる制約はあります。M4A/AAC、OGG、WAVに対応する予定ですが、実際の端末の対応状況によります。一時停止、再開、タイムスタンプ付きマーカー、カテゴリーで整理しやすくします。小さな保存ブロックで長時間録音の堅牢性を高める予定ですが、電源断に対する完全な保護は保証しません。</p></section><section class="article-section"><h2>ローカルPIN保管庫と再生</h2><p>基本版では2件の録音をPINで保護できる予定です。ファイルはアプリ専用の非公開ストレージに保存する予定です。PINロックは、必ずしも暗号学的な暗号化を意味しません。プレーヤーには0,5×〜2×の速度、10秒スキップ、A/Bループ、再生位置の保存を搭載する予定です。</p></section><section class="article-section"><h2>Proスタジオ</h2><p>Lifetime Passでは、VOX音声起動、最大48 kHz / 256 kbit/sのStudio-HD、保管庫の件数制限解除、長い無音のスキップ、波形編集を解放する予定です。Voice Clarityはハイパスフィルターとコンプレッサーとして計画しており、あらゆる雑音の除去を保証するものではありません。スタジオ処理1回あたり60分の上限を予定しています。</p></section><section class="article-section"><h2>プライバシーと利用</h2><p>音声コンテンツは端末内にとどめる予定です。広告、広告への同意、Google Play Billingにはインターネット接続が必要な場合があります。他の人の録音には、その状況で必要な同意が求められます。OS、マイク、バックグラウンド実行の許可が結果に影響します。アンインストールや機種変更の前に、保護された録音とバックアップを意識的に保存する必要があります。</p></section><h2>広告付きの無料基本版</h2><p>Lifetime Pass：買い切り9,99 €、任意のコーヒー代支援：1,99 €。サブスクリプションはありません。最終価格は購入前にGoogle Play Storeで表示されます。</p><a href="../ratgeber/sprachmemos-audioaufnahmen-offline.html">クラウドなしの音声メモ：日常の録音・保護・編集</a><div class="shots-gallery" hidden=""><img alt="" height="800" width="400"/><button aria-label="前へ" type="button">‹</button><button aria-label="次へ" type="button">›</button></div></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 無断転載を禁じます。</p><p class="footer-links"><a href="../../impressum.html">運営者情報</a><a href="../../datenschutz.html">プライバシー</a><a href="../../ja/nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworksは、NoCloud PDFとNoCloud Studioを含むすべてのプラットフォームの統括ブランドです。ガイドおよびAndroidアプリは、Aura Appworksの著作権で保護された提供物です。</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const g=document.querySelector('.shots-gallery'),urls=[];let i=1;while(true){const src="../../"+'Bilder-Fotos/screens/'+"diktiergeraet"+'-'+i+'.webp';const ok=await new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src});if(!ok)break;urls.push(src);i++}if(!urls.length)return;let n=0;const show=()=>{g.querySelector('img').src=urls[n];g.querySelector('img').alt=document.querySelector('h1').textContent+' '+(n+1)+' / '+urls.length};g.hidden=false;g.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()});show()})();</script></body></html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Aura ボイスレコーダー＆音声メモ | Aura Appworks</title><meta content="Androidで使える、端末内の録音スタジオです。音声メモ、会議、講義をワンタップで録音し、タイムスタンプ付きのマークを追加して、PIN保管庫に保存し、波形スタジオで編集できます。音声コンテンツは端末内に保存されます。" name="description"/><meta content="Aura ボイスレコーダー＆音声メモ | Aura Appworks" name="twitter:title"/><meta content="Androidで使える、端末内の録音スタジオです。音声メモ、会議、講義をワンタップで録音し、タイムスタンプ付きのマークを追加して、PIN保管庫に保存し、波形スタジオで編集できます。音声コンテンツは端末内に保存されます。" name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura ボイスレコーダー＆音声メモ | Aura Appworks" property="og:title"/><meta content="Androidで使える、端末内の録音スタジオです。音声メモ、会議、講義をワンタップで録音し、タイムスタンプ付きのマークを追加して、PIN保管庫に保存し、波形スタジオで編集できます。音声コンテンツは端末内に保存されます。" property="og:description"/><meta content="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/diktiergeraet.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/diktiergeraet.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/diktiergeraet.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/diktiergeraet.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/diktiergeraet.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/diktiergeraet.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/diktiergeraet.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/diktiergeraet.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/diktiergeraet.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/diktiergeraet.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/diktiergeraet.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/diktiergeraet.html" hreflang="x-default" rel="alternate"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.btn-soon{border:1px dashed rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold-light);cursor:default}
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+.shots{max-width:340px;margin:0 auto;text-align:center}.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
+.shots-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.shots-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;cursor:pointer}
+.shots-bar button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.network{max-width:880px;margin:18px auto 0}
+table{table-layout:fixed}th,td{overflow-wrap:anywhere}.lead,.feat-card,.faq-item,.checks div{overflow-wrap:anywhere}
+@media(max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}.grid-6{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><div class="nav-wrap"><a href="../../ja/index.html#apps">← 一覧に戻る</a><a class="brand" href="../../ja/index.html">AURA APPWORKS</a></div></header><main><section class="hero"><div class="hero-top"><img alt="Aura ボイスレコーダー＆音声メモ" class="hero-icon" height="96" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" width="96"/><div><span class="badge">仕事・音声 · 開発中</span><h1>Aura ボイスレコーダー＆音声メモ</h1></div></div><p class="lead">Androidで使える、端末内の録音スタジオです。音声メモ、会議、講義をワンタップで録音し、タイムスタンプ付きのマークを追加して、PIN保管庫に保存し、波形スタジオで編集できます。音声コンテンツは端末内に保存されます。</p><div class="btn-row"><span class="btn btn-soon">Google Play Storeで近日公開</span><a class="btn btn-outline" href="../../ja/index.html#apps">🌐 メインサイトで見る</a><a class="btn btn-outline" href="#funktionen">機能を見る</a></div><div class="checks"><div>✓ M4A・OGG・WAVでワンタップ録音</div><div>✓ タイムスタンプ付きマークとカテゴリ</div><div>✓ PIN保管庫とA/Bリピート</div><div>✓ Lifetime Passで波形編集</div></div></section><div class="sec-head" id="funktionen"><h2>録音・整理・編集を、クラウドも定期購入もなしで</h2><p>話された内容を確実に記録し、プライベートに管理したい学生や社会人など、幅広い方に向けて開発しています。</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">🎙️</div><h3>ワンタップですぐに録音</h3><p>ワンタップで録音を開始できます。小さなブロック単位で保存することで、長時間の録音をより安定させる設計です。</p><ul><li>人為的な時間制限なし。録音時間は空き容量とバッテリーに左右されます</li><li>同じ録音内で一時停止と再開</li><li>ブロック単位の保存でメモリ使用量を抑制</li><li>着信時は録音を一時停止</li></ul></article><article class="feat-card"><div class="feat-icon">🎚️</div><h3>シーン別プロファイル</h3><p>細かな数値を設定する代わりに、状況に合った音質を選べます。</p><ul><li>音声メモ：コンパクトで省容量</li><li>会議・講義：長時間録音向けのバランス設定</li><li>Studio-HD：最大48 kHz / 256 kbit/s（Pro）</li><li>端末に応じてM4A/AAC・OGG・WAVに対応</li></ul></article><article class="feat-card"><div class="feat-icon">🔖</div><h3>マークと整理</h3><p>録音全体を聞き直さなくても、大切な箇所を見つけられます。</p><ul><li>録音中にタイムスタンプ付きのゴールドのブックマークを追加</li><li>仕事・学習・プライベート用のカテゴリ</li><li>名前の変更・並べ替え・検索</li><li>録音ごとに再生位置を保存</li></ul></article><article class="feat-card"><div class="feat-icon">🔒</div><h3>端末内のPIN保管庫</h3><p>機密性の高い録音を、アプリ専用ストレージにPINで保護して保存できます。</p><ul><li>基本機能で2件の録音を保護</li><li>Lifetime Passで保管件数が無制限</li><li>アプリ専用領域に保存</li><li>注意：PINロックはファイルの暗号化ではありません</li></ul></article><article class="feat-card"><div class="feat-icon">🎧</div><h3>学習・文字起こし用プレーヤー</h3><p>必要な速さで、必要な回数だけ同じ箇所を聞けます。</p><ul><li>再生速度0.5倍～2倍</li><li>10秒ずつ早送り・巻き戻し</li><li>指定区間のA/Bリピート</li><li>長い無音部分をスキップ（Pro）</li></ul></article><article class="feat-card"><div class="feat-icon">✂️</div><h3>波形スタジオ（Pro）</h3><p>波形を見ながら録音をトリミングし、声を聞き取りやすくできます。</p><ul><li>波形上で直接編集</li><li>フェードイン・フェードアウト</li><li>Voice Clarity：コンプレッサー付きハイパスフィルター</li><li>VOX音声検知でハンズフリー録音</li></ul></article></div><section hidden="" id="screenshots"><div class="sec-head"><h2>スクリーンショット</h2></div><div class="shots"><img alt="" height="680" loading="lazy" width="340"/><div class="shots-bar"><button aria-label="前へ" type="button">‹</button><span data-count=""></span><button aria-label="次へ" type="button">›</button></div></div></section><div class="sec-head"><h2>技術へのこだわり</h2><p>予定している主な仕様です。長時間録音、落ち着いた操作感、端末内保存を重視して開発しています。</p></div><table><tbody><tr><th>録音形式</th><td>M4A/AAC・OGG・WAV（端末の対応状況によります）</td></tr><tr><th>音質設定</th><td>音声メモ、会議・講義、Studio-HD 最大48 kHz / 256 kbit/s（Pro）</td></tr><tr><th>再生</th><td>0.5倍～2倍速、10秒スキップ、A/Bリピート、再生位置の保存</td></tr><tr><th>保管庫</th><td>アプリ専用ストレージ内のPIN保護領域（無料で2件、Proで無制限）</td></tr><tr><th>編集スタジオ</th><td>波形編集、フェードイン・アウト、Voice Clarity（1回につき最大60分、Pro）</td></tr><tr><th>権限</th><td>録音用のマイク権限、録音中の通知権限</td></tr><tr><th>プライバシーとクラウド</th><td>音声コンテンツは端末内に保存 · アカウント不要 · 広告と購入にはインターネット接続が必要</td></tr><tr><th>言語</th><td>12言語 (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr><tr><th>価格</th><td>広告付きの基本機能は無料 · Lifetime Passは€9.99の買い切り · 定期購入なし</td></tr><tr><th>パッケージID</th><td>de.auraappworks.voicerecorderpro</td></tr></tbody></table><div class="sec-head"><h2>よくある質問</h2><p>Aura ボイスレコーダー＆音声メモを使い始める前に知っておきたいことをまとめました。</p></div><div class="faq-item"><h3>録音はクラウドにアップロードされますか？</h3><p>いいえ。音声コンテンツは端末内のみに保存する予定で、ユーザーアカウントの導入は予定していません。ただし、広告、広告への同意、Google Playでの購入にはインターネット接続が必要になる場合があります。</p></div><div class="faq-item"><h3>連続でどのくらい録音できますか？</h3><p>人為的な時間制限は設けない予定です。空き容量、バッテリー、Androidのバックグラウンド動作ルールによる制約はあります。大切な予定の前に、画面をロックした状態で長時間録音を試してください。</p></div><div class="faq-item"><h3>PIN保管庫の録音は暗号化されますか？</h3><p>PINはアプリ内のアクセスを保護し、他の人による閲覧を防ぐためのものです。ファイルが自動的に暗号化されるわけではありません。スマートフォンの端末ロックも併用してください。</p></div><div class="faq-item"><h3>会話や会議を録音してもよいですか？</h3><p>関係者全員から必要な同意を得た場合に限ります。無断録音は法的な問題につながることがあります。録音前に確認してください。このアプリは法律相談の代わりにはなりません。</p></div><div class="faq-item"><h3>定期購入はありますか？</h3><p>いいえ。基本機能は広告付きで無料で使えます。€9.99のLifetime Passは買い切りで、広告の削除と、Studio-HD、VOX、保管件数無制限、波形編集の解放を予定しています。最終的な価格はGoogle Play Storeに表示されます。</p></div><div class="guide-banner"><div><strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 関連する実用ガイド</strong><span style="color: var(--muted); font-size: 0.92rem;">クラウドなしの音声メモ：日常の録音・保護・編集</span></div><a class="btn btn-gold" href="../ratgeber/sprachmemos-audioaufnahmen-offline.html">ガイドを読む →</a></div><p class="notice">掲載内容は予定されている機能です。アプリは開発中のため、公開までに一部の機能が変更される場合があります。</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. 無断転載を禁じます。</p><p class="footer-links"><a href="../../imprint.html">運営者情報</a><a href="../../privacy.html">プライバシー</a><a href="../../ja/nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworksは、NoCloud PDFとNoCloud Studioを含むすべてのプラットフォームの統括ブランドです。ガイドおよびAndroidアプリは、Aura Appworksの著作権で保護された提供物です。</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const box=document.getElementById('screenshots'),img=box.querySelector('img'),count=box.querySelector('[data-count]'),urls=[];
+for(let i=1;;i++){const src="../../"+'Bilder-Fotos/screens/'+"diktiergeraet"+'-'+i+'.webp';const ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src});if(!ok)break;urls.push(src)}
+if(!urls.length)return;let n=0;const show=()=>{img.src=urls[n];img.alt=document.querySelector('h1').textContent+' – '+(n+1)+' / '+urls.length;count.textContent=(n+1)+' / '+urls.length};
+box.querySelectorAll('button').forEach((b,k)=>{b.hidden=urls.length<2;b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()}});box.hidden=false;show()})();</script></body></html>

@@ -1265,7 +1265,13 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 /* December revision: keep the existing Aura shell and catalog. */
 .web-suite{margin:36px auto;display:grid;gap:20px}.web-platform{min-width:0;overflow:hidden;display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr) auto;gap:26px;align-items:center;border:1px solid var(--gold-primary,#D4AF37);border-radius:20px;background:#080808;padding:26px}.web-platform img{width:100%;height:140px;object-fit:contain;border-radius:12px}.web-platform h2{font-size:1.45rem;line-height:1.3;margin:0 0 12px}.web-platform p{margin:0;color:var(--text-muted,#B0B0B0);line-height:1.65}.web-status{min-width:0;box-sizing:border-box;white-space:normal;border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:12px 16px;color:var(--gold-primary,#D4AF37);text-align:center;font-size:.9rem;max-width:200px}.usp-card{display:block;color:inherit;text-decoration:none}.usp-card:focus-visible{outline:2px solid #D4AF37;outline-offset:4px}.network{max-width:900px;margin:20px auto;color:var(--text-muted,#B0B0B0);line-height:1.65}.footer-links{flex-wrap:wrap;gap:14px}.footer-network-names{color:var(--gold-primary,#D4AF37)}.app-card{max-width:360px;min-width:0}.planned-card .app-header img{object-fit:contain}@media(min-width:901px){.header-nav .nav-text-group{gap:18px!important}.header-nav .nav-text-group a{font-size:1rem!important}}
 @media(max-width:767px){.web-platform{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px}.web-platform img{max-width:320px;margin:auto}.web-status{max-width:100%;width:100%;min-width:0;justify-self:stretch}.nav-text-group a{font-size:.8rem}.app-card{max-width:360px}}
-</style><link href="https://sebastianpiontek.github.io/ja/index.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/index.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/index.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/index.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/index.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/index.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/index.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/index.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/index.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/index.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/index.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/index.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/index.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/index.html" hreflang="x-default" rel="alternate"/></head>
+</style><link href="https://sebastianpiontek.github.io/ja/index.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/index.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/index.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/index.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/index.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/index.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/index.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/index.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/index.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/index.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/index.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/index.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/index.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/index.html" hreflang="x-default" rel="alternate"/><style>
+/* Revision 11: opening one card never stretches its neighbours; principle cards show that they are links. */
+.category-track{align-items:start!important}
+@media(min-width:768px){.category-track .app-header{min-height:104px}}
+.card-actions-row .btn-store-soon{font-size:.8rem;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center}
+.usp-arrow{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--gold-primary,#D4AF37);pointer-events:none}
+</style></head>
 <body>
 <div class="wrapper" id="top">
 <!-- NAVIGATION -->
@@ -1277,8 +1283,8 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </div>
 <nav class="nav-links">
 <div class="nav-text-group">
-<a data-i18n="nav_impressum" href="../impressum.html">運営者情報</a>
-<a data-i18n="nav_datenschutz" href="../datenschutz.html">プライバシー</a><a data-i18n="nav_guides" href="#ratgeber-vorschau">ガイド</a>
+<a data-i18n="nav_impressum" href="../imprint.html">運営者情報</a>
+<a data-i18n="nav_datenschutz" href="../privacy.html">プライバシー</a><a data-i18n="nav_guides" href="#ratgeber-vorschau">ガイド</a>
 <a data-i18n="nav_dev" href="#entwickler">開発者について</a>
 <a data-i18n="nav_faq" href="#faq">よくある質問</a>
 </div>
@@ -1304,28 +1310,28 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </span>
 <h3 data-i18n="usp_1_title">高速・軽量</h3>
 <p data-i18n="usp_1_desc">アプリサイズは最小限。すぐに起動し、バッテリーにもやさしい設計です。</p>
-</a>
+<svg aria-hidden="true" class="usp-arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
 <a class="usp-card" href="../ja/ratgeber/on-device-datenschutz.html">
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12.99H5V6.3l7-2.33v8.02z"></path></svg>
 </span>
 <h3 data-i18n="usp_2_title">100% 端末内処理</h3>
 <p data-i18n="usp_2_desc">あなたのデータはスマートフォンの中だけに保存されます。</p>
-</a>
+<svg aria-hidden="true" class="usp-arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
 <a class="usp-card" href="../ja/ratgeber/amoled-gold-design.html">
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M16 2H8L2 8l10 14L22 8l-6-6zm-1.2 2l3.6 3.6h-4.4L12.8 4h2zm-5.6 0h2.4l1.2 3.6H9.2L10.4 4zm-4.8 3.6L9.2 4H7.2L3.6 7.6h2zM12 19.3L4.8 9.6h14.4L12 19.3z"></path></svg>
 </span>
 <h3 data-i18n="usp_3_title">AMOLEDゴールドデザイン</h3>
 <p data-i18n="usp_3_desc">漆黒に上品なメタリックとゴールドのアクセントを組み合わせました。</p>
-</a>
+<svg aria-hidden="true" class="usp-arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
 <a class="usp-card" href="../ja/ratgeber/google-play-sicher-installieren.html">
 <span class="icon-svg">
 <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"></path></svg>
 </span>
 <h3 data-i18n="usp_4_title">公式Playストア</h3>
 <p data-i18n="usp_4_desc">公式Google Playストアから安全に直接ダウンロードできます。</p>
-</a>
+<svg aria-hidden="true" class="usp-arrow" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
 </div>
 </section>
 <!-- DEVELOPER PROFILE SECTION (H2 -> H3) -->
@@ -1473,7 +1479,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 <a class="btn-store" data-i18n="btn_store" href="https://play.google.com/store/apps/details?id=de.auraappworks.ebookpro" rel="noopener noreferrer" target="_blank">Play Store</a>
 </div>
 <a class="btn-details-gold" data-i18n="btn_details" href="../ja/apps/ebook-pro.html">アプリ詳細 ➔</a>
-</div><div class="app-card planned-card" data-cat="office" data-search="diktiergerät diktiergeraet sprachmemo recorder recording microphone voice"><div class="app-header"><img alt="Aura Appworks" height="65" loading="lazy" src="../Bilder-Fotos/Aura-Appworks.webp" width="65"/><div><h3 data-i18n="new_diktiergeraet_title">Aura Diktiergerät &amp; Sprachmemo</h3><span class="badge-cat-pill" data-i18n="cat_office">オフィス＆メディア</span></div></div><details class="app-details"><summary data-i18n="details_btn">機能と詳細を表示</summary><div class="app-details-body"><p class="details-desc" data-i18n="new_diktiergeraet_desc">音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。</p><p data-i18n="new_planned">予定されている機能 — アプリは開発中です。以下はマスタープロンプトの内容を説明するもので、検証済みの製品特性ではありません。</p></div></details><span class="btn-store btn-store-soon" data-i18n="new_soon">近日公開</span><a class="btn-details-gold" data-i18n="btn_details" href="../ja/apps/diktiergeraet.html">アプリ詳細 ➔</a></div><div class="app-card planned-card" data-cat="office" data-search="textvorleser vorlesen speech tts ocr text reader kamera camera"><div class="app-header"><img alt="Aura Appworks" height="65" loading="lazy" src="../Bilder-Fotos/Aura-Appworks.webp" width="65"/><div><h3 data-i18n="new_textvorleser-ocr_title">Aura Text Vorleser &amp; OCR Pro</h3><span class="badge-cat-pill" data-i18n="cat_office">オフィス＆メディア</span></div></div><details class="app-details"><summary data-i18n="details_btn">機能と詳細を表示</summary><div class="app-details-body"><p class="details-desc" data-i18n="new_textvorleser-ocr_desc">テキストをローカルで読み、読み上げを利用。Proではカメラ・画像の文字認識とPDF・EPUBのインポートを予定しています。アプリ内部名はAura Speech Proです。</p><p data-i18n="new_planned">予定されている機能 — アプリは開発中です。以下はマスタープロンプトの内容を説明するもので、検証済みの製品特性ではありません。</p></div></details><span class="btn-store btn-store-soon" data-i18n="new_soon">近日公開</span><a class="btn-details-gold" data-i18n="btn_details" href="../ja/apps/textvorleser-ocr.html">アプリ詳細 ➔</a></div></div></section><section aria-labelledby="category-tools" class="app-category" data-category="tools"><div class="category-heading"><h3 data-i18n="cat_tools" id="category-tools">ツール＆計測</h3><div class="category-controls"><button aria-label="Zurück" class="rail-arrow" data-i18n-aria="previous" data-step="-1" type="button">‹</button><button aria-label="Weiter" class="rail-arrow" data-i18n-aria="next" data-step="1" type="button">›</button></div></div><div aria-labelledby="category-tools" class="category-track" tabindex="0"><div class="app-card" data-cat="tools" data-search="calculator taschenrechner rabatt prozent">
+</div><div class="app-card" data-cat="office" data-search="diktiergerät diktiergeraet sprachmemo recorder recording microphone voice"><div class="app-header"><img alt="Aura ボイスレコーダー＆音声メモ" height="65" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/Aura-Diktiergerät-Pro.webp" width="65"/><div><h3 data-i18n="new_diktiergeraet_title">Aura ボイスレコーダー＆音声メモ</h3><div class="app-meta-badges"><span class="badge-cat-pill" data-i18n="cat_office">オフィス＆メディア</span></div></div></div><details class="app-details"><summary data-i18n="details_btn">機能と詳細を表示</summary><div class="app-details-body"><p class="details-desc" data-i18n="new_diktiergeraet_desc">音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。</p><ul><li data-i18n="new_diktiergeraet_feature_1">タイムスタンプ付きマークを追加できるワンタップ録音</li><li data-i18n="new_diktiergeraet_feature_2">端末内のPIN保管庫とA/Bリピート</li><li data-i18n="new_diktiergeraet_feature_3">Lifetime Passで波形編集とStudio-HD</li></ul></div></details><div class="card-actions-row"><button class="btn-shots" onclick="openShots('diktiergeraet',this.closest('.app-card').querySelector('h3').textContent)" type="button">📸 <span data-i18n="shots_btn">スクリーンショットを見る</span></button><span class="btn-store btn-store-soon" data-i18n="new_soon">近日公開</span></div><a class="btn-details-gold" data-i18n="btn_details" href="../ja/apps/diktiergeraet.html">アプリ詳細 ➔</a></div><div class="app-card" data-cat="office" data-search="textvorleser vorlesen speech tts ocr text reader kamera camera"><div class="app-header"><img alt="Aura テキスト読み上げ＆OCR Pro" height="65" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/Aura-Text-vorleser-tts.webp" width="65"/><div><h3 data-i18n="new_textvorleser-ocr_title">Aura テキスト読み上げ＆OCR Pro</h3><div class="app-meta-badges"><span class="badge-cat-pill" data-i18n="cat_office">オフィス＆メディア</span></div></div></div><details class="app-details"><summary data-i18n="details_btn">機能と詳細を表示</summary><div class="app-details-body"><p class="details-desc" data-i18n="new_textvorleser-ocr_desc">テキストをローカルで読み、読み上げを利用。Proではカメラ・画像の文字認識とPDF・EPUBのインポートを予定しています。アプリ内部名はAura Speech Proです。</p><ul><li data-i18n="new_textvorleser-ocr_feature_1">文のハイライトと読書ルーラー付きの読み上げ</li><li data-i18n="new_textvorleser-ocr_feature_2">印刷されたページを読み取るカメラOCR（Pro）</li><li data-i18n="new_textvorleser-ocr_feature_3">Lifetime PassでPDF・EPUBインポート</li></ul></div></details><div class="card-actions-row"><button class="btn-shots" onclick="openShots('textvorleser-ocr',this.closest('.app-card').querySelector('h3').textContent)" type="button">📸 <span data-i18n="shots_btn">スクリーンショットを見る</span></button><span class="btn-store btn-store-soon" data-i18n="new_soon">近日公開</span></div><a class="btn-details-gold" data-i18n="btn_details" href="../ja/apps/textvorleser-ocr.html">アプリ詳細 ➔</a></div></div></section><section aria-labelledby="category-tools" class="app-category" data-category="tools"><div class="category-heading"><h3 data-i18n="cat_tools" id="category-tools">ツール＆計測</h3><div class="category-controls"><button aria-label="Zurück" class="rail-arrow" data-i18n-aria="previous" data-step="-1" type="button">‹</button><button aria-label="Weiter" class="rail-arrow" data-i18n-aria="next" data-step="1" type="button">›</button></div></div><div aria-labelledby="category-tools" class="category-track" tabindex="0"><div class="app-card" data-cat="tools" data-search="calculator taschenrechner rabatt prozent">
 <div class="app-header">
 <img alt="Aura Rechner Pro" height="65" loading="lazy" src="../Bilder-Fotos/Aura Rechner Pro.webp" width="65"/>
 <div>
@@ -1750,7 +1756,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </div>
 </div>
 <details class="app-details">
-<summary data-i18n="details_toggle">Funktionen &amp; Details anzeigen</summary>
+<summary data-i18n="details_btn">機能と詳細を表示</summary>
 <ul><li>Klassische Handheld-Engines lokal im Browser &amp; als App</li><li>Virtuelles Touch-Gamepad, Save-States &amp; Turbo-Modus</li><li>100 % Offline-Spielstand-Tresor ohne Cloud-Zwang</li></ul>
 </details>
 <div class="card-actions-row">
@@ -1771,7 +1777,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </div>
 </div>
 <details class="app-details">
-<summary data-i18n="details_toggle">Funktionen &amp; Details anzeigen</summary>
+<summary data-i18n="details_btn">機能と詳細を表示</summary>
 <ul><li>Heimkonsolen- &amp; Arcade-Klassiker flüssig emulieren</li><li>Unterstützt eigene Backup-ROMs &amp; Bluetooth-Controller</li><li>Schnellspeicher-Slots, CRT-Filter &amp; Offline-Modus</li></ul>
 </details>
 <div class="card-actions-row">
@@ -1792,7 +1798,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </div>
 </div>
 <details class="app-details">
-<summary data-i18n="details_toggle">Funktionen &amp; Details anzeigen</summary>
+<summary data-i18n="details_btn">機能と詳細を表示</summary>
 <ul><li>32-Bit- &amp; CD-ROM-Klassiker direkt aus eigenen ISO/BIN-Backups</li><li>Präzise Memory-Card-Verwaltung &amp; Widescreen-Optionen</li><li>Volle Leistung lokal auf dem Gerät ohne Server</li></ul>
 </details>
 <div class="card-actions-row">
@@ -1813,7 +1819,7 @@ body:has(.shots-modal.open) .floating-top { display:none; }
 </div>
 </div>
 <details class="app-details">
-<summary data-i18n="details_toggle">Funktionen &amp; Details anzeigen</summary>
+<summary data-i18n="details_btn">機能と詳細を表示</summary>
 <ul><li>Tausende Fragen aus Wissenschaft, Geschichte, Kultur &amp; Technik</li><li>Verschiedene Spielmodi, Highscores &amp; Serien-Challenge</li><li>Komplett offline spielbar – ideal für unterwegs</li></ul>
 </details>
 <div class="card-actions-row">
@@ -2039,7 +2045,7 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
 </div>
 <a class="read-more" data-i18n="rat_read" href="../ja/ratgeber/gps-daten-loeschen.html">ガイドを読む ➔</a>
 </div>
-<div class="ratgeber-card"><div><h3 data-i18n="guide_sprachmemos-audioaufnahmen-offline_title">クラウドなしの音声メモ：日常の録音・保護・編集</h3><p data-i18n="guide_sprachmemos-audioaufnahmen-offline_summary">インタビュー、講義、口述録音の準備と、よくある録音・バックアップの失敗を避ける方法。</p></div><a class="read-more" data-i18n="rat_read" href="../ja/ratgeber/sprachmemos-audioaufnahmen-offline.html">ガイドを読む ➔</a></div><div class="ratgeber-card"><div><h3 data-i18n="guide_offline-ocr-text-vorlesen_title">テキストを撮影してオフラインで読み上げる：OCRとシステム音声を理解する</h3><p data-i18n="guide_offline-ocr-text-vorlesen_summary">良好な文字認識、適切なオフライン音声、快適な読書のための実践的な手順。</p></div><a class="read-more" data-i18n="rat_read" href="../ja/ratgeber/offline-ocr-text-vorlesen.html">ガイドを読む ➔</a></div></div>
+</div>
 <div style="margin-top: 25px;">
 <a class="btn-store" data-i18n="rat_all" href="../ja/ratgeber/index.html" style="width: auto; padding: 12px 32px; display: inline-flex;">実用ガイド一覧 →</a>
 </div>
@@ -2052,11 +2058,11 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
 </details>
 <details class="faq-item">
 <summary class="faq-summary"><span data-i18n="faq_2_q">2. なぜサブスクではなく買い切りなのですか？</span></summary>
-<p data-i18n="faq_2_ans">信念と最大限の透明性のためです。短いリワード動画を見て一時的に広告なしで使うことも、公正な一回限りのライフタイムパスで永久にすべて解放することもできます。サブスクも隠れた費用もありません。</p>
+<p data-i18n="faq_2_ans">信念と最大限の透明性のためです。すべてのアプリは基本版をずっと無料でご利用いただけます。または、公正な一回限りのLifetime Passで、広告を完全に非表示にして永久にご利用いただけます。サブスクも隠れた費用もありません。</p>
 </details>
 <details class="faq-item">
 <summary class="faq-summary"><span data-i18n="faq_3_q">3. アプリにはインターネットやWi-Fi接続が必要ですか？</span></summary>
-<p data-i18n="faq_3_ans">あなたの個人データは100%端末内に保存され、独自サーバーやクラウドは使用しません。ただし、一時的に広告を消すためのリワード動画の視聴、Google Playストアでのライフタイムパスの購入、オプションのオンライン機能（最新の為替レートや価格比較など）にはインターネット接続が必要です。</p>
+<p data-i18n="faq_3_ans">主要な機能と個人データ（メモ、スキャン、計算など）は端末内に保存されます。インターネット接続が必要なのは、広告（Google AdMob）、Google Playでのアプリ内購入、および任意のオンライン機能（最新の為替レートや速度テストなど）のみです。オフラインでも、端末内のコンテンツとツールは引き続きご利用いただけます。</p>
 </details>
 <details class="faq-item">
 <summary class="faq-summary"><span data-i18n="faq_4_q">4. あなたのデータに独自のサーバーやクラウドを使っていますか？</span></summary>
@@ -2072,7 +2078,7 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
 </details>
 </section>
 <!-- BACK TO TOP BUTTON -->
-<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. <span data-i18n="footer_rights">無断転載を禁じます。</span></p><p class="footer-links"><a href="../impressum.html">運営者情報</a><a href="../datenschutz.html">プライバシー</a><a data-i18n="nav_terms" href="../ja/nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../ads.txt">ads.txt</a><a href="../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network" data-i18n="footer_network">Aura Appworksは、NoCloud PDFとNoCloud Studioを含むすべてのプラットフォームの統括ブランドです。ガイドおよびAndroidアプリは、Aura Appworksの著作権で保護された提供物です。</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
+<footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. <span data-i18n="footer_rights">無断転載を禁じます。</span></p><p class="footer-links"><a href="../imprint.html">運営者情報</a><a href="../privacy.html">プライバシー</a><a data-i18n="nav_terms" href="../ja/nutzungsbedingungen.html">利用規約</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../ads.txt">ads.txt</a><a href="../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../index.html" hreflang="de" lang="de">DE</a><a href="../en/index.html" hreflang="en" lang="en">EN</a><a href="../es/index.html" hreflang="es" lang="es">ES</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../it/index.html" hreflang="it" lang="it">IT</a><a href="../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network" data-i18n="footer_network">Aura Appworksは、NoCloud PDFとNoCloud Studioを含むすべてのプラットフォームの統括ブランドです。ガイドおよびAndroidアプリは、Aura Appworksの著作権で保護された提供物です。</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer>
 </div>
 <!-- TOAST FÜR LINK KOPIEREN -->
 <div data-i18n="share_copied" id="copy-toast" role="status">コピーしました！</div>
@@ -2130,7 +2136,7 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Wer steckt eigentlich hinter Aura Appworks?",
     "faq_1_ans": "Kein anonymer Großkonzern, sondern pure Handarbeit. Als Einzelunternehmer konzipiere, programmiere und betreue ich alle Apps eigenhändig direkt hier in Deutschland.",
     "faq_2_q": "2. Warum sind meine Apps im fairen Einmalkauf statt im Abo erhältlich?",
-    "faq_2_ans": "Aus Überzeugung und für maximale Transparenz: Alle Apps sind 100 % werbefrei – oder die App mit einem einmaligen, fairen Lifetime-Pass dauerhaft komplett freischalten. Keine Abos, keine versteckten Kosten.",
+    "faq_2_ans": "Aus Überzeugung und für maximale Transparenz: Alle Apps lassen sich in der Basisversion dauerhaft kostenlos nutzen – oder mit einem einmaligen, fairen Lifetime-Pass dauerhaft komplett werbefrei freischalten. Keine Abos, keine versteckten Kosten.",
     "faq_3_q": "3. Benötigen die Apps eine Internet- bzw. WLAN-Verbindung?",
     "faq_3_ans": "Die Kernfunktionen und deine persönlichen Daten (wie Notizen, Scans oder Berechnungen) verbleiben lokal und geschützt auf deinem Endgerät. Eine Internetverbindung wird jedoch für Werbung (Google AdMob), In-App-Käufe über Google Play sowie für optionale Online-Funktionen (wie aktuelle Wechselkurse oder Speedtests) benötigt. Im Offline-Betrieb kannst du deine lokalen Inhalte und Werkzeuge weiterhin nutzen.",
     "faq_4_q": "4. Nutze ich eigene Server oder Cloud-Speicher für deine Daten?",
@@ -2332,7 +2338,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Geplanter Funktionsumfang – die App befindet sich in Entwicklung. Die folgenden Angaben beschreiben die Master-Prompts, nicht bereits geprüfte Produkteigenschaften.",
     "new_soon": "Demnächst verfügbar",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Vertrauliche Dokumente und PDFs mit Fokus auf Datensicherheit direkt im Browser bearbeiten. Die Inhaltsverarbeitung ist lokal vorgesehen, ohne Cloud-Upload. Die Plattform wird gesondert monetarisiert.",
@@ -2345,10 +2350,12 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "new_diktiergeraet_desc": "Sprachmemos, Meetings und Vorlesungen lokal aufnehmen, markieren und verwalten. Geplant sind Aufnahme, Tresor, Audio-Studio und Einstellungen in einer ruhigen AMOLED-Oberfläche.",
     "new_textvorleser-ocr_title": "Aura Text Vorleser & OCR Pro",
     "new_textvorleser-ocr_desc": "Texte lokal lesen und vorlesen lassen; mit Pro sind Kamera- und Bild-Texterkennung sowie PDF- und EPUB-Import geplant. Der interne App-Name lautet Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Sprachmemos ohne Cloud: Aufnahme, Schutz und Schnitt im Alltag",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "So bereitest du Interviews, Vorlesungen und Diktate vor und vermeidest typische Aufnahme- und Sicherungsfehler.",
-    "guide_offline-ocr-text-vorlesen_title": "Texte fotografieren und offline vorlesen: OCR und Systemstimmen verstehen",
-    "guide_offline-ocr-text-vorlesen_summary": "Praktische Schritte für gute Texterkennung, passende Offline-Stimmen und einen angenehmen Lesefluss."
+    "new_diktiergeraet_feature_1": "1-Tap-Aufnahme mit Zeitstempel-Markierungen",
+    "new_diktiergeraet_feature_2": "Lokaler PIN-Tresor & A/B-Schleifen",
+    "new_diktiergeraet_feature_3": "Wellenform-Schnitt & Studio-HD mit Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Vorlesen mit Satzmarkierung & Leselineal",
+    "new_textvorleser-ocr_feature_2": "Kamera-OCR für gedruckte Seiten (Pro)",
+    "new_textvorleser-ocr_feature_3": "PDF- & EPUB-Import mit Lifetime Pass"
   },
   "en": {
     "nav_impressum": "Legal Notice",
@@ -2588,7 +2595,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Planned functionality – the app is under development. The following information describes the master prompts, not already tested product properties.",
     "new_soon": "Coming soon",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Edit confidential documents and PDFs directly in your browser, with a focus on privacy and local processing without cloud uploads.",
@@ -2601,10 +2607,12 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "new_diktiergeraet_desc": "Record, mark and manage voice memos, meetings and lectures locally. Recording, vault, audio studio and settings are planned in a quiet AMOLED interface.",
     "new_textvorleser-ocr_title": "Aura Text Reader & OCR Pro",
     "new_textvorleser-ocr_desc": "Read texts locally and have them read aloud; With Pro, camera and image text recognition as well as PDF and EPUB import are planned. The internal app name is Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Voice memos without the cloud: recording, protecting and editing in everyday life",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "This way you can prepare interviews, lectures and dictations and avoid typical recording and backup errors.",
-    "guide_offline-ocr-text-vorlesen_title": "Photograph texts and read them offline: understand OCR and system voices",
-    "guide_offline-ocr-text-vorlesen_summary": "Practical steps for good text recognition, suitable offline voices and a pleasant reading flow."
+    "new_diktiergeraet_feature_1": "One-tap recording with timestamp markers",
+    "new_diktiergeraet_feature_2": "Local PIN vault & A/B loops",
+    "new_diktiergeraet_feature_3": "Waveform editing & Studio-HD with Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Read aloud with sentence highlighting & reading ruler",
+    "new_textvorleser-ocr_feature_2": "Camera OCR for printed pages (Pro)",
+    "new_textvorleser-ocr_feature_3": "PDF & EPUB import with Lifetime Pass"
   },
   "fr": {
     "nav_impressum": "Mentions Légales",
@@ -2642,9 +2650,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Qui se cache derrière Aura Appworks ?",
     "faq_1_ans": "Pas une grande entreprise anonyme, mais un travail d'artisanat pur. En tant qu'entrepreneur individuel, je conçois, code et gère toutes les applications personnellement en Allemagne (Duisbourg).",
     "faq_2_q": "2. Pourquoi mes applications sont-elles vendues à l'achat unique plutôt qu'en abonnement ?",
-    "faq_2_ans": "Par conviction et pour une transparence totale : vous pouvez débloquer les fonctions temporairement sans publicité en regardant de courtes vidéos – ou déverrouiller l'application à vie avec un Pass à prix unique. Pas d'abonnements, pas de pièges.",
+    "faq_2_ans": "Par conviction et pour une transparence totale : toutes les applications peuvent être utilisées gratuitement et durablement dans leur version de base – ou débloquées définitivement et sans aucune publicité grâce à un Lifetime Pass unique et équitable. Pas d'abonnement, pas de frais cachés.",
     "faq_3_q": "3. Les applications nécessitent-elles une connexion Internet ou Wi-Fi ?",
-    "faq_3_ans": "Vos données personnelles restent à 100 % sur votre appareil – sans aucun cloud obligatoire. Une connexion Internet est uniquement utilisée pour visionner des vidéos de récompense, activer le pass à vie via Google Play ou récupérer des données en ligne optionnelles (taux de change, comparaison de prix).",
+    "faq_3_ans": "Les fonctions principales et vos données personnelles (notes, numérisations ou calculs, par exemple) restent sur votre appareil. Une connexion Internet n'est nécessaire que pour la publicité (Google AdMob), les achats intégrés via Google Play et les fonctions en ligne facultatives (taux de change actuels ou tests de débit, par exemple). Hors ligne, vous pouvez continuer à utiliser vos contenus et outils locaux.",
     "faq_4_q": "4. Est-ce que j'utilise des serveurs cloud pour vos données ?",
     "faq_4_ans": "Non. Aura Appworks ne gère aucun serveur distant ni infrastructure cloud. Vos données personnelles restent sur votre propre téléphone.",
     "faq_5_q": "5. Pourquoi accorder autant d'importance au design AMOLED Or ?",
@@ -2840,7 +2848,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Fonctionnalité prévue – l'application est en cours de développement. Les informations suivantes décrivent les invites principales, et non les propriétés du produit déjà testées.",
     "new_soon": "À venir",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Modifiez des documents confidentiels et des PDF directement dans le navigateur en mettant l'accent sur la sécurité des données. Le traitement du contenu est fourni localement, sans téléchargement dans le cloud. La plateforme est monétisée séparément.",
@@ -2853,10 +2860,12 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "new_diktiergeraet_desc": "Enregistrez, marquez et gérez localement des mémos vocaux, des réunions et des conférences. L'enregistrement, le coffre-fort, le studio audio et les réglages sont prévus dans une interface AMOLED silencieuse.",
     "new_textvorleser-ocr_title": "Aura Lecteur de texte et OCR Pro",
     "new_textvorleser-ocr_desc": "Lire des textes localement et les faire lire à haute voix ; Avec Pro, la reconnaissance de texte d'appareil photo et d'image ainsi que l'importation de PDF et EPUB sont prévues. Le nom interne de l'application est Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Mémos vocaux sans cloud : enregistrer, protéger et éditer au quotidien",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "De cette façon, vous pouvez préparer des entretiens, des conférences et des dictées et éviter les erreurs typiques d’enregistrement et de sauvegarde.",
-    "guide_offline-ocr-text-vorlesen_title": "Photographiez des textes et lisez-les hors ligne : comprenez l'OCR et les voix du système",
-    "guide_offline-ocr-text-vorlesen_summary": "Des étapes pratiques pour une bonne reconnaissance de texte, des voix hors ligne adaptées et un flux de lecture agréable."
+    "new_diktiergeraet_feature_1": "Enregistrement d’un geste avec repères horodatés",
+    "new_diktiergeraet_feature_2": "Coffre PIN local et boucles A/B",
+    "new_diktiergeraet_feature_3": "Montage sur forme d’onde et Studio-HD avec Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Lecture vocale avec surlignage des phrases et règle de lecture",
+    "new_textvorleser-ocr_feature_2": "OCR par caméra pour les pages imprimées (Pro)",
+    "new_textvorleser-ocr_feature_3": "Import PDF et EPUB avec Lifetime Pass"
   },
   "es": {
     "nav_impressum": "Aviso Legal",
@@ -2894,9 +2903,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. ¿Quién está detrás de Aura Appworks?",
     "faq_1_ans": "No es una gran corporación anónima, sino dedicación artesanal. Como emprendedor individual, diseño, programo y mantengo cada app personalmente en Alemania.",
     "faq_2_q": "2. ¿Por qué mis apps son de pago único en lugar de suscripción?",
-    "faq_2_ans": "Por convicción y transparencia: todas las aplicaciones son 100% sin publicidad o adquirir el Pase de por vida por un pago único. Sin cuotas mensuales ni trampas.",
+    "faq_2_ans": "Por convicción y para la máxima transparencia: todas las aplicaciones pueden usarse gratis de forma permanente en su versión básica, o desbloquearse para siempre y sin publicidad con un Lifetime Pass justo de pago único. Sin suscripciones ni costes ocultos.",
     "faq_3_q": "3. ¿Requieren las aplicaciones conexión a Internet o Wi-Fi?",
-    "faq_3_ans": "Tus datos personales se quedan al 100 % en tu dispositivo, sin servidores en la nube. Solo se usa Internet para ver vídeos de recompensa, activar el pase de por vida en Google Play o consultar funciones en línea opcionales (como tipos de cambio o precios).",
+    "faq_3_ans": "Las funciones principales y tus datos personales (como notas, escaneos o cálculos) permanecen en tu dispositivo. Solo se necesita conexión a Internet para la publicidad (Google AdMob), las compras dentro de la aplicación a través de Google Play y las funciones en línea opcionales (como tipos de cambio actuales o pruebas de velocidad). Sin conexión puedes seguir usando tus contenidos y herramientas locales.",
     "faq_4_q": "4. ¿Utilizo servidores en la nube para almacenar tus datos?",
     "faq_4_ans": "No. Aura Appworks no gestiona servidores backend ni nube externa. Tus datos personales se quedan donde deben estar: en tu propio móvil.",
     "faq_5_q": "5. ¿Por qué le doy tanta importancia al diseño AMOLED Gold?",
@@ -3092,7 +3101,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Funcionalidad planificada: la aplicación está en desarrollo. La siguiente información describe las indicaciones maestras, las propiedades del producto que aún no se han probado.",
     "new_soon": "Muy pronto",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Edite documentos confidenciales y archivos PDF directamente en el navegador centrándose en la seguridad de los datos. El procesamiento de contenido se proporciona localmente, sin carga en la nube. La plataforma se monetiza por separado.",
@@ -3105,10 +3113,12 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "new_diktiergeraet_desc": "Grabe, marque y administre notas de voz, reuniones y conferencias localmente. La grabación, la bóveda, el estudio de audio y la configuración se planifican en una interfaz AMOLED silenciosa.",
     "new_textvorleser-ocr_title": "Aura Lector de texto y OCR Pro",
     "new_textvorleser-ocr_desc": "Leer textos localmente y hacer que se lean en voz alta; Con Pro, está previsto el reconocimiento de texto de imágenes y cámaras, así como la importación de PDF y EPUB. El nombre de la aplicación interna es Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Notas de voz sin la nube: grabar, proteger y editar en el día a día",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "De esta forma podrás preparar entrevistas, conferencias y dictados y evitar los típicos errores de grabación y copia de seguridad.",
-    "guide_offline-ocr-text-vorlesen_title": "Fotografíe textos y léalos sin conexión: comprenda el OCR y las voces del sistema",
-    "guide_offline-ocr-text-vorlesen_summary": "Pasos prácticos para un buen reconocimiento de texto, voces sin conexión adecuadas y un flujo de lectura agradable."
+    "new_diktiergeraet_feature_1": "Grabación con un toque y marcadores de tiempo",
+    "new_diktiergeraet_feature_2": "Caja fuerte local con PIN y bucles A/B",
+    "new_diktiergeraet_feature_3": "Edición de forma de onda y Studio-HD con Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Lectura en voz alta con resaltado de frases y regla de lectura",
+    "new_textvorleser-ocr_feature_2": "OCR con cámara para páginas impresas (Pro)",
+    "new_textvorleser-ocr_feature_3": "Importación de PDF y EPUB con Lifetime Pass"
   },
   "it": {
     "nav_impressum": "Note Legali",
@@ -3146,9 +3156,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Chi c'è dietro Aura Appworks?",
     "faq_1_ans": "Nessuna multinazionale anonima, ma cura artigianale. Come sviluppatore indipendente, creo e gestisco tutte le app personalmente in Germania.",
     "faq_2_q": "2. Perché le app sono ad acquisto singolo e non in abbonamento?",
-    "faq_2_ans": "Per massima trasparenza: tutte le app sono al 100% prive di pubblicità – oppure acquistare il Pass a Vita a prezzo fisso. Nessun abbonamento.",
+    "faq_2_ans": "Per convinzione e per la massima trasparenza: tutte le app si possono usare gratis in modo permanente nella versione base, oppure sbloccare per sempre e senza pubblicità con un Lifetime Pass equo, pagato una sola volta. Nessun abbonamento, nessun costo nascosto.",
     "faq_3_q": "3. Le app richiedono una connessione Internet o Wi-Fi?",
-    "faq_3_ans": "I tuoi dati restano al 100% sul tuo dispositivo, senza cloud. Internet serve solo per visualizzare video premio, attivare il Pass a Vita su Google Play o usare funzioni opzionali (cambi valuta, confronto prezzi).",
+    "faq_3_ans": "Le funzioni principali e i tuoi dati personali (come note, scansioni o calcoli) restano sul tuo dispositivo. La connessione a Internet serve solo per la pubblicità (Google AdMob), gli acquisti in-app tramite Google Play e le funzioni online facoltative (come tassi di cambio aggiornati o test di velocità). Offline puoi continuare a usare contenuti e strumenti locali.",
     "faq_4_q": "4. Vengono usati server cloud per i tuoi dati personali?",
     "faq_4_ans": "No. Aura Appworks non usa server remoti né infrastrutture cloud. I tuoi dati personali rimangono protetti sul tuo smartphone.",
     "faq_5_q": "5. Perché puntare così tanto sul design AMOLED Gold?",
@@ -3344,7 +3354,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Funzionalità pianificate: l'app è in fase di sviluppo. Le seguenti informazioni descrivono i prompt principali, le proprietà del prodotto non già testate.",
     "new_soon": "Prossimamente",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Modifica documenti riservati e PDF direttamente nel browser con particolare attenzione alla sicurezza dei dati. L'elaborazione dei contenuti viene fornita localmente, senza caricamento nel cloud. La piattaforma è monetizzata separatamente.",
@@ -3355,12 +3364,14 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "nav_terms": "Termini di utilizzo",
     "new_diktiergeraet_title": "Aura Registratore vocale e memo vocali",
     "new_diktiergeraet_desc": "Registra, contrassegna e gestisci memo vocali, riunioni e conferenze localmente. Registrazione, registrazione, studio audio e impostazioni sono pianificati in una silenziosa interfaccia AMOLED.",
-    "new_textvorleser-ocr_title": "Aura Lettore di testi e OCR Pro",
+    "new_textvorleser-ocr_title": "Aura Lettore di testo e OCR Pro",
     "new_textvorleser-ocr_desc": "Leggere i testi localmente e farli leggere ad alta voce; Con Pro è previsto il riconoscimento del testo da fotocamera e immagine nonché l'importazione di PDF ed EPUB. Il nome dell'app interna è Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Memo vocali senza cloud: registrare, proteggere e modificare nella vita di tutti i giorni",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "In questo modo puoi preparare interviste, conferenze e dettati ed evitare i tipici errori di registrazione e backup.",
-    "guide_offline-ocr-text-vorlesen_title": "Fotografa testi e leggili offline: comprendi l'OCR e le voci di sistema",
-    "guide_offline-ocr-text-vorlesen_summary": "Passaggi pratici per un buon riconoscimento del testo, voci offline adatte e un piacevole flusso di lettura."
+    "new_diktiergeraet_feature_1": "Registrazione con un tocco e marcatori temporali",
+    "new_diktiergeraet_feature_2": "Cassaforte locale con PIN e loop A/B",
+    "new_diktiergeraet_feature_3": "Taglio della forma d'onda e Studio-HD con Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Lettura ad alta voce con evidenziazione delle frasi e righello di lettura",
+    "new_textvorleser-ocr_feature_2": "OCR da fotocamera per pagine stampate (Pro)",
+    "new_textvorleser-ocr_feature_3": "Importazione PDF ed EPUB con Lifetime Pass"
   },
   "pt": {
     "nav_impressum": "Aviso Legal",
@@ -3398,9 +3409,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Quem está por trás da Aura Appworks?",
     "faq_1_ans": "Não é uma corporação anônima, mas dedicação artesanal. Como empreendedor individual, crio e mantenho todos os aplicativos pessoalmente na Alemanha.",
     "faq_2_q": "2. Por que os apps são de compra única em vez de assinatura?",
-    "faq_2_ans": "Por transparência total: todos os aplicativos são 100% livres de anúncios – ou adquirir o Passe Vitalício de compra única. Sem assinaturas.",
+    "faq_2_ans": "Por convicção e para máxima transparência: todas as aplicações podem ser usadas gratuitamente de forma permanente na versão base – ou desbloqueadas para sempre e sem publicidade com um Lifetime Pass justo, de compra única. Sem subscrições nem custos ocultos.",
     "faq_3_q": "3. Os aplicativos exigem conexão com a Internet ou Wi-Fi?",
-    "faq_3_ans": "Seus dados pessoais permanecem 100% locais no aparelho, sem nuvem obrigatória. A internet é necessária apenas para vídeos de recompensa, ativação do Passe Vitalício no Google Play ou recursos online opcionais (câmbio, comparação de preços).",
+    "faq_3_ans": "As funções principais e os teus dados pessoais (como notas, digitalizações ou cálculos) permanecem no teu dispositivo. A ligação à Internet só é necessária para a publicidade (Google AdMob), as compras na aplicação através do Google Play e as funções online opcionais (como taxas de câmbio atuais ou testes de velocidade). Offline podes continuar a usar os teus conteúdos e ferramentas locais.",
     "faq_4_q": "4. Meus dados são enviados para servidores em nuvem?",
     "faq_4_ans": "Não. A Aura Appworks não opera servidores nem infraestrutura na nuvem. Seus dados pessoais ficam protegidos no seu aparelho.",
     "faq_5_q": "5. Por que tanta dedicação ao design AMOLED Gold?",
@@ -3596,7 +3607,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Funcionalidades previstas — a app está em desenvolvimento. As informações seguintes descrevem os master prompts, não características do produto já verificadas.",
     "new_soon": "Disponível em breve",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Editar documentos confidenciais e PDFs diretamente no navegador, com foco na segurança dos dados. Está previsto o processamento local dos conteúdos, sem envio para a nuvem. A plataforma é monetizada separadamente.",
@@ -3605,14 +3615,16 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "footer_rights": "Todos os direitos reservados.",
     "footer_network": "Aura Appworks é a marca principal de todas as plataformas, incluindo NoCloud PDF e NoCloud Studio. Os guias e as aplicações Android são ofertas da Aura Appworks protegidas por direitos de autor.",
     "nav_terms": "Condições de utilização",
-    "new_diktiergeraet_title": "Aura Gravador de Voz e Notas de Voz",
+    "new_diktiergeraet_title": "Aura Gravador de voz e notas de voz",
     "new_diktiergeraet_desc": "Gravar, marcar e gerir localmente notas de voz, reuniões e aulas. Estão previstos gravação, cofre, estúdio de áudio e definições numa interface AMOLED discreta.",
-    "new_textvorleser-ocr_title": "Aura Leitor de Texto e OCR Pro",
+    "new_textvorleser-ocr_title": "Aura Leitor de texto e OCR Pro",
     "new_textvorleser-ocr_desc": "Ler textos e ouvi-los localmente; na versão Pro estão previstos reconhecimento de texto por câmara e imagem, bem como importação de PDF e EPUB. O nome interno da app é Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Notas de voz sem nuvem: gravação, proteção e edição no dia a dia",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "Como preparar entrevistas, aulas e ditados e evitar erros comuns de gravação e cópia de segurança.",
-    "guide_offline-ocr-text-vorlesen_title": "Fotografar textos e ouvi-los offline: compreender OCR e vozes do sistema",
-    "guide_offline-ocr-text-vorlesen_summary": "Passos práticos para um bom reconhecimento de texto, vozes offline adequadas e uma leitura fluida."
+    "new_diktiergeraet_feature_1": "Gravação com um toque e marcadores temporais",
+    "new_diktiergeraet_feature_2": "Cofre local com PIN e repetições A/B",
+    "new_diktiergeraet_feature_3": "Corte na forma de onda e Studio-HD com Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Leitura em voz alta com destaque de frases e régua de leitura",
+    "new_textvorleser-ocr_feature_2": "OCR pela câmara para páginas impressas (Pro)",
+    "new_textvorleser-ocr_feature_3": "Importação de PDF e EPUB com Lifetime Pass"
   },
   "ja": {
     "nav_impressum": "運営者情報",
@@ -3649,9 +3661,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Aura Appworksの運営者は誰ですか？",
     "faq_1_ans": "匿名の大企業ではなく、すべて手作りです。個人事業主として、ドイツ（デュースブルク）ですべてのアプリを自ら企画・開発・サポートしています。",
     "faq_2_q": "2. なぜサブスクではなく買い切りなのですか？",
-    "faq_2_ans": "信念と最大限の透明性のためです。短いリワード動画を見て一時的に広告なしで使うことも、公正な一回限りのライフタイムパスで永久にすべて解放することもできます。サブスクも隠れた費用もありません。",
+    "faq_2_ans": "信念と最大限の透明性のためです。すべてのアプリは基本版をずっと無料でご利用いただけます。または、公正な一回限りのLifetime Passで、広告を完全に非表示にして永久にご利用いただけます。サブスクも隠れた費用もありません。",
     "faq_3_q": "3. アプリにはインターネットやWi-Fi接続が必要ですか？",
-    "faq_3_ans": "あなたの個人データは100%端末内に保存され、独自サーバーやクラウドは使用しません。ただし、一時的に広告を消すためのリワード動画の視聴、Google Playストアでのライフタイムパスの購入、オプションのオンライン機能（最新の為替レートや価格比較など）にはインターネット接続が必要です。",
+    "faq_3_ans": "主要な機能と個人データ（メモ、スキャン、計算など）は端末内に保存されます。インターネット接続が必要なのは、広告（Google AdMob）、Google Playでのアプリ内購入、および任意のオンライン機能（最新の為替レートや速度テストなど）のみです。オフラインでも、端末内のコンテンツとツールは引き続きご利用いただけます。",
     "faq_4_q": "4. あなたのデータに独自のサーバーやクラウドを使っていますか？",
     "faq_4_ans": "いいえ。Aura Appworksは独自のバックエンドサーバーやクラウド基盤を運用していません。あなたの個人データは本来あるべき場所、つまりあなた自身の端末に安全に保管されます。",
     "faq_5_q": "5. なぜ上質なAMOLEDゴールドデザインにこだわるのですか？",
@@ -3848,7 +3860,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "予定されている機能 — アプリは開発中です。以下はマスタープロンプトの内容を説明するもので、検証済みの製品特性ではありません。",
     "new_soon": "近日公開",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "機密文書やPDFを、データセキュリティを重視してブラウザー内で直接編集。コンテンツはクラウドにアップロードせず、ローカルで処理する予定です。このプラットフォームは別途収益化されます。",
@@ -3857,14 +3868,16 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "footer_rights": "無断転載を禁じます。",
     "footer_network": "Aura Appworksは、NoCloud PDFとNoCloud Studioを含むすべてのプラットフォームの統括ブランドです。ガイドおよびAndroidアプリは、Aura Appworksの著作権で保護された提供物です。",
     "nav_terms": "利用規約",
-    "new_diktiergeraet_title": "Aura Diktiergerät & Sprachmemo",
+    "new_diktiergeraet_title": "Aura ボイスレコーダー＆音声メモ",
     "new_diktiergeraet_desc": "音声メモ、会議、講義をローカルで録音し、印を付けて管理。落ち着いたAMOLED画面に、録音、保管庫、オーディオスタジオ、設定を設ける予定です。",
-    "new_textvorleser-ocr_title": "Aura Text Vorleser & OCR Pro",
+    "new_textvorleser-ocr_title": "Aura テキスト読み上げ＆OCR Pro",
     "new_textvorleser-ocr_desc": "テキストをローカルで読み、読み上げを利用。Proではカメラ・画像の文字認識とPDF・EPUBのインポートを予定しています。アプリ内部名はAura Speech Proです。",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "クラウドなしの音声メモ：日常の録音・保護・編集",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "インタビュー、講義、口述録音の準備と、よくある録音・バックアップの失敗を避ける方法。",
-    "guide_offline-ocr-text-vorlesen_title": "テキストを撮影してオフラインで読み上げる：OCRとシステム音声を理解する",
-    "guide_offline-ocr-text-vorlesen_summary": "良好な文字認識、適切なオフライン音声、快適な読書のための実践的な手順。"
+    "new_diktiergeraet_feature_1": "タイムスタンプ付きマークを追加できるワンタップ録音",
+    "new_diktiergeraet_feature_2": "端末内のPIN保管庫とA/Bリピート",
+    "new_diktiergeraet_feature_3": "Lifetime Passで波形編集とStudio-HD",
+    "new_textvorleser-ocr_feature_1": "文のハイライトと読書ルーラー付きの読み上げ",
+    "new_textvorleser-ocr_feature_2": "印刷されたページを読み取るカメラOCR（Pro）",
+    "new_textvorleser-ocr_feature_3": "Lifetime PassでPDF・EPUBインポート"
   },
   "pl": {
     "nav_impressum": "Nota Prawna",
@@ -3902,9 +3915,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Kto stoi za Aura Appworks?",
     "faq_1_ans": "Żadna bezduszna korporacja, lecz prawdziwe rzemiosło. Jako niezależny twórca projektuję, programuję i rozwijam wszystkie aplikacje osobiście w Niemczech.",
     "faq_2_q": "2. Dlaczego aplikacje są dostępne w formule jednorazowego zakupu, a nie w abonamencie?",
-    "faq_2_ans": "Z przekonania i dla pełnej przejrzystości: wszystkie aplikacje są w 100% wolne od reklam – lub odblokować aplikację na zawsze uczciwym Lifetime Pass. Bez abonamentów.",
+    "faq_2_ans": "Z przekonania i dla pełnej przejrzystości: ze wszystkich aplikacji można stale korzystać bezpłatnie w wersji podstawowej – albo na zawsze odblokować je bez reklam jednorazowym, uczciwym Lifetime Pass. Bez abonamentów i ukrytych kosztów.",
     "faq_3_q": "3. Czy aplikacje wymagają połączenia z Internetem lub Wi-Fi?",
-    "faq_3_ans": "Twoje dane osobiste pozostają w 100% lokalnie na Twoim urządzeniu. Internet jest potrzebny jedynie do wyświetlania wideo z nagrodami, zakupu Lifetime Pass w Google Play lub opcjonalnych funkcji (kursy walut, porównywanie cen).",
+    "faq_3_ans": "Główne funkcje i Twoje dane osobiste (np. notatki, skany lub obliczenia) pozostają na Twoim urządzeniu. Połączenie z Internetem jest potrzebne tylko do reklam (Google AdMob), zakupów w aplikacji przez Google Play oraz opcjonalnych funkcji online (np. aktualnych kursów walut lub testów prędkości). Offline nadal możesz korzystać z lokalnych treści i narzędzi.",
     "faq_4_q": "4. Czy moje dane są wysyłane do chmury lub na zewnętrzne serwery?",
     "faq_4_ans": "Nie. Aura Appworks nie prowadzi serwerów ani infrastruktury chmurowej. Twoje dane pozostają bezpieczne na Twoim własnym smartfonie.",
     "faq_5_q": "5. Dlaczego tak dużą wagę przykłada się do designu AMOLED Gold?",
@@ -4100,7 +4113,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Planowany zakres funkcji — aplikacja jest w trakcie rozwoju. Poniższe informacje opisują prompty główne, a nie zweryfikowane już właściwości produktu.",
     "new_soon": "Wkrótce dostępne",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Edytuj poufne dokumenty i pliki PDF bezpośrednio w przeglądarce, z naciskiem na bezpieczeństwo danych. Przewidziano lokalne przetwarzanie treści, bez przesyłania do chmury. Platforma jest monetyzowana oddzielnie.",
@@ -4109,14 +4121,16 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "footer_rights": "Wszelkie prawa zastrzeżone.",
     "footer_network": "Aura Appworks to marka nadrzędna wszystkich platform, w tym NoCloud PDF i NoCloud Studio. Poradniki i aplikacje na Androida są ofertą Aura Appworks chronioną prawem autorskim.",
     "nav_terms": "Warunki użytkowania",
-    "new_diktiergeraet_title": "Aura Dyktafon i Notatki Głosowe",
+    "new_diktiergeraet_title": "Aura Dyktafon i notatki głosowe",
     "new_diktiergeraet_desc": "Lokalne nagrywanie, oznaczanie i zarządzanie notatkami głosowymi, spotkaniami i wykładami. Planowane są nagrywanie, sejf, studio audio i ustawienia w spokojnym interfejsie AMOLED.",
-    "new_textvorleser-ocr_title": "Aura Czytnik Tekstu i OCR Pro",
+    "new_textvorleser-ocr_title": "Aura Czytnik tekstu i OCR Pro",
     "new_textvorleser-ocr_desc": "Lokalne czytanie i odsłuchiwanie tekstów; w Pro planowane są rozpoznawanie tekstu z aparatu i obrazów oraz import PDF i EPUB. Wewnętrzna nazwa aplikacji to Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Notatki głosowe bez chmury: nagrywanie, ochrona i edycja na co dzień",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "Jak przygotować wywiady, wykłady i dyktowanie oraz unikać typowych błędów nagrywania i tworzenia kopii zapasowych.",
-    "guide_offline-ocr-text-vorlesen_title": "Fotografowanie tekstów i odsłuch offline: poznaj OCR i głosy systemowe",
-    "guide_offline-ocr-text-vorlesen_summary": "Praktyczne kroki dla dobrego rozpoznawania tekstu, odpowiednich głosów offline i płynnego czytania."
+    "new_diktiergeraet_feature_1": "Nagrywanie jednym dotknięciem ze znacznikami czasu",
+    "new_diktiergeraet_feature_2": "Lokalny sejf z PIN i pętle A/B",
+    "new_diktiergeraet_feature_3": "Przycinanie na przebiegu fali i Studio-HD z Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Czytanie na głos z wyróżnianiem zdań i linijką do czytania",
+    "new_textvorleser-ocr_feature_2": "OCR z aparatu dla drukowanych stron (Pro)",
+    "new_textvorleser-ocr_feature_3": "Import PDF i EPUB z Lifetime Pass"
   },
   "tr": {
     "nav_impressum": "Künye",
@@ -4154,9 +4168,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Aura Appworks'ın arkasında kim var?",
     "faq_1_ans": "Büyük şirketler değil, kişisel el emeği. Bağımsız geliştirici olarak Almanya'da tüm uygulamaları bizzat tasarlıyor ve kodluyorum.",
     "faq_2_q": "2. Neden abonelik yerine tek seferlik satın alma var?",
-    "faq_2_ans": "Şeffaflık adına: Tüm uygulamalar %100 reklamsızdır veya tek seferlik Ömür Boyu Geçiş ile sonsuza dek kilidi açabilirsiniz.",
+    "faq_2_ans": "İnandığımız için ve tam şeffaflık adına: Tüm uygulamalar temel sürümde kalıcı olarak ücretsiz kullanılabilir veya tek seferlik, adil bir Lifetime Pass ile kalıcı olarak tamamen reklamsız hâle getirilebilir. Abonelik yok, gizli ücret yok.",
     "faq_3_q": "3. Uygulamalar internet veya Wi-Fi bağlantısı gerektirir mi?",
-    "faq_3_ans": "Kişisel verileriniz %100 yerel olarak cihazınızda kalır. İnternet yalnızca ödüllü videolar, Google Play üzerinden ömür boyu lisans veya isteğe bağlı çevrimiçi veriler (döviz kurları, fiyatlar) için kullanılır.",
+    "faq_3_ans": "Temel işlevler ve kişisel verilerin (notlar, taramalar veya hesaplamalar gibi) cihazında kalır. İnternet bağlantısı yalnızca reklamlar (Google AdMob), Google Play üzerinden uygulama içi satın alımlar ve isteğe bağlı çevrimiçi işlevler (güncel döviz kurları veya hız testleri gibi) için gerekir. Çevrimdışıyken yerel içeriklerini ve araçlarını kullanmaya devam edebilirsin.",
     "faq_4_q": "4. Verileriniz için bulut sunucuları kullanıyor muyum?",
     "faq_4_ans": "Hayır. Aura Appworks harici sunucu veya bulut altyapısı kullanmaz. Kişisel verileriniz telefonunuzda güvendedir.",
     "faq_5_q": "5. Neden AMOLED Gold tasarımına bu kadar önem veriyorum?",
@@ -4352,7 +4366,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Planlanan işlevler — uygulama geliştirme aşamasındadır. Aşağıdaki bilgiler, doğrulanmış ürün özelliklerini değil ana istemleri (master prompt) açıklar.",
     "new_soon": "Yakında kullanıma sunulacak",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Gizli belgeleri ve PDF'leri veri güvenliğine odaklanarak doğrudan tarayıcıda düzenleyin. İçeriklerin buluta yüklenmeden yerel olarak işlenmesi öngörülmektedir. Platform ayrı olarak gelir elde eder.",
@@ -4361,14 +4374,16 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "footer_rights": "Tüm hakları saklıdır.",
     "footer_network": "Aura Appworks, NoCloud PDF ve NoCloud Studio dahil tüm platformların çatı markasıdır. Rehberler ve Android uygulamaları, Aura Appworks'ün telif hakkıyla korunan ürün ve hizmetleridir.",
     "nav_terms": "Kullanım koşulları",
-    "new_diktiergeraet_title": "Aura Ses Kaydedici ve Sesli Notlar",
+    "new_diktiergeraet_title": "Aura Ses Kaydedici ve Sesli Not",
     "new_diktiergeraet_desc": "Sesli notları, toplantıları ve dersleri yerel olarak kaydedin, işaretleyin ve yönetin. Sade bir AMOLED arayüzünde kayıt, kasa, ses stüdyosu ve ayarlar planlanmaktadır.",
     "new_textvorleser-ocr_title": "Aura Metin Okuyucu ve OCR Pro",
     "new_textvorleser-ocr_desc": "Metinleri yerel olarak okuyun ve sesli dinleyin; Pro için kamera ve görüntüden metin tanıma ile PDF ve EPUB içe aktarma planlanmaktadır. Uygulamanın dahili adı Aura Speech Pro'dur.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Bulutsuz sesli notlar: günlük hayatta kayıt, koruma ve düzenleme",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "Görüşmelere, derslere ve dikteye nasıl hazırlanır, yaygın kayıt ve yedekleme hatalarından nasıl kaçınırsınız?",
-    "guide_offline-ocr-text-vorlesen_title": "Metin fotoğraflama ve çevrimdışı sesli okuma: OCR ve sistem seslerini anlama",
-    "guide_offline-ocr-text-vorlesen_summary": "İyi metin tanıma, uygun çevrimdışı sesler ve rahat bir okuma akışı için pratik adımlar."
+    "new_diktiergeraet_feature_1": "Zaman damgalı işaretlerle tek dokunuşla kayıt",
+    "new_diktiergeraet_feature_2": "Yerel PIN kasası ve A/B döngüleri",
+    "new_diktiergeraet_feature_3": "Lifetime Pass ile dalga biçimi düzenleme ve Studio-HD",
+    "new_textvorleser-ocr_feature_1": "Cümle vurgulama ve okuma cetveliyle sesli okuma",
+    "new_textvorleser-ocr_feature_2": "Basılı sayfalar için kamera OCR (Pro)",
+    "new_textvorleser-ocr_feature_3": "Lifetime Pass ile PDF ve EPUB içe aktarma"
   },
   "ru": {
     "nav_impressum": "Выходные данные",
@@ -4406,9 +4421,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Кто стоит за Aura Appworks?",
     "faq_1_ans": "Не анонимная корпорация, а ручная работа. Как индивидуальный разработчик, я лично создаю и поддерживаю все приложения в Германии (Дуйсбург).",
     "faq_2_q": "2. Почему приложения продаются разово, а не по подписке?",
-    "faq_2_ans": "Ради полной прозрачности: вы можете временно отключить рекламу за просмотр коротких видеороликов или навсегда разблокировать приложение единоразовым Lifetime Pass.",
+    "faq_2_ans": "По убеждению и ради полной прозрачности: всеми приложениями можно постоянно пользоваться бесплатно в базовой версии — или навсегда полностью отключить рекламу единоразовой покупкой честного Lifetime Pass. Без подписок и скрытых платежей.",
     "faq_3_q": "3. Требуется ли приложениям интернет или Wi-Fi?",
-    "faq_3_ans": "Ваши данные на 100% остаются на устройстве без обязательного облака. Интернет нужен только для наградных видео, покупки Lifetime Pass в Google Play или дополнительных онлайн-функций (курсы валют, цены).",
+    "faq_3_ans": "Основные функции и ваши личные данные (например, заметки, сканы или расчёты) остаются на вашем устройстве. Подключение к интернету требуется только для рекламы (Google AdMob), покупок в приложении через Google Play и дополнительных онлайн-функций (например, актуальных курсов валют или тестов скорости). Без подключения вы по-прежнему можете пользоваться локальными материалами и инструментами.",
     "faq_4_q": "4. Используются ли облачные серверы для ваших данных?",
     "faq_4_ans": "Нет. Aura Appworks не использует внешние серверы или облачную инфраструктуру. Все данные остаются на вашем телефоне.",
     "faq_5_q": "5. Почему дизайн AMOLED Gold так важен?",
@@ -4604,7 +4619,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "Планируемые функции — приложение находится в разработке. Следующие сведения описывают мастер-промпты, а не уже проверенные свойства продукта.",
     "new_soon": "Скоро будет доступно",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "Редактируйте конфиденциальные документы и PDF прямо в браузере с акцентом на безопасность данных. Предусмотрена локальная обработка содержимого без загрузки в облако. Платформа монетизируется отдельно.",
@@ -4617,10 +4631,12 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "new_diktiergeraet_desc": "Локально записывайте, отмечайте и упорядочивайте голосовые заметки, встречи и лекции. Планируются запись, сейф, аудиостудия и настройки в спокойном AMOLED-интерфейсе.",
     "new_textvorleser-ocr_title": "Aura Чтение текста и OCR Pro",
     "new_textvorleser-ocr_desc": "Читайте и прослушивайте тексты локально; в Pro планируются распознавание текста с камеры и изображений, а также импорт PDF и EPUB. Внутреннее название приложения — Aura Speech Pro.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "Голосовые заметки без облака: запись, защита и монтаж в повседневной жизни",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "Как подготовиться к интервью, лекциям и диктовке и избежать типичных ошибок записи и резервного копирования.",
-    "guide_offline-ocr-text-vorlesen_title": "Фотографирование текста и чтение вслух офлайн: как работают OCR и системные голоса",
-    "guide_offline-ocr-text-vorlesen_summary": "Практические шаги для качественного распознавания текста, подходящих офлайн-голосов и удобного чтения."
+    "new_diktiergeraet_feature_1": "Запись одним нажатием с временными метками",
+    "new_diktiergeraet_feature_2": "Локальное хранилище с PIN и циклы A/B",
+    "new_diktiergeraet_feature_3": "Редактирование по звуковой волне и Studio-HD с Lifetime Pass",
+    "new_textvorleser-ocr_feature_1": "Чтение вслух с подсветкой предложений и линейкой",
+    "new_textvorleser-ocr_feature_2": "OCR с камеры для печатных страниц (Pro)",
+    "new_textvorleser-ocr_feature_3": "Импорт PDF и EPUB с Lifetime Pass"
   },
   "hi": {
     "nav_impressum": "कानूनी जानकारी",
@@ -4658,9 +4674,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Aura Appworks के पीछे कौन है?",
     "faq_1_ans": "कोई अनजान कॉर्पोरेशन नहीं, बल्कि व्यक्तिगत प्रयास। एक स्वतंत्र डेवलपर के रूप में, मैं जर्मनी (ड्युसबर्ग) में सभी ऐप्स खुद बनाता हूँ।",
     "faq_2_q": "2. ऐप्स सदस्यता के बजाय एकमुश्त खरीद में क्यों उपलब्ध हैं?",
-    "faq_2_ans": "पूर्ण पारदर्शिता के लिए: आप छोटे पुरस्कृत वीडियो देखकर सुविधाओं का विज्ञापन-मुक्त उपयोग कर सकते हैं या आजीवन पास खरीद सकते हैं।",
+    "faq_2_ans": "अपने विश्वास और पूरी पारदर्शिता के लिए: सभी ऐप्स का बुनियादी संस्करण हमेशा मुफ़्त इस्तेमाल किया जा सकता है – या एक बार की उचित Lifetime Pass खरीदकर ऐप को हमेशा के लिए पूरी तरह विज्ञापन-मुक्त किया जा सकता है। कोई सदस्यता नहीं, कोई छिपा शुल्क नहीं।",
     "faq_3_q": "3. क्या ऐप्स को इंटरनेट या वाई-फाई कनेक्शन की आवश्यकता है?",
-    "faq_3_ans": "आपका डेटा 100% आपके फोन पर सुरक्षित रहता है। इंटरनेट का उपयोग केवल रिवॉर्ड वीडियो, Google Play पर लाइफटाइम पास या ऑनलाइन जानकारी (मुद्रा दरें, मूल्य) के लिए होता है।",
+    "faq_3_ans": "मुख्य सुविधाएँ और आपका निजी डेटा (जैसे नोट्स, स्कैन या गणनाएँ) आपके डिवाइस पर ही रहते हैं। इंटरनेट कनेक्शन केवल विज्ञापनों (Google AdMob), Google Play के ज़रिए इन-ऐप खरीदारी और वैकल्पिक ऑनलाइन सुविधाओं (जैसे ताज़ा विनिमय दरें या स्पीड टेस्ट) के लिए चाहिए। ऑफ़लाइन रहते हुए भी आप अपनी स्थानीय सामग्री और टूल इस्तेमाल कर सकते हैं।",
     "faq_4_q": "4. क्या आपके डेटा के लिए क्लाउड सर्वर का उपयोग किया जाता है?",
     "faq_4_ans": "नहीं। Aura Appworks कोई क्लाउड सर्वर नहीं चलाता। आपकी व्यक्तिगत जानकारी केवल आपके अपने फोन में रहती है।",
     "faq_5_q": "5. AMOLED गोल्ड डिज़ाइन पर इतना ध्यान क्यों?",
@@ -4856,7 +4872,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "नियोजित सुविधाएँ — ऐप विकासाधीन है। नीचे दी गई जानकारी मास्टर प्रॉम्प्ट का वर्णन करती है, पहले से सत्यापित उत्पाद विशेषताओं का नहीं।",
     "new_soon": "जल्द उपलब्ध",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "डेटा सुरक्षा को ध्यान में रखते हुए गोपनीय दस्तावेज़ और PDF सीधे ब्राउज़र में संपादित करें। सामग्री का प्रसंस्करण क्लाउड अपलोड के बिना स्थानीय रूप से करने की योजना है। इस प्लेटफ़ॉर्म का मुद्रीकरण अलग से होगा।",
@@ -4865,14 +4880,16 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "footer_rights": "सर्वाधिकार सुरक्षित।",
     "footer_network": "Aura Appworks सभी प्लेटफ़ॉर्म का मुख्य ब्रांड है, जिनमें NoCloud PDF और NoCloud Studio भी शामिल हैं। मार्गदर्शिकाएँ और Android ऐप्स Aura Appworks की कॉपीराइट-संरक्षित पेशकशें हैं।",
     "nav_terms": "उपयोग की शर्तें",
-    "new_diktiergeraet_title": "Aura Diktiergerät & Sprachmemo",
+    "new_diktiergeraet_title": "Aura वॉइस रिकॉर्डर और वॉइस मेमो",
     "new_diktiergeraet_desc": "वॉइस मेमो, बैठकें और व्याख्यान स्थानीय रूप से रिकॉर्ड करें, चिह्नित करें और व्यवस्थित करें। शांत AMOLED इंटरफ़ेस में रिकॉर्डिंग, वॉल्ट, ऑडियो स्टूडियो और सेटिंग्स की योजना है।",
-    "new_textvorleser-ocr_title": "Aura Text Vorleser & OCR Pro",
+    "new_textvorleser-ocr_title": "Aura टेक्स्ट रीडर और OCR Pro",
     "new_textvorleser-ocr_desc": "टेक्स्ट स्थानीय रूप से पढ़ें और सुनें; Pro में कैमरा तथा चित्र से टेक्स्ट पहचान और PDF तथा EPUB आयात नियोजित हैं। ऐप का आंतरिक नाम Aura Speech Pro है।",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "क्लाउड के बिना वॉइस मेमो: रोज़मर्रा में रिकॉर्डिंग, सुरक्षा और संपादन",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "साक्षात्कार, व्याख्यान और डिक्टेशन की तैयारी कैसे करें और रिकॉर्डिंग व बैकअप की सामान्य गलतियों से कैसे बचें।",
-    "guide_offline-ocr-text-vorlesen_title": "टेक्स्ट की फ़ोटो लेकर ऑफ़लाइन सुनें: OCR और सिस्टम आवाज़ों को समझें",
-    "guide_offline-ocr-text-vorlesen_summary": "अच्छी टेक्स्ट पहचान, उपयुक्त ऑफ़लाइन आवाज़ों और सहज पढ़ने के लिए व्यावहारिक कदम।"
+    "new_diktiergeraet_feature_1": "टाइमस्टैम्प मार्कर के साथ एक टैप में रिकॉर्डिंग",
+    "new_diktiergeraet_feature_2": "स्थानीय PIN वॉल्ट और A/B लूप",
+    "new_diktiergeraet_feature_3": "Lifetime Pass के साथ वेवफ़ॉर्म संपादन और Studio-HD",
+    "new_textvorleser-ocr_feature_1": "वाक्य हाइलाइटिंग और रीडिंग रूलर के साथ पाठ वाचन",
+    "new_textvorleser-ocr_feature_2": "मुद्रित पन्नों के लिए कैमरा OCR (Pro)",
+    "new_textvorleser-ocr_feature_3": "Lifetime Pass के साथ PDF और EPUB इंपोर्ट"
   },
   "ko": {
     "nav_impressum": "법적 고지",
@@ -4910,9 +4927,9 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "faq_1_q": "1. Aura Appworks는 누구인가요?",
     "faq_1_ans": "거대 기업이 아닌 장인정신으로 만드는 1인 개발사입니다. 독일 뒤스부르크에서 모든 앱을 직접 기획하고 개발합니다.",
     "faq_2_q": "2. 왜 구독제가 아닌 일회성 평생 구매 방식인가요?",
-    "faq_2_ans": "투명한 서비스를 위해: 짧은 보상형 광고를 보고 일시적으로 광고 없이 사용하거나, 평생 패스를 한 번 구매하여 영구적으로 이용할 수 있습니다.",
+    "faq_2_ans": "신념과 최대한의 투명성을 위해서입니다. 모든 앱은 기본 버전을 계속 무료로 사용할 수 있으며, 공정한 일회성 Lifetime Pass로 광고 없이 영구적으로 이용할 수도 있습니다. 구독도 숨겨진 비용도 없습니다.",
     "faq_3_q": "3. 인터넷이나 Wi-Fi 연결이 반드시 필요한가요?",
-    "faq_3_ans": "개인 데이터는 100% 기기에만 안전하게 보관됩니다. 인터넷은 보상형 광고 시청, Google Play 평생 패스 활성화, 선택적 온라인 기능(환율, 가격 비교)에만 사용됩니다.",
+    "faq_3_ans": "핵심 기능과 개인 데이터(메모, 스캔, 계산 등)는 기기에 보관됩니다. 인터넷 연결은 광고(Google AdMob), Google Play 인앱 구매, 선택적 온라인 기능(최신 환율, 속도 테스트 등)에만 필요합니다. 오프라인에서도 기기에 저장된 콘텐츠와 도구는 계속 사용할 수 있습니다.",
     "faq_4_q": "4. 개인 데이터를 저장하는 클라우드 서버가 있나요?",
     "faq_4_ans": "아니요. Aura Appworks는 외부 백엔드 서버나 클라우드를 운영하지 않습니다. 데이터는 오직 사용자의 기기에 머뭅니다.",
     "faq_5_q": "5. AMOLED 골드 디자인을 고집하는 이유는 무엇인가요?",
@@ -5108,7 +5125,6 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "card_48_title": "Aura Meeqat Athan & Qibla",
     "card_49_title": "Quran Kareem – Muslim Edition",
     "card_50_title": "Aura Biblia",
-    "new_planned": "예정된 기능 범위 — 앱은 개발 중입니다. 아래 정보는 마스터 프롬프트를 설명하며, 이미 검증된 제품 특성을 뜻하지 않습니다.",
     "new_soon": "출시 예정",
     "suite_pdf_title": "NoCloud PDF",
     "suite_pdf_desc": "데이터 보안을 중시하며 기밀 문서와 PDF를 브라우저에서 바로 편집합니다. 클라우드 업로드 없이 로컬에서 콘텐츠를 처리할 예정입니다. 이 플랫폼은 별도로 수익화됩니다.",
@@ -5117,14 +5133,16 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
     "footer_rights": "모든 권리 보유.",
     "footer_network": "Aura Appworks는 NoCloud PDF와 NoCloud Studio를 포함한 모든 플랫폼의 통합 브랜드입니다. 가이드와 Android 앱은 Aura Appworks의 저작권으로 보호되는 제공물입니다.",
     "nav_terms": "이용약관",
-    "new_diktiergeraet_title": "Aura Diktiergerät & Sprachmemo",
+    "new_diktiergeraet_title": "Aura 음성 녹음기 & 음성 메모",
     "new_diktiergeraet_desc": "음성 메모, 회의, 강의를 로컬에서 녹음하고 표시하며 관리합니다. 차분한 AMOLED 인터페이스에 녹음, 보관함, 오디오 스튜디오, 설정을 마련할 예정입니다.",
-    "new_textvorleser-ocr_title": "Aura Text Vorleser & OCR Pro",
+    "new_textvorleser-ocr_title": "Aura 텍스트 리더 & OCR Pro",
     "new_textvorleser-ocr_desc": "텍스트를 로컬에서 읽고 음성으로 듣습니다. Pro에서는 카메라·이미지 문자 인식과 PDF·EPUB 가져오기를 계획하고 있습니다. 앱 내부 이름은 Aura Speech Pro입니다.",
-    "guide_sprachmemos-audioaufnahmen-offline_title": "클라우드 없는 음성 메모: 일상 속 녹음, 보호, 편집",
-    "guide_sprachmemos-audioaufnahmen-offline_summary": "인터뷰, 강의, 받아쓰기 녹음을 준비하고 흔한 녹음·백업 실수를 피하는 방법.",
-    "guide_offline-ocr-text-vorlesen_title": "텍스트를 촬영해 오프라인으로 듣기: OCR과 시스템 음성 이해하기",
-    "guide_offline-ocr-text-vorlesen_summary": "좋은 문자 인식, 적절한 오프라인 음성, 편안한 읽기를 위한 실용적인 단계."
+    "new_diktiergeraet_feature_1": "타임스탬프 표시가 가능한 원탭 녹음",
+    "new_diktiergeraet_feature_2": "기기 내 PIN 보관함 & A/B 구간 반복",
+    "new_diktiergeraet_feature_3": "Lifetime Pass로 파형 편집 & Studio-HD",
+    "new_textvorleser-ocr_feature_1": "문장 강조 & 읽기 자와 함께 읽어주기",
+    "new_textvorleser-ocr_feature_2": "인쇄된 페이지를 위한 카메라 OCR (Pro)",
+    "new_textvorleser-ocr_feature_3": "Lifetime Pass로 PDF & EPUB 가져오기"
   }
 };
 // Embedded verbatim in the standalone GitHub website, not the scanner app.
