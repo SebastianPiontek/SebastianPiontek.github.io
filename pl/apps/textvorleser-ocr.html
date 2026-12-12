@@ -1,6 +1,154 @@
 <!DOCTYPE html>
-
-<html lang="pl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><style>
-:root{--bg:#050505;--surface:#111;--gold:#D4AF37;--champagne:#F3E5AB;--text:#E0E0E0;--muted:#B0B0B0;--line:rgba(212,175,55,.3)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.75}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}header{border-bottom:1px solid var(--line);background:var(--bg);padding:18px 24px}.nav-wrap{max-width:1050px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}nav{display:flex;flex-wrap:wrap;gap:18px}.brand{font-weight:700;letter-spacing:.08em}main{max-width:980px;margin:auto;padding:42px 24px 70px}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;color:var(--champagne);margin:0 0 20px}h2{color:var(--champagne);line-height:1.4;font-size:1.35rem;margin:0 0 12px}h3{line-height:1.4}.lead{font-size:1.08rem;color:var(--muted);max-width:800px}.notice{border-left:3px solid var(--gold);padding:15px 20px;background:var(--surface);color:var(--muted);margin:24px 0}.article-section,.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px;margin:20px 0}.article-section p{margin:0}.article-section{max-width:820px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.grid .card{margin:0;display:flex;flex-direction:column;gap:10px}.card p{color:var(--muted);margin:0}.card a{margin-top:auto}.btn-soon{display:inline-block;color:var(--champagne);border:1px solid var(--line);border-radius:12px;padding:12px 18px}.footer-bottom-bar{max-width:1050px;margin:auto}footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--muted);font-size:.88rem}.footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.network{max-width:880px;margin:18px auto}.lang-select{background:var(--surface);color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:8px}.article-nav{display:flex;flex-wrap:wrap;gap:16px}.shots-gallery{max-width:400px}.shots-gallery img{width:100%;height:auto}.shots-gallery button{background:var(--surface);color:var(--gold);border:1px solid var(--line);padding:12px 20px;border-radius:8px}@media(max-width:767px){main{padding:28px 18px 50px}.article-section{padding:20px}header{padding:16px 18px}}
-</style><title>Aura Czytnik Tekstu i OCR Pro | Aura Appworks</title><meta content="Lokalne czytanie i odsłuchiwanie tekstów; w Pro planowane są rozpoznawanie tekstu z aparatu i obrazów oraz import PDF i EPUB. Wewnętrzna nazwa aplikacji to Aura Speech Pro." name="description"/><meta content="Aura Czytnik Tekstu i OCR Pro | Aura Appworks" name="twitter:title"/><meta content="Lokalne czytanie i odsłuchiwanie tekstów; w Pro planowane są rozpoznawanie tekstu z aparatu i obrazów oraz import PDF i EPUB. Wewnętrzna nazwa aplikacji to Aura Speech Pro." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Czytnik Tekstu i OCR Pro | Aura Appworks" property="og:title"/><meta content="Lokalne czytanie i odsłuchiwanie tekstów; w Pro planowane są rozpoznawanie tekstu z aparatu i obrazów oraz import PDF i EPUB. Wewnętrzna nazwa aplikacji to Aura Speech Pro." property="og:description"/><meta content="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/textvorleser-ocr.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/textvorleser-ocr.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/textvorleser-ocr.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/textvorleser-ocr.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/textvorleser-ocr.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/textvorleser-ocr.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/textvorleser-ocr.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/textvorleser-ocr.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/textvorleser-ocr.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="x-default" rel="alternate"/></head><body><header><div class="nav-wrap"><a class="brand" href="../../pl/index.html">AURA APPWORKS</a><nav><a href="../../pl/index.html">Strona główna</a><a href="../../pl/index.html#apps">Aplikacje</a><a href="../../pl/ratgeber/index.html">Poradniki</a></nav></div></header><main><h1>Aura Czytnik Tekstu i OCR Pro</h1><p class="lead">Lokalne czytanie i odsłuchiwanie tekstów; w Pro planowane są rozpoznawanie tekstu z aparatu i obrazów oraz import PDF i EPUB. Wewnętrzna nazwa aplikacji to Aura Speech Pro.</p><p class="notice">Planowany zakres funkcji — aplikacja jest w trakcie rozwoju. Poniższe informacje opisują prompty główne, a nie zweryfikowane już właściwości produktu.</p><span class="btn-soon">Wkrótce dostępne</span><section class="article-section"><h2>Bezpłatny czytnik i odtwarzacz</h2><p>Podstawę stanowią własne teksty, schowek, menu udostępniania Androida i pliki TXT. Smart Cleaner ma usuwać zbędne formatowanie. Przewidziano tempo od 0,5× do 1,5×, wysokość głosu, rozmiar czcionki, prezentację bioniczną, linijkę do czytania i wyróżnianie aktualnie odczytywanego zdania. Planowane są trzy bezpłatne pozycje lokalnej listy odtwarzania.</p></section><section class="article-section"><h2>Import Pro i OCR offline</h2><p>Import tekstu PDF i EPUB oraz OCR z aparatu i galerii należą do Lifetime Pass. Ma być możliwe połączenie kilku sfotografowanych stron w jeden tekst. Początkowo przewidziano pakiety OCR dla niemieckiego i angielskiego; dwanaście języków interfejsu nie oznacza automatycznie dwunastu pakietów językowych OCR. Jakość obrazu, czcionka i układ wpływają na dokładność rozpoznawania.</p></section><section class="article-section"><h2>Głosy i wygoda</h2><p>Aplikacja ma korzystać z lokalnie zainstalowanych głosów systemowych Androida. Korzystanie offline wymaga pobranego odpowiedniego głosu offline; wybór i jakość zależą od urządzenia. Pro ma oferować tempo do 3×, nieograniczone listy odtwarzania, wyłącznik czasowy, słownik wymowy i notatki słownikowe. Wyróżnianie zdań nie gwarantuje synchronizacji dokładnej co do słowa.</p></section><section class="article-section"><h2>Treści i ograniczenia</h2><p>PDF z istniejącą warstwą tekstową wymaga innego traktowania niż sam skan. Planowane jest przetwarzanie stronami lub rozdziałami w celu ochrony pamięci RAM. Teksty, zdjęcia i zawartość dokumentów mają być przetwarzane lokalnie. Reklamy i zakupy mogą powodować dostęp do sieci. Przed użyciem sprawdź rozpoznany tekst; nie ma gwarancji doskonałego OCR ani obsługi każdego głosu i każdego urządzenia z Androidem.</p></section><h2>Bezpłatna wersja podstawowa z reklamami</h2><p>Lifetime Pass: jednorazowo 9,99 €; dobrowolne wsparcie na kawę: 1,99 €. Bez subskrypcji. Ostateczna cena pojawi się w Google Play Store przed zakupem.</p><a href="../ratgeber/offline-ocr-text-vorlesen.html">Fotografowanie tekstów i odsłuch offline: poznaj OCR i głosy systemowe</a><div class="shots-gallery" hidden=""><img alt="" height="800" width="400"/><button aria-label="Poprzedni" type="button">‹</button><button aria-label="Następny" type="button">›</button></div></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Wszelkie prawa zastrzeżone.</p><p class="footer-links"><a href="../../impressum.html">Informacje prawne</a><a href="../../datenschutz.html">Prywatność</a><a href="../../pl/nutzungsbedingungen.html">Warunki użytkowania</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks to marka nadrzędna wszystkich platform, w tym NoCloud PDF i NoCloud Studio. Poradniki i aplikacje na Androida są ofertą Aura Appworks chronioną prawem autorskim.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const g=document.querySelector('.shots-gallery'),urls=[];let i=1;while(true){const src="../../"+'Bilder-Fotos/screens/'+"textvorleser-ocr"+'-'+i+'.webp';const ok=await new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src});if(!ok)break;urls.push(src);i++}if(!urls.length)return;let n=0;const show=()=>{g.querySelector('img').src=urls[n];g.querySelector('img').alt=document.querySelector('h1').textContent+' '+(n+1)+' / '+urls.length};g.hidden=false;g.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()});show()})();</script></body></html>
+<html lang="pl"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Aura Czytnik tekstu i OCR Pro | Aura Appworks</title><meta content="Twój osobisty czytnik na Android. Słuchaj własnych tekstów, zawartości schowka i plików TXT, śledząc je wzrokiem – z wyróżnianiem zdań, linijką do czytania i widokiem bionicznym. Lifetime Pass dodaje rozpoznawanie tekstu aparatem oraz impor" name="description"/><meta content="Aura Czytnik tekstu i OCR Pro | Aura Appworks" name="twitter:title"/><meta content="Twój osobisty czytnik na Android. Słuchaj własnych tekstów, zawartości schowka i plików TXT, śledząc je wzrokiem – z wyróżnianiem zdań, linijką do czytania i widokiem bionicznym. Lifetime Pass dodaje rozpoznawanie tekstu aparatem oraz impor" name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Czytnik tekstu i OCR Pro | Aura Appworks" property="og:title"/><meta content="Twój osobisty czytnik na Android. Słuchaj własnych tekstów, zawartości schowka i plików TXT, śledząc je wzrokiem – z wyróżnianiem zdań, linijką do czytania i widokiem bionicznym. Lifetime Pass dodaje rozpoznawanie tekstu aparatem oraz impor" property="og:description"/><meta content="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/textvorleser-ocr.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/textvorleser-ocr.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/textvorleser-ocr.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/textvorleser-ocr.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/textvorleser-ocr.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/textvorleser-ocr.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/textvorleser-ocr.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/textvorleser-ocr.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/textvorleser-ocr.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="x-default" rel="alternate"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.btn-soon{border:1px dashed rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold-light);cursor:default}
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+.shots{max-width:340px;margin:0 auto;text-align:center}.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
+.shots-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.shots-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;cursor:pointer}
+.shots-bar button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.network{max-width:880px;margin:18px auto 0}
+table{table-layout:fixed}th,td{overflow-wrap:anywhere}.lead,.feat-card,.faq-item,.checks div{overflow-wrap:anywhere}
+@media(max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}.grid-6{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><div class="nav-wrap"><a href="../../pl/index.html#apps">← Wróć do przeglądu</a><a class="brand" href="../../pl/index.html">AURA APPWORKS</a></div></header><main><section class="hero"><div class="hero-top"><img alt="Aura Czytnik tekstu i OCR Pro" class="hero-icon" height="96" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" width="96"/><div><span class="badge">Biuro i czytanie na głos · W trakcie tworzenia</span><h1>Aura Czytnik tekstu i OCR Pro</h1></div></div><p class="lead">Twój osobisty czytnik na Android. Słuchaj własnych tekstów, zawartości schowka i plików TXT, śledząc je wzrokiem – z wyróżnianiem zdań, linijką do czytania i widokiem bionicznym. Lifetime Pass dodaje rozpoznawanie tekstu aparatem oraz import PDF i EPUB.</p><div class="btn-row"><span class="btn btn-soon">Wkrótce w Google Play Store</span><a class="btn btn-outline" href="../../pl/index.html#apps">🌐 Zobacz na stronie głównej</a><a class="btn btn-outline" href="#funktionen">Poznaj funkcje</a></div><div class="checks"><div>✓ Czytanie na głos głosami systemowymi Android</div><div>✓ Wyróżnianie zdań, linijka do czytania i czytanie bioniczne</div><div>✓ OCR z aparatu i galerii (Pro)</div><div>✓ Import PDF i EPUB (Pro)</div></div></section><div class="sec-head" id="funktionen"><h2>Słuchaj, śledź wzrokiem i rozpoznawaj tekst – lokalnie i bez abonamentu</h2><p>Planowana z myślą o osobach dojeżdżających, uczących się i wszystkich, którzy wolą słuchać tekstów lub szybko zamieniać drukowane strony na mowę.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📝</div><h3>Centrum tekstów</h3><p>Dodawaj teksty do aplikacji najkrótszą drogą.</p><ul><li>Wpisuj lub wklejaj własne teksty</li><li>Pobieraj zawartość schowka jednym dotknięciem</li><li>Wysyłaj teksty przez menu udostępniania Android</li><li>Importuj pliki TXT</li></ul></article><article class="feat-card"><div class="feat-icon">🧹</div><h3>Smart Cleaner</h3><p>Porządkuje tekst przed czytaniem na głos, aby zachować płynność.</p><ul><li>Usuwa zbędne podziały wierszy</li><li>Usuwa podwójne spacje i pozostałości formatowania</li><li>Pomocny po kopiowaniu z plików PDF i stron internetowych</li><li>Działa lokalnie na urządzeniu</li></ul></article><article class="feat-card"><div class="feat-icon">📖</div><h3>Czytnik karaoke</h3><p>Śledź aktualnie czytane zdanie bezpośrednio w tekście.</p><ul><li>Wyróżnianie bieżącego zdania</li><li>Linijka do czytania ułatwiająca skupienie</li><li>Widok bioniczny jako pomoc w czytaniu</li><li>Dowolna regulacja rozmiaru czcionki</li></ul></article><article class="feat-card"><div class="feat-icon">📷</div><h3>OCR offline (Pro)</h3><p>Fotografuj drukowane strony i słuchaj rozpoznanego tekstu.</p><ul><li>Rozpoznawanie tekstu z aparatu i galerii</li><li>Łączenie wielu stron w jeden tekst</li><li>Pakiety językowe OCR początkowo dla niemieckiego i angielskiego</li><li>Sprawdzaj rozpoznany tekst przed użyciem</li></ul></article><article class="feat-card"><div class="feat-icon">📚</div><h3>Import PDF i EPUB (Pro)</h3><p>Słuchaj dłuższych dokumentów i książek fragmentami.</p><ul><li>Import tekstu z plików PDF z warstwą tekstową</li><li>Wczytywanie książek EPUB rozdziałami</li><li>Przetwarzanie strona po stronie zmniejsza zużycie pamięci RAM</li><li>Skanowane pliki PDF wymagają rozpoznawania tekstu</li></ul></article><article class="feat-card"><div class="feat-icon">🔊</div><h3>Głosy, tempo i wygoda</h3><p>Dostosuj odtwarzanie do swoich nawyków słuchania.</p><ul><li>Prędkość 0,5×–1,5× bezpłatnie, do 3× z Pro</li><li>Regulowana wysokość głosu</li><li>Wyłącznik czasowy i słownik wymowy (Pro)</li><li>Trzy pozycje na liście odtwarzania bezpłatnie, bez limitu z Pro</li></ul></article></div><section hidden="" id="screenshots"><div class="sec-head"><h2>Zrzuty ekranu</h2></div><div class="shots"><img alt="" height="680" loading="lazy" width="340"/><div class="shots-bar"><button aria-label="Poprzedni" type="button">‹</button><span data-count=""></span><button aria-label="Następny" type="button">›</button></div></div></section><div class="sec-head"><h2>Doskonałość techniczna</h2><p>Planowane parametry – z myślą o spokojnym słuchaniu, czytelnych pomocach w czytaniu i lokalnym przetwarzaniu.</p></div><table><tbody><tr><th>Wprowadzanie tekstu</th><td>Własne teksty, schowek, menu udostępniania Android, pliki TXT</td></tr><tr><th>Import Pro</th><td>PDF z warstwą tekstową i EPUB, przetwarzane fragmentami</td></tr><tr><th>Rozpoznawanie tekstu (OCR)</th><td>Aparat i galeria, wiele stron; początkowo niemiecki i angielski (Pro)</td></tr><tr><th>Synteza mowy</th><td>Lokalnie zainstalowane głosy systemowe Android; offline tylko z pobranym głosem offline</td></tr><tr><th>Pomoce w czytaniu</th><td>Wyróżnianie zdań, linijka do czytania, widok bioniczny, rozmiar czcionki</td></tr><tr><th>Uprawnienia</th><td>Aparat tylko do rozpoznawania tekstu; zdjęcia tylko po Twoim wyborze</td></tr><tr><th>Prywatność i chmura</th><td>Teksty, zdjęcia i dokumenty są przetwarzane lokalnie · bez konta · reklamy i zakupy wymagają Internetu</td></tr><tr><th>Języki</th><td>12 języków (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr><tr><th>Cena</th><td>Darmowa wersja podstawowa z reklamami · Lifetime Pass jednorazowo 9,99 € · bez abonamentu</td></tr><tr><th>Identyfikator pakietu</th><td>de.auraappworks.aurattspro</td></tr></tbody></table><div class="sec-head"><h2>Najczęściej zadawane pytania</h2><p>Wszystko, co warto wiedzieć o Aura Czytnik tekstu i OCR Pro przed rozpoczęciem.</p></div><div class="faq-item"><h3>Czy czytanie na głos działa bez Internetu?</h3><p>Tak, jeśli na urządzeniu jest zainstalowany głos Android działający offline. Wybór i jakość głosów zależą od smartfona. Pobierz głos przed podróżą i przetestuj go w trybie samolotowym.</p></div><div class="faq-item"><h3>Jakie języki rozpoznaje OCR offline?</h3><p>Początkowo przewidziane są pakiety językowe dla niemieckiego i angielskiego. Dwanaście języków menu aplikacji jest od tego niezależne i nie oznacza automatycznie dwunastu języków OCR.</p></div><div class="faq-item"><h3>Jak dokładne jest rozpoznawanie tekstu?</h3><p>To zależy od ostrości zdjęcia, oświetlenia, czcionki i układu strony. Wyraźny, drukowany tekst ciągły zwykle daje dobre wyniki; pismo odręczne, tabele i kolumny są trudniejsze. Zawsze porównuj liczby, nazwy i ważne informacje z oryginałem.</p></div><div class="faq-item"><h3>Czy moje teksty lub zdjęcia są przesyłane do Internetu?</h3><p>Nie. Teksty, zdjęcia i treści dokumentów mają być przetwarzane lokalnie na urządzeniu. Reklamy i zakupy przez Google Play mogą jednak powodować połączenia z siecią.</p></div><div class="faq-item"><h3>Czy jest abonament?</h3><p>Nie. Wersja podstawowa z czytnikiem, odtwarzaczem i pomocami w czytaniu jest bezpłatna z reklamami. Lifetime Pass za 9,99 € to zakup jednorazowy, który ma usuwać reklamy oraz odblokowywać OCR, import PDF i EPUB, prędkość do 3× i nieograniczone listy odtwarzania. Ostateczna cena będzie widoczna w Google Play Store.</p></div><div class="guide-banner"><div><strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 Powiązany poradnik praktyczny</strong><span style="color: var(--muted); font-size: 0.92rem;">Fotografowanie tekstów i odsłuch offline: poznaj OCR i głosy systemowe</span></div><a class="btn btn-gold" href="../ratgeber/offline-ocr-text-vorlesen.html">Czytaj poradnik →</a></div><p class="notice">Planowany zakres funkcji – aplikacja jest w trakcie tworzenia. Niektóre funkcje mogą się zmienić przed premierą.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Wszelkie prawa zastrzeżone.</p><p class="footer-links"><a href="../../imprint.html">Informacje prawne</a><a href="../../privacy.html">Prywatność</a><a href="../../pl/nutzungsbedingungen.html">Warunki użytkowania</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks to marka nadrzędna wszystkich platform, w tym NoCloud PDF i NoCloud Studio. Poradniki i aplikacje na Androida są ofertą Aura Appworks chronioną prawem autorskim.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const box=document.getElementById('screenshots'),img=box.querySelector('img'),count=box.querySelector('[data-count]'),urls=[];
+for(let i=1;;i++){const src="../../"+'Bilder-Fotos/screens/'+"textvorleser-ocr"+'-'+i+'.webp';const ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src});if(!ok)break;urls.push(src)}
+if(!urls.length)return;let n=0;const show=()=>{img.src=urls[n];img.alt=document.querySelector('h1').textContent+' – '+(n+1)+' / '+urls.length;count.textContent=(n+1)+' / '+urls.length};
+box.querySelectorAll('button').forEach((b,k)=>{b.hidden=urls.length<2;b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()}});box.hidden=false;show()})();</script></body></html>
