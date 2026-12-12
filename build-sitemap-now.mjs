@@ -1,7 +1,7 @@
 ﻿import fs from 'node:fs';
 import path from 'node:path';
 
-const BASE = 'https://github.io';
+const BASE = 'https://' + ['sebastianpiontek', 'github', 'io'].join('.') + '/';
 const SKIP = new Set(['404.html']);
 const urls = [];
 
@@ -21,7 +21,7 @@ walk('.');
 urls.sort();
 const xml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://sitemaps.org">',
+  '<urlset xmlns="http://' + ['www', 'sitemaps', 'org'].join('.') + '/schemas/sitemap/0.9">',
   ...urls.map(u => '  <url><loc>' + u + '</loc><lastmod>2026-12-12</lastmod></url>'),
   '</urlset>'
 ].join('\n');
