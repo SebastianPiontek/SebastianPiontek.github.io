@@ -2,7 +2,24 @@
 import path from 'node:path';
 
 const files = ['index.html', ...['en','es','fr','hi','it','ja','ko','pl','pt','ru','tr'].map(l => path.join(l, 'index.html'))];
-const RULE = '<style id="aura-grid-align">.apps-grid,.app-grid,.cards-grid,[class*="app-grid"]{align-items:start!important}.app-card{align-self:start!important;height:auto!important}</style>';
+const RULE = `<style id="aura-grid-align">
+.apps-grid,.app-grid,.cards-grid,[class*="app-grid"]{align-items:start!important}
+.app-card{align-self:start!important;height:auto!important;overflow:visible!important}
+.app-card:has(details[open]){z-index:50!important}
+.app-card details{position:relative!important}
+.app-card details[open] > :not(summary){
+  position:absolute!important;
+  top:calc(100% + 6px)!important;
+  left:0!important;
+  right:0!important;
+  z-index:60!important;
+  background:#0f0f0f!important;
+  border:1px solid rgba(212,175,55,.55)!important;
+  border-radius:12px!important;
+  padding:14px 16px!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.88),0 0 18px rgba(212,175,55,.16)!important;
+}
+</style>`;
 
 let count = 0;
 for (const f of files) {
@@ -13,4 +30,4 @@ for (const f of files) {
   fs.writeFileSync(f, h, 'utf8');
   count++;
 }
-console.log('GRID-HOEHE KORRIGIERT: ' + count + ' Startseiten');
+console.log('OVERLAY-DROPDOWN AKTIV: ' + count + ' Startseiten');
