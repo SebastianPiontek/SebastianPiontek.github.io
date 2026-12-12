@@ -1,6 +1,154 @@
 <!DOCTYPE html>
-
-<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><style>
-:root{--bg:#050505;--surface:#111;--gold:#D4AF37;--champagne:#F3E5AB;--text:#E0E0E0;--muted:#B0B0B0;--line:rgba(212,175,55,.3)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.75}a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}header{border-bottom:1px solid var(--line);background:var(--bg);padding:18px 24px}.nav-wrap{max-width:1050px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}nav{display:flex;flex-wrap:wrap;gap:18px}.brand{font-weight:700;letter-spacing:.08em}main{max-width:980px;margin:auto;padding:42px 24px 70px}h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;color:var(--champagne);margin:0 0 20px}h2{color:var(--champagne);line-height:1.4;font-size:1.35rem;margin:0 0 12px}h3{line-height:1.4}.lead{font-size:1.08rem;color:var(--muted);max-width:800px}.notice{border-left:3px solid var(--gold);padding:15px 20px;background:var(--surface);color:var(--muted);margin:24px 0}.article-section,.card{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:24px;margin:20px 0}.article-section p{margin:0}.article-section{max-width:820px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}.grid .card{margin:0;display:flex;flex-direction:column;gap:10px}.card p{color:var(--muted);margin:0}.card a{margin-top:auto}.btn-soon{display:inline-block;color:var(--champagne);border:1px solid var(--line);border-radius:12px;padding:12px 18px}.footer-bottom-bar{max-width:1050px;margin:auto}footer{border-top:1px solid var(--line);padding:28px 24px;text-align:center;color:var(--muted);font-size:.88rem}.footer-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.network{max-width:880px;margin:18px auto}.lang-select{background:var(--surface);color:var(--gold);border:1px solid var(--line);border-radius:9px;padding:8px}.article-nav{display:flex;flex-wrap:wrap;gap:16px}.shots-gallery{max-width:400px}.shots-gallery img{width:100%;height:auto}.shots-gallery button{background:var(--surface);color:var(--gold);border:1px solid var(--line);padding:12px 20px;border-radius:8px}@media(max-width:767px){main{padding:28px 18px 50px}.article-section{padding:20px}header{padding:16px 18px}}
-</style><title>Aura Metin Okuyucu ve OCR Pro | Aura Appworks</title><meta content="Metinleri yerel olarak okuyun ve sesli dinleyin; Pro için kamera ve görüntüden metin tanıma ile PDF ve EPUB içe aktarma planlanmaktadır. Uygulamanın dahili adı Aura Speech Pro'dur." name="description"/><meta content="Aura Metin Okuyucu ve OCR Pro | Aura Appworks" name="twitter:title"/><meta content="Metinleri yerel olarak okuyun ve sesli dinleyin; Pro için kamera ve görüntüden metin tanıma ile PDF ve EPUB içe aktarma planlanmaktadır. Uygulamanın dahili adı Aura Speech Pro'dur." name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Metin Okuyucu ve OCR Pro | Aura Appworks" property="og:title"/><meta content="Metinleri yerel olarak okuyun ve sesli dinleyin; Pro için kamera ve görüntüden metin tanıma ile PDF ve EPUB içe aktarma planlanmaktadır. Uygulamanın dahili adı Aura Speech Pro'dur." property="og:description"/><meta content="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/textvorleser-ocr.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/textvorleser-ocr.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/textvorleser-ocr.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/textvorleser-ocr.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/textvorleser-ocr.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/textvorleser-ocr.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/textvorleser-ocr.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/textvorleser-ocr.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/textvorleser-ocr.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="x-default" rel="alternate"/></head><body><header><div class="nav-wrap"><a class="brand" href="../../tr/index.html">AURA APPWORKS</a><nav><a href="../../tr/index.html">Ana sayfa</a><a href="../../tr/index.html#apps">Uygulamalar</a><a href="../../tr/ratgeber/index.html">Rehberler</a></nav></div></header><main><h1>Aura Metin Okuyucu ve OCR Pro</h1><p class="lead">Metinleri yerel olarak okuyun ve sesli dinleyin; Pro için kamera ve görüntüden metin tanıma ile PDF ve EPUB içe aktarma planlanmaktadır. Uygulamanın dahili adı Aura Speech Pro'dur.</p><p class="notice">Planlanan işlevler — uygulama geliştirme aşamasındadır. Aşağıdaki bilgiler, doğrulanmış ürün özelliklerini değil ana istemleri (master prompt) açıklar.</p><span class="btn-soon">Yakında kullanıma sunulacak</span><section class="article-section"><h2>Ücretsiz okuyucu ve oynatıcı</h2><p>Kendi metinleriniz, pano, Android paylaşım menüsü ve TXT dosyaları temel sürümü oluşturur. Smart Cleaner'ın gereksiz biçimlendirmeyi kaldırması hedeflenir. 0,5×–1,5× hız, ses perdesi, yazı boyutu, biyonik gösterim, okuma cetveli ve o anda okunan cümlenin vurgulanması öngörülmektedir. Yerel çalma listesinde üç ücretsiz öğe planlanmaktadır.</p></section><section class="article-section"><h2>Pro içe aktarma ve çevrimdışı OCR</h2><p>PDF ve EPUB metin içe aktarma ile kamera ve galeri OCR, Lifetime Pass kapsamındadır. Fotoğraflanan birden fazla sayfanın tek bir metinde birleştirilebilmesi hedeflenir. OCR dil paketleri başlangıçta Almanca ve İngilizce için planlanmıştır; on iki arayüz dili otomatik olarak on iki OCR dil paketi anlamına gelmez. Görüntü kalitesi, yazı tipi ve düzen, tanıma doğruluğunu etkiler.</p></section><section class="article-section"><h2>Sesler ve kullanım kolaylığı</h2><p>Uygulamanın yerel olarak yüklenmiş Android sistem seslerini kullanması hedeflenir. Çevrimdışı kullanım için uygun bir çevrimdışı sesin indirilmiş olması gerekir; seçenekler ve kalite cihaza bağlıdır. Pro'nun 3×'e kadar hız, sınırsız çalma listesi, uyku zamanlayıcısı, telaffuz sözlüğü ve kelime notları sunması planlanmaktadır. Cümle vurgulama, kelimesi kelimesine tam eşzamanlama garantisi değildir.</p></section><section class="article-section"><h2>İçerikler ve sınırlar</h2><p>Metin katmanı bulunan bir PDF, yalnızca taramadan oluşan bir dosyadan farklı ele alınmalıdır. RAM'i korumak için sayfa veya bölüm bazında işleme planlanmaktadır. Metin, fotoğraf ve belge içeriklerinin yerel işlenmesi hedeflenir. Reklamlar ve satın alımlar ağ erişimi başlatabilir. Tanınan metni kullanmadan önce kontrol edin; kusursuz OCR, her ses veya her Android cihazı için garanti verilmez.</p></section><h2>Reklamlı ücretsiz temel sürüm</h2><p>Lifetime Pass: tek seferlik 9,99 €; gönüllü kahve desteği: 1,99 €. Abonelik yoktur. Nihai fiyat, satın almadan önce Google Play Store'da gösterilir.</p><a href="../ratgeber/offline-ocr-text-vorlesen.html">Metin fotoğraflama ve çevrimdışı sesli okuma: OCR ve sistem seslerini anlama</a><div class="shots-gallery" hidden=""><img alt="" height="800" width="400"/><button aria-label="Önceki" type="button">‹</button><button aria-label="Sonraki" type="button">›</button></div></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Tüm hakları saklıdır.</p><p class="footer-links"><a href="../../impressum.html">Yasal bilgiler</a><a href="../../datenschutz.html">Gizlilik</a><a href="../../tr/nutzungsbedingungen.html">Kullanım koşulları</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks, NoCloud PDF ve NoCloud Studio dahil tüm platformların çatı markasıdır. Rehberler ve Android uygulamaları, Aura Appworks'ün telif hakkıyla korunan ürün ve hizmetleridir.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const g=document.querySelector('.shots-gallery'),urls=[];let i=1;while(true){const src="../../"+'Bilder-Fotos/screens/'+"textvorleser-ocr"+'-'+i+'.webp';const ok=await new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(true);im.onerror=()=>resolve(false);im.src=src});if(!ok)break;urls.push(src);i++}if(!urls.length)return;let n=0;const show=()=>{g.querySelector('img').src=urls[n];g.querySelector('img').alt=document.querySelector('h1').textContent+' '+(n+1)+' / '+urls.length};g.hidden=false;g.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()});show()})();</script></body></html>
+<html lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Aura Metin Okuyucu ve OCR Pro | Aura Appworks</title><meta content="Android için kişisel sesli okuyucun. Kendi metinlerini, panodaki içerikleri ve TXT dosyalarını dinle ve takip et – cümle vurgulama, okuma cetveli ve biyonik gösterimle. Lifetime Pass ile kamera metin tanıma ve PDF ile EPUB içe aktarma da ek" name="description"/><meta content="Aura Metin Okuyucu ve OCR Pro | Aura Appworks" name="twitter:title"/><meta content="Android için kişisel sesli okuyucun. Kendi metinlerini, panodaki içerikleri ve TXT dosyalarını dinle ve takip et – cümle vurgulama, okuma cetveli ve biyonik gösterimle. Lifetime Pass ile kamera metin tanıma ve PDF ile EPUB içe aktarma da ek" name="twitter:description"/><meta content="summary_large_image" name="twitter:card"/><meta content="Aura Metin Okuyucu ve OCR Pro | Aura Appworks" property="og:title"/><meta content="Android için kişisel sesli okuyucun. Kendi metinlerini, panodaki içerikleri ve TXT dosyalarını dinle ve takip et – cümle vurgulama, okuma cetveli ve biyonik gösterimle. Lifetime Pass ile kamera metin tanıma ve PDF ile EPUB içe aktarma da ek" property="og:description"/><meta content="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" property="og:url"/><meta content="article" property="og:type"/><link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" rel="canonical"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="de" rel="alternate"/><link href="https://sebastianpiontek.github.io/en/apps/textvorleser-ocr.html" hreflang="en" rel="alternate"/><link href="https://sebastianpiontek.github.io/es/apps/textvorleser-ocr.html" hreflang="es" rel="alternate"/><link href="https://sebastianpiontek.github.io/fr/apps/textvorleser-ocr.html" hreflang="fr" rel="alternate"/><link href="https://sebastianpiontek.github.io/hi/apps/textvorleser-ocr.html" hreflang="hi" rel="alternate"/><link href="https://sebastianpiontek.github.io/it/apps/textvorleser-ocr.html" hreflang="it" rel="alternate"/><link href="https://sebastianpiontek.github.io/ja/apps/textvorleser-ocr.html" hreflang="ja" rel="alternate"/><link href="https://sebastianpiontek.github.io/ko/apps/textvorleser-ocr.html" hreflang="ko" rel="alternate"/><link href="https://sebastianpiontek.github.io/pl/apps/textvorleser-ocr.html" hreflang="pl" rel="alternate"/><link href="https://sebastianpiontek.github.io/pt/apps/textvorleser-ocr.html" hreflang="pt" rel="alternate"/><link href="https://sebastianpiontek.github.io/ru/apps/textvorleser-ocr.html" hreflang="ru" rel="alternate"/><link href="https://sebastianpiontek.github.io/tr/apps/textvorleser-ocr.html" hreflang="tr" rel="alternate"/><link href="https://sebastianpiontek.github.io/apps/textvorleser-ocr.html" hreflang="x-default" rel="alternate"/><style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #181818;
+      --border: rgba(212, 175, 55, 0.25);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.08em; color: var(--gold); font-size: 0.95rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 36px 20px 68px; }
+    .hero {
+      background: linear-gradient(145deg, #121212, #080808);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 44px;
+    }
+    .hero-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .hero-icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; border: 1px solid var(--gold); }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); color: #fff; line-height: 1.2; }
+    .lead { color: #d4d4d8; font-size: 1.05rem; max-width: 780px; margin-bottom: 24px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn-gold { background: var(--gold); color: #111; }
+    .btn-outline { border: 1px solid var(--border); color: var(--gold-light); }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+    .sec-head { margin: 44px 0 22px; }
+    .sec-head h2 { font-size: 1.65rem; color: #fff; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .feat-card h3 { color: var(--gold-light); font-size: 1.12rem; margin-bottom: 8px; }
+    .feat-card p { color: #d4d4d8; font-size: 0.92rem; margin-bottom: 12px; }
+    .feat-card ul { padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .feat-card li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.93rem;
+    }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { width: 34%; color: var(--gold-light); background: rgba(212, 175, 55, 0.08); }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .faq-item h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 8px; }
+    .faq-item p { color: #d4d4d8; font-size: 0.94rem; }
+    .guide-banner {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  
+.btn-soon{border:1px dashed rgba(212,175,55,.5);background:rgba(212,175,55,.12);color:var(--gold-light);cursor:default}
+.notice{border-left:3px solid var(--gold);background:var(--surface);color:var(--muted);padding:14px 18px;border-radius:0 12px 12px 0;margin:28px 0 0;font-size:.92rem}
+.shots{max-width:340px;margin:0 auto;text-align:center}.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
+.shots-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.shots-bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--gold);font-size:1.3rem;cursor:pointer}
+.shots-bar button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.footer-links{margin-top:10px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.network{max-width:880px;margin:18px auto 0}
+table{table-layout:fixed}th,td{overflow-wrap:anywhere}.lead,.feat-card,.faq-item,.checks div{overflow-wrap:anywhere}
+@media(max-width:560px){th,td{display:block;width:100%}th{border-bottom:0;padding-bottom:4px}td{padding-top:4px}.grid-6{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><div class="nav-wrap"><a href="../../tr/index.html#apps">← Genel bakışa dön</a><a class="brand" href="../../tr/index.html">AURA APPWORKS</a></div></header><main><section class="hero"><div class="hero-top"><img alt="Aura Metin Okuyucu ve OCR Pro" class="hero-icon" height="96" onerror="this.onerror=null;this.src='../../Bilder-Fotos/Aura-Appworks.webp'" src="../../Bilder-Fotos/Aura-Text-vorleser-tts.webp" width="96"/><div><span class="badge">Ofis ve sesli okuma · Geliştirme aşamasında</span><h1>Aura Metin Okuyucu ve OCR Pro</h1></div></div><p class="lead">Android için kişisel sesli okuyucun. Kendi metinlerini, panodaki içerikleri ve TXT dosyalarını dinle ve takip et – cümle vurgulama, okuma cetveli ve biyonik gösterimle. Lifetime Pass ile kamera metin tanıma ve PDF ile EPUB içe aktarma da eklenir.</p><div class="btn-row"><span class="btn btn-soon">Yakında Google Play Store'da</span><a class="btn btn-outline" href="../../tr/index.html#apps">🌐 Ana sayfada görüntüle</a><a class="btn btn-outline" href="#funktionen">Özellikleri keşfet</a></div><div class="checks"><div>✓ Android sistem sesleriyle sesli okuma</div><div>✓ Cümle vurgulama, okuma cetveli ve biyonik okuma</div><div>✓ Kamera ve galeri OCR (Pro)</div><div>✓ PDF ve EPUB içe aktarma (Pro)</div></div></section><div class="sec-head" id="funktionen"><h2>Dinle, takip et ve metinleri aktar – yerel olarak, abonelik olmadan</h2><p>İşe gidip gelenler, öğrenenler ve metinleri dinlemeyi tercih eden ya da basılı sayfaları hızla sese dönüştürmek isteyen herkes için planlandı.</p></div><div class="grid-6"><article class="feat-card"><div class="feat-icon">📝</div><h3>Metin merkezi</h3><p>Metinleri en kısa yoldan uygulamaya getir.</p><ul><li>Kendi metinlerini yaz veya yapıştır</li><li>Pano içeriğini tek dokunuşla al</li><li>Android paylaşım menüsünden metin gönder</li><li>TXT dosyalarını içe aktar</li></ul></article><article class="feat-card"><div class="feat-icon">🧹</div><h3>Smart Cleaner</h3><p>Akıcı bir dinleme için metinleri sesli okumadan önce temizler.</p><ul><li>Gereksiz satır sonlarını kaldırır</li><li>Çift boşlukları ve biçimlendirme kalıntılarını düzeltir</li><li>PDF ve web sayfalarından kopyalama sonrasında yararlıdır</li><li>Cihazda yerel olarak çalışır</li></ul></article><article class="feat-card"><div class="feat-icon">📖</div><h3>Karaoke okuyucu</h3><p>Okunan cümleyi doğrudan metin içinde takip et.</p><ul><li>Geçerli cümlenin vurgulanması</li><li>Daha iyi odaklanma için okuma cetveli</li><li>Okuma desteği olarak biyonik gösterim</li><li>Serbestçe ayarlanabilir yazı boyutu</li></ul></article><article class="feat-card"><div class="feat-icon">📷</div><h3>Çevrimdışı OCR (Pro)</h3><p>Basılı sayfaları fotoğrafla ve tanınan metni dinle.</p><ul><li>Kamera ve galeriden metin tanıma</li><li>Birden fazla sayfayı tek metinde birleştirme</li><li>Başlangıçta Almanca ve İngilizce için OCR dil paketleri</li><li>Tanınan metni kullanmadan önce kontrol et</li></ul></article><article class="feat-card"><div class="feat-icon">📚</div><h3>PDF ve EPUB içe aktarma (Pro)</h3><p>Uzun belgeleri ve kitapları bölüm bölüm dinle.</p><ul><li>Metin katmanı olan PDF dosyalarından metin aktarma</li><li>EPUB kitaplarını bölüm bölüm yükleme</li><li>Sayfa bazında işleme RAM kullanımını azaltır</li><li>Taranmış PDF dosyaları metin tanıma gerektirir</li></ul></article><article class="feat-card"><div class="feat-icon">🔊</div><h3>Sesler, hız ve konfor</h3><p>Oynatmayı dinleme alışkanlıklarına göre ayarla.</p><ul><li>0,5×–1,5× hız ücretsiz, Pro ile 3× değerine kadar</li><li>Ayarlanabilir ses perdesi</li><li>Uyku zamanlayıcısı ve telaffuz sözlüğü (Pro)</li><li>Üç çalma listesi öğesi ücretsiz, Pro ile sınırsız</li></ul></article></div><section hidden="" id="screenshots"><div class="sec-head"><h2>Ekran görüntüleri</h2></div><div class="shots"><img alt="" height="680" loading="lazy" width="340"/><div class="shots-bar"><button aria-label="Önceki" type="button">‹</button><span data-count=""></span><button aria-label="Sonraki" type="button">›</button></div></div></section><div class="sec-head"><h2>Teknik mükemmellik</h2><p>Planlanan teknik özellikler – sakin dinleme, anlaşılır okuma destekleri ve yerel işleme için geliştiriliyor.</p></div><table><tbody><tr><th>Metin girişi</th><td>Kendi metinlerin, pano, Android paylaşım menüsü, TXT dosyaları</td></tr><tr><th>Pro içe aktarma</th><td>Metin katmanlı PDF ve EPUB, bölüm bölüm işlenir</td></tr><tr><th>Metin tanıma (OCR)</th><td>Kamera ve galeri, çok sayfalı; başlangıçta Almanca ve İngilizce (Pro)</td></tr><tr><th>Sesli çıkış</th><td>Yerel olarak yüklü Android sistem sesleri; çevrimdışı kullanım yalnızca indirilmiş çevrimdışı sesle</td></tr><tr><th>Okuma destekleri</th><td>Cümle vurgulama, okuma cetveli, biyonik gösterim, yazı boyutu</td></tr><tr><th>İzinler</th><td>Kamera yalnızca metin tanıma için; fotoğraflar yalnızca sen seçtiğinde</td></tr><tr><th>Gizlilik ve bulut</th><td>Metinler, fotoğraflar ve belgeler yerel olarak işlenir · hesap yok · reklamlar ve satın almalar internet gerektirir</td></tr><tr><th>Diller</th><td>12 dil (DE, EN, FR, ES, IT, PT, PL, TR, RU, JA, HI, KO)</td></tr><tr><th>Fiyat</th><td>Reklamlı temel sürüm ücretsiz · Lifetime Pass tek seferlik 9,99 € · abonelik yok</td></tr><tr><th>Paket kimliği</th><td>de.auraappworks.aurattspro</td></tr></tbody></table><div class="sec-head"><h2>Sık sorulan sorular</h2><p>Başlamadan önce Aura Metin Okuyucu ve OCR Pro hakkında bilmen gereken her şey.</p></div><div class="faq-item"><h3>Sesli okuma internetsiz çalışır mı?</h3><p>Evet, cihazında çevrimdışı kullanılabilen bir Android sesi yüklüyse. Seslerin seçimi ve kalitesi akıllı telefona bağlıdır. Yolculuktan önce sesi indir ve uçak modunda test et.</p></div><div class="faq-item"><h3>Çevrimdışı OCR hangi dilleri tanır?</h3><p>Başlangıçta Almanca ve İngilizce dil paketleri planlanıyor. Uygulamanın on iki menü dili bundan bağımsızdır ve otomatik olarak on iki OCR dili anlamına gelmez.</p></div><div class="faq-item"><h3>Metin tanıma ne kadar doğru?</h3><p>Bu; görüntü netliğine, ışığa, yazı tipine ve düzene bağlıdır. Net basılmış düz metinler genellikle iyi tanınır; el yazısı, tablolar ve sütunlar daha zordur. Sayıları, adları ve önemli ifadeleri her zaman aslıyla karşılaştır.</p></div><div class="faq-item"><h3>Metinlerim veya fotoğraflarım yükleniyor mu?</h3><p>Hayır. Metinlerin, fotoğrafların ve belge içeriklerinin cihazda yerel olarak işlenmesi amaçlanıyor. Yine de reklamlar ve Google Play üzerinden satın almalar ağ erişimini tetikleyebilir.</p></div><div class="faq-item"><h3>Abonelik var mı?</h3><p>Hayır. Okuyucu, oynatıcı ve okuma desteklerini içeren temel sürüm reklamlarla ücretsiz kullanılabilir. 9,99 € tutarındaki Lifetime Pass tek seferlik satın alımdır; reklamları kaldırması ve OCR, PDF ve EPUB içe aktarma, 3× değerine kadar hız ve sınırsız çalma listelerini açması amaçlanıyor. Nihai fiyat Google Play Store'da gösterilir.</p></div><div class="guide-banner"><div><strong style="color: var(--gold-light); display: block; margin-bottom: 4px;">📖 İlgili uygulama rehberi</strong><span style="color: var(--muted); font-size: 0.92rem;">Metin fotoğraflama ve çevrimdışı sesli okuma: OCR ve sistem seslerini anlama</span></div><a class="btn btn-gold" href="../ratgeber/offline-ocr-text-vorlesen.html">Rehberi oku →</a></div><p class="notice">Planlanan özellikler – uygulama geliştirme aşamasında. Bazı özellikler yayımlanana kadar değişebilir.</p></main><footer><div class="footer-bottom-bar"><p>© 2027 Aura Appworks · Sebastian Piontek. Tüm hakları saklıdır.</p><p class="footer-links"><a href="../../imprint.html">Yasal bilgiler</a><a href="../../privacy.html">Gizlilik</a><a href="../../tr/nutzungsbedingungen.html">Kullanım koşulları</a><a href="mailto:aura-appworks@web.de">aura-appworks@web.de</a><a href="../../ads.txt">ads.txt</a><a href="../../app-ads.txt">app-ads.txt</a></p><p class="footer-links"><a href="../../index.html" hreflang="de" lang="de">DE</a><a href="../../en/index.html" hreflang="en" lang="en">EN</a><a href="../../es/index.html" hreflang="es" lang="es">ES</a><a href="../../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../../hi/index.html" hreflang="hi" lang="hi">HI</a><a href="../../it/index.html" hreflang="it" lang="it">IT</a><a href="../../ja/index.html" hreflang="ja" lang="ja">JA</a><a href="../../ko/index.html" hreflang="ko" lang="ko">KO</a><a href="../../pl/index.html" hreflang="pl" lang="pl">PL</a><a href="../../pt/index.html" hreflang="pt" lang="pt">PT</a><a href="../../ru/index.html" hreflang="ru" lang="ru">RU</a><a href="../../tr/index.html" hreflang="tr" lang="tr">TR</a></p><p class="network">Aura Appworks, NoCloud PDF ve NoCloud Studio dahil tüm platformların çatı markasıdır. Rehberler ve Android uygulamaları, Aura Appworks'ün telif hakkıyla korunan ürün ve hizmetleridir.</p><p class="footer-network-names">NoCloud PDF · NoCloud Studio</p></div></footer><script>(async()=>{const box=document.getElementById('screenshots'),img=box.querySelector('img'),count=box.querySelector('[data-count]'),urls=[];
+for(let i=1;;i++){const src="../../"+'Bilder-Fotos/screens/'+"textvorleser-ocr"+'-'+i+'.webp';const ok=await new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>r(false);im.src=src});if(!ok)break;urls.push(src)}
+if(!urls.length)return;let n=0;const show=()=>{img.src=urls[n];img.alt=document.querySelector('h1').textContent+' – '+(n+1)+' / '+urls.length;count.textContent=(n+1)+' / '+urls.length};
+box.querySelectorAll('button').forEach((b,k)=>{b.hidden=urls.length<2;b.onclick=()=>{n=(n+(k?1:-1)+urls.length)%urls.length;show()}});box.hidden=false;show()})();</script></body></html>
