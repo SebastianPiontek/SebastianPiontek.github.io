@@ -1450,6 +1450,12 @@ html body header nav button:not(.btn-gold):not(.cta-btn):hover {
 .nc-list li span{color:#d4af37;font-weight:700;margin-right:7px}
 .nc-cta{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:700;color:#141108!important;background:linear-gradient(135deg,#f3e5ab,#d4af37);border:1px solid #f3e5ab}
 </style>
+<style id="aura-kofi-box">
+.kofi-box{background:var(--card-bg);border:1px solid var(--border-gold);border-radius:24px;padding:34px 30px;margin:28px 0 42px;text-align:center;box-shadow:inset 0 1px 0 rgba(252,246,186,.28),0 6px 24px rgba(0,0,0,.55);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.kofi-box:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.78);box-shadow:0 12px 30px rgba(212,175,55,.28)}
+.kofi-box h3{font-family:var(--font-heading);font-size:1.55rem;color:var(--gold-champagne);margin:8px 0 12px}
+.kofi-box p{max-width:740px;margin:0 auto 22px;color:var(--text-body);font-size:.95rem;line-height:1.65}
+</style>
 </head>
 <body>
 <div class="wrapper" id="top">
@@ -1464,9 +1470,8 @@ html body header nav button:not(.btn-gold):not(.cta-btn):hover {
 <div class="nav-text-group">
 <a data-i18n="nav_impressum" href="../imprint.html">कानूनी जानकारी</a>
 <a data-i18n="nav_datenschutz" href="../privacy.html">गोपनीयता</a><a data-i18n="nav_guides" href="#ratgeber-vorschau">गाइड</a>
-<a data-i18n="nav_dev" href="#entwickler">डेवलपर</a><a data-i18n="nav_webtools" href="#web-suite">वेब टूल</a>
-</div>
-<div class="nav-btn-group">
+<a data-i18n="nav_dev" href="#entwickler">डेवलपर</a></div>
+<div class="nav-btn-group"><a class="btn-header-cta" data-i18n="nav_webtools" href="#web-suite">वेब टूल</a>
 <a class="btn-header-cta" data-i18n="nav_apps" href="#apps">ऐप्स देखें</a>
 </div>
 </nav>
@@ -2172,6 +2177,13 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
 <p data-i18n="dev_p1">नमस्ते, मेरा नाम सेबेस्टियन पियोनटेक है। मैं अपने ऐप्स व्यक्तिगत रूप से, उचित मूल्य और सुंदर डिज़ाइन में बनाता हूँ।</p>
 <p data-i18n="dev_p2">उपयोगी उपकरण हों या स्कैनर: आपकी गोपनीयता सर्वोच्च प्राथमिकता है। बिना किसी बाहरी क्लाउड सर्वर के जर्मनी (ड्युसबर्ग) से निर्मित।</p>
 </div>
+</section>
+
+<section class="kofi-box" id="kaffeekasse">
+  <span class="badge-hero" style="margin-bottom:8px">☕ स्वैच्छिक सहयोग</span>
+  <h3>प्रोजेक्ट सहयोग और कॉफ़ी जार</h3>
+  <p>Aura Appworks जर्मनी से ईमानदार सॉफ्टवेयर विकास का प्रतीक है – बिना डेटा संग्रह, ट्रैकिंग या छिपे सब्सक्रिप्शन के। सभी ऐप्स और वेब प्लेटफ़ॉर्म निःशुल्क बेसिक संस्करण और उचित वन-टाइम Pro विकल्प देते हैं। यदि मेरे टूल आपके रोज़मर्रा के काम को आसान बनाते हैं, तो मैं आपके स्वैच्छिक योगदान का हृदय से स्वागत करता हूँ।</p>
+  <a class="btn-header-cta" href="https://ko-fi.com" rel="noopener noreferrer" target="_blank" style="padding:12px 26px;font-size:.95rem">Ko-fi पर डेवलपर का समर्थन करें ➔</a>
 </section>
 
 <section aria-label="NoCloud PDF &amp; NoCloud Studio" class="web-suite" id="web-suite" style="scroll-margin-top:90px"><article class="web-platform"><span class="aura-corner-arrow" aria-hidden="true">↗</span><img alt="NoCloud PDF" height="180" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/NoCloud-PDF-Banner.webp" width="460"/><div><h2 data-i18n="suite_pdf_title">NoCloud PDF</h2><p data-i18n="suite_pdf_desc">डेटा सुरक्षा को ध्यान में रखते हुए गोपनीय दस्तावेज़ और PDF सीधे ब्राउज़र में संपादित करें। सामग्री का प्रसंस्करण क्लाउड अपलोड के बिना स्थानीय रूप से करने की योजना है। इस प्लेटफ़ॉर्म का मुद्रीकरण अलग से होगा।</p><div class="nc-stage-block"><span class="nc-badge">गोपनीय दस्तावेज़ों के लिए 64 वेब टूल</span><p class="nc-hl">प्रमुख: रेडैक्ट, हस्ताक्षर, OCR, बेट्स नंबरिंग और कम्प्रेशन</p><ul class="nc-list"><li><span>✓</span>100% क्लाइंट-साइड – कोई फ़ाइल ब्राउज़र से बाहर नहीं जाती</li><li><span>✓</span>कोई अपलोड या फ़ाइल आकार सीमा नहीं</li><li><span>✓</span>बिना लॉगिन, बिना कुकीज़ और बिना क्लाउड</li><li><span>✓</span>पहली बार लोड होने के बाद पूरा ऑफ़लाइन उपयोग</li></ul><a class="nc-cta" href="#feedback" style="text-decoration:none">वेब टूल देखें ➔</a></div></div></article><article class="web-platform"><span class="aura-corner-arrow" aria-hidden="true">↗</span><img alt="NoCloud Studio" height="180" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/NoCloud Studio.webp" width="460"/><div><h2 data-i18n="suite_studio_title">NoCloud Studio</h2><p data-i18n="suite_studio_desc">डेटा सुरक्षा को ध्यान में रखते हुए चित्र, ऑडियो और वीडियो सीधे ब्राउज़र में संपादित करें। आपके मीडिया को हमारे सर्वर पर अपलोड किए बिना स्थानीय प्रसंस्करण की योजना है। इस प्लेटफ़ॉर्म का मुद्रीकरण अलग से होगा।</p><div class="nc-stage-block"><span class="nc-badge">इमेज, वीडियो और ऑडियो के लिए 38 वेब टूल</span><p class="nc-hl">प्रमुख: बैकग्राउंड रिमूव, वेक्टराइज़, ऑडियो और वीडियो एडिटिंग</p><ul class="nc-list"><li><span>✓</span>100% क्लाइंट-साइड – कोई फ़ाइल ब्राउज़र से बाहर नहीं जाती</li><li><span>✓</span>कोई अपलोड या फ़ाइल आकार सीमा नहीं</li><li><span>✓</span>बिना लॉगिन, बिना कुकीज़ और बिना क्लाउड</li><li><span>✓</span>पहली बार लोड होने के बाद पूरा ऑफ़लाइन उपयोग</li></ul><a class="nc-cta" href="#feedback" style="text-decoration:none">वेब टूल देखें ➔</a></div></div></article></section><section class="feedback-box" id="feedback"><h2 data-i18n="feedback_title">आपकी राय महत्वपूर्ण है</h2><p data-i18n="feedback_desc">क्या आपके पास कोई सवाल या सुझाव है? मुझे सीधे ईमेल लिखें, मैं हर संदेश का व्यक्तिगत रूप से उत्तर देता हूँ।</p><a class="btn-store" href="mailto:aura-appworks@web.de?subject=Feedback%20zu%20Aura%20Appworks"><span data-i18n="feedback_btn">ईमेल द्वारा प्रतिक्रिया भेजें</span></a><p class="share-label" data-i18n="share_label">यह पेज शेयर करें और सुझाएँ:</p><div class="feedback-actions"><a class="feedback-share" href="https://wa.me/" id="whatsappLink" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zM8.8 7.3c-.5-.3-1.2.2-1.2 1.2 0 2.3 3.5 5.8 5.8 6.6 1.6.5 2.6-.4 2.6-1.2 0-.4-1.7-1.1-2-1.1-.4 0-.8.7-1 .7-.7 0-2.9-1.9-3.1-2.7-.1-.2.7-.8.7-1.1 0-.4-1.4-2.3-1.8-2.4z"></path></svg><span data-i18n="share_whatsapp">WhatsApp पर साझा करें</span></a><button class="feedback-share" id="copyLinkBtn" onclick="copyWebsiteLink()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 8V4H4v11h4"></path></svg><span data-i18n="share_copy">लिंक कॉपी करें</span></button></div></section>

@@ -1450,6 +1450,12 @@ html body header nav button:not(.btn-gold):not(.cta-btn):hover {
 .nc-list li span{color:#d4af37;font-weight:700;margin-right:7px}
 .nc-cta{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;font-size:.86rem;font-weight:700;color:#141108!important;background:linear-gradient(135deg,#f3e5ab,#d4af37);border:1px solid #f3e5ab}
 </style>
+<style id="aura-kofi-box">
+.kofi-box{background:var(--card-bg);border:1px solid var(--border-gold);border-radius:24px;padding:34px 30px;margin:28px 0 42px;text-align:center;box-shadow:inset 0 1px 0 rgba(252,246,186,.28),0 6px 24px rgba(0,0,0,.55);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.kofi-box:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.78);box-shadow:0 12px 30px rgba(212,175,55,.28)}
+.kofi-box h3{font-family:var(--font-heading);font-size:1.55rem;color:var(--gold-champagne);margin:8px 0 12px}
+.kofi-box p{max-width:740px;margin:0 auto 22px;color:var(--text-body);font-size:.95rem;line-height:1.65}
+</style>
 </head>
 <body>
 <div class="wrapper" id="top">
@@ -1464,9 +1470,8 @@ html body header nav button:not(.btn-gold):not(.cta-btn):hover {
 <div class="nav-text-group">
 <a data-i18n="nav_impressum" href="../imprint.html">Aviso Legal</a>
 <a data-i18n="nav_datenschutz" href="../privacy.html">Privacidade</a><a data-i18n="nav_guides" href="#ratgeber-vorschau">Guias</a>
-<a data-i18n="nav_dev" href="#entwickler">Criador</a><a data-i18n="nav_webtools" href="#web-suite">Ferramentas Web</a>
-</div>
-<div class="nav-btn-group">
+<a data-i18n="nav_dev" href="#entwickler">Criador</a></div>
+<div class="nav-btn-group"><a class="btn-header-cta" data-i18n="nav_webtools" href="#web-suite">Ferramentas Web</a>
 <a class="btn-header-cta" data-i18n="nav_apps" href="#apps">Explorar apps</a>
 </div>
 </nav>
@@ -2172,6 +2177,13 @@ Zur Aktivierung diesen vollständigen Kommentar öffnen; vorher Unterseite, Bild
 <p data-i18n="dev_p1">Olá, meu nome é Sebastian Piontek. Desenvolvo pessoalmente as minhas aplicações, com preços justos, confiabilidade e acabamento premium.</p>
 <p data-i18n="dev_p2">Sejam ferramentas práticas ou leitores móveis: a sua privacidade vem sempre em primeiro lugar. Sem servidores externos e sem rastreamento, feito com dedicação artesanal, independente e Made in Germany.</p>
 </div>
+</section>
+
+<section class="kofi-box" id="kaffeekasse">
+  <span class="badge-hero" style="margin-bottom:8px">☕ Apoio voluntário</span>
+  <h3>Apoio ao projeto e Caixinha do café</h3>
+  <p>A Aura Appworks representa o desenvolvimento honesto de software na Alemanha – sem coleta de dados, rastreamento ou assinaturas ocultas. Todos os aplicativos e plataformas web oferecem versões básicas gratuitas e opções Pro únicas e justas. Se minhas ferramentas facilitam seu dia a dia, agradeço muito uma contribuição voluntária.</p>
+  <a class="btn-header-cta" href="https://ko-fi.com" rel="noopener noreferrer" target="_blank" style="padding:12px 26px;font-size:.95rem">Apoiar o desenvolvedor no Ko-fi ➔</a>
 </section>
 
 <section aria-label="NoCloud PDF &amp; NoCloud Studio" class="web-suite" id="web-suite" style="scroll-margin-top:90px"><article class="web-platform"><span class="aura-corner-arrow" aria-hidden="true">↗</span><img alt="NoCloud PDF" height="180" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/NoCloud-PDF-Banner.webp" width="460"/><div><h2 data-i18n="suite_pdf_title">NoCloud PDF</h2><p data-i18n="suite_pdf_desc">Editar documentos confidenciais e PDFs diretamente no navegador, com foco na segurança dos dados. Está previsto o processamento local dos conteúdos, sem envio para a nuvem. A plataforma é monetizada separadamente.</p><div class="nc-stage-block"><span class="nc-badge">64 ferramentas web para documentos</span><p class="nc-hl">Destaques: Tarjar, Assinar, OCR, numeração Bates e Comprimir</p><ul class="nc-list"><li><span>✓</span>100% no navegador: nenhum arquivo sai do aparelho</li><li><span>✓</span>Sem limites de envio nem de tamanho</li><li><span>✓</span>Sem cadastro, sem cookies e sem nuvem</li><li><span>✓</span>Processamento offline após o primeiro carregamento</li></ul><a class="nc-cta" href="#feedback" style="text-decoration:none">Explorar ferramentas web ➔</a></div></div></article><article class="web-platform"><span class="aura-corner-arrow" aria-hidden="true">↗</span><img alt="NoCloud Studio" height="180" loading="lazy" onerror="this.onerror=null;this.src='../Bilder-Fotos/Aura-Appworks.webp'" src="../Bilder-Fotos/NoCloud Studio.webp" width="460"/><div><h2 data-i18n="suite_studio_title">NoCloud Studio</h2><p data-i18n="suite_studio_desc">Editar imagens, áudio e vídeo diretamente no navegador, com foco na segurança dos dados. Está previsto o processamento local dos conteúdos, sem enviar os teus ficheiros multimédia para servidores próprios. A plataforma é monetizada separadamente.</p><div class="nc-stage-block"><span class="nc-badge">38 ferramentas web de imagem, vídeo e áudio</span><p class="nc-hl">Destaques: Remover fundo, Vetorizar, áudio e vídeo</p><ul class="nc-list"><li><span>✓</span>100% no navegador: nenhum arquivo sai do aparelho</li><li><span>✓</span>Sem limites de envio nem de tamanho</li><li><span>✓</span>Sem cadastro, sem cookies e sem nuvem</li><li><span>✓</span>Processamento offline após o primeiro carregamento</li></ul><a class="nc-cta" href="#feedback" style="text-decoration:none">Explorar ferramentas web ➔</a></div></div></article></section><section class="feedback-box" id="feedback"><h2 data-i18n="feedback_title">A sua opinião conta</h2><p data-i18n="feedback_desc">Tem dúvidas, sugestões ou feedback sobre os aplicativos? Escreva-me diretamente por e-mail – respondo com prazer.</p><a class="btn-store" href="mailto:aura-appworks@web.de?subject=Feedback%20zu%20Aura%20Appworks"><span data-i18n="feedback_btn">Enviar feedback por e-mail</span></a><p class="share-label" data-i18n="share_label">Compartilhar e recomendar esta página:</p><div class="feedback-actions"><a class="feedback-share" href="https://wa.me/" id="whatsappLink" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zM8.8 7.3c-.5-.3-1.2.2-1.2 1.2 0 2.3 3.5 5.8 5.8 6.6 1.6.5 2.6-.4 2.6-1.2 0-.4-1.7-1.1-2-1.1-.4 0-.8.7-1 .7-.7 0-2.9-1.9-3.1-2.7-.1-.2.7-.8.7-1.1 0-.4-1.4-2.3-1.8-2.4z"></path></svg><span data-i18n="share_whatsapp">Partilhar no WhatsApp</span></a><button class="feedback-share" id="copyLinkBtn" onclick="copyWebsiteLink()" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M15 8V4H4v11h4"></path></svg><span data-i18n="share_copy">Copiar ligação</span></button></div></section>
