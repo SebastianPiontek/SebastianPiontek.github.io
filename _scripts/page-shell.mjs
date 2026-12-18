@@ -14,7 +14,7 @@ body{margin:0;background:radial-gradient(circle at top,#191409 0%,#050505 55%);c
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border:1px solid var(--border);border-radius:18px;background:rgba(12,11,8,.88);margin-bottom:36px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);text-decoration:none;font-weight:700}
-.brand img{width:34px;height:34px;border-radius:10px}
+.brand img{width:48px;height:48px;border-radius:12px;border:1px solid rgba(212,175,55,.45);box-shadow:0 2px 12px rgba(212,175,55,.25);object-fit:cover}
 .top-actions{display:flex;gap:10px;flex-wrap:wrap}
 .pill-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);color:var(--gold-light);text-decoration:none;font-size:.88rem;font-weight:600;transition:all .2s ease}
 .pill-btn:hover{border-color:#f5d576;transform:translateY(-2px)}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Tech & Security | Aura Appworks</title>
-<meta name="description" content="Local processing without file uploads across Aura Appworks, NoCloud PDF, and NoCloud Studio."/>
+<title>Tech &amp; Security | Aura Appworks</title>
+<meta name="description" content="Local processing without file uploads across Aura Appworks."/>
 <link rel="icon" href="../favicon.ico"/>
 <style>
 :root{--bg:#050505;--card:#0e0d0a;--gold:#d4af37;--gold-light:#f7e7b4;--text:#e6e1d6;--muted:#a9a192;--border:rgba(212,175,55,.42)}
@@ -13,7 +13,7 @@ body{margin:0;background:radial-gradient(circle at top,#191409 0%,#050505 55%);c
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border:1px solid var(--border);border-radius:18px;background:rgba(12,11,8,.88);margin-bottom:36px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);text-decoration:none;font-weight:700}
-.brand img{width:34px;height:34px;border-radius:10px}
+.brand img{width:48px;height:48px;border-radius:12px;border:1px solid rgba(212,175,55,.45);box-shadow:0 2px 12px rgba(212,175,55,.25);object-fit:cover}
 .top-actions{display:flex;gap:10px;flex-wrap:wrap}
 .pill-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);color:var(--gold-light);text-decoration:none;font-size:.88rem;font-weight:600;transition:all .2s ease}
 .pill-btn:hover{border-color:#f5d576;transform:translateY(-2px)}
@@ -42,30 +42,18 @@ footer a{color:var(--gold-light);text-decoration:none}
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../Bilder-Fotos/Aura-Appworks.webp" alt="Aura Appworks"/><span>Aura Appworks</span></a>
     <nav class="top-actions">
-      <a class="pill-btn" href="../technik-sicherheit.html">??&#127465;&#127466; Deutsch</a>
-      <a class="pill-btn pill-gold" href="../index.html">&larr; Back to Home</a>
+      <a class="pill-btn" href="../technik-sicherheit.html">&#127465;&#127466; Deutsch</a>
+      <a class="pill-btn pill-gold" href="../index.html">? Back to Home</a>
     </nav>
   </header>
   <section class="hero">
-    <span class="badge">??? Engineering & Security Architecture</span>
-    <h1>Your files belong to you ? not to a remote server.</h1>
-    <p class="lead">Whether PDF contracts, ID scans, voice memos, or acoustic measurements: Aura Appworks tools process your files directly on your device or locally inside your browser memory.</p>
+    <span class="badge">&#128737;&#65039; Engineering &amp; Security Architecture</span>
+    <h1>Your files belong to you &ndash; not to a remote server.</h1>
+    <p class="lead">Whether PDF contracts, ID scans, voice memos, or measurements: Aura Appworks tools process your files directly on your device or locally inside your browser.</p>
   </section>
-  <div class="tag-row" style="justify-content:center">
-  <span class="tag">0 Bytes Uploaded to Processing Servers</span>
-  <span class="tag">No Account Required</span>
-  <span class="tag">WebAssembly &amp; On-Device Engines</span>
-  <span class="tag">Privacy-by-Design</span>
-</div>
-<div class="grid">
-  <article class="card"><h2>1. How Local Processing Works</h2><p>Traditional online converters require uploading your files to external servers first. In <strong>NoCloud PDF</strong> and <strong>NoCloud Studio</strong>, processing happens directly on your device using modern browser technologies (JavaScript, WebAssembly, local workers) ? even offline once loaded.</p></article>
-  <article class="card"><h2>2. What Aura Deliberately Never Requires</h2><ul><li>No user accounts or forced sign-ups</li><li>No cloud storage of your PDFs, photos, or audio recordings</li><li>No forwarding of document contents to external conversion servers</li></ul></article>
-  <article class="card"><h2>3. Full Transparency on Permissions &amp; Connections</h2><p>Permissions such as <strong>Camera</strong> (scanner/OCR) or <strong>Microphone</strong> (decibel meter and voice recorder) are triggered solely by your explicit action. Specific optional features like daily ECB exchange rates, NetSpeed tests, optional OPDS catalogs, manual cover retrieval (Libretro), or consented web ads only connect when explicitly used.</p></article>
-  <article class="card"><h2>4. Real-World Everyday Scenarios</h2><ul><li><strong>Job Applications &amp; Contracts:</strong> Merge, redact, or sign PDFs without handing sensitive records to third parties.</li><li><strong>ID Scans &amp; Receipts:</strong> Crop, compress, or strip EXIF metadata locally.</li><li><strong>Confidential Voice Notes:</strong> Local recording with a PIN-protected private vault inside the Android sandbox.</li></ul></article>
-</div>
-<div class="card" style="text-align:center"><h2>Every App &amp; Permission Documented in Detail</h2><p>Our full Privacy Policy lists every single permission and optional network connection transparently.</p><a class="pill-btn pill-gold" href="../privacy.html">Read Full Privacy Policy &rarr;</a></div>
+  <div class="tag-row" style="justify-content:center"><span class="tag">0 Bytes Uploaded to Processing Servers</span><span class="tag">No Account Required</span><span class="tag">WebAssembly &amp; On-Device Engines</span><span class="tag">Privacy-by-Design</span></div><div class="card" style="margin:22px 0;border-color:rgba(212,175,55,.72)"><h2>&#128269; The 10-Second Self-Test (F12 Network Proof)</h2><p>Verify it yourself: Open <strong>NoCloud PDF</strong> or <strong>NoCloud Studio</strong>, press <strong>F12</strong>, switch to the <strong>&ldquo;Network&rdquo;</strong> tab, and edit a sensitive PDF or image. You will see live proof that zero file bytes are uploaded to any remote server &ndash; everything runs inside your device&rsquo;s local RAM.</p></div><div class="grid"><article class="card"><h2>Traditional Cloud vs. Aura &amp; NoCloud</h2><ul><li><strong>Classic Cloud Converters:</strong> Upload to remote servers &rarr; queue &rarr; download &rarr; exposure risk for confidential files.</li><li><strong>Aura &amp; NoCloud:</strong> Runs inside local RAM &rarr; <strong>0 ms upload wait</strong>, <strong>0 bytes sent</strong> to processing servers.</li></ul></article><article class="card"><h2>What Aura Never Requires</h2><ul><li>No user accounts or forced sign-ups</li><li>No cloud storage of your PDFs, photos, or voice memos</li><li>No forwarding of document contents to external servers</li></ul></article><article class="card"><h2>Permissions &amp; Network Transparency</h2><p><strong>Camera</strong> (scanner/OCR) or <strong>Microphone</strong> (decibel meter &amp; voice recorder) run solely on user action. Optional features like ECB rates, NetSpeed tests, OPDS catalogs, manual cover retrieval (Libretro), or consented web ads only connect when explicitly used.</p></article><article class="card"><h2>Real-World Everyday Scenarios</h2><ul><li><strong>Applications &amp; Contracts:</strong> Merge, redact, or sign PDFs without handing records over.</li><li><strong>ID Scans &amp; Receipts:</strong> Crop, compress, or strip EXIF metadata locally.</li><li><strong>Confidential Voice Notes:</strong> Local recording with a PIN-protected private vault.</li></ul></article></div><div class="card" style="text-align:center"><h2>Every App &amp; Permission Documented</h2><a class="pill-btn pill-gold" href="../privacy.html">Read Full Privacy Policy &rarr;</a></div>
   <footer>
-    <span>&copy; 2027 Aura Appworks &ndash; Sebastian Piontek</span>
+    <span>? 2027 Aura Appworks ? Sebastian Piontek</span>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="../technik-sicherheit.html">Tech & Security</a>
       <a href="../manifest.html">Manifesto</a>

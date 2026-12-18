@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Technik & Sicherheit | Aura Appworks</title>
-<meta name="description" content="Lokale Verarbeitung ohne Datei-Upload bei Aura Appworks, NoCloud PDF und NoCloud Studio."/>
+<title>Technik &amp; Sicherheit | Aura Appworks</title>
+<meta name="description" content="Lokale Verarbeitung ohne Datei-Upload bei Aura Appworks."/>
 <link rel="icon" href="favicon.ico"/>
 <style>
 :root{--bg:#050505;--card:#0e0d0a;--gold:#d4af37;--gold-light:#f7e7b4;--text:#e6e1d6;--muted:#a9a192;--border:rgba(212,175,55,.42)}
@@ -13,7 +13,7 @@ body{margin:0;background:radial-gradient(circle at top,#191409 0%,#050505 55%);c
 .wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border:1px solid var(--border);border-radius:18px;background:rgba(12,11,8,.88);margin-bottom:36px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);text-decoration:none;font-weight:700}
-.brand img{width:34px;height:34px;border-radius:10px}
+.brand img{width:48px;height:48px;border-radius:12px;border:1px solid rgba(212,175,55,.45);box-shadow:0 2px 12px rgba(212,175,55,.25);object-fit:cover}
 .top-actions{display:flex;gap:10px;flex-wrap:wrap}
 .pill-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);color:var(--gold-light);text-decoration:none;font-size:.88rem;font-weight:600;transition:all .2s ease}
 .pill-btn:hover{border-color:#f5d576;transform:translateY(-2px)}
@@ -43,29 +43,17 @@ footer a{color:var(--gold-light);text-decoration:none}
     <a class="brand" href="index.html"><img src="Bilder-Fotos/Aura-Appworks.webp" alt="Aura Appworks"/><span>Aura Appworks</span></a>
     <nav class="top-actions">
       <a class="pill-btn" href="en/technik-sicherheit.html">&#127760; English</a>
-      <a class="pill-btn pill-gold" href="index.html">&larr; Zur Startseite</a>
+      <a class="pill-btn pill-gold" href="index.html">? Zur Startseite</a>
     </nav>
   </header>
   <section class="hero">
     <span class="badge">&#128737;&#65039; Technik &amp; Sicherheitsarchitektur</span>
     <h1>Deine Dateien geh&ouml;ren dir &ndash; nicht einem fremden Server.</h1>
-    <p class="lead">Ob PDF-Vertrag, Ausweisfoto, Sprachmemo oder Messwert: Unterst&uuml;tzte Werkzeuge von Aura Appworks verarbeiten deine Inhalte direkt auf deinem Smartphone oder lokal im Browser.</p>
+    <p class="lead">Ob PDF-Vertrag, Ausweisfoto, Sprachmemo oder Messwert: Unterst&uuml;tzte Werkzeuge verarbeiten deine Inhalte direkt auf deinem Smartphone oder lokal im Browser.</p>
   </section>
-  <div class="tag-row" style="justify-content:center">
-  <span class="tag">0 Bytes Datei-Upload an Verarbeitungsserver</span>
-  <span class="tag">Kein Benutzerkonto</span>
-  <span class="tag">WebAssembly &amp; On-Device-Engines</span>
-  <span class="tag">DSGVO-orientierte Architektur</span>
-</div>
-<div class="grid">
-  <article class="card"><h2>1. Wie lokale Verarbeitung funktioniert</h2><p>Bei klassischen Online-Konvertern l&auml;dst du deine Datei zun&auml;chst auf einen fremden Server hoch. Bei <strong>NoCloud PDF</strong> und <strong>NoCloud Studio</strong> l&auml;uft die Rechenarbeit &uuml;ber Browser-Technologien (JavaScript, WebAssembly, lokale Worker) direkt auf deinem Endger&auml;t &ndash; selbst im Flugmodus, sobald die Seite geladen ist.</p></article>
-  <article class="card"><h2>2. Was Aura bewusst nicht verlangt</h2><ul><li>Kein Benutzerkonto und keine Zwangsregistrierung</li><li>Kein Cloud-Speicher f&uuml;r deine PDFs, Bilder oder Audio-Dateien</li><li>Keine Weitergabe von Dokumenteninhalten an externe Konvertierungsserver</li></ul></article>
-  <article class="card"><h2>3. Transparenz bei Berechtigungen &amp; Netzverbindungen</h2><p>Berechtigungen wie <strong>Kamera</strong> (Scanner/OCR) oder <strong>Mikrofon</strong> (Dezibel-Messung und Diktierger&auml;t) werden ausschlie&szlig;lich auf deine aktive Aktion hin genutzt. Einzelne Komfortfunktionen wie EZB-Wechselkurse, NetSpeed-Tests, optionale OPDS-Kataloge, der manuelle Cover-Abruf (Libretro) oder Werbeanzeigen auf den Web-Plattformen bauen nur dann gezielt eine Netzverbindung auf, wenn du sie nutzt bzw. zustimmst.</p></article>
-  <article class="card"><h2>4. Praxisbeispiele aus dem Alltag</h2><ul><li><strong>Bewerbungsmappe &amp; Vertr&auml;ge:</strong> PDFs zusammenf&uuml;gen, schw&auml;rzen oder signieren, ohne vertrauliche Unterlagen aus der Hand zu geben.</li><li><strong>Ausweiskopien &amp; Belege:</strong> Bilder lokal zuschneiden, komprimieren oder EXIF-Metadaten entfernen.</li><li><strong>Vertrauliche Sprachnotizen:</strong> Lokale Aufnahme mit PIN-gesch&uuml;tztem Privatbereich direkt in der Android-Sandbox.</li></ul></article>
-</div>
-<div class="card" style="text-align:center"><h2>Alle technischen Details nach App &amp; Plattform</h2><p>In unserer ausf&uuml;hrlichen Datenschutzerkl&auml;rung findest du jede Berechtigung und jede optionale Netzverbindung einzeln aufgeschl&uuml;sselt.</p><a class="pill-btn pill-gold" href="datenschutz.html">Zur ausf&uuml;hrlichen Datenschutzerkl&auml;rung &rarr;</a></div>
+  <div class="tag-row" style="justify-content:center"><span class="tag">0 Bytes Datei-Upload an Verarbeitungsserver</span><span class="tag">Kein Benutzerkonto</span><span class="tag">WebAssembly &amp; On-Device-Engines</span><span class="tag">DSGVO-orientiert</span></div><div class="card" style="margin:22px 0;border-color:rgba(212,175,55,.72)"><h2>&#128269; Der Selbst-Test: Beweise es dir selbst in 10 Sekunden (F12-Check)</h2><p>&Uuml;berpr&uuml;fe es selbst: &Ouml;ffne in <strong>NoCloud PDF</strong> oder <strong>NoCloud Studio</strong> die Entwicklerkonsole deines Browsers (Taste <strong>F12</strong> &rarr; Tab <strong>&bdquo;Netzwerk&ldquo; / &bdquo;Network&ldquo;</strong>) und bearbeite ein PDF oder Bild. Du wirst live sehen: Es findet kein einziger Datei-Upload an einen fremden Server statt. Alles l&auml;uft direkt im lokalen Arbeitsspeicher (RAM) deines Ger&auml;ts.</p></div><div class="grid"><article class="card"><h2>Vorher vs. Nachher im Vergleich</h2><ul><li><strong>Klassische Cloud-Konverter:</strong> Datei-Upload &uuml;ber fremde Server &rarr; Warteschlange &rarr; R&uuml;ck-Download &rarr; Risiko f&uuml;r vertrauliche Unterlagen.</li><li><strong>Aura &amp; NoCloud:</strong> Direkt im RAM deines Ger&auml;ts &rarr; <strong>0 ms Upload-Wartezeit</strong>, <strong>0 Bytes Datei-Transfer</strong> an Verarbeitungsserver.</li></ul></article><article class="card"><h2>Was Aura bewusst nicht verlangt</h2><ul><li>Kein Benutzerkonto und keine Zwangsregistrierung</li><li>Kein Cloud-Speicher f&uuml;r deine PDFs, Bilder oder Audio-Dateien</li><li>Keine Weitergabe von Dokumenteninhalten an externe Server</li></ul></article><article class="card"><h2>Berechtigungen &amp; Netzverbindungen</h2><p><strong>Kamera</strong> (Scanner/OCR) oder <strong>Mikrofon</strong> (Dezibel-Messer &amp; Diktierger&auml;t) werden nur auf aktive Aktion genutzt. Optionale Funktionen wie EZB-Wechselkurse, NetSpeed-Tests, OPDS-Kataloge, manueller Cover-Abruf (Libretro) oder Web-Anzeigen verbinden sich nur bei Nutzung bzw. Einwilligung.</p></article><article class="card"><h2>Praxisbeispiele aus dem Alltag</h2><ul><li><strong>Bewerbung &amp; Vertr&auml;ge:</strong> PDFs zusammenf&uuml;gen, schw&auml;rzen oder signieren ohne Upload.</li><li><strong>Ausweiskopien &amp; Belege:</strong> Bilder lokal zuschneiden, komprimieren oder EXIF entfernen.</li><li><strong>Vertrauliche Sprachnotizen:</strong> Lokale Aufnahme mit PIN-gesch&uuml;tztem Privatbereich.</li></ul></article></div><div class="card" style="text-align:center"><h2>Alle technischen Details nach App &amp; Plattform</h2><a class="pill-btn pill-gold" href="datenschutz.html">Zur ausf&uuml;hrlichen Datenschutzerkl&auml;rung &rarr;</a></div>
   <footer>
-    <span>&copy; 2027 Aura Appworks &ndash; Sebastian Piontek</span>
+    <span>? 2027 Aura Appworks ? Sebastian Piontek</span>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="technik-sicherheit.html">Technik & Sicherheit</a>
       <a href="manifest.html">Manifest</a>
