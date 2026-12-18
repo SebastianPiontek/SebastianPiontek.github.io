@@ -54,7 +54,7 @@ footer a{color:var(--gold-light);text-decoration:none}
   </section>
   ${body}
   <footer>
-    <span>? 2027 Aura Appworks ? Sebastian Piontek</span>
+    <span>&copy; 2027 Aura Appworks &middot; Sebastian Piontek</span>
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="${prefix}technik-sicherheit.html">${lang === 'de' ? 'Technik & Sicherheit' : 'Tech & Security'}</a>
       <a href="${prefix}manifest.html">${lang === 'de' ? 'Manifest' : 'Manifesto'}</a>
