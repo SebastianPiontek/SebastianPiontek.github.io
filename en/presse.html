@@ -35,7 +35,7 @@ blockquote{margin:14px 0;padding:14px 18px;border-left:3px solid var(--gold);bac
 .dl-item img{width:100%;height:120px;object-fit:contain;border-radius:8px;background:#000}
 footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.86rem}
 footer a{color:var(--gold-light);text-decoration:none}
-.copy-btn{padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:rgba(212,175,55,.1);color:var(--gold-light);font-size:.82rem;font-weight:600;cursor:pointer}.copy-btn:hover{background:rgba(212,175,55,.22)}.head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}.swatch{border:1px solid var(--border);border-radius:14px;padding:12px;background:rgba(255,255,255,.02);cursor:pointer;text-align:left;color:var(--text)}.swatch:hover{border-color:#f5d576}.swatch-box{height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.15);margin-bottom:8px}</style>
+.copy-btn{padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:rgba(212,175,55,.1);color:var(--gold-light);font-size:.82rem;font-weight:600;cursor:pointer}.copy-btn:hover{background:rgba(212,175,55,.22)}.head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.swatch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}.swatch{border:1px solid var(--border);border-radius:14px;padding:12px;background:rgba(255,255,255,.02);cursor:pointer;text-align:left;color:var(--text)}.swatch:hover{border-color:#f5d576}.swatch-box{height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.15);margin-bottom:8px}.cmp-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}.cmp-table th,.cmp-table td{padding:11px 14px;border-bottom:1px solid rgba(212,175,55,.22);text-align:left}.cmp-table th{color:var(--gold-light);background:rgba(212,175,55,.08)}.cmp-table td:last-child{color:var(--gold-light);font-weight:600}</style>
 </head>
 <body>
 <div class="wrap">
@@ -70,7 +70,47 @@ footer a{color:var(--gold-light);text-decoration:none}
     </ul>
   </article>
 </div>
-<div class="card" style="margin-bottom:20px"><h2>📢 Ready-to-Use Templates for YouTube, Forums &amp; Social Media</h2>
+
+<div class="grid">
+  <article class="card">
+    <div class="head-row"><h2>⚖️ Legal &amp; Compliance Tools (NoCloud PDF)</h2><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('article').innerText.replace('📋 Copy','').trim());this.textContent='✓ Copied!';setTimeout(()=>this.textContent='📋 Copy',1500)">📋 Copy</button></div>
+    <ul>
+      <li><strong>Bates Numbering:</strong> Continuous sequential legal stamping for court files, law firms, and audits.</li>
+      <li><strong>True Physical Redaction:</strong> Permanently removes sensitive text from the PDF data stream rather than merely covering it.</li>
+      <li><strong>Metadata &amp; Author Cleaner:</strong> Strips hidden Word/Acrobat revision traces before sharing confidential contracts.</li>
+      <li><strong>Binding &amp; Hole-Punch Margins:</strong> Precision layout margins for printed contracts, theses, and official filings.</li>
+    </ul>
+  </article>
+  <article class="card">
+    <div class="head-row"><h2>🕵️ Privacy &amp; Verification Tools (NoCloud Studio)</h2><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('article').innerText.replace('📋 Copy','').trim());this.textContent='✓ Copied!';setTimeout(()=>this.textContent='📋 Copy',1500)">📋 Copy</button></div>
+    <ul>
+      <li><strong>EXIF &amp; GPS Metadata Stripper:</strong> Removes camera model, timestamps, and GPS coordinates locally from photos.</li>
+      <li><strong>Password Studio &amp; Entropy Check:</strong> Generates cryptographically strong passwords and calculates bit entropy in-browser.</li>
+      <li><strong>File Hash &amp; Checksum Calculator (SHA-256 / MD5):</strong> Verifies file integrity locally without uploading.</li>
+      <li><strong>Raster-to-SVG Vectorizer, Screen &amp; Voice Recorder:</strong> Instant browser utilities with zero software installation.</li>
+    </ul>
+  </article>
+</div>
+<div class="card" style="margin-bottom:20px">
+  <div class="head-row"><h2>📊 Comparison: Traditional Cloud Converters vs. Aura NoCloud</h2><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.card').innerText.replace('📋 Copy','').trim());this.textContent='✓ Copied!';setTimeout(()=>this.textContent='📋 Copy',1500)">📋 Copy</button></div>
+  <div style="overflow-x:auto"><table class="cmp-table">
+    <thead><tr><th>Criteria</th><th>Traditional Cloud Converters</th><th>Aura NoCloud Suite</th></tr></thead>
+    <tbody>
+      <tr><td>File Upload</td><td>100% uploaded to third-party servers</td><td>0 bytes uploaded – runs locally in browser RAM</td></tr>
+      <tr><td>Privacy &amp; GDPR</td><td>Compliance risk for sensitive client files</td><td>Zero third-party transfer (strictly on-device)</td></tr>
+      <tr><td>File Size Limits</td><td>Strict paywalls (often 20–50 MB free)</td><td>No artificial paywall (limited only by device RAM)</td></tr>
+      <tr><td>Processing Speed</td><td>Upload + queue wait time + download</td><td>Instant local execution with zero network latency</td></tr>
+      <tr><td>Pricing</td><td>Expensive recurring subscriptions ($120–$240/yr)</td><td>Free base tools + fair one-time Pro pass</td></tr>
+      <tr><td>Offline Capability</td><td>Unusable without internet</td><td>Works offline once cached in the browser</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="card" style="margin-bottom:20px">
+  <h2>❓ Quick FAQ for Editors &amp; Reviewers</h2>
+  <p><strong>How is Aura Appworks funded without selling user data or subscriptions?</strong><br>Through optional one-time Pro passes, non-intrusive ads in the free base tier, and voluntary tips — with zero investors or ad trackers.</p>
+  <p><strong>May screenshots, logos, and quotes be used freely?</strong><br>Yes. All provided media assets may be used free of charge for editorial coverage, reviews, and videos.</p>
+  <p style="margin-bottom:0"><strong>How can reviewers request Pro access?</strong><br>Editors and creators can email <a href="mailto:aura-appworks@web.de" style="color:var(--gold-light);font-weight:700">aura-appworks@web.de</a> to receive complimentary review keys promptly.</p>
+</div><div class="card" style="margin-bottom:20px"><h2>📢 Ready-to-Use Templates for YouTube, Forums &amp; Social Media</h2>
 <div style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px"><div class="head-row"><strong style="color:var(--gold-light)">▶️ YouTube Video Description</strong><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('en-yt').innerText.trim());this.textContent='✓ Copied!';setTimeout(()=>this.textContent='📋 Copy',1500)">📋 Copy</button></div><p id="en-yt" style="font-size:.9rem;margin:6px 0 0">🔧 Featured Tools (100% local, zero file uploads):<br>• Aura Appworks: https://github.io<br>• NoCloud PDF (Redact, Sign, OCR &amp; Compress PDFs)<br>• NoCloud Studio (Browser Image, EXIF, Audio &amp; Video Tools)</p></div>
 <div style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px"><div class="head-row"><strong style="color:var(--gold-light)">💬 Privacy Forum Recommendation</strong><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('en-fm').innerText.trim());this.textContent='✓ Copied!';setTimeout(()=>this.textContent='📋 Copy',1500)">📋 Copy</button></div><p id="en-fm" style="font-size:.9rem;margin:6px 0 0">Privacy-first alternative to cloud converters: With “NoCloud PDF” and “NoCloud Studio” (Aura Appworks, Made in Germany), PDF redaction, OCR, EXIF stripping, and image/audio/video editing run client-side in your browser — no server upload and no sign-up.</p></div></div><div class="card"><h2>Download Logos &amp; Press Screenshots</h2><p style="margin:8px 0 18px"><a class="pill-btn pill-gold" href="../media-kit/Aura-Appworks-Media-Kit.zip" download>&#128230; Download Complete Press Kit (ZIP with Logos &amp; Screenshots)</a></p><div class="dl-grid"><div class="dl-item"><img src="../Bilder-Fotos/screens/nocloud-pdf-1.webp" alt="Screenshot: NoCloud PDF (64 Browser Tools)"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: NoCloud PDF (64 Browser Tools)</strong><a class="pill-btn" href="../Bilder-Fotos/screens/nocloud-pdf-1.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/screens/nocloud-studio-1.webp" alt="Screenshot: NoCloud Studio (Orbital Hub)"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: NoCloud Studio (Orbital Hub)</strong><a class="pill-btn" href="../Bilder-Fotos/screens/nocloud-studio-1.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/Aura-Appworks.webp" alt="Logo: Aura Appworks (AMOLED Gold)"/><strong style="font-size:.86rem;color:var(--gold-light)">Logo: Aura Appworks (AMOLED Gold)</strong><a class="pill-btn" href="../Bilder-Fotos/Aura-Appworks.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/NoCloud-PDF-Banner.webp" alt="Logo & Banner: NoCloud PDF"/><strong style="font-size:.86rem;color:var(--gold-light)">Logo & Banner: NoCloud PDF</strong><a class="pill-btn" href="../Bilder-Fotos/NoCloud-PDF-Banner.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/NoCloud Studio.webp" alt="Logo & Banner: NoCloud Studio"/><strong style="font-size:.86rem;color:var(--gold-light)">Logo & Banner: NoCloud Studio</strong><a class="pill-btn" href="../Bilder-Fotos/NoCloud Studio.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/screens/qr-scanner-1.webp" alt="Screenshot: Aura QR & Barcode Scanner"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: Aura QR & Barcode Scanner</strong><a class="pill-btn" href="../Bilder-Fotos/screens/qr-scanner-1.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/screens/kompass-2.webp" alt="Screenshot: Aura Compass Pro"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: Aura Compass Pro</strong><a class="pill-btn" href="../Bilder-Fotos/screens/kompass-2.webp" download>&#11015;&#65039; Download</a></div><div class="dl-item"><img src="../Bilder-Fotos/screens/dezibel-1.webp" alt="Screenshot: Aura Decibel Pro"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: Aura Decibel Pro</strong><a class="pill-btn" href="../Bilder-Fotos/screens/dezibel-1.webp" download>&#11015;&#65039; Download</a></div></div></div>
   <footer>
