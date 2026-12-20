@@ -43,7 +43,7 @@ footer a{color:var(--gold-light);text-decoration:none}
 .swatch{border:1px solid var(--border);border-radius:14px;padding:12px;background:rgba(255,255,255,.02);cursor:pointer;text-align:left;color:var(--text)}
 .swatch:hover{border-color:#f5d576}
 .swatch-box{height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.15);margin-bottom:8px}
-</style>
+.cmp-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}.cmp-table th,.cmp-table td{padding:11px 14px;border-bottom:1px solid rgba(212,175,55,.22);text-align:left}.cmp-table th{color:var(--gold-light);background:rgba(212,175,55,.08)}.cmp-table td:last-child{color:var(--gold-light);font-weight:600}</style>
 </head>
 <body>
 <div class="wrap">
@@ -79,7 +79,47 @@ footer a{color:var(--gold-light);text-decoration:none}
   </article>
 </div>
 
-<div class="card" style="margin-bottom:20px"><h2>📢 Fertige Vorlagen für YouTube, Foren &amp; Social Media</h2>
+
+<div class="grid">
+  <article class="card">
+    <div class="head-row"><h2>⚖️ Kanzlei- &amp; Behörden-Funktionen (NoCloud PDF)</h2><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('article').innerText.replace('📋 Kopieren','').trim());this.textContent='✓ Kopiert!';setTimeout(()=>this.textContent='📋 Kopieren',1500)">📋 Kopieren</button></div>
+    <ul>
+      <li><strong>Bates-Nummerierung:</strong> Lückenlose, fortlaufende Akten-Stempelung für Gerichtsakten, Kanzleien und Prüfungen.</li>
+      <li><strong>Echtes physisches Schwärzen:</strong> Sensible Inhalte werden unwiderruflich aus dem PDF-Datenstrom gelöscht, nicht nur übermalt.</li>
+      <li><strong>Metadaten- &amp; Autoren-Cleaner:</strong> Entfernt versteckte Word-/Acrobat-Spuren vor dem Versand vertraulicher Verträge.</li>
+      <li><strong>Heftrand &amp; Lochrand:</strong> Präziser Bundsteg für Druck, Bindung, Masterarbeiten und Behördenakten.</li>
+    </ul>
+  </article>
+  <article class="card">
+    <div class="head-row"><h2>🕵️ Datenschutz- &amp; Prüf-Tools (NoCloud Studio)</h2><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('article').innerText.replace('📋 Kopieren','').trim());this.textContent='✓ Kopiert!';setTimeout(()=>this.textContent='📋 Kopieren',1500)">📋 Kopieren</button></div>
+    <ul>
+      <li><strong>EXIF- &amp; GPS-Metadaten-Entferner:</strong> Löscht Kameramodell, Aufnahmedatum und GPS-Koordinaten lokal aus Fotos.</li>
+      <li><strong>Passwort-Studio &amp; Entropie-Check:</strong> Erzeugt kryptografisch sichere Passwörter und prüft die Bit-Entropie im Browser.</li>
+      <li><strong>Datei-Hash &amp; Prüfsummen (SHA-256 / MD5):</strong> Verifiziert die Unversehrtheit von Downloads und Dokumenten lokal.</li>
+      <li><strong>Vektorisierer, Screen- &amp; Voice-Recorder:</strong> SVG-Umwandlung sowie Bildschirm- und Sprachaufnahme ohne Installation.</li>
+    </ul>
+  </article>
+</div>
+<div class="card" style="margin-bottom:20px">
+  <div class="head-row"><h2>📊 Vergleich: Klassische Cloud-Dienste vs. Aura NoCloud</h2><button type="button" class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.card').innerText.replace('📋 Kopieren','').trim());this.textContent='✓ Kopiert!';setTimeout(()=>this.textContent='📋 Kopieren',1500)">📋 Kopieren</button></div>
+  <div style="overflow-x:auto"><table class="cmp-table">
+    <thead><tr><th>Kriterium</th><th>Bekannte Cloud-Konverter</th><th>Aura NoCloud Suite</th></tr></thead>
+    <tbody>
+      <tr><td>Datei-Upload</td><td>100 % Upload auf fremde Server</td><td>0 Byte Upload – läuft lokal im Browser-RAM</td></tr>
+      <tr><td>Datenschutz &amp; DSGVO</td><td>Risiko bei sensiblen Mandantendaten</td><td>Keine Weitergabe an Drittserver (On-Device)</td></tr>
+      <tr><td>Dateigrößen-Limit</td><td>Oft strenge Paywall-Sperren (20–50 MB)</td><td>Keine künstliche Paywall (nur Gerätespeicher-Limit)</td></tr>
+      <tr><td>Verarbeitungszeit</td><td>Upload + Warteschlange + Download</td><td>Sofortige Verarbeitung ohne Netzwerklatenz</td></tr>
+      <tr><td>Preise</td><td>Teure Monatsabos (oft 120–240 €/Jahr)</td><td>Gratis-Basis + fairer, einmaliger Pro-Pass</td></tr>
+      <tr><td>Offline-Fähigkeit</td><td>Ohne Internet unbrauchbar</td><td>Nach Zwischenspeicherung im Browser offline nutzbar</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="card" style="margin-bottom:20px">
+  <h2>❓ Kompakt-FAQ für Redaktionen &amp; Tester</h2>
+  <p><strong>Wie finanziert sich Aura Appworks ohne Datenverkauf und ohne Abos?</strong><br>Durch optionale, einmalige Pro-Pässe, dezente Bannerwerbung in der Basisversion sowie freiwillige Beiträge zur Kaffeekasse – ohne Investoren oder Werbetracker.</p>
+  <p><strong>Dürfen Screenshots, Logos und Zitate frei verwendet werden?</strong><br>Ja. Sämtliche bereitgestellten Materialien dürfen für redaktionelle Berichterstattung, Tests, Videos und Rezensionen kostenfrei genutzt werden.</p>
+  <p style="margin-bottom:0"><strong>Wie erhalten Tester Zugang zu den Pro-Funktionen?</strong><br>Redaktionen und Blogger schreiben einfach eine kurze Mail an <a href="mailto:aura-appworks@web.de" style="color:var(--gold-light);font-weight:700">aura-appworks@web.de</a> und erhalten zeitnah kostenlose Freischaltcodes.</p>
+</div><div class="card" style="margin-bottom:20px"><h2>📢 Fertige Vorlagen für YouTube, Foren &amp; Social Media</h2>
 <div style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px"><div class="head-row"><strong style="color:var(--gold-light)">▶️ YouTube-Videobeschreibung</strong><button type="button" class="copy-btn" data-copy="tpl-yt">📋 Kopieren</button></div><p id="tpl-yt" style="font-size:.9rem;margin:6px 0 0">🔧 Vorgestellte Tools (100 % lokal ohne Datei-Upload):<br>• Aura Appworks: https://github.io<br>• NoCloud PDF (Schwärzen, Signieren, OCR &amp; Verkleinern)<br>• NoCloud Studio (Bilder, EXIF-Cleaner, Audio &amp; Video im Browser)</p></div>
 <div style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px"><div class="head-row"><strong style="color:var(--gold-light)">💬 Datenschutz-Forum Empfehlung</strong><button type="button" class="copy-btn" data-copy="tpl-forum">📋 Kopieren</button></div><p id="tpl-forum" style="font-size:.9rem;margin:6px 0 0">Datensparsame Alternative zu Cloud-Konvertern: Mit „NoCloud PDF“ und „NoCloud Studio“ (Aura Appworks, Made in Germany) laufen PDF-Schwärzen, OCR, EXIF-Entfernung sowie Bild-/Audio-/Video-Bearbeitung clientseitig im Browser – ohne Server-Upload und ohne Registrierung.</p></div>
 <div style="margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:14px"><div class="head-row"><strong style="color:var(--gold-light)">📱 WhatsApp / Social-Media Kurz-Teaser</strong><button type="button" class="copy-btn" data-copy="tpl-soc">📋 Kopieren</button></div><p id="tpl-soc" style="font-size:.9rem;margin:6px 0 0">Tipp für alle, die PDFs, Fotos oder Videos bearbeiten wollen, ohne vertrauliche Dateien in eine Cloud hochzuladen: Aura Appworks (NoCloud PDF &amp; NoCloud Studio) – 100 % lokal im Browser, ohne Login und ohne Abo!</p></div></div><div class="card"><h2>Logos &amp; Presse-Screenshots herunterladen</h2><p style="margin:8px 0 18px"><a class="pill-btn pill-gold" href="media-kit/Aura-Appworks-Media-Kit.zip" download>&#128230; Komplettes Presse-Paket herunterladen (ZIP mit Logos &amp; Screenshots)</a></p><div class="dl-grid"><div class="dl-item"><img src="Bilder-Fotos/screens/nocloud-pdf-1.webp" alt="Screenshot: NoCloud PDF (64 Browser-Tools)"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: NoCloud PDF (64 Browser-Tools)</strong><a class="pill-btn" href="Bilder-Fotos/screens/nocloud-pdf-1.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/screens/nocloud-studio-1.webp" alt="Screenshot: NoCloud Studio (Orbital-Hub)"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: NoCloud Studio (Orbital-Hub)</strong><a class="pill-btn" href="Bilder-Fotos/screens/nocloud-studio-1.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/Aura-Appworks.webp" alt="Logo: Aura Appworks (AMOLED Gold)"/><strong style="font-size:.86rem;color:var(--gold-light)">Logo: Aura Appworks (AMOLED Gold)</strong><a class="pill-btn" href="Bilder-Fotos/Aura-Appworks.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/NoCloud-PDF-Banner.webp" alt="Logo & Banner: NoCloud PDF"/><strong style="font-size:.86rem;color:var(--gold-light)">Logo & Banner: NoCloud PDF</strong><a class="pill-btn" href="Bilder-Fotos/NoCloud-PDF-Banner.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/NoCloud Studio.webp" alt="Logo & Banner: NoCloud Studio"/><strong style="font-size:.86rem;color:var(--gold-light)">Logo & Banner: NoCloud Studio</strong><a class="pill-btn" href="Bilder-Fotos/NoCloud Studio.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/screens/qr-scanner-1.webp" alt="Screenshot: Aura QR & Barcode Scanner"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: Aura QR & Barcode Scanner</strong><a class="pill-btn" href="Bilder-Fotos/screens/qr-scanner-1.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/screens/kompass-2.webp" alt="Screenshot: Aura Kompass Pro"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: Aura Kompass Pro</strong><a class="pill-btn" href="Bilder-Fotos/screens/kompass-2.webp" download>&#11015;&#65039; Herunterladen</a></div><div class="dl-item"><img src="Bilder-Fotos/screens/dezibel-1.webp" alt="Screenshot: Aura Dezibel Pro"/><strong style="font-size:.86rem;color:var(--gold-light)">Screenshot: Aura Dezibel Pro</strong><a class="pill-btn" href="Bilder-Fotos/screens/dezibel-1.webp" download>&#11015;&#65039; Herunterladen</a></div></div></div>
